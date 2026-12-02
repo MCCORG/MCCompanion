@@ -2,14 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../l10n/app_localizations.dart';
 
-enum AppFeature { connector, skins, partners, lookup, tracker }
+enum AppFeature { connector, partners, lookup, tracker }
 
 extension AppFeatureLabel on AppFeature {
   String get id => name;
 
   String label(AppLocalizations l) => switch (this) {
     AppFeature.connector => l.featureLabelConnector,
-    AppFeature.skins => l.featureLabelSkins,
     AppFeature.partners => l.featureLabelPartners,
     AppFeature.lookup => l.featureLabelLookup,
     AppFeature.tracker => l.featureLabelTracker,
@@ -17,7 +16,6 @@ extension AppFeatureLabel on AppFeature {
 
   int get colorValue => switch (this) {
     AppFeature.connector => 0xFF67E404,
-    AppFeature.skins => 0xFF42A5F5,
     AppFeature.partners => 0xFFFFB300,
     AppFeature.lookup => 0xFF7B61FF,
     AppFeature.tracker => 0xFF00BCD4,
@@ -36,7 +34,7 @@ class HomeCustomizationService extends ChangeNotifier {
 
   static const AppFeature defaultNavOuter = AppFeature.partners;
   static const AppFeature defaultNavFar = AppFeature.tracker;
-  static const AppFeature defaultNavLeft = AppFeature.skins;
+  static const AppFeature? defaultNavLeft = null;
   static const AppFeature defaultNavRight = AppFeature.lookup;
 
   static const Set<AppFeature> navSlotBlacklist = {AppFeature.connector};
@@ -53,45 +51,17 @@ class HomeCustomizationService extends ChangeNotifier {
   AppFeature? get navRight => _navRight;
   bool get isOnboardingDone => _onboardingDone;
 
+  static AppFeature? _read(String? saved, AppFeature? fallback) {
+    if (saved == null) return fallback;
+    return AppFeature.values.where((f) => f.id == saved).firstOrNull;
+  }
+
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
-
-    final savedOuter = prefs.getString(_keyNavOuter);
-    if (savedOuter == 'none') {
-      _navOuter = null;
-    } else if (savedOuter != null) {
-      _navOuter =
-          AppFeature.values.where((f) => f.id == savedOuter).firstOrNull ??
-          defaultNavOuter;
-    }
-
-    final savedFar = prefs.getString(_keyNavFar);
-    if (savedFar == 'none') {
-      _navFar = null;
-    } else if (savedFar != null) {
-      _navFar =
-          AppFeature.values.where((f) => f.id == savedFar).firstOrNull ??
-          defaultNavFar;
-    }
-
-    final savedLeft = prefs.getString(_keyNavLeft);
-    if (savedLeft == 'none') {
-      _navLeft = null;
-    } else if (savedLeft != null) {
-      _navLeft =
-          AppFeature.values.where((f) => f.id == savedLeft).firstOrNull ??
-          defaultNavLeft;
-    }
-
-    final savedRight = prefs.getString(_keyNavRight);
-    if (savedRight == 'none') {
-      _navRight = null;
-    } else if (savedRight != null) {
-      _navRight =
-          AppFeature.values.where((f) => f.id == savedRight).firstOrNull ??
-          defaultNavRight;
-    }
-
+    _navOuter = _read(prefs.getString(_keyNavOuter), defaultNavOuter);
+    _navFar = _read(prefs.getString(_keyNavFar), defaultNavFar);
+    _navLeft = _read(prefs.getString(_keyNavLeft), defaultNavLeft);
+    _navRight = _read(prefs.getString(_keyNavRight), defaultNavRight);
     _onboardingDone = prefs.getBool(_keyOnboardingDone) ?? false;
   }
 

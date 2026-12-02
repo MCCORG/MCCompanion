@@ -19,25 +19,10 @@ import '../util/resource_pack_prefs.dart';
 import '../widgets/components/app_toast.dart';
 import '../widgets/components/swipe_back.dart';
 import '../widgets/resource_pack/rp_active_pack_banner.dart';
-import '../widgets/resource_pack/rp_featured_pack_card.dart';
-import '../widgets/resource_pack/rp_category.dart';
-import '../widgets/resource_pack/rp_filter_chip.dart';
 import '../widgets/resource_pack/rp_info_section.dart';
 import '../widgets/resource_pack/rp_tab_bar.dart';
 import '../widgets/resource_pack/rp_tab_info_box.dart';
 import '../theme/app_tokens.dart';
-
-const _kPackCategories = [
-  'realism',
-  'faithful',
-  'pvp',
-  'cartoon',
-  'dark',
-  'medieval',
-  'nature',
-  'themed',
-  'other',
-];
 
 class ResourcePackScreen extends StatefulWidget {
   final VoidCallback onBack;
@@ -47,25 +32,17 @@ class ResourcePackScreen extends StatefulWidget {
   State<ResourcePackScreen> createState() => _ResourcePackScreenState();
 }
 
+const _uploadTimeout = Duration(minutes: 3);
+
 class _ResourcePackScreenState extends State<ResourcePackScreen> {
   bool _enabled = false;
   bool _loaded = false;
-  RpInputMode _mode = RpInputMode.browse;
+  RpInputMode _mode = RpInputMode.upload;
 
   String? _uploadedFilename;
   String? _uploadedUrl;
   bool _uploading = false;
   bool _isDragging = false;
-
-  List<Map<String, dynamic>> _featuredPacks = [];
-  bool _featuredLoading = false;
-  bool _featuredError = false;
-  String? _applyingPackId;
-
-  String _featuredSearch = '';
-  final List<String> _selectedTags = [];
-  String? _selectedCategory;
-  final _searchCtrl = TextEditingController();
 
   bool _hasPack = false;
   String? _activePackName;
@@ -74,53 +51,7 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
   void initState() {
     super.initState();
     _load();
-    _loadFeaturedPacks();
     ResourcePackPrefs.revision.addListener(_load);
-  }
-
-  Future<void> _loadFeaturedPacks() async {
-    if (_featuredLoading) return;
-    setState(() => _featuredLoading = true);
-    try {
-      final res = await http
-          .get(Uri.parse('${AppConstants.apiBase}/api/featured-packs'))
-          .timeout(const Duration(seconds: 10));
-      if (res.statusCode == 200) {
-        final data = jsonDecode(res.body) as Map<String, dynamic>;
-        final list = (data['packs'] as List).cast<Map<String, dynamic>>();
-        if (mounted) setState(() => _featuredPacks = list);
-      }
-    } catch (_) {
-      if (mounted) setState(() => _featuredError = true);
-    }
-    if (mounted) setState(() => _featuredLoading = false);
-  }
-
-  Future<void> _applyFeaturedPack(Map<String, dynamic> pack) async {
-    final id = pack['id'].toString();
-    final url = pack['downloadUrl'] as String;
-    final name = pack['name'] as String;
-    setState(() => _applyingPackId = id);
-    await ResourcePackPrefs.save(
-      url: url,
-      enabled: true,
-      filename: '$name.mcpack',
-      isUpload: false,
-    );
-    if (!mounted) return;
-    setState(() {
-      _applyingPackId = null;
-      _enabled = true;
-      _hasPack = true;
-      _activePackName = name;
-    });
-    AppToast.show(
-      context,
-      message: AppLocalizations.of(context)!.rpToastSaved,
-      icon: Icons.check_rounded,
-      color: AppTheme.accent,
-    );
-    _loadFeaturedPacks();
   }
 
   Future<void> _load() async {
@@ -144,15 +75,25 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
     if (_uploading) return;
     setState(() => _uploading = true);
     try {
-      final files = await pickPackFiles();
+      final (:files, :rejected) = await pickPackFiles();
+      if (!mounted) return;
       if (files.isEmpty) {
         setState(() => _uploading = false);
+        if (rejected) {
+          AppToast.show(
+            context,
+            message: AppLocalizations.of(context)!.rpWrongFileType,
+            icon: Icons.error_outline_rounded,
+            color: AppTheme.error,
+          );
+        }
         return;
       }
       final file = files.first;
       final bytes =
           file.bytes ??
           (file.path != null ? await File(file.path!).readAsBytes() : null);
+      if (!mounted) return;
       if (bytes == null) {
         setState(() => _uploading = false);
         return;
@@ -196,8 +137,10 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
         http.MultipartFile.fromBytes('pack', bytes, filename: name),
       );
 
-      final streamed = await request.send();
-      final body = await streamed.stream.bytesToString();
+      final streamed = await request.send().timeout(_uploadTimeout);
+      final body = await streamed.stream.bytesToString().timeout(
+        _uploadTimeout,
+      );
 
       if (streamed.statusCode == 200) {
         final data = jsonDecode(body) as Map<String, dynamic>;
@@ -372,43 +315,16 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
     );
   }
 
-  List<String> get _allTags {
-    final tags = <String>{};
-    for (final p in _featuredPacks) {
-      final t = p['tags'];
-      if (t is List) tags.addAll(t.cast<String>());
-    }
-    return tags.toList()..sort();
-  }
-
-  List<Map<String, dynamic>> get _filteredPacks {
-    final q = _featuredSearch.toLowerCase();
-    return _featuredPacks.where((p) {
-      final name = (p['name'] as String? ?? '').toLowerCase();
-      final desc = (p['description'] as String? ?? '').toLowerCase();
-      final matchesSearch = q.isEmpty || name.contains(q) || desc.contains(q);
-      if (!matchesSearch) return false;
-      if (_selectedCategory != null && p['category'] != _selectedCategory) {
-        return false;
-      }
-      if (_selectedTags.isEmpty) return true;
-      final tags = (p['tags'] as List?)?.cast<String>() ?? [];
-      return _selectedTags.every((t) => tags.contains(t));
-    }).toList();
-  }
-
   @override
   void dispose() {
     ResourcePackPrefs.revision.removeListener(_load);
-    _searchCtrl.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final showControls =
-        _mode == RpInputMode.upload || _mode == RpInputMode.browse;
+    final showControls = _mode == RpInputMode.upload;
 
     return SwipeBack(
       onBack: widget.onBack,
@@ -482,7 +398,6 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
               ),
               const SizedBox(height: 16),
 
-              if (_mode == RpInputMode.browse) _buildBrowseSection(),
               if (_mode == RpInputMode.upload) _buildUploadSection(l),
               if (_mode == RpInputMode.merge) ...[
                 RpTabInfoBox(text: l.rpTabMergeInfo),
@@ -508,9 +423,7 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
       name: _hasPack ? _activePackName : null,
       enabled: _enabled,
       onToggle: _hasPack ? _toggleEnabled : null,
-      onRemove: (_hasPack && _mode == RpInputMode.upload)
-          ? _deleteUpload
-          : null,
+      onRemove: _hasPack ? _deleteUpload : null,
     );
   }
 
@@ -539,27 +452,11 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
   }
 
   String _tabInfo(AppLocalizations l) => switch (_mode) {
-    RpInputMode.browse => l.rpTabBrowseInfo,
     RpInputMode.upload => l.rpTabUploadInfo,
     RpInputMode.merge => l.rpTabMergeInfo,
   };
 
-  void _toggleCategory(String category) => setState(
-    () => _selectedCategory = _selectedCategory == category ? null : category,
-  );
-
-  void _toggleTag(String tag) => setState(() {
-    if (!_selectedTags.remove(tag)) _selectedTags.add(tag);
-  });
-
   Widget _buildDesktop(AppLocalizations l, bool showControls) {
-    final browsing = _mode == RpInputMode.browse;
-    final filtersReady =
-        browsing &&
-        !_featuredLoading &&
-        !_featuredError &&
-        _featuredPacks.isNotEmpty;
-
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -580,10 +477,6 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
                 _buildDesktopTabs(l),
                 const SizedBox(height: DsSpace.sm),
                 RpTabInfoBox(text: _tabInfo(l)),
-                if (filtersReady) ...[
-                  const SizedBox(height: DsSpace.lg),
-                  _buildDesktopFilters(l),
-                ],
               ],
             ),
           ),
@@ -600,8 +493,6 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (browsing)
-                  _buildBrowseSection(inlineFilters: false, minCardWidth: 440),
                 if (_mode == RpInputMode.upload)
                   Center(
                     child: ConstrainedBox(
@@ -650,180 +541,8 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
 
     return Column(
       children: [
-        tab(RpInputMode.browse, l.rpBrowseTab, Icons.explore_rounded),
         tab(RpInputMode.upload, l.rpUploadTab, Icons.upload_rounded),
         tab(RpInputMode.merge, l.rpMergerTitle, Icons.merge_rounded),
-      ],
-    );
-  }
-
-  Widget _buildDesktopFilters(AppLocalizations l) {
-    final tags = _allTags;
-    const gap = DsSpace.sm - 2;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        DsField(
-          controller: _searchCtrl,
-          hint: l.rpSearchHint,
-          icon: Icons.search_rounded,
-          onChanged: (v) => setState(() => _featuredSearch = v),
-        ),
-        const SizedBox(height: DsSpace.lg),
-        Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final cat in _kPackCategories)
-              RpFilterChip(
-                label: rpCategoryLabel(l, cat),
-                color: DsColor.info,
-                selected: _selectedCategory == cat,
-                onTap: () => _toggleCategory(cat),
-              ),
-          ],
-        ),
-        if (tags.isNotEmpty) ...[
-          const SizedBox(height: DsSpace.md),
-          Wrap(
-            spacing: gap,
-            runSpacing: gap,
-            children: [
-              for (final tag in tags)
-                RpFilterChip(
-                  label: tag,
-                  color: DsColor.accent,
-                  selected: _selectedTags.contains(tag),
-                  onTap: () => _toggleTag(tag),
-                ),
-            ],
-          ),
-        ],
-      ],
-    );
-  }
-
-  Widget _buildBrowseSection({
-    bool inlineFilters = true,
-    double minCardWidth = 520,
-  }) {
-    final l = AppLocalizations.of(context)!;
-    final tags = _allTags;
-    final packs = _filteredPacks;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (inlineFilters) ...[
-          RpTabInfoBox(text: l.rpTabBrowseInfo),
-          const SizedBox(height: DsSpace.lg),
-        ],
-        if (_featuredLoading)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: DsSpace.xxxl),
-            child: Center(
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: DsColor.accent,
-              ),
-            ),
-          )
-        else if (_featuredError)
-          DsCard(
-            padding: EdgeInsets.zero,
-            child: DsEmptyState(
-              icon: Icons.cloud_off_rounded,
-              title: l.rpLoadFailed,
-              action: DsButton(
-                label: l.rpRetry,
-                icon: Icons.refresh_rounded,
-                tone: DsButtonTone.neutral,
-                size: DsButtonSize.small,
-                onPressed: () {
-                  setState(() => _featuredError = false);
-                  _loadFeaturedPacks();
-                },
-              ),
-            ),
-          )
-        else if (_featuredPacks.isEmpty)
-          DsCard(
-            padding: EdgeInsets.zero,
-            child: DsEmptyState(
-              icon: Icons.explore_off_rounded,
-              title: l.rpBrowseEmpty,
-              message: l.rpBrowseEmptyHint,
-            ),
-          )
-        else ...[
-          Text(l.rpBrowseSubtitle, style: DsType.caption),
-          const SizedBox(height: DsSpace.md),
-          if (inlineFilters) ...[
-            DsField(
-              controller: _searchCtrl,
-              hint: l.rpSearchHint,
-              icon: Icons.search_rounded,
-              onChanged: (v) => setState(() => _featuredSearch = v),
-            ),
-            const SizedBox(height: DsSpace.md),
-            DsHScroll(
-              child: Row(
-                children: [
-                  for (final cat in _kPackCategories) ...[
-                    RpFilterChip(
-                      label: rpCategoryLabel(l, cat),
-                      color: DsColor.info,
-                      selected: _selectedCategory == cat,
-                      onTap: () => _toggleCategory(cat),
-                    ),
-                    const SizedBox(width: DsSpace.sm - 2),
-                  ],
-                ],
-              ),
-            ),
-            if (tags.isNotEmpty) ...[
-              const SizedBox(height: DsSpace.sm),
-              DsHScroll(
-                child: Row(
-                  children: [
-                    for (final tag in tags) ...[
-                      RpFilterChip(
-                        label: tag,
-                        color: DsColor.accent,
-                        selected: _selectedTags.contains(tag),
-                        onTap: () => _toggleTag(tag),
-                      ),
-                      const SizedBox(width: DsSpace.sm - 2),
-                    ],
-                  ],
-                ),
-              ),
-            ],
-          ],
-          const SizedBox(height: DsSpace.lg),
-          LayoutBuilder(
-            builder: (context, box) {
-              final columns = (box.maxWidth / minCardWidth).floor().clamp(1, 4);
-              const gap = DsSpace.md;
-              final cardWidth = (box.maxWidth - gap * (columns - 1)) / columns;
-              return Wrap(
-                spacing: gap,
-                children: [
-                  for (final pack in packs)
-                    SizedBox(
-                      width: cardWidth,
-                      child: RpFeaturedPackCard(
-                        pack: pack,
-                        isApplying: _applyingPackId == pack['id'].toString(),
-                        onUse: () => _applyFeaturedPack(pack),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
-        ],
       ],
     );
   }

@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../services/session_heartbeat.dart';
+import '../widgets/connection/friends_playing_strip.dart';
 import '../widgets/components/swipe_back.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
@@ -105,6 +107,15 @@ class HomeScreenState extends State<HomeScreen> {
     _loadResourcePackUrl();
     ResourcePackPrefs.revision.addListener(_loadResourcePackUrl);
     _broadcastingNotifier.addListener(_syncBroadcasting);
+    _broadcastingNotifier.addListener(_syncHeartbeat);
+  }
+
+  void _syncHeartbeat() {
+    if (_broadcastingNotifier.value) {
+      SessionHeartbeat.start();
+    } else {
+      SessionHeartbeat.stop();
+    }
   }
 
   void _syncBroadcasting() {
@@ -128,14 +139,14 @@ class HomeScreenState extends State<HomeScreen> {
   void dispose() {
     ResourcePackPrefs.revision.removeListener(_loadResourcePackUrl);
     _broadcastingNotifier.removeListener(_syncBroadcasting);
+    _broadcastingNotifier.removeListener(_syncHeartbeat);
+    SessionHeartbeat.stop();
     _mainScrollController.dispose();
     unawaited(_netherNet.stop());
     _broadcastingNotifier.dispose();
     _userServersNotifier.dispose();
     super.dispose();
   }
-
-  bool get isBroadcasting => _broadcastingNotifier.value;
 
   Future<void> stopBroadcast() => _stopBroadcast();
 
@@ -207,7 +218,7 @@ class HomeScreenState extends State<HomeScreen> {
     }
 
     if (mode == PanelMode.friends) {
-      await _handleDnsMode(mode, remoteHost, remotePortParsed, loc);
+      await _handleFriendBotMode(mode, remoteHost, remotePortParsed, loc);
       return;
     }
     await _handleBroadcastMode(remoteHost, remotePortParsed);
@@ -244,6 +255,7 @@ class HomeScreenState extends State<HomeScreen> {
       final me = await UserService.getMe();
       if (!mounted || me == null) return;
       final savedXuid = await BedrockAccountPrefs.getSelectedXuid();
+      if (!mounted) return;
       final accounts = me.bedrockAccounts;
       final validXuid = accounts.any((a) => a.xboxXuid == savedXuid)
           ? savedXuid
@@ -279,7 +291,7 @@ class HomeScreenState extends State<HomeScreen> {
     PanelMode.friends => BroadcastMode.friends,
   };
 
-  Future<void> _handleDnsMode(
+  Future<void> _handleFriendBotMode(
     PanelMode mode,
     String host,
     int port,
@@ -451,44 +463,53 @@ class HomeScreenState extends State<HomeScreen> {
               controller: _mainScrollController,
               padding: EdgeInsets.only(bottom: BarInset.of(context)),
               physics: const ClampingScrollPhysics(),
-              child: ValueListenableBuilder<List<UserServer>>(
-                valueListenable: _userServersNotifier,
-                builder: (context, userServers, _) => ConnectionPanel(
-                  availableHeight: constraints.maxHeight.isFinite
-                      ? constraints.maxHeight - 12 - BarInset.of(context)
-                      : null,
-                  ipController: widget.ipController,
-                  portController: widget.portController,
-                  broadcastingNotifier: _broadcastingNotifier,
-                  phaseNotifier: _netherNet.phase,
-                  onStartBroadcast: _startBroadcast,
-                  onStopBroadcast: _stopBroadcast,
-                  savedServers: userServers,
-                  onServerSelected: _onUserServerSelected,
-                  onManageServers: widget.onOpenManageServers,
-                  onResourcePack: widget.onOpenResourcePack,
-                  resourcePackConfigured: _resourcePackUrl != null,
-                  resourcePackEnabled: _resourcePackEnabled,
-                  resourcePackName: _resourcePackName,
-                  onResourcePackToggle: _toggleResourcePack,
-                  resourcePackLoading: _rpLoading,
-                  selectedRelayIp: widget.selectedRelay.ip,
-                  onRelayChanged: widget.onRelayChanged,
-                  friendsMode: _friendsMode,
-                  onFriendsModeChanged: (value) =>
-                      setState(() => _friendsMode = value),
-                  navigationController: widget.navigationController,
-                  partnerServersFuture: widget.partnerServersFuture,
-                  onOpenPartnerServers: widget.onOpenPartnerServers,
-                  bedrockAccounts: _cachedBedrockAccounts ?? [],
-                  selectedBedrockXuid: _selectedBedrockXuid,
-                  onBedrockAccountChanged: _onBedrockAccountChanged,
-                  onDeleteServer: (index) async {
-                    await UserServersStorage.removeServer(index);
-                    await loadUserServers();
-                    widget.onServerDeleted?.call();
-                  },
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  FriendsPlayingStrip(
+                    ipController: widget.ipController,
+                    portController: widget.portController,
+                  ),
+                  ValueListenableBuilder<List<UserServer>>(
+                    valueListenable: _userServersNotifier,
+                    builder: (context, userServers, _) => ConnectionPanel(
+                      availableHeight: constraints.maxHeight.isFinite
+                          ? constraints.maxHeight - 12 - BarInset.of(context)
+                          : null,
+                      ipController: widget.ipController,
+                      portController: widget.portController,
+                      broadcastingNotifier: _broadcastingNotifier,
+                      phaseNotifier: _netherNet.phase,
+                      onStartBroadcast: _startBroadcast,
+                      onStopBroadcast: _stopBroadcast,
+                      savedServers: userServers,
+                      onServerSelected: _onUserServerSelected,
+                      onManageServers: widget.onOpenManageServers,
+                      onResourcePack: widget.onOpenResourcePack,
+                      resourcePackConfigured: _resourcePackUrl != null,
+                      resourcePackEnabled: _resourcePackEnabled,
+                      resourcePackName: _resourcePackName,
+                      onResourcePackToggle: _toggleResourcePack,
+                      resourcePackLoading: _rpLoading,
+                      selectedRelayIp: widget.selectedRelay.ip,
+                      onRelayChanged: widget.onRelayChanged,
+                      friendsMode: _friendsMode,
+                      onFriendsModeChanged: (value) =>
+                          setState(() => _friendsMode = value),
+                      navigationController: widget.navigationController,
+                      partnerServersFuture: widget.partnerServersFuture,
+                      onOpenPartnerServers: widget.onOpenPartnerServers,
+                      bedrockAccounts: _cachedBedrockAccounts ?? [],
+                      selectedBedrockXuid: _selectedBedrockXuid,
+                      onBedrockAccountChanged: _onBedrockAccountChanged,
+                      onDeleteServer: (index) async {
+                        await UserServersStorage.removeServer(index);
+                        await loadUserServers();
+                        widget.onServerDeleted?.call();
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

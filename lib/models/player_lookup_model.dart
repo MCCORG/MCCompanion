@@ -1,21 +1,46 @@
+class LinkedAccount {
+  final String username;
+  final String? displayName;
+  final String? avatarUrl;
+
+  const LinkedAccount({
+    required this.username,
+    this.displayName,
+    this.avatarUrl,
+  });
+
+  static LinkedAccount? fromJson(Object? json) {
+    if (json is! Map<String, dynamic>) return null;
+    final username = json['username'];
+    if (username is! String || username.isEmpty) return null;
+    return LinkedAccount(
+      username: username,
+      displayName: json['displayName'] as String?,
+      avatarUrl: json['avatarUrl'] as String?,
+    );
+  }
+
+  String get label => displayName?.isNotEmpty == true ? displayName! : username;
+}
+
 class JavaProfile {
   final String username;
   final String uuid;
-  final String? skinUrl;
   final String? headUrl;
+  final LinkedAccount? mccUser;
 
   const JavaProfile({
     required this.username,
     required this.uuid,
-    this.skinUrl,
     this.headUrl,
+    this.mccUser,
   });
 
   factory JavaProfile.fromJson(Map<String, dynamic> json) => JavaProfile(
     username: json['username'] as String,
     uuid: json['uuid'] as String,
-    skinUrl: json['skinUrl'] as String?,
     headUrl: json['headUrl'] as String?,
+    mccUser: LinkedAccount.fromJson(json['mccUser']),
   );
 }
 
@@ -41,27 +66,27 @@ class CombinedProfile {
 class BedrockProfile {
   final String? gamertag;
   final String xuid;
-  final String? skinUrl;
   final int? gamerscore;
   final String? tier;
   final String? gamerpicUrl;
+  final LinkedAccount? mccUser;
 
   const BedrockProfile({
     this.gamertag,
     required this.xuid,
-    this.skinUrl,
     this.gamerscore,
     this.tier,
     this.gamerpicUrl,
+    this.mccUser,
   });
 
   factory BedrockProfile.fromJson(Map<String, dynamic> json) => BedrockProfile(
     gamertag: json['gamertag'] as String?,
     xuid: json['xuid'] as String,
-    skinUrl: json['skinUrl'] as String?,
     gamerscore: json['gamerscore'] as int?,
     tier: json['tier'] as String?,
     gamerpicUrl: json['gamerpicUrl'] as String?,
+    mccUser: LinkedAccount.fromJson(json['mccUser']),
   );
 
   String get floodgateUuid {

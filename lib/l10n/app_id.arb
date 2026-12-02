@@ -119,7 +119,7 @@
   "savedServers": "Server tersimpan",
   "manageServers": "Kelola server",
   "stopBroadcasting": "Hentikan Siaran",
-  "startFriendsMode": "Mulai Mode Teman",
+  "startFriendsMode": "Mulai Friend Bot",
   "startBroadcasting": "Mulai Siaran",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "Teman",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "Mode Teman",
+  "howToFriendsTitle": "Mode Friend Bot",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "Mode Teman tidak berfungsi",
+  "helpFriendsModeTitle": "Mode Friend Bot tidak berfungsi",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "Tips pemecahan masalah mode Teman:\r\n\r\n1. Pastikan akun teman relay sudah ditambahkan/diterima di konsol (jika diperlukan).\r\n2. Coba mulai ulang game dan segarkan tab Friends/LAN setelah mengaktifkan mode Teman.\r\n\r\nJika server masih tidak muncul untuk teman, aktifkan Mode Debug dan periksa log untuk mengidentifikasi kesalahan.",
+  "helpFriendsModeBody": "Tips pemecahan masalah mode Friend Bot:\r\n\r\n1. Pastikan akun teman relay sudah ditambahkan/diterima di konsol (jika diperlukan).\r\n2. Coba mulai ulang game dan segarkan tab Friends/LAN setelah mengaktifkan mode Friend Bot.\r\n\r\nJika server masih tidak muncul untuk teman, aktifkan Mode Debug dan periksa log untuk mengidentifikasi kesalahan.",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "Tautkan akun Minecraft-mu untuk menampilkan skin dan statistik.",
+  "linkAccountsHint": "Tautkan akun Minecraft-mu agar teman bisa menemukanmu lewat gamertag.",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "Belum punya akun? Buat sekarang",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "Tambahkan teman agar muncul di sini.",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "Belum ada teman",
   "@noFriendsYet": {
@@ -800,7 +796,7 @@
   "@serversSection": {
     "description": "Section label above servers panel in connection panel"
   },
-  "signInSubtitle": "Masuk untuk mengakses profil, teman, dan obrolanmu.",
+  "signInSubtitle": "Masuk untuk mengakses profil dan temanmu.",
   "@signInSubtitle": {
     "description": "Subtitle on the sign-in screen"
   },
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "Terjadi kesalahan. Silakan coba lagi.",
   "javaCodeCopied": "Kode disalin ke papan klip",
   "featureLabelConnector": "Konektor",
-  "featureLabelSkins": "Skin",
   "featureLabelPartners": "Daftar server",
   "featureLabelLookup": "Cari",
   "featureLabelTracker": "Pelacak Server",
@@ -950,7 +945,7 @@
   "feedbackBugReport": "Laporan Bug",
   "feedbackFeatureRequest": "Permintaan Fitur",
   "feedbackTitleLabel": "Judul",
-  "feedbackTitleHintBug": "contoh: Aplikasi crash saat membuka skin editor",
+  "feedbackTitleHintBug": "contoh: Aplikasi crash saat membuka daftar server",
   "feedbackTitleHintFeature": "contoh: Tampilkan ping pemain di daftar server",
   "feedbackWhatHappened": "Apa yang terjadi?",
   "feedbackDescribeIdea": "Jelaskan ide kamu",
@@ -972,7 +967,7 @@
   "friendsHowToStep2": "Tambahkan salah satu bot di bawah ini sebagai teman di Xbox.",
   "friendsHowToStep3": "Buka Minecraft dan buka tab Teman.",
   "friendsHowToStep4": "Cari servermu di bawah Dunia LAN dan bergabung.",
-  "friendsHowToNote": "⚠️ Setiap kali ingin bermain, kamu harus terlebih dahulu memulai mode Teman di aplikasi MCCompanion. Kamu bisa menutup aplikasi setelah memulai.",
+  "friendsHowToNote": "⚠️ Setiap kali ingin bermain, kamu harus terlebih dahulu memulai mode Friend Bot di aplikasi MCCompanion. Kamu bisa menutup aplikasi setelah memulai.",
   "friendsBotLoadError": "⚠️ Gagal memuat daftar bot. Coba lagi nanti.",
   "regionEurope": "Eropa",
   "regionUnitedStates": "Amerika Serikat",
@@ -982,9 +977,6 @@
   "botFriendCount": "{current} / {max} teman",
   "botCopied": "{gamertag} disalin",
   "copyLabel": "Salin",
-  "skinSavedToDocuments": "Skin disimpan ke Dokumen",
-  "skinMenuExport": "Ekspor",
-  "skinMenuDelete": "Hapus",
   "rpScreenTitle": "Paket Sumber Daya",
   "rpWhatWorks": "Yang berfungsi",
   "rpSupportedBedrockOnly": "Hanya Bedrock Edition (.mcpack atau .zip)",
@@ -1027,12 +1019,8 @@
   "rpDisabled": "Nonaktif",
   "rpNoPackSelected": "Tidak ada paket sumber daya yang dipilih",
   "rpActiveOnConnect": "Aktif: diterapkan saat terhubung",
-  "rpBrowseSubtitle": "Paket pilihan, siap digunakan",
-  "rpBrowseEmpty": "Belum ada paket tersedia",
-  "rpBrowseEmptyHint": "Periksa lagi nanti untuk paket pilihan.",
   "rpReplaceFile": "Ganti dengan file lain",
   "rpDropToUpload": "Lepaskan untuk mengunggah",
-  "rpTabBrowseInfo": "Jelajahi paket pilihan MCCompanion. Ketuk Gunakan untuk mengaktifkan paket seketika, tanpa unggah atau tautan.",
   "rpTabUploadInfo": "Unggah file .mcpack atau .zip Anda sendiri. MCCompanion menyimpannya dengan aman di cloud dan mengirimkannya ke konsol Anda setiap kali terhubung.",
   "rpTabMergeInfo": "Gabungkan 2 hingga 4 paket menjadi satu. Paket gabungan diunggah ke MCCompanion Cloud dan diaktifkan secara otomatis.",
   "shareLabel": "Bagikan",
@@ -1042,13 +1030,7 @@
   "uploadFailed": "Unggah gagal",
   "profileLinkCopied": "Tautan profil disalin!",
   "shareProfileTooltip": "Bagikan profil",
-  "profileFallbackTitle": "Profil",
   "noUsersFound": "Pengguna tidak ditemukan",
-  "skinLabel": "SKIN",
-  "skinsLabel": "SKIN",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "Unduh",
   "justNow": "Baru saja",
   "minutesAgo": "{count}m lalu",
   "hoursAgo": "{count}j lalu",
@@ -1064,33 +1046,7 @@
   "onboardingNavPreviewProfile": "Profil",
   "onboardingNavPreviewEmpty": "Kosong",
   "onboardingCustomizeDetail": "Kustomisasi lebih lanjut →",
-  "rpPackInfo": "Info",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "Gunakan paket ini",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "Lihat di website →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} unduhan",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "Disimpan ke Skin Saya",
-  "skinsEmptyLocalSkins": "Belum ada skin tersimpan.",
   "sectionRecentActivity": "Aktivitas terbaru",
-  "activityNoEvents": "Belum ada aktivitas terbaru.",
-  "activitySkinUploaded": "Skin diunggah",
-  "activitySkinLiked": "Skin disukai",
   "activityPackSubmitted": "Pack dikirim",
   "activityPackApproved": "Pack disetujui",
   "activityPackRejected": "Pack tidak disetujui",
@@ -1132,15 +1088,7 @@
   "notifMarkAllRead": "Tandai semua sudah dibaca",
   "notifEmpty": "Belum ada notifikasi. Like, komentar, dan aktivitas teman akan muncul di sini.",
   "notifSomeone": "Seseorang",
-  "notifSkinLiked": "{actor} menyukai skin Anda",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} mengomentari skin Anda",
+  "notifCommentReceived": "{actor} meninggalkan komentar",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1166,20 +1114,11 @@
       }
     }
   },
-  "notifMessageReceived": "Pesan baru dari {actor}",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "Komentar diterima",
   "notifPrefPackApproved": "Pack disetujui",
   "notifPrefPackRejected": "Pack ditolak",
   "notifPrefFriendRequest": "Permintaan pertemanan",
   "notifPrefFriendAccepted": "Teman ditambahkan",
-  "notifPrefMessageReceived": "Pesan baru",
   "feedbackLoginRequiredTitle": "Masuk untuk mengirim masukan",
   "feedbackLoginRequiredBody": "Masukan terhubung dengan akun MCCompanion Anda sehingga kami dapat membalas Anda langsung di aplikasi.",
   "feedbackLoginButton": "Masuk",
@@ -1187,15 +1126,11 @@
   "rpInvalidPackFormat": "Ini adalah pack Java Edition dan tidak didukung. Gunakan resource pack Bedrock Edition.",
   "accountActions": "Akun",
   "supportInboxTitle": "Kotak masuk dukungan",
-  "customColour": "Warna khusus",
   "featuredServerLabel": "SERVER PILIHAN",
-  "featuredServerTagline": "Langsung gabung dan main.",
   "featuredServerPlay": "Main",
   "rpUploadFailedCode": "Gagal mengunggah ({code})",
   "rpUploadFailed": "Gagal mengunggah: {error}",
-  "rpLoadFailed": "Tidak bisa memuat pack",
   "rpRetry": "Coba lagi",
-  "rpSearchHint": "Cari pack…",
   "rpMergeFailed": "Gagal menggabungkan: {error}",
   "rpMergerSize": "Ukuran",
   "rpMergerCreated": "Dibuat",
@@ -1249,16 +1184,6 @@
     }
   },
   "directPortBusy": "Tidak dapat membuka port lokal. Hentikan koneksi saat ini terlebih dahulu.",
-  "rpBrowseTab": "Jelajahi",
-  "rpCategoryRealism": "Realisme",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "Kartun",
-  "rpCategoryDark": "Gelap",
-  "rpCategoryMedieval": "Abad Pertengahan",
-  "rpCategoryNature": "Alam",
-  "rpCategoryThemed": "Bertema",
-  "rpCategoryOther": "Lainnya",
   "waitingForConsole": "Menunggu konsol Anda…",
   "consoleFound": "Konsol ditemukan",
   "consoleLanHint": "Di konsol Anda, buka Minecraft dan cari game LAN di bagian Teman.",
@@ -1275,7 +1200,7 @@
   },
   "termsAgreement": "Saya menyetujui {terms} dan {privacy}.",
   "verifyEmailTitle": "Verifikasi email kamu",
-  "verifyEmailBody": "Diperlukan sebelum kamu bisa berkomentar, mengunggah skin, atau mengirim pack.",
+  "verifyEmailBody": "Diperlukan sebelum kamu bisa berkomentar.",
   "verifyEmailSent": "Terkirim, cek kotak masuk kamu.",
   "verifyEmailSending": "Mengirim…",
   "verifyEmailSend": "Kirim tautan",
@@ -1335,9 +1260,31 @@
   "serverVoteFailed": "Gagal, silakan coba lagi.",
   "serverVoteOffline": "Tidak dapat menghubungi server. Periksa koneksimu.",
   "feedbackViewYourReport": "Lihat laporanmu",
-  "showMore": "Selengkapnya",
-  "showLess": "Lebih sedikit",
   "lookupRecent": "Terbaru",
-  "skinsRemovalNotice": "Skin akan dihapus pada pembaruan berikutnya. Ekspor skin yang ingin kamu simpan.",
-  "feedbackRpNotice": "Kami tidak membalas laporan tentang resource pack. Beberapa pack memang tidak berfungsi, dan beberapa server menolak pack kustom."
+  "feedbackRpNotice": "Kami tidak membalas laporan tentang resource pack. Beberapa pack memang tidak berfungsi, dan beberapa server menolak pack kustom.",
+  "consoleConnecting": "Menghubungkan konsolmu…",
+  "consoleHandedOver": "Bergabung lewat relay",
+  "consoleHandedOverHint": "Konsolmu seharusnya pindah ke servermu dalam beberapa detik. Tidak terjadi apa-apa? Coba bergabung lagi.",
+  "consoleConnectFailed": "Tidak dapat menjangkau relay",
+  "consoleConnectFailedHint": "Periksa koneksimu, lalu coba bergabung lagi.",
+  "lookupOnMccompanion": "Di MCCompanion",
+  "friendsStateLabel": "Berteman",
+  "inviteFriend": "Undang teman",
+  "inviteFriendHint": "Bagikan tautan undanganmu. Siapa pun yang membukanya langsung menjadi temanmu.",
+  "inviteShareText": "Tambahkan aku sebagai teman di MCCompanion: {url}",
+  "inviteUnavailable": "Tidak dapat membuat tautan undangan. Coba lagi nanti.",
+  "friendsPlayingNow": "Teman yang sedang bermain",
+  "joinFriendServer": "Gabung",
+  "notifPrefFriendSession": "Teman mulai bermain",
+  "notifPrefFriendOnline": "Teman sedang online",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "Nonaktif selama kamu tampil offline",
+  "rpWrongFileType": "File itu bukan .mcpack atau .zip. Pilih file resource pack.",
+  "commentsTitle": "Komentar",
+  "commentsEmpty": "Belum ada komentar. Jadilah yang pertama.",
+  "commentsHint": "Tulis komentar…",
+  "commentsSignIn": "Masuk untuk berkomentar.",
+  "commentsVerifyEmail": "Verifikasi email kamu untuk berkomentar.",
+  "commentsRestricted": "Kamu tidak bisa berkomentar saat ini.",
+  "commentsFailed": "Gagal mengirim. Coba lagi."
 }

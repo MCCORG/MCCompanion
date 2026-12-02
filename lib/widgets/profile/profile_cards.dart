@@ -77,18 +77,21 @@ class ProfileSettingsCard extends StatelessWidget {
 
 class ProfileServerVisibilityCard extends StatelessWidget {
   final bool shareServer;
+  final bool appearOffline;
   final Future<void> Function(bool) onToggleShareServer;
 
   const ProfileServerVisibilityCard({
     super.key,
     required this.shareServer,
     required this.onToggleShareServer,
+    this.appearOffline = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return Container(
+    final active = shareServer && !appearOffline;
+    final card = Container(
       decoration: BoxDecoration(
         color: DsColor.surface,
         borderRadius: DsRadius.cardR,
@@ -102,15 +105,15 @@ class ProfileServerVisibilityCard extends StatelessWidget {
               width: 32,
               height: 32,
               decoration: BoxDecoration(
-                color: shareServer
+                color: active
                     ? DsColor.accent.withValues(alpha: 0.12)
                     : DsColor.textFaint.withValues(alpha: 0.15),
                 borderRadius: DsRadius.controlR,
               ),
               child: Icon(
-                shareServer ? Icons.dns_rounded : Icons.lock_outline_rounded,
+                active ? Icons.dns_rounded : Icons.lock_outline_rounded,
                 size: 16,
-                color: shareServer ? DsColor.accent : DsColor.textFaint,
+                color: active ? DsColor.accent : DsColor.textFaint,
               ),
             ),
             const SizedBox(width: 12),
@@ -127,17 +130,25 @@ class ProfileServerVisibilityCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    shareServer ? l.shareServerOn : l.shareServerOff,
+                    appearOffline
+                        ? l.shareServerHiddenOffline
+                        : shareServer
+                        ? l.shareServerOn
+                        : l.shareServerOff,
                     style: TextStyle(color: DsColor.textFaint, fontSize: 11),
                   ),
                 ],
               ),
             ),
-            DsSwitch(value: shareServer, onChanged: onToggleShareServer),
+            DsSwitch(
+              value: shareServer,
+              onChanged: appearOffline ? null : onToggleShareServer,
+            ),
           ],
         ),
       ),
     );
+    return appearOffline ? Opacity(opacity: 0.6, child: card) : card;
   }
 }
 
@@ -541,27 +552,24 @@ class _ProfileNotificationPrefsCardState
     extends State<ProfileNotificationPrefsCard> {
   static const _typeKeys = [
     ('comment_received', Icons.comment_rounded),
-    ('pack_approved', Icons.check_circle_rounded),
-    ('pack_rejected', Icons.cancel_rounded),
     ('friend_request', Icons.person_add_rounded),
     ('friend_accepted', Icons.people_rounded),
-    ('message_received', Icons.chat_bubble_rounded),
+    ('friend_session', Icons.sports_esports_rounded),
+    ('friend_online', Icons.circle_rounded),
   ];
 
   String _prefLabel(String key, AppLocalizations l) {
     switch (key) {
       case 'comment_received':
         return l.notifPrefCommentReceived;
-      case 'pack_approved':
-        return l.notifPrefPackApproved;
-      case 'pack_rejected':
-        return l.notifPrefPackRejected;
       case 'friend_request':
         return l.notifPrefFriendRequest;
       case 'friend_accepted':
         return l.notifPrefFriendAccepted;
-      case 'message_received':
-        return l.notifPrefMessageReceived;
+      case 'friend_session':
+        return l.notifPrefFriendSession;
+      case 'friend_online':
+        return l.notifPrefFriendOnline;
       default:
         return key;
     }

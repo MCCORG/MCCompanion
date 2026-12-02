@@ -119,7 +119,7 @@
   "savedServers": "الخوادم المحفوظة",
   "manageServers": "إدارة الخوادم",
   "stopBroadcasting": "إيقاف البث",
-  "startFriendsMode": "بدء وضع الأصدقاء",
+  "startFriendsMode": "تشغيل Friend Bot",
   "startBroadcasting": "بدء البث",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "الأصدقاء",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "وضع الأصدقاء",
+  "howToFriendsTitle": "وضع Friend Bot",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "وضع الأصدقاء لا يعمل",
+  "helpFriendsModeTitle": "وضع Friend Bot لا يعمل",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "نصائح استكشاف أخطاء وضع الأصدقاء وإصلاحها:\r\n\r\n1. تأكد من إضافة/قبول حساب صديق Relay على وحدة التحكم (إذا لزم الأمر).\r\n2. جرّب إعادة تشغيل اللعبة وتحديث تبويب Friends/LAN بعد تفعيل وضع الأصدقاء.\r\n\r\nإذا كان الخادم لا يزال لا يظهر للأصدقاء، ففعّل وضع التصحيح وافحص السجلات لتحديد الأخطاء.",
+  "helpFriendsModeBody": "نصائح استكشاف أخطاء وضع Friend Bot وإصلاحها:\r\n\r\n1. تأكد من إضافة/قبول حساب صديق Relay على وحدة التحكم (إذا لزم الأمر).\r\n2. جرّب إعادة تشغيل اللعبة وتحديث تبويب Friends/LAN بعد تفعيل وضع Friend Bot.\r\n\r\nإذا كان الخادم لا يزال لا يظهر للأصدقاء، ففعّل وضع التصحيح وافحص السجلات لتحديد الأخطاء.",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "اربط حسابات Minecraft لعرض أشكالك وإحصاءاتك.",
+  "linkAccountsHint": "اربط حسابات Minecraft الخاصة بك ليتمكن أصدقاؤك من العثور عليك عبر اسم اللاعب.",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "ليس لديك حساب؟ أنشئ واحدًا",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "أضف أصدقاء ليظهروا هنا.",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "لا يوجد أصدقاء بعد",
   "@noFriendsYet": {
@@ -800,7 +796,7 @@
   "@serversSection": {
     "description": "Section label above servers panel in connection panel"
   },
-  "signInSubtitle": "سجّل الدخول للوصول إلى ملفك الشخصي وأصدقائك ومحادثاتك.",
+  "signInSubtitle": "سجّل الدخول للوصول إلى ملفك الشخصي وأصدقائك.",
   "@signInSubtitle": {
     "description": "Subtitle on the sign-in screen"
   },
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
   "javaCodeCopied": "تم نسخ الرمز إلى الحافظة",
   "featureLabelConnector": "موصّل",
-  "featureLabelSkins": "سكنز",
   "featureLabelPartners": "قائمة الخوادم",
   "featureLabelLookup": "بحث",
   "featureLabelTracker": "متتبع الخادم",
@@ -954,7 +949,7 @@
   "feedbackBugReport": "تقرير خطأ",
   "feedbackFeatureRequest": "طلب ميزة",
   "feedbackTitleLabel": "العنوان",
-  "feedbackTitleHintBug": "مثال: التطبيق يتعطل عند فتح محرر السكن",
+  "feedbackTitleHintBug": "مثال: التطبيق يتعطل عند فتح قائمة الخوادم",
   "feedbackTitleHintFeature": "مثال: عرض بينج اللاعب في قائمة الخوادم",
   "feedbackWhatHappened": "ماذا حدث؟",
   "feedbackDescribeIdea": "صف فكرتك",
@@ -976,7 +971,7 @@
   "friendsHowToStep2": "أضف أحد الروبوتات أدناه كصديق على Xbox.",
   "friendsHowToStep3": "افتح Minecraft وانتقل إلى تبويب الأصدقاء.",
   "friendsHowToStep4": "ابحث عن خادمك ضمن عوالم الشبكة المحلية وانضم.",
-  "friendsHowToNote": "⚠️ في كل مرة تريد اللعب، يجب عليك أولاً تشغيل وضع الأصدقاء في تطبيق MCCompanion. يمكنك إغلاق التطبيق بعد التشغيل.",
+  "friendsHowToNote": "⚠️ في كل مرة تريد اللعب، يجب عليك أولاً تشغيل وضع Friend Bot في تطبيق MCCompanion. يمكنك إغلاق التطبيق بعد التشغيل.",
   "friendsBotLoadError": "⚠️ تعذّر تحميل قائمة الروبوتات. حاول مرة أخرى لاحقاً.",
   "regionEurope": "أوروبا",
   "regionUnitedStates": "الولايات المتحدة",
@@ -986,9 +981,6 @@
   "botFriendCount": "{current} / {max} أصدقاء",
   "botCopied": "تم نسخ {gamertag}",
   "copyLabel": "نسخ",
-  "skinSavedToDocuments": "تم حفظ السكن في المستندات",
-  "skinMenuExport": "تصدير",
-  "skinMenuDelete": "حذف",
   "rpScreenTitle": "حزمة الموارد",
   "rpWhatWorks": "ما يعمل",
   "rpSupportedBedrockOnly": "Bedrock Edition فقط (.mcpack أو .zip)",
@@ -1031,12 +1023,8 @@
   "rpDisabled": "معطّل",
   "rpNoPackSelected": "لم يتم تحديد حزمة موارد",
   "rpActiveOnConnect": "نشط: يُطبَّق عند الاتصال",
-  "rpBrowseSubtitle": "حزم منتقاة، جاهزة للاستخدام",
-  "rpBrowseEmpty": "لا توجد حزم متاحة بعد",
-  "rpBrowseEmptyHint": "تفقد لاحقًا للحصول على حزم منتقاة.",
   "rpReplaceFile": "استبدل بملف آخر",
   "rpDropToUpload": "أفلت للرفع",
-  "rpTabBrowseInfo": "تصفح الحزم التي اختارها MCCompanion. اضغط استخدام لتفعيل حزمة فورًا, دون رفع أو رابط.",
   "rpTabUploadInfo": "ارفع ملف .mcpack أو .zip الخاص بك. يخزنه MCCompanion بأمان في السحابة ويرسله إلى وحدتك في كل مرة تتصل فيها.",
   "rpTabMergeInfo": "ادمج من 2 إلى 4 حزم في حزمة واحدة. يتم رفع الحزمة المدمجة إلى MCCompanion Cloud وتفعيلها تلقائيًا.",
   "shareLabel": "مشاركة",
@@ -1046,13 +1034,7 @@
   "uploadFailed": "فشل الرفع",
   "profileLinkCopied": "تم نسخ رابط الملف الشخصي!",
   "shareProfileTooltip": "مشاركة الملف الشخصي",
-  "profileFallbackTitle": "الملف الشخصي",
   "noUsersFound": "لم يتم العثور على مستخدمين",
-  "skinLabel": "سكن",
-  "skinsLabel": "سكنات",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "تنزيل",
   "justNow": "الآن",
   "minutesAgo": "منذ {count}د",
   "hoursAgo": "منذ {count}س",
@@ -1068,33 +1050,7 @@
   "onboardingNavPreviewProfile": "الملف الشخصي",
   "onboardingNavPreviewEmpty": "فارغ",
   "onboardingCustomizeDetail": "تخصيص بالتفصيل ←",
-  "rpPackInfo": "معلومات",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "استخدم هذه الحزمة",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "عرض على الموقع →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} تنزيلات",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "تم الحفظ في سكناتي",
-  "skinsEmptyLocalSkins": "لا توجد سكنات محفوظة بعد.",
   "sectionRecentActivity": "النشاط الأخير",
-  "activityNoEvents": "لا يوجد نشاط حديث بعد.",
-  "activitySkinUploaded": "تم رفع السكن",
-  "activitySkinLiked": "أُعجب بالسكن",
   "activityPackSubmitted": "تم إرسال الحزمة",
   "activityPackApproved": "تمت الموافقة على الحزمة",
   "activityPackRejected": "لم تتم الموافقة على الحزمة",
@@ -1136,15 +1092,7 @@
   "notifMarkAllRead": "تحديد الكل كمقروء",
   "notifEmpty": "لا توجد إشعارات بعد. ستظهر الإعجابات والتعليقات ونشاط الأصدقاء هنا.",
   "notifSomeone": "شخص ما",
-  "notifSkinLiked": "{actor} أعجب بسكنك",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} علّق على سكنك",
+  "notifCommentReceived": "{actor} ترك تعليقًا",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1170,35 +1118,22 @@
       }
     }
   },
-  "notifMessageReceived": "رسالة جديدة من {actor}",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "تعليق مستلم",
   "notifPrefPackApproved": "حزمة موافق عليها",
   "notifPrefPackRejected": "حزمة مرفوضة",
   "notifPrefFriendRequest": "طلب صداقة",
   "notifPrefFriendAccepted": "صديق مضاف",
-  "notifPrefMessageReceived": "رسالة جديدة",
   "feedbackLoginRequiredTitle": "سجّل الدخول لإرسال الملاحظات",
   "feedbackLoginRequiredBody": "ترتبط الملاحظات بحساب MCCompanion الخاص بك حتى نتمكن من الرد عليك مباشرة داخل التطبيق.",
   "feedbackLoginButton": "تسجيل الدخول",
   "rpBehaviorContentWarning": "تحتوي هذه الحزمة على بيانات حزمة سلوك لن تعمل على الخوادم. ستظل الإكساءات تعمل.",
   "rpInvalidPackFormat": "هذه حزمة إصدار Java وهي غير مدعومة. يرجى استخدام حزمة موارد لإصدار Bedrock.",
   "supportInboxTitle": "بريد الدعم",
-  "customColour": "لون مخصص",
   "featuredServerLabel": "خادم مميز",
-  "featuredServerTagline": "انضم وابدأ اللعب.",
   "featuredServerPlay": "العب",
   "rpUploadFailedCode": "فشل الرفع ({code})",
   "rpUploadFailed": "فشل الرفع: {error}",
-  "rpLoadFailed": "تعذر تحميل الحزم",
   "rpRetry": "أعد المحاولة",
-  "rpSearchHint": "ابحث عن حزم…",
   "rpMergeFailed": "فشل الدمج: {error}",
   "rpMergerSize": "الحجم",
   "rpMergerCreated": "أُنشئ",
@@ -1252,16 +1187,6 @@
     }
   },
   "directPortBusy": "تعذر فتح المنفذ المحلي. أوقف الاتصال الحالي أولاً.",
-  "rpBrowseTab": "تصفّح",
-  "rpCategoryRealism": "واقعي",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "كرتوني",
-  "rpCategoryDark": "داكن",
-  "rpCategoryMedieval": "العصور الوسطى",
-  "rpCategoryNature": "الطبيعة",
-  "rpCategoryThemed": "بموضوع معين",
-  "rpCategoryOther": "أخرى",
   "waitingForConsole": "في انتظار جهاز الألعاب…",
   "consoleFound": "تم العثور على الجهاز",
   "consoleLanHint": "على جهاز الألعاب، افتح Minecraft وابحث ضمن الأصدقاء عن لعبة LAN.",
@@ -1278,7 +1203,7 @@
   },
   "termsAgreement": "أوافق على {terms} و{privacy}.",
   "verifyEmailTitle": "أكّد بريدك الإلكتروني",
-  "verifyEmailBody": "مطلوب قبل التعليق أو رفع الجلود أو إرسال الحزم.",
+  "verifyEmailBody": "مطلوب قبل أن تتمكن من التعليق.",
   "verifyEmailSent": "تم الإرسال، تحقّق من بريدك.",
   "verifyEmailSending": "جارٍ الإرسال…",
   "verifyEmailSend": "إرسال الرابط",
@@ -1338,9 +1263,31 @@
   "serverVoteFailed": "لم ينجح ذلك، يرجى المحاولة مرة أخرى.",
   "serverVoteOffline": "تعذّر الوصول إلى الخادم. تحقّق من اتصالك.",
   "feedbackViewYourReport": "عرض بلاغك",
-  "showMore": "المزيد",
-  "showLess": "أقل",
   "lookupRecent": "الأخيرة",
-  "skinsRemovalNotice": "ستتم إزالة السكنات في التحديث القادم. صدّر السكنات التي تريد الاحتفاظ بها.",
-  "feedbackRpNotice": "لا نرد على البلاغات المتعلقة بحزم الموارد. بعض الحزم لا تعمل ببساطة، وبعض الخوادم ترفض الحزم المخصصة."
+  "feedbackRpNotice": "لا نرد على البلاغات المتعلقة بحزم الموارد. بعض الحزم لا تعمل ببساطة، وبعض الخوادم ترفض الحزم المخصصة.",
+  "consoleConnecting": "جارٍ توصيل وحدة التحكم…",
+  "consoleHandedOver": "جارٍ الانضمام عبر الـ Relay",
+  "consoleHandedOverHint": "يجب أن تنتقل وحدة التحكم إلى خادمك خلال ثوانٍ. لا يحدث شيء؟ حاول الانضمام مرة أخرى.",
+  "consoleConnectFailed": "تعذّر الوصول إلى الـ Relay",
+  "consoleConnectFailedHint": "تحقق من اتصالك، ثم حاول الانضمام مرة أخرى.",
+  "lookupOnMccompanion": "على MCCompanion",
+  "friendsStateLabel": "أصدقاء",
+  "inviteFriend": "ادعُ صديقًا",
+  "inviteFriendHint": "شارك رابط الدعوة. من يفتحه يصبح صديقك فورًا.",
+  "inviteShareText": "أضفني كصديق على MCCompanion: {url}",
+  "inviteUnavailable": "تعذّر إنشاء رابط دعوة. حاول مرة أخرى لاحقًا.",
+  "friendsPlayingNow": "أصدقاء يلعبون الآن",
+  "joinFriendServer": "انضم",
+  "notifPrefFriendSession": "صديق يبدأ اللعب",
+  "notifPrefFriendOnline": "صديق يصبح متصلًا",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "معطّل ما دمت تظهر غير متصل",
+  "rpWrongFileType": "هذا الملف ليس .mcpack أو .zip. اختر ملف حزمة موارد.",
+  "commentsTitle": "التعليقات",
+  "commentsEmpty": "لا توجد تعليقات بعد. كن أول من يعلّق.",
+  "commentsHint": "اكتب تعليقًا…",
+  "commentsSignIn": "سجّل الدخول للتعليق.",
+  "commentsVerifyEmail": "أكّد بريدك الإلكتروني للتعليق.",
+  "commentsRestricted": "لا يمكنك التعليق الآن.",
+  "commentsFailed": "تعذّر النشر. حاول مرة أخرى."
 }

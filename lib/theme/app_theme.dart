@@ -10,8 +10,6 @@ class AppTheme {
   static Color get accentLight => ThemeService.instance.accentLight;
   static Color get accentDark => ThemeService.instance.accentDark;
 
-  static Color get primaryAccent => accent;
-
   static Color get background => ThemeService.instance.background;
   static Color get surface => ThemeService.instance.surface;
   static Color get surfaceRaised => ThemeService.instance.surfaceRaised;

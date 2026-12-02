@@ -292,73 +292,68 @@ class _ServerListScreenState extends State<ServerListScreen> {
 
   Widget _filters() {
     final l = AppLocalizations.of(context)!;
-    return Column(
-      children: [
-        DsField(
-          controller: _searchController,
-          onChanged: _onSearchChanged,
-          hint: l.serverListSearchHint,
-          icon: Icons.search_rounded,
-        ),
-        const SizedBox(height: DsSpace.sm),
-        Row(
-          children: [
-            Expanded(
-              child: _dropdown(
-                value: _edition,
-                items: _editions(l),
-                onChanged: (value) {
-                  setState(() => _edition = value);
-                  _load();
-                },
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _dropdown(
-                value: _sort,
-                items: _sorts(l),
-                onChanged: (value) {
-                  setState(() => _sort = value);
-                  _load();
-                },
-              ),
-            ),
-          ],
-        ),
-      ],
+    return DsField(
+      controller: _searchController,
+      onChanged: _onSearchChanged,
+      hint: l.serverListSearchHint,
+      icon: Icons.search_rounded,
     );
   }
 
-  Widget _dropdown({
+  Widget _menuChip({
+    required IconData icon,
     required String value,
     required List<(String, String)> items,
     required ValueChanged<String> onChanged,
   }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        color: DsColor.surface,
+    final label = items
+        .firstWhere((item) => item.$1 == value, orElse: () => items.first)
+        .$2;
+    return PopupMenuButton<String>(
+      initialValue: value,
+      tooltip: '',
+      color: DsColor.surface,
+      position: PopupMenuPosition.under,
+      shape: RoundedRectangleBorder(
         borderRadius: DsRadius.controlR,
-        border: Border.all(color: DsColor.line),
+        side: BorderSide(color: DsColor.line),
       ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: value,
-          isExpanded: true,
-          dropdownColor: DsColor.surface,
-          borderRadius: DsRadius.controlR,
-          icon: Icon(Icons.expand_more, size: 18, color: DsColor.textFaint),
-          style: DsType.label.copyWith(color: DsColor.text),
-          items: items
-              .map(
-                (item) =>
-                    DropdownMenuItem(value: item.$1, child: Text(item.$2)),
-              )
-              .toList(growable: false),
-          onChanged: (selected) {
-            if (selected != null) onChanged(selected);
-          },
+      onSelected: onChanged,
+      itemBuilder: (_) => [
+        for (final item in items)
+          PopupMenuItem(
+            value: item.$1,
+            child: Text(
+              item.$2,
+              style: DsType.label.copyWith(
+                color: item.$1 == value ? DsColor.accent : DsColor.text,
+              ),
+            ),
+          ),
+      ],
+      child: Container(
+        height: 30,
+        padding: const EdgeInsets.only(left: DsSpace.md, right: DsSpace.sm),
+        decoration: BoxDecoration(
+          color: DsColor.surface,
+          borderRadius: DsRadius.pillR,
+          border: Border.all(color: DsColor.lineStrong),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 14, color: DsColor.textSoft),
+            const SizedBox(width: DsSpace.xs + 2),
+            Text(
+              label,
+              style: DsType.caption.copyWith(
+                color: DsColor.text,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(width: DsSpace.xxs),
+            Icon(Icons.expand_more, size: 16, color: DsColor.textFaint),
+          ],
         ),
       ),
     );
@@ -371,6 +366,28 @@ class _ServerListScreenState extends State<ServerListScreen> {
       child: DsHScroll(
         child: Row(
           children: [
+            _menuChip(
+              icon: Icons.sort_rounded,
+              value: _sort,
+              items: _sorts(l),
+              onChanged: (value) {
+                if (value == _sort) return;
+                setState(() => _sort = value);
+                _load();
+              },
+            ),
+            const SizedBox(width: 6),
+            _menuChip(
+              icon: Icons.sports_esports_outlined,
+              value: _edition,
+              items: _editions(l),
+              onChanged: (value) {
+                if (value == _edition) return;
+                setState(() => _edition = value);
+                _load();
+              },
+            ),
+            const SizedBox(width: DsSpace.md),
             Tooltip(
               message: l.serverListPlayersHint,
               child: Icon(

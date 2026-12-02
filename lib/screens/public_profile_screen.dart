@@ -1,33 +1,31 @@
+import '../util/share_text.dart';
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
-import 'package:http/http.dart' as http;
-import 'package:share_plus/share_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
 import '../widgets/report_user_sheet.dart';
 import '../models/user_model.dart';
 import '../services/user_service.dart';
-import '../widgets/skin_3d_viewer.dart';
 import '../mobile/navigation/bottom_nav_bar.dart';
 import '../widgets/components/app_toast.dart';
+import '../widgets/profile/add_friend_button.dart';
+import '../services/auth_service.dart';
 
 class PublicProfileScreen extends StatefulWidget {
   final String username;
   final VoidCallback? onGoToHome;
   final VoidCallback? onGoToConnector;
-  final VoidCallback? onGoToSkins;
+  final String? inviteToken;
 
   const PublicProfileScreen({
     super.key,
     required this.username,
     this.onGoToHome,
     this.onGoToConnector,
-    this.onGoToSkins,
+    this.inviteToken,
   });
 
   @override
@@ -40,11 +38,35 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
   String? _friendStatus;
   bool _actionLoading = false;
   bool _isTargetAdmin = false;
+  bool _inviteUsed = false;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _load().then((_) => _useInvite());
+  }
+
+  Future<void> _useInvite() async {
+    final invite = widget.inviteToken;
+    if (invite == null || invite.isEmpty || _inviteUsed || !mounted) return;
+    if (AuthService.currentUser == null || _user == null) return;
+    if (_friendStatus == 'friends' || _friendStatus == 'self') return;
+    _inviteUsed = true;
+    final error = await UserService.sendFriendRequest(
+      widget.username,
+      invite: invite,
+    );
+    if (!mounted || (error != null && error != UserService.nowFriends)) return;
+    await _load();
+    if (!mounted) return;
+    final l = AppLocalizations.of(context)!;
+    _showToast(
+      _friendStatus == 'friends'
+          ? l.nowFriendsWith(widget.username)
+          : l.friendRequestSent,
+      DsColor.success,
+      Icons.check_circle_rounded,
+    );
   }
 
   Future<void> _load() async {
@@ -65,11 +87,18 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     if (!mounted) return;
     setState(() => _actionLoading = false);
     final l = AppLocalizations.of(context)!;
-    if (error == null) {
+    if (error == UserService.nowFriends) {
+      setState(() => _friendStatus = 'friends');
+      _showToast(
+        l.nowFriendsWith(widget.username),
+        DsColor.success,
+        Icons.check_circle_rounded,
+      );
+    } else if (error == null) {
       setState(() => _friendStatus = 'pending_sent');
       _showToast(
         l.friendRequestSent,
-        AppTheme.success,
+        DsColor.success,
         Icons.check_circle_rounded,
       );
     } else {
@@ -80,7 +109,7 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
         'blocked' => l.cannotSendRequestMsg,
         _ => l.somethingWentWrong,
       };
-      _showToast(msg, AppTheme.error, Icons.error_outline_rounded);
+      _showToast(msg, DsColor.danger, Icons.error_outline_rounded);
     }
   }
 
@@ -95,7 +124,7 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     if (ok) {
       _showToast(
         AppLocalizations.of(context)!.nowFriendsWith(widget.username),
-        AppTheme.success,
+        DsColor.success,
         Icons.check_circle_rounded,
       );
     }
@@ -104,28 +133,7 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
   Future<void> _removeFriend() async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (ctx) {
-        final l = AppLocalizations.of(ctx)!;
-        return AlertDialog(
-          backgroundColor: AppTheme.surfaceRaised,
-          title: Text(l.removeFriendDialogTitle),
-          content: Text(
-            l.removeFriendDialogBody(widget.username),
-            style: TextStyle(color: AppTheme.textSecondary),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: Text(l.cancel),
-            ),
-            ElevatedButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
-              style: ElevatedButton.styleFrom(backgroundColor: AppTheme.error),
-              child: Text(l.remove),
-            ),
-          ],
-        );
-      },
+      builder: (_) => _RemoveFriendDialog(username: widget.username),
     );
     if (confirmed != true || !mounted) return;
     setState(() => _actionLoading = true);
@@ -146,382 +154,291 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     callback?.call();
   }
 
+  void _share() {
+    final url = 'https://mccompanion.net/u?name=${_user!.username}';
+    final isDesktop =
+        Platform.isMacOS || Platform.isWindows || Platform.isLinux;
+    if (isDesktop) {
+      Clipboard.setData(ClipboardData(text: url));
+      _showToast(
+        AppLocalizations.of(context)!.profileLinkCopied,
+        DsColor.accent,
+        Icons.link_rounded,
+      );
+    } else {
+      unawaited(shareText(context, url));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: DsColor.bg,
       appBar: AppBar(
-        backgroundColor: AppTheme.surface,
-        title: Text(
-          _user != null
-              ? '@${_user!.username}'
-              : AppLocalizations.of(context)!.profileFallbackTitle,
-          style: TextStyle(
-            color: AppTheme.textPrimary,
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
+        backgroundColor: DsColor.bg,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_rounded, color: DsColor.textSoft),
+          onPressed: () => Navigator.of(context).pop(),
         ),
-        iconTheme: IconThemeData(color: AppTheme.textPrimary),
-        actions: _user == null
-            ? null
-            : [
-                IconButton(
-                  icon: const Icon(Icons.share_rounded, size: 20),
-                  tooltip: AppLocalizations.of(context)!.shareProfileTooltip,
-                  onPressed: () {
-                    final url =
-                        'https://mccompanion.net/u?name=${_user!.username}';
-                    final isDesktop =
-                        Platform.isMacOS ||
-                        Platform.isWindows ||
-                        Platform.isLinux;
-                    if (isDesktop) {
-                      Clipboard.setData(ClipboardData(text: url));
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            AppLocalizations.of(context)!.profileLinkCopied,
-                          ),
-                          duration: const Duration(seconds: 2),
-                        ),
-                      );
-                    } else {
-                      Share.share(url);
-                    }
-                  },
-                ),
-              ],
+        actions: [
+          if (_user != null)
+            Padding(
+              padding: const EdgeInsets.only(right: DsSpace.sm),
+              child: DsIconButton(
+                icon: Icons.ios_share_rounded,
+                tooltip: l.shareProfileTooltip,
+                onPressed: _share,
+              ),
+            ),
+        ],
       ),
       bottomNavigationBar: BottomGlassSimpleNavBar(
         activeItem: 'profile',
         onConnectorTap: () => _navTo(widget.onGoToConnector),
       ),
       body: _loading
+          ? const _Spinner()
+          : _user == null
           ? Center(
-              child: CircularProgressIndicator(
-                color: AppTheme.accent,
-                strokeWidth: 2,
+              child: DsEmptyState(
+                icon: Icons.person_off_rounded,
+                title: l.userNotFound,
               ),
             )
-          : _user == null
-          ? _buildNotFound()
-          : _buildProfile(),
+          : _buildProfile(l),
     );
   }
 
-  Widget _buildNotFound() {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.person_off_rounded,
-            color: AppTheme.textDisabled,
-            size: 48,
-          ),
-          const SizedBox(height: 12),
-          Text(
-            AppLocalizations.of(context)!.userNotFound,
-            style: TextStyle(
-              color: AppTheme.textSecondary,
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildProfile() {
+  Widget _buildProfile(AppLocalizations l) {
     final u = _user!;
-    final xboxGreen = AppTheme.xboxGreen;
 
     return RefreshIndicator(
-      color: AppTheme.accent,
-      backgroundColor: AppTheme.surfaceRaised,
+      color: DsColor.accent,
+      backgroundColor: DsColor.surface,
       onRefresh: _load,
       child: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(
+          DsSpace.gutter,
+          DsSpace.sm,
+          DsSpace.gutter,
+          DsSpace.xxl,
+        ),
         children: [
           Center(
             child: Column(
               children: [
-                _Avatar(initials: u.initials, size: 72, avatarUrl: u.avatarUrl),
-                const SizedBox(height: 14),
+                _Avatar(initials: u.initials, size: 76, avatarUrl: u.avatarUrl),
+                const SizedBox(height: DsSpace.md),
                 Text(
                   u.displayLabel,
-                  style: TextStyle(
-                    color: AppTheme.textPrimary,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: DsType.title,
+                  textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  '@${u.username}',
-                  style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
-                ),
+                const SizedBox(height: DsSpace.xxs),
+                Text('@${u.username}', style: DsType.label),
                 if (_isTargetAdmin) ...[
-                  const SizedBox(height: 6),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppTheme.accent.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: AppTheme.accent.withValues(alpha: 0.35),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.shield_rounded,
-                          size: 11,
-                          color: AppTheme.accent,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          'MCCompanion Admin',
-                          style: TextStyle(
-                            color: AppTheme.accent,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
+                  const SizedBox(height: DsSpace.sm),
+                  DsBadge(label: 'MCCompanion Admin', color: DsColor.accent),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: DsSpace.xl),
+          _buildFriendButton(l),
+          const SizedBox(height: DsSpace.xs),
+          DsButton(
+            label: l.reportUser,
+            icon: Icons.flag_outlined,
+            tone: DsButtonTone.quiet,
+            size: DsButtonSize.small,
+            expand: true,
+            onPressed: () => showReportUserSheet(context, u.username),
+          ),
+          const SizedBox(height: DsSpace.lg),
+          _InfoCard(
+            icon: Icons.person_rounded,
+            label: l.profileSectionLabel,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _ProfileRow(
+                  label: l.displayNameRowLabel,
+                  value: u.displayName?.isNotEmpty == true
+                      ? u.displayName!
+                      : '-',
+                ),
+                const SizedBox(height: DsSpace.sm),
+                _ProfileRow(label: l.usernameRowLabel, value: '@${u.username}'),
+                if (u.lastSeenAt != null && !u.appearOffline) ...[
+                  const SizedBox(height: DsSpace.sm),
+                  _ProfileRow(
+                    label: l.lastSeenLabel,
+                    value: _formatDate(u.lastSeenAt!, l),
                   ),
                 ],
               ],
             ),
           ),
-          const SizedBox(height: 20),
-
-          _buildFriendButton(),
-          const SizedBox(height: 8),
-          TextButton.icon(
-            onPressed: () => showReportUserSheet(context, _user!.username),
-            icon: const Icon(Icons.flag_outlined, size: 15),
-            label: Text(AppLocalizations.of(context)!.reportUser),
-            style: TextButton.styleFrom(
-              foregroundColor: AppTheme.textMuted,
-              padding: const EdgeInsets.symmetric(vertical: 10),
-            ),
-          ),
-          const SizedBox(height: 16),
-
-          Builder(
-            builder: (ctx) {
-              final l = AppLocalizations.of(ctx)!;
-              return _InfoCard(
-                icon: Icons.person_rounded,
-                label: l.profileSectionLabel,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _ProfileRow(
-                      label: l.displayNameRowLabel,
-                      value: u.displayName?.isNotEmpty == true
-                          ? u.displayName!
-                          : '—',
-                    ),
-                    const SizedBox(height: 8),
-                    _ProfileRow(
-                      label: l.usernameRowLabel,
-                      value: '@${u.username}',
-                    ),
-                    if (u.lastSeenAt != null && !u.appearOffline) ...[
-                      const SizedBox(height: 8),
-                      _ProfileRow(
-                        label: l.lastSeenLabel,
-                        value: _formatDate(
-                          u.lastSeenAt!,
-                          AppLocalizations.of(context)!,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              );
-            },
-          ),
-
           if (u.bio?.isNotEmpty == true) ...[
-            const SizedBox(height: 12),
-            Builder(
-              builder: (ctx) => _InfoCard(
-                icon: Icons.info_outline_rounded,
-                label: AppLocalizations.of(ctx)!.aboutSectionLabel,
-                child: Text(
-                  u.bio!,
-                  style: TextStyle(
-                    color: AppTheme.textPrimary,
-                    fontSize: 13,
-                    height: 1.5,
-                  ),
-                ),
-              ),
+            const SizedBox(height: DsSpace.md),
+            _InfoCard(
+              icon: Icons.info_outline_rounded,
+              label: l.aboutSectionLabel,
+              child: Text(u.bio!, style: DsType.body),
             ),
           ],
-
           if (u.xboxGamertag != null) ...[
-            const SizedBox(height: 12),
-            Builder(
-              builder: (ctx) => _InfoCard(
-                icon: Icons.sports_esports_rounded,
-                iconColor: xboxGreen,
-                label: AppLocalizations.of(ctx)!.xboxBedrockLabel,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      u.xboxGamertag!,
-                      style: TextStyle(
-                        color: AppTheme.textPrimary,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (u.xboxXuid != null) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        u.xboxXuid!,
-                        style: TextStyle(
-                          color: AppTheme.textMuted,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+            const SizedBox(height: DsSpace.md),
+            _InfoCard(
+              icon: Icons.sports_esports_rounded,
+              iconColor: AppTheme.xboxGreen,
+              label: l.xboxBedrockLabel,
+              child: _AccountValue(name: u.xboxGamertag!, id: u.xboxXuid),
             ),
           ],
-
           if (u.javaUsername != null) ...[
-            const SizedBox(height: 12),
-            Builder(
-              builder: (ctx) => _InfoCard(
-                icon: Icons.videogame_asset_rounded,
-                iconColor: AppTheme.javaBlue,
-                label: AppLocalizations.of(ctx)!.playerLookupJavaEdition,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      u.javaUsername!,
-                      style: TextStyle(
-                        color: AppTheme.textPrimary,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (u.javaUuid != null) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        u.javaUuid!,
-                        style: TextStyle(
-                          color: AppTheme.textMuted,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+            const SizedBox(height: DsSpace.md),
+            _InfoCard(
+              icon: Icons.videogame_asset_rounded,
+              iconColor: AppTheme.javaBlue,
+              label: l.playerLookupJavaEdition,
+              child: _AccountValue(name: u.javaUsername!, id: u.javaUuid),
             ),
-          ],
-
-          if (u.javaAccounts.isNotEmpty || u.bedrockAccounts.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            _PublicSkinsSection(user: u),
           ],
         ],
       ),
     );
   }
 
-  Widget _buildFriendButton() {
+  Widget _buildFriendButton(AppLocalizations l) {
     if (_actionLoading) {
-      return Center(
-        child: SizedBox(
-          width: 20,
-          height: 20,
-          child: CircularProgressIndicator(
-            color: AppTheme.accent,
-            strokeWidth: 2,
-          ),
-        ),
+      return DsButton(
+        label: l.addFriendButton,
+        onPressed: null,
+        busy: true,
+        expand: true,
       );
     }
 
-    final l = AppLocalizations.of(context)!;
     return switch (_friendStatus) {
-      'friends' => OutlinedButton.icon(
+      'friends' => DsButton(
+        label: l.removeFriendButton,
+        icon: Icons.person_remove_rounded,
+        tone: DsButtonTone.danger,
+        expand: true,
         onPressed: _removeFriend,
-        icon: const Icon(Icons.person_remove_rounded, size: 16),
-        label: Text(l.removeFriendButton),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppTheme.error,
-          side: BorderSide(color: AppTheme.error.withValues(alpha: 0.40)),
-          padding: const EdgeInsets.symmetric(vertical: 12),
-        ),
       ),
-      'pending_sent' => OutlinedButton.icon(
+      'pending_sent' => DsButton(
+        label: l.requestSentButton,
+        icon: Icons.hourglass_top_rounded,
+        tone: DsButtonTone.neutral,
+        expand: true,
         onPressed: null,
-        icon: const Icon(Icons.hourglass_top_rounded, size: 16),
-        label: Text(l.requestSentButton),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppTheme.textMuted,
-          side: const BorderSide(color: AppTheme.borderGray),
-          padding: const EdgeInsets.symmetric(vertical: 12),
-        ),
       ),
-      'pending_received' => ElevatedButton.icon(
+      'pending_received' => DsButton(
+        label: l.acceptRequestButton,
+        icon: Icons.check_rounded,
+        accent: DsColor.success,
+        expand: true,
         onPressed: _acceptRequest,
-        icon: const Icon(Icons.check_rounded, size: 16),
-        label: Text(
-          l.acceptRequestButton,
-          style: const TextStyle(fontWeight: FontWeight.w700),
-        ),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppTheme.success,
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 12),
-        ),
       ),
-      _ => ElevatedButton.icon(
+      'self' => const SizedBox.shrink(),
+      _ => DsButton(
+        label: l.addFriendButton,
+        icon: Icons.person_add_rounded,
+        expand: true,
         onPressed: _sendRequest,
-        icon: const Icon(Icons.person_add_rounded, size: 16),
-        label: Text(
-          l.addFriendButton,
-          style: const TextStyle(fontWeight: FontWeight.w700),
-        ),
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-        ),
       ),
     };
+  }
+}
+
+class _RemoveFriendDialog extends StatelessWidget {
+  final String username;
+  const _RemoveFriendDialog({required this.username});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: DsSpace.xxl),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Container(
+          padding: const EdgeInsets.all(DsSpace.xl),
+          decoration: BoxDecoration(
+            color: DsColor.surface,
+            borderRadius: DsRadius.cardR,
+            border: Border.all(color: DsColor.line),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: DsColor.tint(DsColor.danger, 0.12),
+                  borderRadius: DsRadius.controlR,
+                ),
+                child: const Icon(
+                  Icons.person_remove_rounded,
+                  color: DsColor.danger,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(height: DsSpace.lg),
+              Text(
+                l.removeFriendDialogTitle,
+                style: DsType.heading,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: DsSpace.sm),
+              Text(
+                l.removeFriendDialogBody(username),
+                style: DsType.label,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: DsSpace.xl),
+              Row(
+                children: [
+                  Expanded(
+                    child: DsButton(
+                      label: l.cancel,
+                      tone: DsButtonTone.neutral,
+                      expand: true,
+                      onPressed: () => Navigator.of(context).pop(false),
+                    ),
+                  ),
+                  const SizedBox(width: DsSpace.sm),
+                  Expanded(
+                    child: DsButton(
+                      label: l.remove,
+                      tone: DsButtonTone.danger,
+                      expand: true,
+                      onPressed: () => Navigator.of(context).pop(true),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
 class UserSearchScreen extends StatefulWidget {
   final VoidCallback? onGoToHome;
   final VoidCallback? onGoToConnector;
-  final VoidCallback? onGoToSkins;
 
-  const UserSearchScreen({
-    super.key,
-    this.onGoToHome,
-    this.onGoToConnector,
-    this.onGoToSkins,
-  });
+  const UserSearchScreen({super.key, this.onGoToHome, this.onGoToConnector});
 
   @override
   State<UserSearchScreen> createState() => _UserSearchScreenState();
@@ -557,8 +474,7 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
 
   Future<void> _search([String? query]) async {
     final q = query ?? _ctrl.text.trim();
-    if (q.isEmpty) return;
-    if (!mounted) return;
+    if (q.isEmpty || !mounted) return;
     setState(() {
       _loading = true;
       _searched = true;
@@ -578,7 +494,6 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
           username: username,
           onGoToHome: widget.onGoToHome,
           onGoToConnector: widget.onGoToConnector,
-          onGoToSkins: widget.onGoToSkins,
         ),
       ),
     );
@@ -593,18 +508,17 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: AppTheme.background,
+      backgroundColor: DsColor.bg,
       appBar: AppBar(
-        backgroundColor: AppTheme.surface,
-        title: Text(
-          l.findUser,
-          style: TextStyle(
-            color: AppTheme.textPrimary,
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
+        backgroundColor: DsColor.bg,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        titleSpacing: 0,
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back_rounded, color: DsColor.textSoft),
+          onPressed: () => Navigator.of(context).pop(),
         ),
-        iconTheme: IconThemeData(color: AppTheme.textPrimary),
+        title: Text(l.findUser, style: DsType.heading),
       ),
       bottomNavigationBar: BottomGlassSimpleNavBar(
         activeItem: 'profile',
@@ -612,35 +526,19 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
       ),
       body: Column(
         children: [
-          Container(
-            color: DsColor.surface,
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: TextField(
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              DsSpace.gutter,
+              DsSpace.xs,
+              DsSpace.gutter,
+              DsSpace.md,
+            ),
+            child: DsField(
               controller: _ctrl,
+              hint: l.userSearchHint,
+              icon: Icons.search_rounded,
               autofocus: true,
-              autocorrect: false,
-              style: TextStyle(color: AppTheme.textPrimary),
-              decoration: InputDecoration(
-                hintText: l.userSearchHint,
-                prefixIcon: Icon(
-                  Icons.search_rounded,
-                  size: 18,
-                  color: AppTheme.textMuted,
-                ),
-                suffixIcon: _loading
-                    ? Padding(
-                        padding: EdgeInsets.all(12),
-                        child: SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(
-                            color: AppTheme.accent,
-                            strokeWidth: 2,
-                          ),
-                        ),
-                      )
-                    : null,
-              ),
+              textInputAction: TextInputAction.search,
               onChanged: _onChanged,
               onSubmitted: (_) => _search(),
             ),
@@ -652,146 +550,84 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
   }
 
   Widget _buildResults(AppLocalizations l) {
-    if (_loading) {
-      return Center(
-        child: CircularProgressIndicator(
-          color: AppTheme.accent,
-          strokeWidth: 2,
-        ),
-      );
-    }
+    if (_loading) return const _Spinner();
     if (!_searched) {
       return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.manage_search_rounded,
-              color: AppTheme.textDisabled,
-              size: 48,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              l.userSearchSub,
-              style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
-            ),
-          ],
+        child: DsEmptyState(
+          icon: Icons.manage_search_rounded,
+          title: l.findUser,
+          message: l.userSearchSub,
         ),
       );
     }
     if (_results.isEmpty) {
       return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.person_off_rounded,
-              color: AppTheme.textDisabled,
-              size: 48,
-            ),
-            SizedBox(height: 12),
-            Text(
-              AppLocalizations.of(context)!.noUsersFound,
-              style: TextStyle(
-                color: AppTheme.textSecondary,
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
+        child: DsEmptyState(
+          icon: Icons.person_off_rounded,
+          title: l.noUsersFound,
         ),
       );
     }
     return ListView.separated(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(
+        DsSpace.gutter,
+        0,
+        DsSpace.gutter,
+        DsSpace.xxl,
+      ),
       itemCount: _results.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 8),
+      separatorBuilder: (_, _) => const SizedBox(height: DsSpace.sm),
       itemBuilder: (_, i) {
         final u = _results[i];
-        return GestureDetector(
+        return DsCard(
+          padding: const EdgeInsets.symmetric(
+            horizontal: DsSpace.md,
+            vertical: DsSpace.md,
+          ),
           onTap: () => _openProfile(u.username),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            decoration: BoxDecoration(
-              color: DsColor.surface,
-              borderRadius: DsRadius.controlR,
-              border: const Border.fromBorderSide(
-                BorderSide(color: AppTheme.borderGray),
-              ),
-            ),
-            child: Row(
-              children: [
-                _Avatar(initials: u.initials, size: 42, avatarUrl: u.avatarUrl),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        u.displayLabel,
-                        style: TextStyle(
-                          color: AppTheme.textPrimary,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                        ),
+          child: Row(
+            children: [
+              _Avatar(initials: u.initials, size: 42, avatarUrl: u.avatarUrl),
+              const SizedBox(width: DsSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      u.displayLabel,
+                      style: DsType.bodyStrong,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text('@${u.username}', style: DsType.caption),
+                    if (u.xboxGamertag != null)
+                      _AccountLine(
+                        icon: Icons.sports_esports_rounded,
+                        color: AppTheme.xboxGreen,
+                        name: u.xboxGamertag!,
                       ),
-                      Text(
-                        '@${u.username}',
-                        style: TextStyle(
-                          color: AppTheme.textMuted,
-                          fontSize: 11,
-                        ),
+                    if (u.javaUsername != null)
+                      _AccountLine(
+                        icon: Icons.videogame_asset_rounded,
+                        color: AppTheme.javaBlue,
+                        name: u.javaUsername!,
                       ),
-                      if (u.xboxGamertag != null) ...[
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.sports_esports_rounded,
-                              size: 11,
-                              color: AppTheme.xboxGreen,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              u.xboxGamertag!,
-                              style: const TextStyle(
-                                color: AppTheme.xboxGreen,
-                                fontSize: 11,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                      if (u.javaUsername != null) ...[
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.videogame_asset_rounded,
-                              size: 11,
-                              color: AppTheme.javaBlue,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              u.javaUsername!,
-                              style: const TextStyle(
-                                color: AppTheme.javaBlue,
-                                fontSize: 11,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ],
-                  ),
+                  ],
                 ),
+              ),
+              const SizedBox(width: DsSpace.sm),
+              if (u.friendshipStatus != null)
+                AddFriendButton(
+                  username: u.username,
+                  initialStatus: u.friendshipStatus!,
+                )
+              else
                 Icon(
                   Icons.chevron_right_rounded,
-                  color: AppTheme.textMuted,
-                  size: 18,
+                  color: DsColor.textFaint,
+                  size: 20,
                 ),
-              ],
-            ),
+            ],
           ),
         );
       },
@@ -799,357 +635,35 @@ class _UserSearchScreenState extends State<UserSearchScreen> {
   }
 }
 
-class _PublicSkinsSection extends StatelessWidget {
-  final UserModel user;
-  const _PublicSkinsSection({required this.user});
-
-  @override
-  Widget build(BuildContext context) {
-    final javaCards = user.javaAccounts
-        .map(
-          (a) =>
-              _JavaPublicSkin(username: a.javaUsername, javaUuid: a.javaUuid),
-        )
-        .toList();
-    final bedrockCards = user.bedrockAccounts
-        .map(
-          (a) => _BedrockPublicSkin(
-            gamertag: a.xboxGamertag ?? a.xboxXuid,
-            xuid: a.xboxXuid,
-          ),
-        )
-        .toList();
-    final all = [...javaCards, ...bedrockCards];
-    if (all.isEmpty) return const SizedBox.shrink();
-
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: DsColor.surface,
-        borderRadius: DsRadius.controlR,
-        border: const Border.fromBorderSide(
-          BorderSide(color: AppTheme.borderGray),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                Icons.checkroom_rounded,
-                size: 14,
-                color: AppTheme.textMuted,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                all.length == 1
-                    ? AppLocalizations.of(context)!.skinLabel
-                    : AppLocalizations.of(context)!.skinsLabel,
-                style: TextStyle(
-                  color: AppTheme.textMuted,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.4,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (all.length == 1)
-            Center(child: SizedBox(width: 160, child: all[0]))
-          else
-            LayoutBuilder(
-              builder: (_, constraints) {
-                final w = (constraints.maxWidth - 12) / 2;
-                return Wrap(
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: all
-                      .map((c) => SizedBox(width: w, child: c))
-                      .toList(),
-                );
-              },
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _JavaPublicSkin extends StatefulWidget {
-  final String username;
-  final String javaUuid;
-  const _JavaPublicSkin({required this.username, required this.javaUuid});
-
-  @override
-  State<_JavaPublicSkin> createState() => _JavaPublicSkinState();
-}
-
-class _JavaPublicSkinState extends State<_JavaPublicSkin> {
-  String? _textureUrl;
-  bool _loading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _fetch();
-  }
-
-  Future<void> _fetch() async {
-    try {
-      final resp = await http
-          .get(
-            Uri.parse(
-              'https://sessionserver.mojang.com/session/minecraft/profile/${widget.javaUuid}',
-            ),
-            headers: {'User-Agent': 'MCCompanionApp/1.0'},
-          )
-          .timeout(const Duration(seconds: 8));
-      if (!mounted || resp.statusCode != 200) {
-        if (mounted) setState(() => _loading = false);
-        return;
-      }
-      final url = _extractTextureUrl(resp.body);
-      if (mounted) {
-        setState(() {
-          _textureUrl = url;
-          _loading = false;
-        });
-      }
-    } catch (_) {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  String? _extractTextureUrl(String body) {
-    try {
-      final props = (jsonDecode(body)['properties'] as List?) ?? [];
-      for (final p in props) {
-        if (p['name'] == 'textures') {
-          final decoded = jsonDecode(
-            utf8.decode(base64.decode(p['value'] as String)),
-          );
-          return decoded['textures']?['SKIN']?['url'] as String?;
-        }
-      }
-    } catch (_) {}
-    return null;
-  }
-
-  Future<void> _download() async {
-    final url =
-        _textureUrl ?? 'https://visage.surgeplay.com/skin/${widget.javaUuid}';
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) await launchUrl(uri);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
-              color: AppTheme.javaBlue.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              AppLocalizations.of(context)!.javaEditionBadge,
-              style: TextStyle(
-                color: AppTheme.javaBlue,
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        SizedBox(
-          height: 140,
-          child: Center(
-            child: _loading
-                ? CircularProgressIndicator(
-                    color: AppTheme.accent,
-                    strokeWidth: 2,
-                  )
-                : _textureUrl != null
-                ? SkinBodyFromUrl(textureUrl: _textureUrl!, height: 136)
-                : Icon(
-                    Icons.person_rounded,
-                    color: AppTheme.textMuted,
-                    size: 36,
-                  ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          widget.username,
-          style: TextStyle(
-            color: AppTheme.textPrimary,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 6),
-        SizedBox(
-          width: double.infinity,
-          child: OutlinedButton.icon(
-            onPressed: _download,
-            icon: const Icon(Icons.download_rounded, size: 13),
-            label: Text(AppLocalizations.of(context)!.downloadLabel),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: AppTheme.javaBlue,
-              side: const BorderSide(color: AppTheme.javaBlue, width: 0.8),
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              textStyle: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _BedrockPublicSkin extends StatefulWidget {
-  final String gamertag;
-  final String xuid;
-  const _BedrockPublicSkin({required this.gamertag, required this.xuid});
-
-  @override
-  State<_BedrockPublicSkin> createState() => _BedrockPublicSkinState();
-}
-
-class _BedrockPublicSkinState extends State<_BedrockPublicSkin> {
-  String? _textureUrl;
-  bool _loading = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _fetch();
-  }
-
-  Future<void> _fetch() async {
-    try {
-      final resp = await http
-          .get(
-            Uri.parse('https://api.geysermc.org/v2/skin/${widget.xuid}'),
-            headers: {'User-Agent': 'MCCompanionApp/1.0'},
-          )
-          .timeout(const Duration(seconds: 8));
-      if (!mounted) return;
-      if (resp.statusCode == 200) {
-        final id = jsonDecode(resp.body)['texture_id'] as String?;
-        if (id != null && mounted) {
-          setState(() {
-            _textureUrl = 'https://textures.minecraft.net/texture/$id';
-            _loading = false;
-          });
-          return;
-        }
-      }
-    } catch (_) {}
-    if (mounted) setState(() => _loading = false);
-  }
-
-  Future<void> _download() async {
-    if (_textureUrl == null) return;
-    final uri = Uri.parse(_textureUrl!);
-    if (await canLaunchUrl(uri)) await launchUrl(uri);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-            decoration: BoxDecoration(
-              color: const Color(0xFF4CAF50).withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              AppLocalizations.of(context)!.bedrockEditionBadge,
-              style: TextStyle(
-                color: Color(0xFF4CAF50),
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        SizedBox(
-          height: 140,
-          child: Center(
-            child: _loading
-                ? CircularProgressIndicator(
-                    color: AppTheme.accent,
-                    strokeWidth: 2,
-                  )
-                : _textureUrl != null
-                ? SkinBodyFromUrl(textureUrl: _textureUrl!, height: 136)
-                : Icon(
-                    Icons.person_rounded,
-                    color: AppTheme.textMuted,
-                    size: 36,
-                  ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          widget.gamertag,
-          style: TextStyle(
-            color: AppTheme.textPrimary,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 6),
-        SizedBox(
-          width: double.infinity,
-          child: OutlinedButton.icon(
-            onPressed: _textureUrl != null ? _download : null,
-            icon: const Icon(Icons.download_rounded, size: 13),
-            label: Text(AppLocalizations.of(context)!.downloadLabel),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xFF4CAF50),
-              side: const BorderSide(color: Color(0xFF4CAF50), width: 0.8),
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              textStyle: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 String _formatDate(String iso, AppLocalizations l) {
   try {
     final dt = DateTime.parse(iso).toLocal();
-    final now = DateTime.now();
-    final diff = now.difference(dt);
+    final diff = DateTime.now().difference(dt);
     if (diff.inMinutes < 2) return l.justNow;
     if (diff.inMinutes < 60) return l.minutesAgo(diff.inMinutes);
     if (diff.inHours < 24) return l.hoursAgo(diff.inHours);
     if (diff.inDays < 7) return l.daysAgo(diff.inDays);
     return '${dt.day}/${dt.month}/${dt.year}';
   } catch (_) {
-    return '—';
+    return '-';
+  }
+}
+
+class _Spinner extends StatelessWidget {
+  const _Spinner();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: SizedBox(
+        width: 22,
+        height: 22,
+        child: CircularProgressIndicator(
+          strokeWidth: 1.8,
+          color: DsColor.textFaint,
+        ),
+      ),
+    );
   }
 }
 
@@ -1163,20 +677,61 @@ class _ProfileRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          width: 110,
-          child: Text(
-            label,
-            style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
-          ),
-        ),
-        Expanded(
-          child: Text(
-            value,
-            style: TextStyle(color: AppTheme.textPrimary, fontSize: 13),
-          ),
-        ),
+        SizedBox(width: 120, child: Text(label, style: DsType.caption)),
+        Expanded(child: Text(value, style: DsType.body)),
       ],
+    );
+  }
+}
+
+class _AccountValue extends StatelessWidget {
+  final String name;
+  final String? id;
+  const _AccountValue({required this.name, this.id});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(name, style: DsType.bodyStrong),
+        if (id != null) ...[
+          const SizedBox(height: DsSpace.xxs),
+          SelectableText(id!, style: DsType.mono),
+        ],
+      ],
+    );
+  }
+}
+
+class _AccountLine extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final String name;
+  const _AccountLine({
+    required this.icon,
+    required this.color,
+    required this.name,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: DsSpace.xxs),
+      child: Row(
+        children: [
+          Icon(icon, size: 12, color: color),
+          const SizedBox(width: DsSpace.xs),
+          Flexible(
+            child: Text(
+              name,
+              style: DsType.caption.copyWith(color: color),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -1190,12 +745,23 @@ class _Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasImage = avatarUrl != null && avatarUrl!.isNotEmpty;
+    final fallback = Center(
+      child: Text(
+        initials,
+        style: TextStyle(
+          color: DsColor.accent,
+          fontSize: size * 0.33,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: AppTheme.accent.withValues(alpha: 0.15),
-        border: Border.all(color: AppTheme.accent.withValues(alpha: 0.30)),
+        shape: BoxShape.circle,
+        color: DsColor.tint(DsColor.accent, 0.15),
+        border: Border.all(color: DsColor.tint(DsColor.accent, 0.30)),
       ),
       child: ClipOval(
         child: hasImage
@@ -1204,27 +770,9 @@ class _Avatar extends StatelessWidget {
                 width: size,
                 height: size,
                 fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => Center(
-                  child: Text(
-                    initials,
-                    style: TextStyle(
-                      color: AppTheme.accent,
-                      fontSize: size * 0.33,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
+                errorBuilder: (_, _, _) => fallback,
               )
-            : Center(
-                child: Text(
-                  initials,
-                  style: TextStyle(
-                    color: AppTheme.accent,
-                    fontSize: size * 0.33,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
+            : fallback,
       ),
     );
   }
@@ -1244,34 +792,18 @@ class _InfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: DsColor.surface,
-        borderRadius: DsRadius.controlR,
-        border: const Border.fromBorderSide(
-          BorderSide(color: AppTheme.borderGray),
-        ),
-      ),
+    return DsCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 14, color: iconColor ?? AppTheme.textMuted),
-              const SizedBox(width: 6),
-              Text(
-                label,
-                style: TextStyle(
-                  color: AppTheme.textMuted,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.4,
-                ),
-              ),
+              Icon(icon, size: 16, color: iconColor ?? DsColor.textFaint),
+              const SizedBox(width: DsSpace.sm),
+              Text(label, style: DsType.label),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: DsSpace.md),
           child,
         ],
       ),

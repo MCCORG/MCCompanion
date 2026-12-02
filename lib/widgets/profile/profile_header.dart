@@ -1,7 +1,8 @@
+import 'dart:async';
+import '../../util/share_text.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
@@ -17,7 +18,6 @@ class ProfileHeader extends StatelessWidget {
   final VoidCallback onAddFriend;
   final VoidCallback? onGoToHome;
   final VoidCallback? onGoToConnector;
-  final VoidCallback? onGoToSkins;
 
   const ProfileHeader({
     super.key,
@@ -25,7 +25,6 @@ class ProfileHeader extends StatelessWidget {
     required this.onAddFriend,
     this.onGoToHome,
     this.onGoToConnector,
-    this.onGoToSkins,
   });
 
   void _openSearch(BuildContext context) {
@@ -34,7 +33,6 @@ class ProfileHeader extends StatelessWidget {
         builder: (_) => UserSearchScreen(
           onGoToHome: onGoToHome,
           onGoToConnector: onGoToConnector,
-          onGoToSkins: onGoToSkins,
         ),
       ),
     );
@@ -115,7 +113,7 @@ class ProfileHeroState extends State<ProfileHero> {
         color: AppTheme.success,
       );
     } else {
-      Share.share(url);
+      unawaited(shareText(context, url));
     }
   }
 
@@ -124,7 +122,7 @@ class ProfileHeroState extends State<ProfileHero> {
       type: FileType.image,
       allowMultiple: false,
     );
-    if (result == null || result.files.single.path == null) return;
+    if (!mounted || result == null || result.files.single.path == null) return;
     final file = File(result.files.single.path!);
     setState(() => _uploadingAvatar = true);
     try {

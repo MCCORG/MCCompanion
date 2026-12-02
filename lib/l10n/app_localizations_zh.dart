@@ -215,7 +215,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stopBroadcasting => '停止广播';
 
   @override
-  String get startFriendsMode => '启动好友模式';
+  String get startFriendsMode => '启动 Friend Bot';
 
   @override
   String get startBroadcasting => '开始广播';
@@ -225,6 +225,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get labelFriends => '好友';
+
+  @override
+  String get labelFriendBot => 'Friend Bot';
 
   @override
   String get howToXboxTitle => 'Xbox / PS4-5（LAN / 代理）';
@@ -237,7 +240,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '连接方法（Xbox / PS4 / PS5）：\r\n1. 确保运行 MCCompanion 的设备和你的主机位于同一本地网络中。\r\n2. 在应用中输入你的 Minecraft 服务器地址和端口，然后按下 \\\"开始广播\\\"。\r\n3. 在主机上打开 Minecraft → Play → 查找 LAN Worlds 或 Friends 标签页，并刷新列表。\r\n4. 选择名为 \\\"MCCompanion\\\" 的局域网服务器以加入。\r\n注意：\r\n- 如果服务器没有出现，请确认两台设备位于同一子网，并且应用仍在广播。\r\n- 某些主机型号或路由器可能会阻止局域网发现；如有需要，请尝试切换应用或路由器设置。';
 
   @override
-  String get howToFriendsTitle => '好友模式';
+  String get howToFriendsTitle => 'Friend Bot 模式';
 
   @override
   String get howToFriendsSubtitle => '通过好友连接';
@@ -263,14 +266,14 @@ class AppLocalizationsZh extends AppLocalizations {
       '⚠️ 这不是 MCCompanion 的问题！\r\n\r\nMCCompanion 已成功将你重定向到请求的服务器。\\\"多人连接失败\\\" 这条消息表示目标服务器当前无法访问。可能原因包括：\r\n\r\n• 目标 Minecraft 服务器离线或负载过高\r\n• 服务器需要更新的客户端版本或特定版本\r\n• Relay 与目标服务器之间存在网络问题\r\n\r\n请尝试连接到其他服务器，或联系该服务器的支持团队。如果多个服务器都出现此问题，请在 MCCompanion 中启用调试模式并检查日志。';
 
   @override
-  String get helpFriendsModeTitle => '好友模式无法工作';
+  String get helpFriendsModeTitle => 'Friend Bot 模式无法工作';
 
   @override
   String get helpFriendsModeSubtitle => '常见好友问题';
 
   @override
   String get helpFriendsModeBody =>
-      '好友模式故障排除提示：\r\n\r\n1. 确保 Relay 好友账号已在主机上添加/接受（如有需要）。\r\n2. 启用好友模式后，尝试重新启动游戏并刷新 Friends/LAN 标签页。\r\n\r\n如果服务器仍未显示给好友，请启用调试模式并检查日志以识别错误。';
+      'Friend Bot 模式故障排除提示：\r\n\r\n1. 确保 Relay 好友账号已在主机上添加/接受（如有需要）。\r\n2. 启用Friend Bot 模式后，尝试重新启动游戏并刷新 Friends/LAN 标签页。\r\n\r\n如果服务器仍未显示给好友，请启用调试模式并检查日志以识别错误。';
 
   @override
   String get changeLanguageTitle => '更改语言';
@@ -605,7 +608,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createAccount => '创建账号';
 
   @override
-  String get signInSubtitle => '登录以访问你的个人资料、好友和聊天。';
+  String get signInSubtitle => '登录以访问你的个人资料和好友。';
 
   @override
   String get passwordHint => '密码';
@@ -672,7 +675,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get linkAccountsHint => '关联你的 Minecraft 账号以显示皮肤和统计数据。';
+  String get linkAccountsHint => '关联你的 Minecraft 账号，好友就能通过玩家代号找到你。';
 
   @override
   String get linkXbox => '关联 Xbox';
@@ -700,9 +703,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get noFriendsYet => '还没有好友';
-
-  @override
-  String get noFriendsSub => '添加好友后会显示在这里。';
 
   @override
   String onlineFriendsLabel(Object count) {
@@ -1072,9 +1072,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get featureLabelConnector => '连接器';
 
   @override
-  String get featureLabelSkins => '皮肤';
-
-  @override
   String get featureLabelPartners => '服务器列表';
 
   @override
@@ -1105,7 +1102,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get feedbackTitleLabel => '标题';
 
   @override
-  String get feedbackTitleHintBug => '例如：打开皮肤编辑器时应用崩溃';
+  String get feedbackTitleHintBug => '例如：打开服务器列表时应用崩溃';
 
   @override
   String get feedbackTitleHintFeature => '例如：在服务器列表中显示玩家延迟';
@@ -1172,7 +1169,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get friendsHowToNote =>
-      '⚠️ 每次想玩时，请先在 MCCompanion 应用中启动好友模式。启动后可以关闭应用。';
+      '⚠️ 每次想玩时，请先在 MCCompanion 应用中启动Friend Bot 模式。启动后可以关闭应用。';
 
   @override
   String get friendsBotLoadError => '⚠️ 无法加载机器人列表，请稍后重试。';
@@ -1204,15 +1201,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get copyLabel => '复制';
-
-  @override
-  String get skinSavedToDocuments => '皮肤已保存到文稿';
-
-  @override
-  String get skinMenuExport => '导出';
-
-  @override
-  String get skinMenuDelete => '删除';
 
   @override
   String get rpScreenTitle => '资源包';
@@ -1305,36 +1293,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rpUploadTab => '上传';
 
   @override
-  String get rpBrowseTab => '浏览';
-
-  @override
-  String get rpCategoryRealism => '写实';
-
-  @override
-  String get rpCategoryFaithful => 'Faithful';
-
-  @override
-  String get rpCategoryPvp => 'PvP';
-
-  @override
-  String get rpCategoryCartoon => '卡通';
-
-  @override
-  String get rpCategoryDark => '暗色';
-
-  @override
-  String get rpCategoryMedieval => '中世纪';
-
-  @override
-  String get rpCategoryNature => '自然';
-
-  @override
-  String get rpCategoryThemed => '主题';
-
-  @override
-  String get rpCategoryOther => '其他';
-
-  @override
   String get rpUploadButton => '点按以选择资源包';
 
   @override
@@ -1384,22 +1342,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rpActiveOnConnect => '已激活: 连接时自动应用';
 
   @override
-  String get rpBrowseSubtitle => '精选资源包，即刻可用';
-
-  @override
-  String get rpBrowseEmpty => '暂无可用资源包';
-
-  @override
-  String get rpBrowseEmptyHint => '稍后再来查看精选资源包。';
-
-  @override
   String get rpReplaceFile => '替换为其他文件';
 
   @override
   String get rpDropToUpload => '拖放以上传';
-
-  @override
-  String get rpTabBrowseInfo => '浏览 MCCompanion 精选的资源包。点击使用即可立即激活: 无需上传或链接。';
 
   @override
   String get rpTabUploadInfo =>
@@ -1431,25 +1377,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareProfileTooltip => '分享主页';
 
   @override
-  String get profileFallbackTitle => '主页';
-
-  @override
   String get noUsersFound => '未找到用户';
-
-  @override
-  String get skinLabel => '皮肤';
-
-  @override
-  String get skinsLabel => '皮肤';
-
-  @override
-  String get javaEditionBadge => 'Java';
-
-  @override
-  String get bedrockEditionBadge => '基岩版';
-
-  @override
-  String get downloadLabel => '下载';
 
   @override
   String get justNow => '刚刚';
@@ -1470,36 +1398,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get rpPackInfo => '信息';
-
-  @override
-  String get rpUseThisPack => '使用此包';
-
-  @override
-  String get rpViewOnWebsite => '在网站上查看 →';
-
-  @override
-  String rpDownloads(int count) {
-    return '$count 次下载';
-  }
-
-  @override
-  String get skinsSavedToMySkins => '已保存到我的皮肤';
-
-  @override
-  String get skinsEmptyLocalSkins => '还没有已保存的皮肤。';
-
-  @override
   String get sectionRecentActivity => '最近动态';
-
-  @override
-  String get activityNoEvents => '暂无最近动态。';
-
-  @override
-  String get activitySkinUploaded => '上传了皮肤';
-
-  @override
-  String get activitySkinLiked => '点赞了皮肤';
 
   @override
   String get activityPackSubmitted => '提交了资源包';
@@ -1549,13 +1448,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifSomeone => '某人';
 
   @override
-  String notifSkinLiked(String actor) {
-    return '$actor喜欢了你的皮肤';
-  }
-
-  @override
   String notifCommentReceived(String actor) {
-    return '$actor评论了你的皮肤';
+    return '$actor 发表了评论';
   }
 
   @override
@@ -1575,11 +1469,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String notifMessageReceived(String actor) {
-    return '来自$actor的新消息';
-  }
-
-  @override
   String get notifPrefCommentReceived => '收到评论';
 
   @override
@@ -1595,9 +1484,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifPrefFriendAccepted => '添加好友';
 
   @override
-  String get notifPrefMessageReceived => '新消息';
-
-  @override
   String get feedbackLoginRequiredTitle => '登录以发送反馈';
 
   @override
@@ -1611,13 +1497,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportInboxTitle => '支持收件箱';
 
   @override
-  String get customColour => '自定义颜色';
-
-  @override
   String get featuredServerLabel => '精选服务器';
-
-  @override
-  String get featuredServerTagline => '进来一起玩吧。';
 
   @override
   String get featuredServerPlay => '开始玩';
@@ -1633,13 +1513,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get rpLoadFailed => '无法加载材质包';
-
-  @override
   String get rpRetry => '重试';
-
-  @override
-  String get rpSearchHint => '搜索材质包…';
 
   @override
   String rpMergeFailed(String error) {
@@ -1800,21 +1674,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get consoleLanHint => '在主机上打开 Minecraft，并在“好友”中查找局域网游戏。';
 
   @override
-  String get consoleConnecting => 'Connecting your console…';
+  String get consoleConnecting => '正在连接你的主机…';
 
   @override
-  String get consoleHandedOver => 'Joining through the relay';
+  String get consoleHandedOver => '正在通过中继加入';
 
   @override
-  String get consoleHandedOverHint =>
-      'Your console should switch to your server in a few seconds. Nothing happening? Try joining again.';
+  String get consoleHandedOverHint => '几秒内你的主机应会切换到你的服务器。没有反应？请重新加入。';
 
   @override
-  String get consoleConnectFailed => 'Could not reach the relay';
+  String get consoleConnectFailed => '无法连接到中继';
 
   @override
-  String get consoleConnectFailedHint =>
-      'Check your connection, then try joining again.';
+  String get consoleConnectFailedHint => '请检查网络连接，然后重新加入。';
 
   @override
   String get localNetworkBlocked =>
@@ -1834,7 +1706,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get verifyEmailTitle => '验证你的邮箱';
 
   @override
-  String get verifyEmailBody => '评论、上传皮肤或提交材质包前需要先验证。';
+  String get verifyEmailBody => '评论前需要先验证。';
 
   @override
   String get verifyEmailSent => '已发送，请查看收件箱。';
@@ -1996,18 +1868,68 @@ class AppLocalizationsZh extends AppLocalizations {
   String get feedbackViewYourReport => '查看你的反馈';
 
   @override
-  String get showMore => '展开';
-
-  @override
-  String get showLess => '收起';
-
-  @override
   String get lookupRecent => '最近';
-
-  @override
-  String get skinsRemovalNotice => '皮肤功能将在下次更新中移除。请导出你想保留的皮肤。';
 
   @override
   String get feedbackRpNotice =>
       '我们不会回复与资源包相关的反馈。有些资源包本来就无法使用，也有些服务器会拒绝自定义资源包。';
+
+  @override
+  String get lookupOnMccompanion => '在 MCCompanion 上';
+
+  @override
+  String get friendsStateLabel => '已是好友';
+
+  @override
+  String get inviteFriend => '邀请好友';
+
+  @override
+  String get inviteFriendHint => '分享你的邀请链接。打开链接的人会立即成为你的好友。';
+
+  @override
+  String inviteShareText(String url) {
+    return '在 MCCompanion 上加我为好友：$url';
+  }
+
+  @override
+  String get inviteUnavailable => '无法创建邀请链接。请稍后再试。';
+
+  @override
+  String get friendsPlayingNow => '正在游戏的好友';
+
+  @override
+  String get joinFriendServer => '加入';
+
+  @override
+  String get notifPrefFriendSession => '好友开始游戏';
+
+  @override
+  String get notifPrefFriendOnline => '好友上线';
+
+  @override
+  String get shareServerHiddenOffline => '显示为离线时关闭';
+
+  @override
+  String get rpWrongFileType => '该文件不是 .mcpack 或 .zip。请选择资源包文件。';
+
+  @override
+  String get commentsTitle => '评论';
+
+  @override
+  String get commentsEmpty => '还没有评论，来发第一条吧。';
+
+  @override
+  String get commentsHint => '写下评论…';
+
+  @override
+  String get commentsSignIn => '登录后即可评论。';
+
+  @override
+  String get commentsVerifyEmail => '验证邮箱后即可评论。';
+
+  @override
+  String get commentsRestricted => '你暂时无法评论。';
+
+  @override
+  String get commentsFailed => '发布失败，请重试。';
 }

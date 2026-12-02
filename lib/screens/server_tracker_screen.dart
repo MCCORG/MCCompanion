@@ -371,7 +371,10 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
                       )!.paywallSlotLabel('${_slots!.used}/${_slots!.total}')
                     : null,
                 actions: [
-                  if (_isLoggedIn && !_loading && _servers.isNotEmpty)
+                  if (_isLoggedIn &&
+                      !_loading &&
+                      _servers.isNotEmpty &&
+                      useClientLayout(context))
                     DsIconButton(
                       icon: Icons.refresh_rounded,
                       size: 36,
@@ -403,41 +406,32 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
                     DsSpace.gutter,
                     0,
                     DsSpace.gutter,
-                    DsSpace.sm,
+                    DsSpace.md,
                   ),
-                  child: Container(
-                    padding: const EdgeInsets.all(DsSpace.md + 2),
-                    decoration: BoxDecoration(
-                      color: DsColor.warning.withValues(alpha: 0.08),
-                      borderRadius: DsRadius.cardR,
-                      border: Border.all(
-                        color: DsColor.warning.withValues(alpha: 0.28),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.lock_outline_rounded,
+                        color: DsColor.warning,
+                        size: 15,
                       ),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.lock_outline_rounded,
-                          color: DsColor.warning,
-                          size: 18,
-                        ),
-                        const SizedBox(width: DsSpace.md),
-                        Expanded(
-                          child: Text(
-                            AppLocalizations.of(context)!.trackerLimitReached,
-                            style: DsType.label.copyWith(
-                              color: DsColor.warning,
-                            ),
+                      const SizedBox(width: DsSpace.sm),
+                      Expanded(
+                        child: Text(
+                          AppLocalizations.of(context)!.trackerLimitReached,
+                          style: DsType.caption.copyWith(
+                            color: DsColor.warning,
                           ),
                         ),
-                        const SizedBox(width: DsSpace.md),
-                        DsButton(
-                          label: AppLocalizations.of(context)!.upgradeButton,
-                          size: DsButtonSize.small,
-                          onPressed: _openPaywall,
-                        ),
-                      ],
-                    ),
+                      ),
+                      DsButton(
+                        label: AppLocalizations.of(context)!.upgradeButton,
+                        icon: Icons.arrow_upward_rounded,
+                        tone: DsButtonTone.quiet,
+                        size: DsButtonSize.small,
+                        onPressed: _openPaywall,
+                      ),
+                    ],
                   ),
                 ),
 

@@ -143,7 +143,7 @@ class _SplashScreenState extends State<SplashScreen>
                   children: _featureItems([
                     AppLocalizations.of(context)!.featureLabelConnector,
                     AppLocalizations.of(context)!.featureLabelPartners,
-                    AppLocalizations.of(context)!.featureLabelSkins,
+                    AppLocalizations.of(context)!.featureLabelTracker,
                     AppLocalizations.of(context)!.featureLabelLookup,
                   ]),
                 ),

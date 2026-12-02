@@ -22,6 +22,4 @@ class BotModel {
 
   bool get isOnline => friendCount != null;
   bool get isFull => friendCount != null && friendCount! >= maxFriends;
-  double get capacityFraction =>
-      friendCount == null ? 0 : friendCount! / maxFriends;
 }

@@ -119,7 +119,7 @@
   "savedServers": "Gespeicherte Server",
   "manageServers": "Server verwalten",
   "stopBroadcasting": "Übertragung stoppen",
-  "startFriendsMode": "Freunde-Modus starten",
+  "startFriendsMode": "Friend Bot starten",
   "startBroadcasting": "Übertragung starten",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "Freunde",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "Freunde-Modus",
+  "howToFriendsTitle": "Friend-Bot-Modus",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "Freunde-Modus funktioniert nicht",
+  "helpFriendsModeTitle": "Friend-Bot-Modus funktioniert nicht",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "Tipps zur Fehlerbehebung für den Freunde-Modus:\r\n\r\n1. Stelle sicher, dass das Relay-Freundeskonto auf der Konsole hinzugefügt/akzeptiert wurde (falls erforderlich).\r\n2. Versuche, das Spiel neu zu starten und den Freunde-/LAN-Tab zu aktualisieren, nachdem du den Freunde-Modus aktiviert hast.\r\n\r\nWenn der Server für Freunde immer noch nicht erscheint, aktiviere den Debug-Modus und prüfe die Protokolle, um Fehler zu identifizieren.",
+  "helpFriendsModeBody": "Tipps zur Fehlerbehebung für den Friend-Bot-Modus:\r\n\r\n1. Stelle sicher, dass das Relay-Freundeskonto auf der Konsole hinzugefügt/akzeptiert wurde (falls erforderlich).\r\n2. Versuche, das Spiel neu zu starten und den Freunde-/LAN-Tab zu aktualisieren, nachdem du den Friend-Bot-Modus aktiviert hast.\r\n\r\nWenn der Server für Freunde immer noch nicht erscheint, aktiviere den Debug-Modus und prüfe die Protokolle, um Fehler zu identifizieren.",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "Verknüpfe deine Minecraft-Konten.",
+  "linkAccountsHint": "Verknüpfe deine Minecraft-Konten, damit Freunde dich über deinen Gamertag finden.",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "Noch kein Konto? Erstelle eines",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "Füge Freunde hinzu, um sie hier zu sehen.",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "Noch keine Freunde",
   "@noFriendsYet": {
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "Etwas ist schiefgelaufen. Erneut versuchen.",
   "javaCodeCopied": "Code in die Zwischenablage kopiert",
   "featureLabelConnector": "Connector",
-  "featureLabelSkins": "Skins",
   "featureLabelPartners": "Serverliste",
   "featureLabelLookup": "Suche",
   "featureLabelTracker": "Server-Tracker",
@@ -954,7 +949,7 @@
   "feedbackBugReport": "Fehlermeldung",
   "feedbackFeatureRequest": "Funktionsanfrage",
   "feedbackTitleLabel": "Titel",
-  "feedbackTitleHintBug": "z.B. App stürzt beim Öffnen des Skin-Editors ab",
+  "feedbackTitleHintBug": "z.B. App stürzt beim Öffnen der Serverliste ab",
   "feedbackTitleHintFeature": "z.B. Ping des Spielers in der Serverliste anzeigen",
   "feedbackWhatHappened": "Was ist passiert?",
   "feedbackDescribeIdea": "Beschreibe deine Idee",
@@ -976,7 +971,7 @@
   "friendsHowToStep2": "Füge einen der unten aufgeführten Bots als Freund auf Xbox hinzu.",
   "friendsHowToStep3": "Öffne Minecraft und gehe zum Tab „Freunde\".",
   "friendsHowToStep4": "Suche deinen Server unter LAN-Welten und tritt bei.",
-  "friendsHowToNote": "⚠️ Jedes Mal, wenn du spielen möchtest, musst du zuerst den Freundesmodus in der MCCompanion-App starten. Du kannst die App danach schließen.",
+  "friendsHowToNote": "⚠️ Jedes Mal, wenn du spielen möchtest, musst du zuerst den Friend-Bot-Modus in der MCCompanion-App starten. Du kannst die App danach schließen.",
   "friendsBotLoadError": "⚠️ Bot-Liste konnte nicht geladen werden. Versuche es später erneut.",
   "regionEurope": "Europa",
   "regionUnitedStates": "Vereinigte Staaten",
@@ -986,9 +981,6 @@
   "botFriendCount": "{current} / {max} Freunde",
   "botCopied": "{gamertag} kopiert",
   "copyLabel": "Kopieren",
-  "skinSavedToDocuments": "Skin in Dokumente gespeichert",
-  "skinMenuExport": "Exportieren",
-  "skinMenuDelete": "Löschen",
   "rpScreenTitle": "Ressourcenpaket",
   "rpWhatWorks": "Was funktioniert",
   "rpSupportedBedrockOnly": "Nur Bedrock Edition (.mcpack oder .zip)",
@@ -1031,12 +1023,8 @@
   "rpDisabled": "Deaktiviert",
   "rpNoPackSelected": "Kein Ressourcenpaket ausgewählt",
   "rpActiveOnConnect": "Aktiv: wird beim Verbinden angewendet",
-  "rpBrowseSubtitle": "Kuratierte Packs, sofort einsatzbereit",
-  "rpBrowseEmpty": "Noch keine Packs verfügbar",
-  "rpBrowseEmptyHint": "Schau später für kuratierte Packs vorbei.",
   "rpReplaceFile": "Durch eine andere Datei ersetzen",
   "rpDropToUpload": "Zum Hochladen ablegen",
-  "rpTabBrowseInfo": "Durchsuche von MCCompanion ausgewählte Packs. Tippe auf Verwenden, um ein Pack sofort zu aktivieren, kein Upload oder Link erforderlich.",
   "rpTabUploadInfo": "Lade deine eigene .mcpack- oder .zip-Datei hoch. MCCompanion speichert sie sicher in der Cloud und sendet sie bei jeder Verbindung an deine Konsole.",
   "rpTabMergeInfo": "Kombiniere 2 bis 4 Packs zu einem. Das zusammengeführte Pack wird in die MCCompanion Cloud hochgeladen und automatisch aktiviert.",
   "shareLabel": "Teilen",
@@ -1046,13 +1034,7 @@
   "uploadFailed": "Upload fehlgeschlagen",
   "profileLinkCopied": "Profillink kopiert!",
   "shareProfileTooltip": "Profil teilen",
-  "profileFallbackTitle": "Profil",
   "noUsersFound": "Keine Nutzer gefunden",
-  "skinLabel": "SKIN",
-  "skinsLabel": "SKINS",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "Herunterladen",
   "justNow": "Gerade eben",
   "minutesAgo": "Vor {count}m",
   "hoursAgo": "Vor {count}h",
@@ -1068,33 +1050,7 @@
   "onboardingNavPreviewProfile": "Profil",
   "onboardingNavPreviewEmpty": "Leer",
   "onboardingCustomizeDetail": "Im Detail anpassen →",
-  "rpPackInfo": "Info",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "Dieses Pack verwenden",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "Auf Website ansehen →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} Downloads",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "In Meine Skins gespeichert",
-  "skinsEmptyLocalSkins": "Noch keine gespeicherten Skins.",
   "sectionRecentActivity": "Letzte Aktivitäten",
-  "activityNoEvents": "Noch keine Aktivitäten.",
-  "activitySkinUploaded": "Skin hochgeladen",
-  "activitySkinLiked": "Skin geliket",
   "activityPackSubmitted": "Pack eingereicht",
   "activityPackApproved": "Pack genehmigt",
   "activityPackRejected": "Pack nicht genehmigt",
@@ -1136,15 +1092,7 @@
   "notifMarkAllRead": "Alle als gelesen markieren",
   "notifEmpty": "Noch keine Benachrichtigungen. Likes, Kommentare und Freundesaktivitäten erscheinen hier.",
   "notifSomeone": "Jemand",
-  "notifSkinLiked": "{actor} mag deinen Skin",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} hat deinen Skin kommentiert",
+  "notifCommentReceived": "{actor} hat kommentiert",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1170,35 +1118,22 @@
       }
     }
   },
-  "notifMessageReceived": "Neue Nachricht von {actor}",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "Kommentar erhalten",
   "notifPrefPackApproved": "Pack genehmigt",
   "notifPrefPackRejected": "Pack abgelehnt",
   "notifPrefFriendRequest": "Freundschaftsanfrage",
   "notifPrefFriendAccepted": "Freund hinzugefügt",
-  "notifPrefMessageReceived": "Neue Nachricht",
   "feedbackLoginRequiredTitle": "Melde dich an, um Feedback zu senden",
   "feedbackLoginRequiredBody": "Feedback ist mit deinem MCCompanion-Konto verknüpft, damit wir dir direkt in der App antworten können.",
   "feedbackLoginButton": "Anmelden",
   "rpBehaviorContentWarning": "Dieses Paket enthält Verhaltenspaket-Daten, die auf Servern nicht funktionieren. Die Texturen funktionieren trotzdem.",
   "rpInvalidPackFormat": "Dies ist ein Java-Edition-Paket und wird nicht unterstützt. Bitte verwende ein Bedrock-Edition-Ressourcenpaket.",
   "supportInboxTitle": "Support-Postfach",
-  "customColour": "Eigene Farbe",
   "featuredServerLabel": "EMPFOHLENER SERVER",
-  "featuredServerTagline": "Rein und losspielen.",
   "featuredServerPlay": "Spielen",
   "rpUploadFailedCode": "Upload fehlgeschlagen ({code})",
   "rpUploadFailed": "Upload fehlgeschlagen: {error}",
-  "rpLoadFailed": "Packs konnten nicht geladen werden",
   "rpRetry": "Erneut versuchen",
-  "rpSearchHint": "Packs suchen…",
   "rpMergeFailed": "Zusammenführen fehlgeschlagen: {error}",
   "rpMergerSize": "Größe",
   "rpMergerCreated": "Erstellt",
@@ -1252,16 +1187,6 @@
     }
   },
   "directPortBusy": "Der lokale Port konnte nicht geöffnet werden. Beende zuerst die aktuelle Verbindung.",
-  "rpBrowseTab": "Durchsuchen",
-  "rpCategoryRealism": "Realismus",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "Cartoon",
-  "rpCategoryDark": "Dunkel",
-  "rpCategoryMedieval": "Mittelalter",
-  "rpCategoryNature": "Natur",
-  "rpCategoryThemed": "Thematisch",
-  "rpCategoryOther": "Sonstige",
   "waitingForConsole": "Warte auf deine Konsole…",
   "consoleFound": "Konsole gefunden",
   "consoleLanHint": "Öffne auf deiner Konsole Minecraft und suche unter Freunde nach einem LAN-Spiel.",
@@ -1278,7 +1203,7 @@
   },
   "termsAgreement": "Ich stimme den {terms} und der {privacy} zu.",
   "verifyEmailTitle": "E-Mail bestätigen",
-  "verifyEmailBody": "Erforderlich, bevor du kommentieren, Skins hochladen oder Packs einreichen kannst.",
+  "verifyEmailBody": "Erforderlich, bevor du kommentieren kannst.",
   "verifyEmailSent": "Gesendet, sieh in deinem Posteingang nach.",
   "verifyEmailSending": "Wird gesendet…",
   "verifyEmailSend": "Link senden",
@@ -1338,9 +1263,31 @@
   "serverVoteFailed": "Das hat nicht geklappt, bitte versuche es erneut.",
   "serverVoteOffline": "Server nicht erreichbar. Überprüfe deine Verbindung.",
   "feedbackViewYourReport": "Deine Meldung ansehen",
-  "showMore": "Mehr",
-  "showLess": "Weniger",
   "lookupRecent": "Zuletzt",
-  "skinsRemovalNotice": "Skins werden mit dem nächsten Update entfernt. Exportiere die Skins, die du behalten möchtest.",
-  "feedbackRpNotice": "Wir beantworten keine Meldungen zu Resource Packs. Manche Packs funktionieren einfach nicht, und manche Server lehnen eigene Packs ab."
+  "feedbackRpNotice": "Wir beantworten keine Meldungen zu Resource Packs. Manche Packs funktionieren einfach nicht, und manche Server lehnen eigene Packs ab.",
+  "consoleConnecting": "Konsole wird verbunden…",
+  "consoleHandedOver": "Beitritt über das Relay",
+  "consoleHandedOverHint": "Deine Konsole sollte in ein paar Sekunden zu deinem Server wechseln. Passiert nichts? Versuch erneut beizutreten.",
+  "consoleConnectFailed": "Relay nicht erreichbar",
+  "consoleConnectFailedHint": "Prüfe deine Verbindung und versuch dann erneut beizutreten.",
+  "lookupOnMccompanion": "Auf MCCompanion",
+  "friendsStateLabel": "Befreundet",
+  "inviteFriend": "Freund einladen",
+  "inviteFriendHint": "Teile deinen Einladungslink. Wer ihn öffnet, ist sofort dein Freund.",
+  "inviteShareText": "Füg mich als Freund auf MCCompanion hinzu: {url}",
+  "inviteUnavailable": "Einladungslink konnte nicht erstellt werden. Versuch es später erneut.",
+  "friendsPlayingNow": "Freunde spielen gerade",
+  "joinFriendServer": "Beitreten",
+  "notifPrefFriendSession": "Ein Freund beginnt zu spielen",
+  "notifPrefFriendOnline": "Ein Freund kommt online",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "Aus, solange du offline erscheinst",
+  "rpWrongFileType": "Diese Datei ist keine .mcpack oder .zip. Wähle eine Ressourcenpaket-Datei.",
+  "commentsTitle": "Kommentare",
+  "commentsEmpty": "Noch keine Kommentare. Sei der Erste.",
+  "commentsHint": "Schreib einen Kommentar…",
+  "commentsSignIn": "Melde dich an, um zu kommentieren.",
+  "commentsVerifyEmail": "Bestätige deine E-Mail, um zu kommentieren.",
+  "commentsRestricted": "Du kannst gerade nicht kommentieren.",
+  "commentsFailed": "Das hat nicht geklappt. Versuch es noch einmal."
 }

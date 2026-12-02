@@ -9,7 +9,8 @@ import '../../layout/bar_inset.dart';
 
 class ProfileNotificationsTab extends StatefulWidget {
   final void Function(int count)? onCountChanged;
-  const ProfileNotificationsTab({super.key, this.onCountChanged});
+  final void Function(AppNotification notification)? onOpen;
+  const ProfileNotificationsTab({super.key, this.onCountChanged, this.onOpen});
 
   @override
   State<ProfileNotificationsTab> createState() =>
@@ -144,7 +145,13 @@ class _ProfileNotificationsTabState extends State<ProfileNotificationsTab> {
               _notifications.length,
               (i) => Padding(
                 padding: const EdgeInsets.only(bottom: 6),
-                child: _NotificationTile(notification: _notifications[i]),
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: widget.onOpen == null
+                      ? null
+                      : () => widget.onOpen!(_notifications[i]),
+                  child: _NotificationTile(notification: _notifications[i]),
+                ),
               ),
             ),
 
@@ -171,33 +178,23 @@ class _NotificationTile extends StatelessWidget {
   const _NotificationTile({required this.notification});
 
   static const Map<String, IconData> _icons = {
-    'skin_liked': Icons.favorite_rounded,
     'comment_received': Icons.comment_rounded,
-    'pack_approved': Icons.check_circle_rounded,
-    'pack_rejected': Icons.cancel_rounded,
     'friend_request': Icons.person_add_rounded,
     'friend_accepted': Icons.people_rounded,
-    'message_received': Icons.chat_bubble_rounded,
     'feedback_status': Icons.campaign_rounded,
     'feedback_reply': Icons.forum_rounded,
     'admin_feedback': Icons.report_problem_rounded,
-    'admin_pack_submitted': Icons.inventory_2_rounded,
     'admin_report': Icons.flag_rounded,
     'admin_support_message': Icons.support_agent_rounded,
   };
 
   static const Map<String, Color> _colors = {
-    'skin_liked': Color(0xFFe84d8a),
     'comment_received': Color(0xFF67e404),
-    'pack_approved': Color(0xFF67e404),
-    'pack_rejected': Color(0xFFef4444),
     'friend_request': Color(0xFF3b82f6),
     'friend_accepted': Color(0xFF3b82f6),
-    'message_received': Color(0xFF8b5cf6),
     'feedback_status': Color(0xFFfbbf24),
     'feedback_reply': Color(0xFF67e404),
     'admin_feedback': Color(0xFFfbbf24),
-    'admin_pack_submitted': Color(0xFF60a5fa),
     'admin_report': Color(0xFFef4444),
     'admin_support_message': Color(0xFF8b5cf6),
   };
@@ -205,28 +202,18 @@ class _NotificationTile extends StatelessWidget {
   String _title(AppLocalizations l) {
     final a = notification.actorUsername ?? l.notifSomeone;
     switch (notification.type) {
-      case 'skin_liked':
-        return l.notifSkinLiked(a);
       case 'comment_received':
         return l.notifCommentReceived(a);
-      case 'pack_approved':
-        return l.notifPackApproved;
-      case 'pack_rejected':
-        return l.notifPackRejected;
       case 'friend_request':
         return l.notifFriendRequest(a);
       case 'friend_accepted':
         return l.notifFriendAccepted(a);
-      case 'message_received':
-        return l.notifMessageReceived(a);
       case 'feedback_status':
         return l.notifFeedbackStatus;
       case 'feedback_reply':
         return l.notifFeedbackReply;
       case 'admin_feedback':
         return 'New feedback: ${notification.targetName ?? ''}';
-      case 'admin_pack_submitted':
-        return 'New pack: ${notification.targetName ?? ''}';
       case 'admin_report':
         return '@$a reported ${notification.targetName ?? ''}';
       case 'admin_support_message':
@@ -240,12 +227,8 @@ class _NotificationTile extends StatelessWidget {
     final name = notification.targetName;
     if (name == null || name.isEmpty) return null;
     switch (notification.type) {
-      case 'skin_liked':
       case 'comment_received':
-      case 'pack_approved':
-      case 'pack_rejected':
         return '"$name"';
-      case 'message_received':
       case 'feedback_status':
       case 'feedback_reply':
         return name;

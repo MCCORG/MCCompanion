@@ -24,14 +24,14 @@ import 'public_profile_screen.dart';
 class ProfileScreen extends StatefulWidget {
   final VoidCallback? onGoToHome;
   final VoidCallback? onGoToConnector;
-  final VoidCallback? onGoToSkins;
   final VoidCallback? onLoggedIn;
+  final ValueChanged<String>? onOpenServer;
   const ProfileScreen({
     super.key,
     this.onGoToHome,
     this.onGoToConnector,
-    this.onGoToSkins,
     this.onLoggedIn,
+    this.onOpenServer,
   });
 
   @override
@@ -96,8 +96,8 @@ class ProfileScreenState extends State<ProfileScreen>
       username: f.username,
       displayName: f.displayName,
       avatarUrl: f.avatarUrl,
-      online: event.online,
-      session: event.online ? f.session : null,
+      online: event.online || f.session != null,
+      session: f.session,
       lastSeenAt: f.lastSeenAt,
     );
     setState(() {
@@ -135,7 +135,7 @@ class ProfileScreenState extends State<ProfileScreen>
     _wasNotLoggedIn = false;
     setState(() {
       _me = init.user;
-      _friends = init.friends;
+      _friends = _withPresence(init.friends);
       _requests = init.friendRequests;
       _unreadNotifCount = init.unreadNotifCount;
       _authState = _AuthState.loggedIn;
@@ -178,8 +178,24 @@ class ProfileScreenState extends State<ProfileScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) => previous.dispose());
   }
 
+  List<FriendModel> _withPresence(List<FriendModel> friends) => [
+    for (final f in friends)
+      if (!f.online && PresenceService.isOnline(f.firebaseUid) == true)
+        FriendModel(
+          firebaseUid: f.firebaseUid,
+          username: f.username,
+          displayName: f.displayName,
+          avatarUrl: f.avatarUrl,
+          online: true,
+          session: f.session,
+          lastSeenAt: f.lastSeenAt,
+        )
+      else
+        f,
+  ];
+
   Future<void> _fetchFriends() async {
-    final friends = await UserService.getFriends();
+    final friends = _withPresence(await UserService.getFriends());
     if (mounted) {
       setState(() {
         _friends = friends;
@@ -299,7 +315,7 @@ class ProfileScreenState extends State<ProfileScreen>
           me: _me,
           onRefresh: () async => _fetchMe(),
           onSignOut: () async {
-            await PushNotificationService.dispose();
+            await PushNotificationService.onUserSigningOut();
             await AuthService.signOut();
           },
           onDeleteAccount: _deleteAccount,
@@ -311,7 +327,6 @@ class ProfileScreenState extends State<ProfileScreen>
           onRemove: _removeFriend,
           onGoToHome: widget.onGoToHome,
           onGoToConnector: widget.onGoToConnector,
-          onGoToSkins: widget.onGoToSkins,
         ),
         ProfileRequestsTab(
           requests: _requests,
@@ -323,6 +338,21 @@ class ProfileScreenState extends State<ProfileScreen>
         ProfileNotificationsTab(
           onCountChanged: (count) {
             if (mounted) setState(() => _unreadNotifCount = count);
+          },
+          onOpen: (notification) {
+            switch (notification.type) {
+              case 'friend_request':
+                _tabs.animateTo(2);
+              case 'friend_accepted':
+                _tabs.animateTo(1);
+              case 'comment_received':
+                final slug = notification.targetId;
+                if (notification.targetType == 'server' &&
+                    slug != null &&
+                    slug.isNotEmpty) {
+                  widget.onOpenServer?.call(slug);
+                }
+            }
           },
         ),
         if (_isAdmin) const SupportInboxScreen(embedded: true),
@@ -338,7 +368,6 @@ class ProfileScreenState extends State<ProfileScreen>
           onAddFriend: _showAddFriendDialog,
           onGoToHome: widget.onGoToHome,
           onGoToConnector: widget.onGoToConnector,
-          onGoToSkins: widget.onGoToSkins,
         ),
         _buildTabBar(context),
         Expanded(child: _buildTabContent()),
@@ -393,7 +422,6 @@ class ProfileScreenState extends State<ProfileScreen>
             onAddFriend: _showAddFriendDialog,
             onGoToHome: widget.onGoToHome,
             onGoToConnector: widget.onGoToConnector,
-            onGoToSkins: widget.onGoToSkins,
             nav: _buildDesktopNav(context),
           ),
         ),
@@ -410,7 +438,6 @@ class ProfileScreenState extends State<ProfileScreen>
             builder: (_) => UserSearchScreen(
               onGoToHome: widget.onGoToHome,
               onGoToConnector: widget.onGoToConnector,
-              onGoToSkins: widget.onGoToSkins,
             ),
           ),
         )

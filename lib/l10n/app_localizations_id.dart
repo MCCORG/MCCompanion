@@ -218,7 +218,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get stopBroadcasting => 'Hentikan Siaran';
 
   @override
-  String get startFriendsMode => 'Mulai Mode Teman';
+  String get startFriendsMode => 'Mulai Friend Bot';
 
   @override
   String get startBroadcasting => 'Mulai Siaran';
@@ -228,6 +228,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get labelFriends => 'Teman';
+
+  @override
+  String get labelFriendBot => 'Friend Bot';
 
   @override
   String get howToXboxTitle => 'Xbox / PS4-5 (LAN / Proksi)';
@@ -240,7 +243,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Cara terhubung (Xbox / PS4 / PS5):\r\n1. Pastikan perangkat yang menjalankan MCCompanion dan konsol Anda berada di jaringan lokal yang sama.\r\n2. Di aplikasi, masukkan alamat dan port server Minecraft Anda lalu tekan \"Mulai Siaran\".\r\n3. Di konsol, buka Minecraft → Play → cari LAN Worlds atau tab Friends lalu segarkan daftar.\r\n4. Pilih server LAN bernama \"MCCompanion\" untuk bergabung.\r\nCatatan:\r\n- Jika server tidak muncul, pastikan kedua perangkat berada di subnet yang sama dan aplikasi masih menyiarkan.\r\n- Beberapa model konsol atau router dapat memblokir penemuan LAN; coba ubah pengaturan aplikasi atau router jika perlu.';
 
   @override
-  String get howToFriendsTitle => 'Mode Teman';
+  String get howToFriendsTitle => 'Mode Friend Bot';
 
   @override
   String get howToFriendsSubtitle => 'Hubungkan lewat Teman';
@@ -267,14 +270,14 @@ class AppLocalizationsId extends AppLocalizations {
       '⚠️ Ini bukan masalah pada MCCompanion!\r\n\r\nMCCompanion berhasil mengarahkan Anda ke server yang diminta. Pesan \"Multiplayer Connection Failed\" menunjukkan bahwa server tujuan saat ini tidak dapat dijangkau. Kemungkinan alasan:\r\n\r\n• Server Minecraft tujuan sedang offline atau kelebihan beban\r\n• Server memerlukan versi klien yang diperbarui atau edisi tertentu\r\n• Masalah jaringan antara relay dan server tujuan\r\n\r\nCoba hubungkan ke server lain atau hubungi dukungan server tersebut. Jika masalah tetap terjadi pada beberapa server, aktifkan Mode Debug di MCCompanion dan periksa log.';
 
   @override
-  String get helpFriendsModeTitle => 'Mode Teman tidak berfungsi';
+  String get helpFriendsModeTitle => 'Mode Friend Bot tidak berfungsi';
 
   @override
   String get helpFriendsModeSubtitle => 'Masalah pertemanan umum';
 
   @override
   String get helpFriendsModeBody =>
-      'Tips pemecahan masalah mode Teman:\r\n\r\n1. Pastikan akun teman relay sudah ditambahkan/diterima di konsol (jika diperlukan).\r\n2. Coba mulai ulang game dan segarkan tab Friends/LAN setelah mengaktifkan mode Teman.\r\n\r\nJika server masih tidak muncul untuk teman, aktifkan Mode Debug dan periksa log untuk mengidentifikasi kesalahan.';
+      'Tips pemecahan masalah mode Friend Bot:\r\n\r\n1. Pastikan akun teman relay sudah ditambahkan/diterima di konsol (jika diperlukan).\r\n2. Coba mulai ulang game dan segarkan tab Friends/LAN setelah mengaktifkan mode Friend Bot.\r\n\r\nJika server masih tidak muncul untuk teman, aktifkan Mode Debug dan periksa log untuk mengidentifikasi kesalahan.';
 
   @override
   String get changeLanguageTitle => 'Ganti bahasa';
@@ -622,8 +625,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get createAccount => 'Buat Akun';
 
   @override
-  String get signInSubtitle =>
-      'Masuk untuk mengakses profil, teman, dan obrolanmu.';
+  String get signInSubtitle => 'Masuk untuk mengakses profil dan temanmu.';
 
   @override
   String get passwordHint => 'Kata sandi';
@@ -693,7 +695,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get linkAccountsHint =>
-      'Tautkan akun Minecraft-mu untuk menampilkan skin dan statistik.';
+      'Tautkan akun Minecraft-mu agar teman bisa menemukanmu lewat gamertag.';
 
   @override
   String get linkXbox => 'Tautkan Xbox';
@@ -721,9 +723,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noFriendsYet => 'Belum ada teman';
-
-  @override
-  String get noFriendsSub => 'Tambahkan teman agar muncul di sini.';
 
   @override
   String onlineFriendsLabel(Object count) {
@@ -1109,9 +1108,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get featureLabelConnector => 'Konektor';
 
   @override
-  String get featureLabelSkins => 'Skin';
-
-  @override
   String get featureLabelPartners => 'Daftar server';
 
   @override
@@ -1144,7 +1140,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get feedbackTitleHintBug =>
-      'contoh: Aplikasi crash saat membuka skin editor';
+      'contoh: Aplikasi crash saat membuka daftar server';
 
   @override
   String get feedbackTitleHintFeature =>
@@ -1218,7 +1214,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get friendsHowToNote =>
-      '⚠️ Setiap kali ingin bermain, kamu harus terlebih dahulu memulai mode Teman di aplikasi MCCompanion. Kamu bisa menutup aplikasi setelah memulai.';
+      '⚠️ Setiap kali ingin bermain, kamu harus terlebih dahulu memulai mode Friend Bot di aplikasi MCCompanion. Kamu bisa menutup aplikasi setelah memulai.';
 
   @override
   String get friendsBotLoadError =>
@@ -1251,15 +1247,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get copyLabel => 'Salin';
-
-  @override
-  String get skinSavedToDocuments => 'Skin disimpan ke Dokumen';
-
-  @override
-  String get skinMenuExport => 'Ekspor';
-
-  @override
-  String get skinMenuDelete => 'Hapus';
 
   @override
   String get rpScreenTitle => 'Paket Sumber Daya';
@@ -1368,36 +1355,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get rpUploadTab => 'Unggah';
 
   @override
-  String get rpBrowseTab => 'Jelajahi';
-
-  @override
-  String get rpCategoryRealism => 'Realisme';
-
-  @override
-  String get rpCategoryFaithful => 'Faithful';
-
-  @override
-  String get rpCategoryPvp => 'PvP';
-
-  @override
-  String get rpCategoryCartoon => 'Kartun';
-
-  @override
-  String get rpCategoryDark => 'Gelap';
-
-  @override
-  String get rpCategoryMedieval => 'Abad Pertengahan';
-
-  @override
-  String get rpCategoryNature => 'Alam';
-
-  @override
-  String get rpCategoryThemed => 'Bertema';
-
-  @override
-  String get rpCategoryOther => 'Lainnya';
-
-  @override
   String get rpUploadButton => 'Ketuk untuk memilih paketmu';
 
   @override
@@ -1448,23 +1405,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get rpActiveOnConnect => 'Aktif: diterapkan saat terhubung';
 
   @override
-  String get rpBrowseSubtitle => 'Paket pilihan, siap digunakan';
-
-  @override
-  String get rpBrowseEmpty => 'Belum ada paket tersedia';
-
-  @override
-  String get rpBrowseEmptyHint => 'Periksa lagi nanti untuk paket pilihan.';
-
-  @override
   String get rpReplaceFile => 'Ganti dengan file lain';
 
   @override
   String get rpDropToUpload => 'Lepaskan untuk mengunggah';
-
-  @override
-  String get rpTabBrowseInfo =>
-      'Jelajahi paket pilihan MCCompanion. Ketuk Gunakan untuk mengaktifkan paket seketika, tanpa unggah atau tautan.';
 
   @override
   String get rpTabUploadInfo =>
@@ -1496,25 +1440,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareProfileTooltip => 'Bagikan profil';
 
   @override
-  String get profileFallbackTitle => 'Profil';
-
-  @override
   String get noUsersFound => 'Pengguna tidak ditemukan';
-
-  @override
-  String get skinLabel => 'SKIN';
-
-  @override
-  String get skinsLabel => 'SKIN';
-
-  @override
-  String get javaEditionBadge => 'Java';
-
-  @override
-  String get bedrockEditionBadge => 'Bedrock';
-
-  @override
-  String get downloadLabel => 'Unduh';
 
   @override
   String get justNow => 'Baru saja';
@@ -1535,36 +1461,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get rpPackInfo => 'Info';
-
-  @override
-  String get rpUseThisPack => 'Gunakan paket ini';
-
-  @override
-  String get rpViewOnWebsite => 'Lihat di website →';
-
-  @override
-  String rpDownloads(int count) {
-    return '$count unduhan';
-  }
-
-  @override
-  String get skinsSavedToMySkins => 'Disimpan ke Skin Saya';
-
-  @override
-  String get skinsEmptyLocalSkins => 'Belum ada skin tersimpan.';
-
-  @override
   String get sectionRecentActivity => 'Aktivitas terbaru';
-
-  @override
-  String get activityNoEvents => 'Belum ada aktivitas terbaru.';
-
-  @override
-  String get activitySkinUploaded => 'Skin diunggah';
-
-  @override
-  String get activitySkinLiked => 'Skin disukai';
 
   @override
   String get activityPackSubmitted => 'Pack dikirim';
@@ -1615,13 +1512,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifSomeone => 'Seseorang';
 
   @override
-  String notifSkinLiked(String actor) {
-    return '$actor menyukai skin Anda';
-  }
-
-  @override
   String notifCommentReceived(String actor) {
-    return '$actor mengomentari skin Anda';
+    return '$actor meninggalkan komentar';
   }
 
   @override
@@ -1641,11 +1533,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String notifMessageReceived(String actor) {
-    return 'Pesan baru dari $actor';
-  }
-
-  @override
   String get notifPrefCommentReceived => 'Komentar diterima';
 
   @override
@@ -1661,9 +1548,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifPrefFriendAccepted => 'Teman ditambahkan';
 
   @override
-  String get notifPrefMessageReceived => 'Pesan baru';
-
-  @override
   String get feedbackLoginRequiredTitle => 'Masuk untuk mengirim masukan';
 
   @override
@@ -1677,13 +1561,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get supportInboxTitle => 'Kotak masuk dukungan';
 
   @override
-  String get customColour => 'Warna khusus';
-
-  @override
   String get featuredServerLabel => 'SERVER PILIHAN';
-
-  @override
-  String get featuredServerTagline => 'Langsung gabung dan main.';
 
   @override
   String get featuredServerPlay => 'Main';
@@ -1699,13 +1577,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get rpLoadFailed => 'Tidak bisa memuat pack';
-
-  @override
   String get rpRetry => 'Coba lagi';
-
-  @override
-  String get rpSearchHint => 'Cari pack…';
 
   @override
   String rpMergeFailed(String error) {
@@ -1869,21 +1741,21 @@ class AppLocalizationsId extends AppLocalizations {
       'Di konsol Anda, buka Minecraft dan cari game LAN di bagian Teman.';
 
   @override
-  String get consoleConnecting => 'Connecting your console…';
+  String get consoleConnecting => 'Menghubungkan konsolmu…';
 
   @override
-  String get consoleHandedOver => 'Joining through the relay';
+  String get consoleHandedOver => 'Bergabung lewat relay';
 
   @override
   String get consoleHandedOverHint =>
-      'Your console should switch to your server in a few seconds. Nothing happening? Try joining again.';
+      'Konsolmu seharusnya pindah ke servermu dalam beberapa detik. Tidak terjadi apa-apa? Coba bergabung lagi.';
 
   @override
-  String get consoleConnectFailed => 'Could not reach the relay';
+  String get consoleConnectFailed => 'Tidak dapat menjangkau relay';
 
   @override
   String get consoleConnectFailedHint =>
-      'Check your connection, then try joining again.';
+      'Periksa koneksimu, lalu coba bergabung lagi.';
 
   @override
   String get localNetworkBlocked =>
@@ -1903,8 +1775,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get verifyEmailTitle => 'Verifikasi email kamu';
 
   @override
-  String get verifyEmailBody =>
-      'Diperlukan sebelum kamu bisa berkomentar, mengunggah skin, atau mengirim pack.';
+  String get verifyEmailBody => 'Diperlukan sebelum kamu bisa berkomentar.';
 
   @override
   String get verifyEmailSent => 'Terkirim, cek kotak masuk kamu.';
@@ -2069,19 +1940,71 @@ class AppLocalizationsId extends AppLocalizations {
   String get feedbackViewYourReport => 'Lihat laporanmu';
 
   @override
-  String get showMore => 'Selengkapnya';
-
-  @override
-  String get showLess => 'Lebih sedikit';
-
-  @override
   String get lookupRecent => 'Terbaru';
-
-  @override
-  String get skinsRemovalNotice =>
-      'Skin akan dihapus pada pembaruan berikutnya. Ekspor skin yang ingin kamu simpan.';
 
   @override
   String get feedbackRpNotice =>
       'Kami tidak membalas laporan tentang resource pack. Beberapa pack memang tidak berfungsi, dan beberapa server menolak pack kustom.';
+
+  @override
+  String get lookupOnMccompanion => 'Di MCCompanion';
+
+  @override
+  String get friendsStateLabel => 'Berteman';
+
+  @override
+  String get inviteFriend => 'Undang teman';
+
+  @override
+  String get inviteFriendHint =>
+      'Bagikan tautan undanganmu. Siapa pun yang membukanya langsung menjadi temanmu.';
+
+  @override
+  String inviteShareText(String url) {
+    return 'Tambahkan aku sebagai teman di MCCompanion: $url';
+  }
+
+  @override
+  String get inviteUnavailable =>
+      'Tidak dapat membuat tautan undangan. Coba lagi nanti.';
+
+  @override
+  String get friendsPlayingNow => 'Teman yang sedang bermain';
+
+  @override
+  String get joinFriendServer => 'Gabung';
+
+  @override
+  String get notifPrefFriendSession => 'Teman mulai bermain';
+
+  @override
+  String get notifPrefFriendOnline => 'Teman sedang online';
+
+  @override
+  String get shareServerHiddenOffline => 'Nonaktif selama kamu tampil offline';
+
+  @override
+  String get rpWrongFileType =>
+      'File itu bukan .mcpack atau .zip. Pilih file resource pack.';
+
+  @override
+  String get commentsTitle => 'Komentar';
+
+  @override
+  String get commentsEmpty => 'Belum ada komentar. Jadilah yang pertama.';
+
+  @override
+  String get commentsHint => 'Tulis komentar…';
+
+  @override
+  String get commentsSignIn => 'Masuk untuk berkomentar.';
+
+  @override
+  String get commentsVerifyEmail => 'Verifikasi email kamu untuk berkomentar.';
+
+  @override
+  String get commentsRestricted => 'Kamu tidak bisa berkomentar saat ini.';
+
+  @override
+  String get commentsFailed => 'Gagal mengirim. Coba lagi.';
 }

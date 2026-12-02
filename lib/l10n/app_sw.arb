@@ -119,7 +119,7 @@
   "savedServers": "Seva zilizohifadhiwa",
   "manageServers": "Dhibiti seva",
   "stopBroadcasting": "Simamisha Utangazaji",
-  "startFriendsMode": "Anza Hali ya Marafiki",
+  "startFriendsMode": "Anza Friend Bot",
   "startBroadcasting": "Anza Kutangaza",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "Marafiki",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "Hali ya Marafiki",
+  "howToFriendsTitle": "Hali ya Friend Bot",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "Hali ya Marafiki haifanyi kazi",
+  "helpFriendsModeTitle": "Hali ya Friend Bot haifanyi kazi",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "Vidokezo vya utatuzi wa hali ya Marafiki:\r\n\r\n1. Hakikisha akaunti ya rafiki ya relay imeongezwa/imekubaliwa kwenye konsoli (ikiwa inahitajika).\r\n2. Jaribu kuanzisha tena mchezo na kusasisha kichupo cha Friends/LAN baada ya kuwasha hali ya Marafiki.\r\n\r\nIkiwa seva bado haionekani kwa marafiki, washa hali ya utatuzi na uangalie kumbukumbu ili kutambua makosa.",
+  "helpFriendsModeBody": "Vidokezo vya utatuzi wa hali ya Friend Bot:\r\n\r\n1. Hakikisha akaunti ya rafiki ya relay imeongezwa/imekubaliwa kwenye konsoli (ikiwa inahitajika).\r\n2. Jaribu kuanzisha tena mchezo na kusasisha kichupo cha Friends/LAN baada ya kuwasha hali ya Friend Bot.\r\n\r\nIkiwa seva bado haionekani kwa marafiki, washa hali ya utatuzi na uangalie kumbukumbu ili kutambua makosa.",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "Unganisha akaunti zako za Minecraft ili kuonyesha skin na takwimu zako.",
+  "linkAccountsHint": "Unganisha akaunti zako za Minecraft ili marafiki wakupate kwa gamertag yako.",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "Huna akaunti? Fungua moja",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "Ongeza marafiki ili waonekane hapa.",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "Bado hakuna marafiki",
   "@noFriendsYet": {
@@ -800,7 +796,7 @@
   "@serversSection": {
     "description": "Section label above servers panel in connection panel"
   },
-  "signInSubtitle": "Ingia ili kufikia wasifu wako, marafiki na mazungumzo.",
+  "signInSubtitle": "Ingia ili kufikia wasifu wako na marafiki.",
   "@signInSubtitle": {
     "description": "Subtitle on the sign-in screen"
   },
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "Hitilafu imetokea. Tafadhali jaribu tena.",
   "javaCodeCopied": "Msimbo umenakiliwa kwenye ubao wa kunakili",
   "featureLabelConnector": "Kiunganishi",
-  "featureLabelSkins": "Ngozi",
   "featureLabelPartners": "Orodha ya seva",
   "featureLabelLookup": "Tafuta",
   "featureLabelTracker": "Kifuatiliaji Seva",
@@ -950,7 +945,7 @@
   "feedbackBugReport": "Ripoti ya Hitilafu",
   "feedbackFeatureRequest": "Ombi la Kipengele",
   "feedbackTitleLabel": "Kichwa",
-  "feedbackTitleHintBug": "mfano: Programu inaanguka wakati wa kufungua kihariri cha ngozi",
+  "feedbackTitleHintBug": "mfano: Programu inaanguka wakati wa kufungua orodha ya seva",
   "feedbackTitleHintFeature": "mfano: Onyesha ping ya mchezaji kwenye orodha ya seva",
   "feedbackWhatHappened": "Nini kilitokea?",
   "feedbackDescribeIdea": "Elezea wazo lako",
@@ -972,7 +967,7 @@
   "friendsHowToStep2": "Ongeza moja ya boti zilizo hapa chini kama rafiki kwenye Xbox.",
   "friendsHowToStep3": "Fungua Minecraft na nenda kwenye kichupo cha Marafiki.",
   "friendsHowToStep4": "Tafuta seva yako chini ya Ulimwengu wa LAN na jiunge.",
-  "friendsHowToNote": "⚠️ Kila wakati unapotaka kucheza, lazima kwanza uanzishe hali ya Marafiki kwenye programu ya MCCompanion. Unaweza kufunga programu baada ya kuanzisha.",
+  "friendsHowToNote": "⚠️ Kila wakati unapotaka kucheza, lazima kwanza uanzishe hali ya Friend Bot kwenye programu ya MCCompanion. Unaweza kufunga programu baada ya kuanzisha.",
   "friendsBotLoadError": "⚠️ Haikuweza kupakia orodha ya boti. Jaribu tena baadaye.",
   "regionEurope": "Ulaya",
   "regionUnitedStates": "Marekani",
@@ -982,9 +977,6 @@
   "botFriendCount": "{current} / {max} marafiki",
   "botCopied": "{gamertag} imenakiliwa",
   "copyLabel": "Nakili",
-  "skinSavedToDocuments": "Skin imehifadhiwa kwenye Nyaraka",
-  "skinMenuExport": "Hamisha",
-  "skinMenuDelete": "Futa",
   "rpScreenTitle": "Kifurushi cha Rasilimali",
   "rpWhatWorks": "Kinachofanya kazi",
   "rpSupportedBedrockOnly": "Bedrock Edition pekee (.mcpack au .zip)",
@@ -1027,12 +1019,8 @@
   "rpDisabled": "Imezimwa",
   "rpNoPackSelected": "Hakuna pakiti ya rasilimali iliyochaguliwa",
   "rpActiveOnConnect": "Inafanya kazi: inatumika unapounganisha",
-  "rpBrowseSubtitle": "Pakiti zilizochaguliwa, tayari kutumika",
-  "rpBrowseEmpty": "Hakuna pakiti zinazopatikana bado",
-  "rpBrowseEmptyHint": "Rudi baadaye kwa pakiti zilizochaguliwa.",
   "rpReplaceFile": "Badilisha na faili nyingine",
   "rpDropToUpload": "Acha ili kupakia",
-  "rpTabBrowseInfo": "Vinjari pakiti zilizochaguliwa na MCCompanion. Gusa Tumia ili kuamsha pakiti mara moja, bila kupakia au kiungo.",
   "rpTabUploadInfo": "Pakia faili yako ya .mcpack au .zip. MCCompanion inihifadhi kwa usalama kwenye wingu na kuipeleka kwa konsoli yako kila unapounganisha.",
   "rpTabMergeInfo": "Unganisha pakiti 2 hadi 4 kuwa moja. Pakiti iliyounganishwa inapakiwa kwenye MCCompanion Cloud na kuamilishwa kiotomatiki.",
   "shareLabel": "Shiriki",
@@ -1042,13 +1030,7 @@
   "uploadFailed": "Upakiaji umeshindwa",
   "profileLinkCopied": "Kiungo cha wasifu kamenakiliwa!",
   "shareProfileTooltip": "Shiriki wasifu",
-  "profileFallbackTitle": "Wasifu",
   "noUsersFound": "Hakuna watumiaji waliopatikana",
-  "skinLabel": "NGOZI",
-  "skinsLabel": "NGOZI",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "Pakua",
   "justNow": "Sasa hivi",
   "minutesAgo": "Dakika {count} zilizopita",
   "hoursAgo": "Saa {count} zilizopita",
@@ -1064,33 +1046,7 @@
   "onboardingNavPreviewProfile": "Wasifu",
   "onboardingNavPreviewEmpty": "Tupu",
   "onboardingCustomizeDetail": "Binafsisha kwa undani →",
-  "rpPackInfo": "Maelezo",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "Tumia pakiti hii",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "Tazama kwenye tovuti →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "Vipakuliwa {count}",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "Imehifadhiwa katika Ngozi Zangu",
-  "skinsEmptyLocalSkins": "Bado hakuna skin zilizohifadhiwa.",
   "sectionRecentActivity": "Shughuli za hivi karibuni",
-  "activityNoEvents": "Hakuna shughuli za hivi karibuni bado.",
-  "activitySkinUploaded": "Skin imepakiwa",
-  "activitySkinLiked": "Skin imependwa",
   "activityPackSubmitted": "Pakiti imetumwa",
   "activityPackApproved": "Pakiti imeidhinishwa",
   "activityPackRejected": "Pakiti haikuidhinishwa",
@@ -1132,15 +1088,7 @@
   "notifMarkAllRead": "Weka alama zote kama zilizosomwa",
   "notifEmpty": "Hakuna arifa bado. Vipendwa, maoni na shughuli za marafiki vitaonekana hapa.",
   "notifSomeone": "Mtu fulani",
-  "notifSkinLiked": "{actor} alipenda skin yako",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} alitoa maoni kwenye skin yako",
+  "notifCommentReceived": "{actor} ameacha maoni",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1166,20 +1114,11 @@
       }
     }
   },
-  "notifMessageReceived": "Ujumbe mpya kutoka {actor}",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "Maoni yamepokelewa",
   "notifPrefPackApproved": "Pakiti imeidhinishwa",
   "notifPrefPackRejected": "Pakiti imekataliwa",
   "notifPrefFriendRequest": "Ombi la urafiki",
   "notifPrefFriendAccepted": "Rafiki ameongezwa",
-  "notifPrefMessageReceived": "Ujumbe mpya",
   "feedbackLoginRequiredTitle": "Ingia ili kutuma maoni",
   "feedbackLoginRequiredBody": "Maoni yanaunganishwa na akaunti yako ya MCCompanion ili tuweze kukujibu moja kwa moja ndani ya programu.",
   "feedbackLoginButton": "Ingia",
@@ -1187,15 +1126,11 @@
   "rpInvalidPackFormat": "Hii ni paki ya Java Edition na haitumiki. Tafadhali tumia resource pack ya Bedrock Edition.",
   "accountActions": "Akaunti",
   "supportInboxTitle": "Kikasha cha usaidizi",
-  "customColour": "Rangi yako",
   "featuredServerLabel": "SEVA ILIYOANGAZIWA",
-  "featuredServerTagline": "Jiunge uanze kucheza.",
   "featuredServerPlay": "Cheza",
   "rpUploadFailedCode": "Kupakia kumeshindikana ({code})",
   "rpUploadFailed": "Kupakia kumeshindikana: {error}",
-  "rpLoadFailed": "Imeshindwa kupakia pakiti",
   "rpRetry": "Jaribu tena",
-  "rpSearchHint": "Tafuta pakiti…",
   "rpMergeFailed": "Kuunganisha kumeshindikana: {error}",
   "rpMergerSize": "Ukubwa",
   "rpMergerCreated": "Iliundwa",
@@ -1249,16 +1184,6 @@
     }
   },
   "directPortBusy": "Imeshindwa kufungua mlango wa ndani. Simamisha muunganisho wa sasa kwanza.",
-  "rpBrowseTab": "Vinjari",
-  "rpCategoryRealism": "Uhalisia",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "Katuni",
-  "rpCategoryDark": "Giza",
-  "rpCategoryMedieval": "Zama za Kati",
-  "rpCategoryNature": "Asili",
-  "rpCategoryThemed": "Yenye mandhari",
-  "rpCategoryOther": "Nyingine",
   "waitingForConsole": "Inasubiri kiweko chako…",
   "consoleFound": "Kiweko kimepatikana",
   "consoleLanHint": "Kwenye kiweko chako, fungua Minecraft na utafute mchezo wa LAN chini ya Marafiki.",
@@ -1275,7 +1200,7 @@
   },
   "termsAgreement": "Nakubali {terms} na {privacy}.",
   "verifyEmailTitle": "Thibitisha barua pepe yako",
-  "verifyEmailBody": "Inahitajika kabla ya kutoa maoni, kupakia skins au kuwasilisha pakiti.",
+  "verifyEmailBody": "Inahitajika kabla ya kutoa maoni.",
   "verifyEmailSent": "Imetumwa, angalia kikasha chako.",
   "verifyEmailSending": "Inatuma…",
   "verifyEmailSend": "Tuma kiungo",
@@ -1335,9 +1260,31 @@
   "serverVoteFailed": "Haikufanya kazi, tafadhali jaribu tena.",
   "serverVoteOffline": "Imeshindwa kufikia seva. Angalia muunganisho wako.",
   "feedbackViewYourReport": "Angalia ripoti yako",
-  "showMore": "Zaidi",
-  "showLess": "Punguza",
   "lookupRecent": "Za hivi karibuni",
-  "skinsRemovalNotice": "Skin zitaondolewa katika sasisho lijalo. Hamisha skin unazotaka kuhifadhi.",
-  "feedbackRpNotice": "Hatujibu ripoti kuhusu resource pack. Baadhi ya pack hazifanyi kazi tu, na baadhi ya seva hukataa pack maalum."
+  "feedbackRpNotice": "Hatujibu ripoti kuhusu resource pack. Baadhi ya pack hazifanyi kazi tu, na baadhi ya seva hukataa pack maalum.",
+  "consoleConnecting": "Inaunganisha konsoli yako…",
+  "consoleHandedOver": "Inajiunga kupitia relay",
+  "consoleHandedOverHint": "Konsoli yako inapaswa kuhamia kwenye seva yako baada ya sekunde chache. Hakuna kinachotokea? Jaribu kujiunga tena.",
+  "consoleConnectFailed": "Imeshindwa kufikia relay",
+  "consoleConnectFailedHint": "Angalia muunganisho wako, kisha jaribu kujiunga tena.",
+  "lookupOnMccompanion": "Kwenye MCCompanion",
+  "friendsStateLabel": "Marafiki",
+  "inviteFriend": "Alika rafiki",
+  "inviteFriendHint": "Shiriki kiungo chako cha mwaliko. Atakayekifungua anakuwa rafiki yako mara moja.",
+  "inviteShareText": "Niongeze kama rafiki kwenye MCCompanion: {url}",
+  "inviteUnavailable": "Imeshindwa kuunda kiungo cha mwaliko. Jaribu tena baadaye.",
+  "friendsPlayingNow": "Marafiki wanaocheza sasa",
+  "joinFriendServer": "Jiunge",
+  "notifPrefFriendSession": "Rafiki anaanza kucheza",
+  "notifPrefFriendOnline": "Rafiki yuko mtandaoni",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "Imezimwa wakati unaonekana nje ya mtandao",
+  "rpWrongFileType": "Faili hiyo si .mcpack wala .zip. Chagua faili ya resource pack.",
+  "commentsTitle": "Maoni",
+  "commentsEmpty": "Bado hakuna maoni. Kuwa wa kwanza.",
+  "commentsHint": "Andika maoni…",
+  "commentsSignIn": "Ingia ili kutoa maoni.",
+  "commentsVerifyEmail": "Thibitisha barua pepe yako ili kutoa maoni.",
+  "commentsRestricted": "Huwezi kutoa maoni kwa sasa.",
+  "commentsFailed": "Imeshindikana kutuma. Jaribu tena."
 }

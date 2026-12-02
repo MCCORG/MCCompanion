@@ -119,7 +119,7 @@
   "savedServers": "সংরক্ষিত সার্ভার",
   "manageServers": "সার্ভার পরিচালনা করুন",
   "stopBroadcasting": "সম্প্রচার বন্ধ করুন",
-  "startFriendsMode": "বন্ধু মোড শুরু করুন",
+  "startFriendsMode": "Friend Bot চালু করুন",
   "startBroadcasting": "সম্প্রচার শুরু করুন",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "বন্ধুরা",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "বন্ধু মোড",
+  "howToFriendsTitle": "Friend Bot মোড",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "বন্ধু মোড কাজ করছে না",
+  "helpFriendsModeTitle": "Friend Bot মোড কাজ করছে না",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "বন্ধু মোড সমস্যা সমাধানের টিপস:\r\n\r\n1. নিশ্চিত করুন যে relay friend account কনসোলে যোগ/গ্রহণ করা হয়েছে (যদি প্রয়োজন হয়)।\r\n2. বন্ধু মোড চালু করার পর গেমটি রিস্টার্ট করে Friends/LAN ট্যাব রিফ্রেশ করার চেষ্টা করুন।\r\n\r\nযদি সার্ভারটি এখনও বন্ধুদের কাছে না দেখা যায়, তবে Debug Mode চালু করে logs পরীক্ষা করুন যাতে ত্রুটি শনাক্ত করা যায়।",
+  "helpFriendsModeBody": "Friend Bot মোড সমস্যা সমাধানের টিপস:\r\n\r\n1. নিশ্চিত করুন যে relay friend account কনসোলে যোগ/গ্রহণ করা হয়েছে (যদি প্রয়োজন হয়)।\r\n2. Friend Bot মোড চালু করার পর গেমটি রিস্টার্ট করে Friends/LAN ট্যাব রিফ্রেশ করার চেষ্টা করুন।\r\n\r\nযদি সার্ভারটি এখনও বন্ধুদের কাছে না দেখা যায়, তবে Debug Mode চালু করে logs পরীক্ষা করুন যাতে ত্রুটি শনাক্ত করা যায়।",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "স্কিন ও পরিসংখ্যান দেখাতে আপনার Minecraft অ্যাকাউন্ট লিঙ্ক করুন।",
+  "linkAccountsHint": "আপনার Minecraft অ্যাকাউন্ট লিংক করুন, যাতে বন্ধুরা আপনার গেমারট্যাগ দিয়ে আপনাকে খুঁজে পায়।",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "অ্যাকাউন্ট নেই? একটি তৈরি করুন",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "বন্ধু যোগ করলে এখানে দেখা যাবে।",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "এখনও কোনো বন্ধু নেই",
   "@noFriendsYet": {
@@ -800,7 +796,7 @@
   "@serversSection": {
     "description": "Section label above servers panel in connection panel"
   },
-  "signInSubtitle": "প্রোফাইল, বন্ধু ও চ্যাট দেখতে সাইন ইন করুন।",
+  "signInSubtitle": "প্রোফাইল ও বন্ধুদের দেখতে সাইন ইন করুন।",
   "@signInSubtitle": {
     "description": "Subtitle on the sign-in screen"
   },
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।",
   "javaCodeCopied": "কোড ক্লিপবোর্ডে কপি হয়েছে",
   "featureLabelConnector": "কানেক্টর",
-  "featureLabelSkins": "স্কিনস",
   "featureLabelPartners": "সার্ভার তালিকা",
   "featureLabelLookup": "খোঁজা",
   "featureLabelTracker": "সার্ভার ট্র্যাকার",
@@ -954,7 +949,7 @@
   "feedbackBugReport": "বাগ রিপোর্ট",
   "feedbackFeatureRequest": "ফিচার অনুরোধ",
   "feedbackTitleLabel": "শিরোনাম",
-  "feedbackTitleHintBug": "উদা. স্কিন এডিটর খুলতে গেলে অ্যাপ ক্র্যাশ করে",
+  "feedbackTitleHintBug": "উদা. সার্ভার তালিকা খুলতে গেলে অ্যাপ ক্র্যাশ করে",
   "feedbackTitleHintFeature": "উদা. সার্ভার তালিকায় প্লেয়ারের পিং দেখান",
   "feedbackWhatHappened": "কী হয়েছিল?",
   "feedbackDescribeIdea": "আপনার ধারণা বর্ণনা করুন",
@@ -976,7 +971,7 @@
   "friendsHowToStep2": "নিচের যেকোনো একটি বট Xbox-এ বন্ধু হিসেবে যোগ করুন।",
   "friendsHowToStep3": "Minecraft খুলুন এবং Friends ট্যাবে যান।",
   "friendsHowToStep4": "LAN Worlds-এ আপনার সার্ভার খুঁজুন এবং যোগ দিন।",
-  "friendsHowToNote": "⚠️ প্রতিবার খেলতে চাইলে প্রথমে MCCompanion অ্যাপে Friends mode চালু করুন। চালু করার পরে অ্যাপ বন্ধ করা যাবে।",
+  "friendsHowToNote": "⚠️ প্রতিবার খেলতে চাইলে প্রথমে MCCompanion অ্যাপে Friend Bot মোড চালু করুন। চালু করার পরে অ্যাপ বন্ধ করা যাবে।",
   "friendsBotLoadError": "⚠️ বট তালিকা লোড করা যায়নি। পরে আবার চেষ্টা করুন।",
   "regionEurope": "ইউরোপ",
   "regionUnitedStates": "যুক্তরাষ্ট্র",
@@ -986,9 +981,6 @@
   "botFriendCount": "{current} / {max} বন্ধু",
   "botCopied": "{gamertag} কপি করা হয়েছে",
   "copyLabel": "কপি করুন",
-  "skinSavedToDocuments": "স্কিন ডকুমেন্টসে সংরক্ষিত হয়েছে",
-  "skinMenuExport": "এক্সপোর্ট",
-  "skinMenuDelete": "মুছুন",
   "rpScreenTitle": "রিসোর্স প্যাক",
   "rpWhatWorks": "যা কাজ করে",
   "rpSupportedBedrockOnly": "শুধুমাত্র Bedrock Edition (.mcpack বা .zip)",
@@ -1031,12 +1023,8 @@
   "rpDisabled": "নিষ্ক্রিয়",
   "rpNoPackSelected": "কোনো রিসোর্স প্যাক নির্বাচিত নয়",
   "rpActiveOnConnect": "সক্রিয়: সংযোগের সময় প্রয়োগ হয়",
-  "rpBrowseSubtitle": "কিউরেটেড প্যাক, ব্যবহারের জন্য প্রস্তুত",
-  "rpBrowseEmpty": "এখনো কোনো প্যাক উপলব্ধ নেই",
-  "rpBrowseEmptyHint": "কিউরেটেড প্যাকের জন্য পরে আবার দেখুন।",
   "rpReplaceFile": "অন্য ফাইল দিয়ে প্রতিস্থাপন করুন",
   "rpDropToUpload": "আপলোড করতে ছেড়ে দিন",
-  "rpTabBrowseInfo": "MCCompanion দ্বারা নির্বাচিত প্যাক ব্রাউজ করুন। তাৎক্ষণিকভাবে একটি প্যাক সক্রিয় করতে ব্যবহার করুন ট্যাপ করুন, কোনো আপলোড বা লিঙ্কের প্রয়োজন নেই।",
   "rpTabUploadInfo": "আপনার নিজস্ব .mcpack বা .zip ফাইল আপলোড করুন। MCCompanion এটি ক্লাউডে নিরাপদে সংরক্ষণ করে এবং প্রতিবার সংযোগের সময় আপনার কনসোলে পাঠায়।",
   "rpTabMergeInfo": "2 থেকে 4টি প্যাক একটিতে একত্রিত করুন। একত্রিত প্যাক MCCompanion Cloud-এ আপলোড হয় এবং স্বয়ংক্রিয়ভাবে সক্রিয় হয়।",
   "shareLabel": "শেয়ার করুন",
@@ -1046,13 +1034,7 @@
   "uploadFailed": "আপলোড ব্যর্থ হয়েছে",
   "profileLinkCopied": "প্রোফাইল লিংক কপি হয়েছে!",
   "shareProfileTooltip": "প্রোফাইল শেয়ার করুন",
-  "profileFallbackTitle": "প্রোফাইল",
   "noUsersFound": "কোনো ব্যবহারকারী পাওয়া যায়নি",
-  "skinLabel": "স্কিন",
-  "skinsLabel": "স্কিনস",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "ডাউনলোড",
   "justNow": "এইমাত্র",
   "minutesAgo": "{count}মি আগে",
   "hoursAgo": "{count}ঘ আগে",
@@ -1068,33 +1050,7 @@
   "onboardingNavPreviewProfile": "প্রোফাইল",
   "onboardingNavPreviewEmpty": "খালি",
   "onboardingCustomizeDetail": "বিস্তারিত কাস্টমাইজ করুন →",
-  "rpPackInfo": "তথ্য",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "এই প্যাক ব্যবহার করুন",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "ওয়েবসাইটে দেখুন →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} ডাউনলোড",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "আমার স্কিনে সংরক্ষিত হয়েছে",
-  "skinsEmptyLocalSkins": "এখনও কোনো সংরক্ষিত স্কিন নেই।",
   "sectionRecentActivity": "সাম্প্রতিক কার্যক্রম",
-  "activityNoEvents": "এখনো কোনো সাম্প্রতিক কার্যক্রম নেই।",
-  "activitySkinUploaded": "স্কিন আপলোড করা হয়েছে",
-  "activitySkinLiked": "স্কিন পছন্দ করা হয়েছে",
   "activityPackSubmitted": "প্যাক জমা দেওয়া হয়েছে",
   "activityPackApproved": "প্যাক অনুমোদিত",
   "activityPackRejected": "প্যাক অনুমোদিত হয়নি",
@@ -1136,15 +1092,7 @@
   "notifMarkAllRead": "সব পঠিত হিসেবে চিহ্নিত করুন",
   "notifEmpty": "এখনো কোনো বিজ্ঞপ্তি নেই। লাইক, মন্তব্য ও বন্ধুর কার্যক্রম এখানে দেখা যাবে।",
   "notifSomeone": "কেউ",
-  "notifSkinLiked": "{actor} আপনার স্কিন পছন্দ করেছে",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} আপনার স্কিনে মন্তব্য করেছে",
+  "notifCommentReceived": "{actor} একটি মন্তব্য করেছেন",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1170,35 +1118,22 @@
       }
     }
   },
-  "notifMessageReceived": "{actor} এর কাছ থেকে নতুন বার্তা",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "মন্তব্য প্রাপ্ত",
   "notifPrefPackApproved": "প্যাক অনুমোদিত",
   "notifPrefPackRejected": "প্যাক প্রত্যাখ্যাত",
   "notifPrefFriendRequest": "বন্ধুত্বের অনুরোধ",
   "notifPrefFriendAccepted": "বন্ধু যোগ করা হয়েছে",
-  "notifPrefMessageReceived": "নতুন বার্তা",
   "feedbackLoginRequiredTitle": "মতামত পাঠাতে লগ ইন করুন",
   "feedbackLoginRequiredBody": "মতামত আপনার MCCompanion অ্যাকাউন্টের সাথে যুক্ত, যাতে আমরা অ্যাপের মধ্যেই সরাসরি আপনাকে উত্তর দিতে পারি।",
   "feedbackLoginButton": "লগ ইন",
   "rpBehaviorContentWarning": "এই প্যাকে বিহেভিয়ার প্যাক ডেটা আছে, যা সার্ভারে কাজ করবে না। টেক্সচারগুলো অবশ্য কাজ করবে।",
   "rpInvalidPackFormat": "এটি একটি Java Edition প্যাক এবং সমর্থিত নয়। অনুগ্রহ করে Bedrock Edition রিসোর্স প্যাক ব্যবহার করুন।",
   "supportInboxTitle": "সাপোর্ট ইনবক্স",
-  "customColour": "নিজের রঙ",
   "featuredServerLabel": "ফিচার্ড সার্ভার",
-  "featuredServerTagline": "যোগ দিন আর খেলা শুরু করুন।",
   "featuredServerPlay": "খেলুন",
   "rpUploadFailedCode": "আপলোড ব্যর্থ ({code})",
   "rpUploadFailed": "আপলোড ব্যর্থ: {error}",
-  "rpLoadFailed": "প্যাক লোড করা যায়নি",
   "rpRetry": "আবার চেষ্টা করুন",
-  "rpSearchHint": "প্যাক খুঁজুন…",
   "rpMergeFailed": "মার্জ ব্যর্থ: {error}",
   "rpMergerSize": "আকার",
   "rpMergerCreated": "তৈরি",
@@ -1252,16 +1187,6 @@
     }
   },
   "directPortBusy": "লোকাল পোর্ট খোলা যায়নি। আগে বর্তমান সংযোগ বন্ধ করুন।",
-  "rpBrowseTab": "ব্রাউজ",
-  "rpCategoryRealism": "বাস্তবসম্মত",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "কার্টুন",
-  "rpCategoryDark": "ডার্ক",
-  "rpCategoryMedieval": "মধ্যযুগীয়",
-  "rpCategoryNature": "প্রকৃতি",
-  "rpCategoryThemed": "থিমভিত্তিক",
-  "rpCategoryOther": "অন্যান্য",
   "waitingForConsole": "আপনার কনসোলের জন্য অপেক্ষা করা হচ্ছে…",
   "consoleFound": "কনসোল পাওয়া গেছে",
   "consoleLanHint": "আপনার কনসোলে Minecraft খুলুন এবং বন্ধুরা অংশে একটি LAN গেম খুঁজুন।",
@@ -1278,7 +1203,7 @@
   },
   "termsAgreement": "আমি {terms} এবং {privacy} মেনে নিচ্ছি।",
   "verifyEmailTitle": "আপনার ইমেল যাচাই করুন",
-  "verifyEmailBody": "মন্তব্য করা, স্কিন আপলোড বা প্যাক জমা দেওয়ার আগে প্রয়োজন।",
+  "verifyEmailBody": "মন্তব্য করার আগে প্রয়োজন।",
   "verifyEmailSent": "পাঠানো হয়েছে, ইনবক্স দেখুন।",
   "verifyEmailSending": "পাঠানো হচ্ছে…",
   "verifyEmailSend": "লিংক পাঠান",
@@ -1338,9 +1263,31 @@
   "serverVoteFailed": "কাজ হয়নি, আবার চেষ্টা করুন।",
   "serverVoteOffline": "সার্ভারে পৌঁছানো যায়নি। আপনার সংযোগ পরীক্ষা করুন।",
   "feedbackViewYourReport": "আপনার রিপোর্ট দেখুন",
-  "showMore": "আরও",
-  "showLess": "কম",
   "lookupRecent": "সাম্প্রতিক",
-  "skinsRemovalNotice": "পরবর্তী আপডেটে স্কিন সরিয়ে ফেলা হবে। যেগুলো রাখতে চান সেগুলো এক্সপোর্ট করুন।",
-  "feedbackRpNotice": "রিসোর্স প্যাক নিয়ে করা রিপোর্টের আমরা উত্তর দিই না। কিছু প্যাক এমনিতেই কাজ করে না, আর কিছু সার্ভার কাস্টম প্যাক প্রত্যাখ্যান করে।"
+  "feedbackRpNotice": "রিসোর্স প্যাক নিয়ে করা রিপোর্টের আমরা উত্তর দিই না। কিছু প্যাক এমনিতেই কাজ করে না, আর কিছু সার্ভার কাস্টম প্যাক প্রত্যাখ্যান করে।",
+  "consoleConnecting": "আপনার কনসোল সংযুক্ত হচ্ছে…",
+  "consoleHandedOver": "relay-এর মাধ্যমে যোগ দেওয়া হচ্ছে",
+  "consoleHandedOverHint": "কয়েক সেকেন্ডের মধ্যে আপনার কনসোল আপনার সার্ভারে চলে যাওয়ার কথা। কিছু হচ্ছে না? আবার যোগ দেওয়ার চেষ্টা করুন।",
+  "consoleConnectFailed": "relay-এ পৌঁছানো যায়নি",
+  "consoleConnectFailedHint": "আপনার সংযোগ পরীক্ষা করুন, তারপর আবার যোগ দেওয়ার চেষ্টা করুন।",
+  "lookupOnMccompanion": "MCCompanion-এ",
+  "friendsStateLabel": "বন্ধু",
+  "inviteFriend": "একজন বন্ধুকে আমন্ত্রণ জানান",
+  "inviteFriendHint": "আপনার আমন্ত্রণ লিংক শেয়ার করুন। যে এটি খুলবে সে সঙ্গে সঙ্গে আপনার বন্ধু হয়ে যাবে।",
+  "inviteShareText": "MCCompanion-এ আমাকে বন্ধু হিসেবে যোগ করুন: {url}",
+  "inviteUnavailable": "আমন্ত্রণ লিংক তৈরি করা যায়নি। পরে আবার চেষ্টা করুন।",
+  "friendsPlayingNow": "এখন খেলছে এমন বন্ধুরা",
+  "joinFriendServer": "যোগ দিন",
+  "notifPrefFriendSession": "কোনো বন্ধু খেলা শুরু করলে",
+  "notifPrefFriendOnline": "কোনো বন্ধু অনলাইনে এলে",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "অফলাইন দেখানো অবস্থায় বন্ধ থাকে",
+  "rpWrongFileType": "এই ফাইলটি .mcpack বা .zip নয়। একটি রিসোর্স প্যাক ফাইল বেছে নিন।",
+  "commentsTitle": "মন্তব্য",
+  "commentsEmpty": "এখনও কোনো মন্তব্য নেই। প্রথমজন হোন।",
+  "commentsHint": "একটি মন্তব্য লিখুন…",
+  "commentsSignIn": "মন্তব্য করতে সাইন ইন করুন।",
+  "commentsVerifyEmail": "মন্তব্য করতে আপনার ইমেল যাচাই করুন।",
+  "commentsRestricted": "এই মুহূর্তে আপনি মন্তব্য করতে পারবেন না।",
+  "commentsFailed": "পোস্ট করা যায়নি। আবার চেষ্টা করুন।"
 }

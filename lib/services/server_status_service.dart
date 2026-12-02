@@ -72,7 +72,7 @@ class ServerStatusService {
     try {
       final uri = Uri.parse(
         '${AppConstants.apiBase}/api/servers/status',
-      ).replace(queryParameters: {'host': address});
+      ).replace(queryParameters: {'host': address, 'port': '$port'});
       final response = await http.get(uri).timeout(_timeout);
       if (response.statusCode != 200) return ServerStatus.offline;
 

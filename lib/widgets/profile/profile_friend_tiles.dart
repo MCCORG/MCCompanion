@@ -10,14 +10,12 @@ class ProfileFriendTile extends StatelessWidget {
   final VoidCallback onRemove;
   final VoidCallback? onGoToHome;
   final VoidCallback? onGoToConnector;
-  final VoidCallback? onGoToSkins;
   const ProfileFriendTile({
     super.key,
     required this.friend,
     required this.onRemove,
     this.onGoToHome,
     this.onGoToConnector,
-    this.onGoToSkins,
   });
 
   void _openProfile(BuildContext context) {
@@ -27,7 +25,6 @@ class ProfileFriendTile extends StatelessWidget {
           username: friend.username,
           onGoToHome: onGoToHome,
           onGoToConnector: onGoToConnector,
-          onGoToSkins: onGoToSkins,
         ),
       ),
     );

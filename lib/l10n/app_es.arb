@@ -119,7 +119,7 @@
   "savedServers": "Servidores guardados",
   "manageServers": "Administrar servidores",
   "stopBroadcasting": "Detener transmisión",
-  "startFriendsMode": "Iniciar modo Amigos",
+  "startFriendsMode": "Iniciar Friend Bot",
   "startBroadcasting": "Iniciar transmisión",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "Amigos",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "Modo Amigos",
+  "howToFriendsTitle": "Modo Friend Bot",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "El modo Amigos no funciona",
+  "helpFriendsModeTitle": "El modo Friend Bot no funciona",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "Consejos para solucionar problemas del modo Amigos:\r\n\r\n1. Asegúrate de que la cuenta amiga del relay esté agregada/aceptada en la consola (si es necesario).\r\n2. Intenta reiniciar el juego y actualizar la pestaña Amigos/LAN después de activar el modo Amigos.\r\n\r\nSi el servidor sigue sin aparecer para tus amigos, activa el modo de depuración y revisa los registros para identificar errores.",
+  "helpFriendsModeBody": "Consejos para solucionar problemas del modo Friend Bot:\r\n\r\n1. Asegúrate de que la cuenta amiga del relay esté agregada/aceptada en la consola (si es necesario).\r\n2. Intenta reiniciar el juego y actualizar la pestaña Amigos/LAN después de activar el modo Friend Bot.\r\n\r\nSi el servidor sigue sin aparecer para tus amigos, activa el modo de depuración y revisa los registros para identificar errores.",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "Vincula tus cuentas de Minecraft.",
+  "linkAccountsHint": "Vincula tus cuentas de Minecraft para que tus amigos te encuentren por tu gamertag.",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "¿Sin cuenta? Crea una",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "Añade amigos para verlos aquí.",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "Aún no hay amigos",
   "@noFriendsYet": {
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "Algo salió mal. Inténtalo de nuevo.",
   "javaCodeCopied": "Código copiado al portapapeles",
   "featureLabelConnector": "Conector",
-  "featureLabelSkins": "Skins",
   "featureLabelPartners": "Lista de servidores",
   "featureLabelLookup": "Buscar",
   "featureLabelTracker": "Rastreador",
@@ -954,7 +949,7 @@
   "feedbackBugReport": "Informe de error",
   "feedbackFeatureRequest": "Solicitud de función",
   "feedbackTitleLabel": "Título",
-  "feedbackTitleHintBug": "ej. La app se cierra al abrir el editor de skins",
+  "feedbackTitleHintBug": "ej. La app se cierra al abrir la lista de servidores",
   "feedbackTitleHintFeature": "ej. Mostrar el ping del jugador en la lista de servidores",
   "feedbackWhatHappened": "¿Qué pasó?",
   "feedbackDescribeIdea": "Describe tu idea",
@@ -976,7 +971,7 @@
   "friendsHowToStep2": "Añade uno de los bots de abajo como amigo en Xbox.",
   "friendsHowToStep3": "Abre Minecraft y ve a la pestaña Amigos.",
   "friendsHowToStep4": "Busca tu servidor en Mundos LAN y únete.",
-  "friendsHowToNote": "⚠️ Cada vez que quieras jugar, debes iniciar el modo Amigos en la aplicación MCCompanion primero. Puedes cerrar la aplicación después de iniciarlo.",
+  "friendsHowToNote": "⚠️ Cada vez que quieras jugar, debes iniciar el modo Friend Bot en la aplicación MCCompanion primero. Puedes cerrar la aplicación después de iniciarlo.",
   "friendsBotLoadError": "⚠️ No se pudo cargar la lista de bots. Inténtalo de nuevo más tarde.",
   "regionEurope": "Europa",
   "regionUnitedStates": "Estados Unidos",
@@ -986,9 +981,6 @@
   "botFriendCount": "{current} / {max} amigos",
   "botCopied": "{gamertag} copiado",
   "copyLabel": "Copiar",
-  "skinSavedToDocuments": "Skin guardado en Documentos",
-  "skinMenuExport": "Exportar",
-  "skinMenuDelete": "Eliminar",
   "rpScreenTitle": "Paquete de recursos",
   "rpWhatWorks": "Qué funciona",
   "rpSupportedBedrockOnly": "Solo Bedrock Edition (.mcpack o .zip)",
@@ -1031,12 +1023,8 @@
   "rpDisabled": "Desactivado",
   "rpNoPackSelected": "Ningún paquete de recursos seleccionado",
   "rpActiveOnConnect": "Activo: se aplica al conectar",
-  "rpBrowseSubtitle": "Paquetes curados, listos para usar",
-  "rpBrowseEmpty": "Aún no hay paquetes disponibles",
-  "rpBrowseEmptyHint": "Vuelve más tarde para encontrar paquetes curados.",
   "rpReplaceFile": "Reemplazar con otro archivo",
   "rpDropToUpload": "Soltar para subir",
-  "rpTabBrowseInfo": "Explora paquetes seleccionados por MCCompanion. Toca Usar para activar un paquete al instante, sin subida ni enlace.",
   "rpTabUploadInfo": "Sube tu propio archivo .mcpack o .zip. MCCompanion lo almacena de forma segura en la nube y lo envía a tu consola cada vez que te conectas.",
   "rpTabMergeInfo": "Combina 2 a 4 paquetes en uno. El paquete combinado se sube a MCCompanion Cloud y se activa automáticamente.",
   "shareLabel": "Compartir",
@@ -1046,13 +1034,7 @@
   "uploadFailed": "Error al subir",
   "profileLinkCopied": "¡Enlace del perfil copiado!",
   "shareProfileTooltip": "Compartir perfil",
-  "profileFallbackTitle": "Perfil",
   "noUsersFound": "No se encontraron usuarios",
-  "skinLabel": "SKIN",
-  "skinsLabel": "SKINS",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "Descargar",
   "justNow": "Ahora mismo",
   "minutesAgo": "Hace {count}m",
   "hoursAgo": "Hace {count}h",
@@ -1068,33 +1050,7 @@
   "onboardingNavPreviewProfile": "Perfil",
   "onboardingNavPreviewEmpty": "Vacío",
   "onboardingCustomizeDetail": "Personalizar en detalle →",
-  "rpPackInfo": "Info",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "Usar este pack",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "Ver en el sitio web →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} descargas",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "Guardado en Mis Skins",
-  "skinsEmptyLocalSkins": "Aún no hay skins guardadas.",
   "sectionRecentActivity": "Actividad reciente",
-  "activityNoEvents": "Sin actividad reciente todavía.",
-  "activitySkinUploaded": "Skin subida",
-  "activitySkinLiked": "Skin con me gusta",
   "activityPackSubmitted": "Pack enviado",
   "activityPackApproved": "Pack aprobado",
   "activityPackRejected": "Pack no aprobado",
@@ -1136,15 +1092,7 @@
   "notifMarkAllRead": "Marcar todo como leído",
   "notifEmpty": "Sin notificaciones todavía. Los likes, comentarios y actividad de amigos aparecerán aquí.",
   "notifSomeone": "Alguien",
-  "notifSkinLiked": "A {actor} le gusta tu skin",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} comentó tu skin",
+  "notifCommentReceived": "{actor} dejó un comentario",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1170,35 +1118,22 @@
       }
     }
   },
-  "notifMessageReceived": "Nuevo mensaje de {actor}",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "Comentario recibido",
   "notifPrefPackApproved": "Pack aprobado",
   "notifPrefPackRejected": "Pack rechazado",
   "notifPrefFriendRequest": "Solicitud de amistad",
   "notifPrefFriendAccepted": "Amigo añadido",
-  "notifPrefMessageReceived": "Nuevo mensaje",
   "feedbackLoginRequiredTitle": "Inicia sesión para enviar comentarios",
   "feedbackLoginRequiredBody": "Los comentarios están vinculados a tu cuenta de MCCompanion para que podamos responderte directamente en la app.",
   "feedbackLoginButton": "Iniciar sesión",
   "rpBehaviorContentWarning": "Este pack contiene datos de behavior pack que no funcionarán en servidores. Las texturas sí funcionarán.",
   "rpInvalidPackFormat": "Este es un pack de Java Edition y no es compatible. Usa un pack de recursos de Bedrock Edition.",
   "supportInboxTitle": "Bandeja de soporte",
-  "customColour": "Color personalizado",
   "featuredServerLabel": "SERVIDOR DESTACADO",
-  "featuredServerTagline": "Entra y empieza a jugar.",
   "featuredServerPlay": "Jugar",
   "rpUploadFailedCode": "Error al subir ({code})",
   "rpUploadFailed": "Error al subir: {error}",
-  "rpLoadFailed": "No se pudieron cargar los packs",
   "rpRetry": "Reintentar",
-  "rpSearchHint": "Buscar packs…",
   "rpMergeFailed": "Error al combinar: {error}",
   "rpMergerSize": "Tamaño",
   "rpMergerCreated": "Creado",
@@ -1252,16 +1187,6 @@
     }
   },
   "directPortBusy": "No se pudo abrir el puerto local. Detén primero la conexión actual.",
-  "rpBrowseTab": "Explorar",
-  "rpCategoryRealism": "Realismo",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "Dibujos animados",
-  "rpCategoryDark": "Oscuro",
-  "rpCategoryMedieval": "Medieval",
-  "rpCategoryNature": "Naturaleza",
-  "rpCategoryThemed": "Temático",
-  "rpCategoryOther": "Otros",
   "waitingForConsole": "Esperando tu consola…",
   "consoleFound": "Consola encontrada",
   "consoleLanHint": "En tu consola, abre Minecraft y busca una partida LAN en Amigos.",
@@ -1278,7 +1203,7 @@
   },
   "termsAgreement": "Acepto los {terms} y la {privacy}.",
   "verifyEmailTitle": "Verifica tu correo",
-  "verifyEmailBody": "Necesario antes de comentar, subir skins o enviar packs.",
+  "verifyEmailBody": "Necesario antes de poder comentar.",
   "verifyEmailSent": "Enviado, revisa tu bandeja de entrada.",
   "verifyEmailSending": "Enviando…",
   "verifyEmailSend": "Enviar enlace",
@@ -1338,9 +1263,31 @@
   "serverVoteFailed": "No ha funcionado, inténtalo de nuevo.",
   "serverVoteOffline": "No se pudo contactar con el servidor. Comprueba tu conexión.",
   "feedbackViewYourReport": "Ver tu informe",
-  "showMore": "Más",
-  "showLess": "Menos",
   "lookupRecent": "Recientes",
-  "skinsRemovalNotice": "Las skins se eliminarán con la próxima actualización. Exporta las que quieras conservar.",
-  "feedbackRpNotice": "No respondemos a reportes sobre packs de recursos. Algunos packs simplemente no funcionan y algunos servidores rechazan los packs personalizados."
+  "feedbackRpNotice": "No respondemos a reportes sobre packs de recursos. Algunos packs simplemente no funcionan y algunos servidores rechazan los packs personalizados.",
+  "consoleConnecting": "Conectando tu consola…",
+  "consoleHandedOver": "Uniéndote a través del relay",
+  "consoleHandedOverHint": "Tu consola debería cambiar a tu servidor en unos segundos. ¿No pasa nada? Intenta unirte de nuevo.",
+  "consoleConnectFailed": "No se pudo conectar con el relay",
+  "consoleConnectFailedHint": "Revisa tu conexión y vuelve a intentar unirte.",
+  "lookupOnMccompanion": "En MCCompanion",
+  "friendsStateLabel": "Amigos",
+  "inviteFriend": "Invitar a un amigo",
+  "inviteFriendHint": "Comparte tu enlace de invitación. Quien lo abra se convierte en tu amigo al instante.",
+  "inviteShareText": "Agrégame como amigo en MCCompanion: {url}",
+  "inviteUnavailable": "No se pudo crear un enlace de invitación. Inténtalo más tarde.",
+  "friendsPlayingNow": "Amigos jugando ahora",
+  "joinFriendServer": "Unirse",
+  "notifPrefFriendSession": "Un amigo empieza a jugar",
+  "notifPrefFriendOnline": "Un amigo se conecta",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "Desactivado mientras apareces sin conexión",
+  "rpWrongFileType": "Ese archivo no es un .mcpack ni un .zip. Elige un archivo de paquete de recursos.",
+  "commentsTitle": "Comentarios",
+  "commentsEmpty": "Aún no hay comentarios. Sé el primero.",
+  "commentsHint": "Escribe un comentario…",
+  "commentsSignIn": "Inicia sesión para comentar.",
+  "commentsVerifyEmail": "Verifica tu correo para comentar.",
+  "commentsRestricted": "Ahora mismo no puedes comentar.",
+  "commentsFailed": "No se pudo publicar. Inténtalo de nuevo."
 }

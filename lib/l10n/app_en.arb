@@ -102,7 +102,7 @@
   },
   "dataSentToServers": "Data sent to MCCompanion servers",
   "@dataSentToServers": {
-    "description": "Confirmation toast after a DNS mode config reaches the relay"
+    "description": "Confirmation toast after the connection settings reach the relay"
   },
   "selectedServer": "📋 Selected: {name}",
   "@selectedServer": {
@@ -141,10 +141,11 @@
   "continueAnyway": "Continue Anyway",
   "updateAvailable": "Update Available",
   "stopBroadcasting": "Stop Broadcasting",
-  "startFriendsMode": "Start Friends Mode",
+  "startFriendsMode": "Start Friend Bot",
   "startBroadcasting": "Start Broadcasting",
   "labelXbox": "Broadcast",
   "labelFriends": "Friends",
+  "labelFriendBot": "Friend Bot",
   "howToXboxTitle": "Broadcast (Xbox, PlayStation, Switch)",
   "@howToXboxTitle": {
     "description": "Title for the Xbox / PS4-5 how-to modal"
@@ -157,7 +158,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "Friends mode",
+  "howToFriendsTitle": "Friend Bot mode",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -189,7 +190,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "Friends mode does not work",
+  "helpFriendsModeTitle": "Friend Bot mode does not work",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -197,7 +198,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "Friends mode troubleshooting tips:\n\n1. Make sure the relay friend account is added/accepted on the console (if required).\n2. Try restarting the game and refreshing the Friends/LAN tab after enabling Friends mode.\n\nIf the server still doesn't appear to friends, enable Debug Mode and check logs to identify errors.",
+  "helpFriendsModeBody": "Friend Bot mode troubleshooting tips:\n\n1. Make sure the relay friend account is added/accepted on the console (if required).\n2. Try restarting the game and refreshing the Friends/LAN tab after enabling Friend Bot mode.\n\nIf the server still doesn't appear to friends, enable Debug Mode and check logs to identify errors.",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -641,7 +642,7 @@
   "@createAccount": {
     "description": "Button/title for creating a new account"
   },
-  "signInSubtitle": "Sign in to access your profile, friends, and chats.",
+  "signInSubtitle": "Sign in to access your profile and friends.",
   "@signInSubtitle": {
     "description": "Subtitle on the sign-in screen"
   },
@@ -731,7 +732,7 @@
       "name": {}
     }
   },
-  "linkAccountsHint": "Link your Minecraft accounts to show your skins and stats.",
+  "linkAccountsHint": "Link your Minecraft accounts so friends can find you by your gamertag.",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -770,10 +771,6 @@
   "noFriendsYet": "No friends yet",
   "@noFriendsYet": {
     "description": "Empty state title on friends tab"
-  },
-  "noFriendsSub": "Add friends to see them here.",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "onlineFriendsLabel": "{count} online",
   "@onlineFriendsLabel": {
@@ -1170,7 +1167,6 @@
   "javaSomethingWrong": "Something went wrong. Please try again.",
   "javaCodeCopied": "Code copied to clipboard",
   "featureLabelConnector": "Connector",
-  "featureLabelSkins": "Skins",
   "featureLabelPartners": "Server list",
   "featureLabelLookup": "Lookup",
   "featureLabelTracker": "Server Tracker",
@@ -1196,7 +1192,7 @@
   "@feedbackTitleLabel": {
     "description": "Label above title field in feedback form"
   },
-  "feedbackTitleHintBug": "e.g. App crashes when opening skin editor",
+  "feedbackTitleHintBug": "e.g. App crashes when opening the server list",
   "@feedbackTitleHintBug": {
     "description": "Hint text for title field when type is bug"
   },
@@ -1284,7 +1280,7 @@
   "@friendsHowToStep4": {
     "description": "Friends how-to: step 4 - join via LAN Worlds"
   },
-  "friendsHowToNote": "⚠️ Every time you want to play, you need to start Friends mode in the MCCompanion app first. You can close the app after starting.",
+  "friendsHowToNote": "⚠️ Every time you want to play, you need to start Friend Bot mode in the MCCompanion app first. You can close the app after starting.",
   "@friendsHowToNote": {
     "description": "Friends how-to: warning note about starting mode"
   },
@@ -1336,18 +1332,6 @@
   "copyLabel": "Copy",
   "@copyLabel": {
     "description": "Copy button label"
-  },
-  "skinSavedToDocuments": "Skin saved to Documents",
-  "skinMenuExport": "Export",
-  "skinMenuDelete": "Delete",
-  "@skinSavedToDocuments": {
-    "description": "Toast when skin is saved to documents"
-  },
-  "@skinMenuExport": {
-    "description": "Skin context menu: export option"
-  },
-  "@skinMenuDelete": {
-    "description": "Skin context menu: delete option"
   },
   "rpScreenTitle": "Resource Pack",
   "@rpScreenTitle": {
@@ -1420,16 +1404,6 @@
   "rpNoEncryptedHint": "MCCompanion cannot read or merge encrypted pack content.",
   "rpClearWhy": "Minecraft caches resource packs by their UUID. The merged pack keeps the server's original UUID, so if Minecraft already has the server's pack cached from a previous session, it won't re-download the new merged version. Clear the cache so Minecraft picks up the fresh merged pack.",
   "rpUploadTab": "Upload",
-  "rpBrowseTab": "Browse",
-  "rpCategoryRealism": "Realism",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "Cartoon",
-  "rpCategoryDark": "Dark",
-  "rpCategoryMedieval": "Medieval",
-  "rpCategoryNature": "Nature",
-  "rpCategoryThemed": "Themed",
-  "rpCategoryOther": "Other",
   "@rpUploadTab": {
     "description": "Tab label for uploading a pack file"
   },
@@ -1480,18 +1454,6 @@
   "@rpActiveOnConnect": {
     "description": "Status label when pack is enabled and will be applied"
   },
-  "rpBrowseSubtitle": "Curated packs, ready to use",
-  "@rpBrowseSubtitle": {
-    "description": "Subtitle shown at the top of the Browse tab"
-  },
-  "rpBrowseEmpty": "No packs available yet",
-  "@rpBrowseEmpty": {
-    "description": "Empty state title in Browse tab"
-  },
-  "rpBrowseEmptyHint": "Check back later for curated packs.",
-  "@rpBrowseEmptyHint": {
-    "description": "Empty state subtitle in Browse tab"
-  },
   "rpReplaceFile": "Replace with another file",
   "@rpReplaceFile": {
     "description": "Button to replace the currently uploaded pack file"
@@ -1499,10 +1461,6 @@
   "rpDropToUpload": "Drop to upload",
   "@rpDropToUpload": {
     "description": "Label shown when a file is dragged over the upload area"
-  },
-  "rpTabBrowseInfo": "Browse curated packs selected by MCCompanion. Tap Use to activate a pack instantly, no upload or link needed.",
-  "@rpTabBrowseInfo": {
-    "description": "Info text shown under the Browse tab"
   },
   "rpTabUploadInfo": "Upload your own .mcpack or .zip file. MCCompanion stores it securely in the cloud and sends it to your console every time you connect.",
   "@rpTabUploadInfo": {
@@ -1540,33 +1498,9 @@
   "@shareProfileTooltip": {
     "description": "Tooltip on share icon button in public profile app bar"
   },
-  "profileFallbackTitle": "Profile",
-  "@profileFallbackTitle": {
-    "description": "AppBar title when profile user is not yet loaded"
-  },
   "noUsersFound": "No users found",
   "@noUsersFound": {
     "description": "Empty state in user search"
-  },
-  "skinLabel": "SKIN",
-  "@skinLabel": {
-    "description": "Label when user has exactly one skin"
-  },
-  "skinsLabel": "SKINS",
-  "@skinsLabel": {
-    "description": "Label when user has multiple skins"
-  },
-  "javaEditionBadge": "Java",
-  "@javaEditionBadge": {
-    "description": "Java edition badge on skin/account"
-  },
-  "bedrockEditionBadge": "Bedrock",
-  "@bedrockEditionBadge": {
-    "description": "Bedrock edition badge on skin/account"
-  },
-  "downloadLabel": "Download",
-  "@downloadLabel": {
-    "description": "Download button label"
   },
   "justNow": "Just now",
   "@justNow": {
@@ -1599,50 +1533,9 @@
       }
     }
   },
-  "rpPackInfo": "Info",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "Use this pack",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "View on website →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} downloads",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "Saved to My Skins",
-  "@skinsSavedToMySkins": {
-    "description": "Toast when cloud skin is saved to local library"
-  },
-  "skinsEmptyLocalSkins": "No saved skins yet.",
-  "@skinsEmptyLocalSkins": {
-    "description": "Empty state for local skins tab"
-  },
   "sectionRecentActivity": "Recent Activity",
   "@sectionRecentActivity": {
     "description": "Section header for the recent activity feed in the profile tab"
-  },
-  "activityNoEvents": "No recent activity yet.",
-  "@activityNoEvents": {
-    "description": "Shown when the activity feed is empty"
-  },
-  "activitySkinUploaded": "Uploaded skin",
-  "@activitySkinUploaded": {
-    "description": "Activity feed row: user uploaded a skin"
-  },
-  "activitySkinLiked": "Liked a skin",
-  "@activitySkinLiked": {
-    "description": "Activity feed row: user liked a skin"
   },
   "activityPackSubmitted": "Submitted pack",
   "@activityPackSubmitted": {
@@ -1716,18 +1609,9 @@
   "@notifSomeone": {
     "description": "Fallback actor name when sender is unknown"
   },
-  "notifSkinLiked": "{actor} liked your skin",
-  "@notifSkinLiked": {
-    "description": "Notification title: someone liked the user's skin",
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} commented on your skin",
+  "notifCommentReceived": "{actor} left a comment",
   "@notifCommentReceived": {
-    "description": "Notification title: someone commented on the user's skin",
+    "description": "Notification title: someone commented on a server the user owns",
     "placeholders": {
       "actor": {
         "type": "String"
@@ -1760,15 +1644,6 @@
       }
     }
   },
-  "notifMessageReceived": "New message from {actor}",
-  "@notifMessageReceived": {
-    "description": "Notification title: new direct message received",
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "Comment received",
   "@notifPrefCommentReceived": {
     "description": "Notification preference toggle label: comment received"
@@ -1789,10 +1664,6 @@
   "@notifPrefFriendAccepted": {
     "description": "Notification preference toggle label: friend accepted"
   },
-  "notifPrefMessageReceived": "New message",
-  "@notifPrefMessageReceived": {
-    "description": "Notification preference toggle label: new message"
-  },
   "feedbackLoginRequiredTitle": "Log in to send feedback",
   "feedbackLoginRequiredBody": "Feedback is linked to your MCCompanion account so we can reply to you directly in the app.",
   "feedbackLoginButton": "Log in",
@@ -1809,9 +1680,7 @@
   "@supportInboxTitle": {
     "description": "Header title of the shared admin support inbox card"
   },
-  "customColour": "Custom colour",
   "featuredServerLabel": "FEATURED SERVER",
-  "featuredServerTagline": "Hop in and start playing.",
   "featuredServerPlay": "Play",
   "rpUploadFailedCode": "Upload failed ({code})",
   "@rpUploadFailedCode": {
@@ -1829,9 +1698,7 @@
       }
     }
   },
-  "rpLoadFailed": "Could not load packs",
   "rpRetry": "Retry",
-  "rpSearchHint": "Search packs…",
   "rpMergeFailed": "Merge failed: {error}",
   "@rpMergeFailed": {
     "placeholders": {
@@ -1964,7 +1831,7 @@
     }
   },
   "verifyEmailTitle": "Verify your email",
-  "verifyEmailBody": "Needed before you can comment, upload skins or submit packs.",
+  "verifyEmailBody": "Needed before you can comment.",
   "verifyEmailSent": "Sent, check your inbox.",
   "verifyEmailSending": "Sending…",
   "verifyEmailSend": "Send link",
@@ -2033,9 +1900,56 @@
     }
   },
   "feedbackViewYourReport": "View your report",
-  "showMore": "More",
-  "showLess": "Less",
   "lookupRecent": "Recent",
-  "skinsRemovalNotice": "Skins will be removed in the next update. Export the skins you want to keep.",
-  "feedbackRpNotice": "We can't answer reports about resource packs. Some packs simply don't work, and some servers reject custom packs."
+  "feedbackRpNotice": "We can't answer reports about resource packs. Some packs simply don't work, and some servers reject custom packs.",
+  "lookupOnMccompanion": "On MCCompanion",
+  "friendsStateLabel": "Friends",
+  "inviteFriend": "Invite a friend",
+  "inviteFriendHint": "Share your invite link. Whoever opens it becomes your friend right away.",
+  "inviteShareText": "Add me as a friend on MCCompanion: {url}",
+  "@inviteShareText": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "inviteUnavailable": "Could not create an invite link. Try again later.",
+  "friendsPlayingNow": "Friends playing now",
+  "joinFriendServer": "Join",
+  "notifPrefFriendSession": "A friend starts playing",
+  "notifPrefFriendOnline": "A friend comes online",
+  "shareServerHiddenOffline": "Off while you appear offline",
+  "rpWrongFileType": "That file is not a .mcpack or .zip. Pick a resource pack file.",
+  "@rpWrongFileType": {
+    "description": "Shown when the picked file is not a .mcpack or .zip resource pack"
+  },
+  "commentsTitle": "Comments",
+  "commentsEmpty": "No comments yet. Be the first.",
+  "commentsHint": "Write a comment…",
+  "commentsSignIn": "Sign in to comment.",
+  "commentsVerifyEmail": "Verify your email to comment.",
+  "commentsRestricted": "You can't comment right now.",
+  "commentsFailed": "Couldn't post that. Try again.",
+  "@commentsTitle": {
+    "description": "Heading above the comments on a server page"
+  },
+  "@commentsEmpty": {
+    "description": "Shown under the heading when a server has no comments yet"
+  },
+  "@commentsHint": {
+    "description": "Placeholder in the field for a new comment"
+  },
+  "@commentsSignIn": {
+    "description": "Shown instead of the comment field when signed out"
+  },
+  "@commentsVerifyEmail": {
+    "description": "Error when posting a comment before verifying the email address"
+  },
+  "@commentsRestricted": {
+    "description": "Error when an account is not allowed to comment"
+  },
+  "@commentsFailed": {
+    "description": "Error when posting or deleting a comment failed"
+  }
 }

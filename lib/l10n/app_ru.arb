@@ -119,7 +119,7 @@
   "savedServers": "Сохраненные серверы",
   "manageServers": "Управление серверами",
   "stopBroadcasting": "Остановить трансляцию",
-  "startFriendsMode": "Запустить режим друзей",
+  "startFriendsMode": "Запустить Friend Bot",
   "startBroadcasting": "Начать трансляцию",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "Друзья",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "Режим друзей",
+  "howToFriendsTitle": "Режим Friend Bot",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "Режим друзей не работает",
+  "helpFriendsModeTitle": "Режим Friend Bot не работает",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "Советы по устранению неполадок режима друзей:\r\n\r\n1. Убедитесь, что учетная запись relay friend добавлена/принята на консоли (если требуется).\r\n2. Попробуйте перезапустить игру и обновить вкладку Friends/LAN после включения режима друзей.\r\n\r\nЕсли сервер по-прежнему не виден друзьям, включите Debug Mode и проверьте журналы, чтобы выявить ошибки.",
+  "helpFriendsModeBody": "Советы по устранению неполадок режима Friend Bot:\r\n\r\n1. Убедитесь, что учетная запись relay friend добавлена/принята на консоли (если требуется).\r\n2. Попробуйте перезапустить игру и обновить вкладку Friends/LAN после включения режима Friend Bot.\r\n\r\nЕсли сервер по-прежнему не виден друзьям, включите Debug Mode и проверьте журналы, чтобы выявить ошибки.",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "Привяжите аккаунты Minecraft.",
+  "linkAccountsHint": "Привяжите аккаунты Minecraft, чтобы друзья могли найти вас по геймертегу.",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "Нет аккаунта? Создайте",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "Добавьте друзей, чтобы видеть их здесь.",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "Пока нет друзей",
   "@noFriendsYet": {
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "Что-то пошло не так. Попробуйте снова.",
   "javaCodeCopied": "Код скопирован в буфер обмена",
   "featureLabelConnector": "Коннектор",
-  "featureLabelSkins": "Скины",
   "featureLabelPartners": "Список серверов",
   "featureLabelLookup": "Поиск",
   "featureLabelTracker": "Трекер серверов",
@@ -954,7 +949,7 @@
   "feedbackBugReport": "Сообщение об ошибке",
   "feedbackFeatureRequest": "Запрос функции",
   "feedbackTitleLabel": "Заголовок",
-  "feedbackTitleHintBug": "напр. Приложение вылетает при открытии редактора скинов",
+  "feedbackTitleHintBug": "напр. Приложение вылетает при открытии списка серверов",
   "feedbackTitleHintFeature": "напр. Показывать пинг игрока в списке серверов",
   "feedbackWhatHappened": "Что произошло?",
   "feedbackDescribeIdea": "Опишите свою идею",
@@ -976,7 +971,7 @@
   "friendsHowToStep2": "Добавьте одного из ботов ниже в друзья на Xbox.",
   "friendsHowToStep3": "Откройте Minecraft и перейдите на вкладку «Друзья».",
   "friendsHowToStep4": "Найдите свой сервер в разделе «Локальные миры» и подключитесь.",
-  "friendsHowToNote": "⚠️ Каждый раз, когда хотите играть, сначала запустите режим Друзья в приложении MCCompanion. После запуска приложение можно закрыть.",
+  "friendsHowToNote": "⚠️ Каждый раз, когда хотите играть, сначала запустите режим Friend Bot в приложении MCCompanion. После запуска приложение можно закрыть.",
   "friendsBotLoadError": "⚠️ Не удалось загрузить список ботов. Попробуйте позже.",
   "regionEurope": "Европа",
   "regionUnitedStates": "США",
@@ -986,9 +981,6 @@
   "botFriendCount": "{current} / {max} друзей",
   "botCopied": "{gamertag} скопирован",
   "copyLabel": "Копировать",
-  "skinSavedToDocuments": "Скин сохранён в Документы",
-  "skinMenuExport": "Экспорт",
-  "skinMenuDelete": "Удалить",
   "rpScreenTitle": "Пакет ресурсов",
   "rpWhatWorks": "Что работает",
   "rpSupportedBedrockOnly": "Только Bedrock Edition (.mcpack или .zip)",
@@ -1031,12 +1023,8 @@
   "rpDisabled": "Отключено",
   "rpNoPackSelected": "Пакет ресурсов не выбран",
   "rpActiveOnConnect": "Активен: применяется при подключении",
-  "rpBrowseSubtitle": "Подборка паков, готовых к использованию",
-  "rpBrowseEmpty": "Пока нет доступных паков",
-  "rpBrowseEmptyHint": "Загляните позже для подобранных паков.",
   "rpReplaceFile": "Заменить другим файлом",
   "rpDropToUpload": "Бросьте для загрузки",
-  "rpTabBrowseInfo": "Просматривайте паки, подобранные MCCompanion. Нажмите Использовать, чтобы мгновенно активировать пак, без загрузки и ссылок.",
   "rpTabUploadInfo": "Загрузите собственный файл .mcpack или .zip. MCCompanion безопасно хранит его в облаке и отправляет на консоль при каждом подключении.",
   "rpTabMergeInfo": "Объедините от 2 до 4 паков в один. Объединённый пак загружается в MCCompanion Cloud и активируется автоматически.",
   "shareLabel": "Поделиться",
@@ -1046,13 +1034,7 @@
   "uploadFailed": "Ошибка загрузки",
   "profileLinkCopied": "Ссылка на профиль скопирована!",
   "shareProfileTooltip": "Поделиться профилем",
-  "profileFallbackTitle": "Профиль",
   "noUsersFound": "Пользователи не найдены",
-  "skinLabel": "СКИН",
-  "skinsLabel": "СКИНЫ",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "Скачать",
   "justNow": "Только что",
   "minutesAgo": "{count}м назад",
   "hoursAgo": "{count}ч назад",
@@ -1068,33 +1050,7 @@
   "onboardingNavPreviewProfile": "Профиль",
   "onboardingNavPreviewEmpty": "Пусто",
   "onboardingCustomizeDetail": "Настроить подробнее →",
-  "rpPackInfo": "Инфо",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "Использовать пак",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "Открыть на сайте →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} загрузок",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "Сохранено в Мои скины",
-  "skinsEmptyLocalSkins": "Сохранённых скинов пока нет.",
   "sectionRecentActivity": "Последняя активность",
-  "activityNoEvents": "Нет последней активности.",
-  "activitySkinUploaded": "Скин загружен",
-  "activitySkinLiked": "Скин понравился",
   "activityPackSubmitted": "Пак отправлен",
   "activityPackApproved": "Пак одобрен",
   "activityPackRejected": "Пак не одобрен",
@@ -1136,15 +1092,7 @@
   "notifMarkAllRead": "Отметить всё как прочитанное",
   "notifEmpty": "Нет уведомлений. Лайки, комментарии и активность друзей появятся здесь.",
   "notifSomeone": "Кто-то",
-  "notifSkinLiked": "{actor} понравился ваш скин",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} прокомментировал ваш скин",
+  "notifCommentReceived": "{actor} оставил комментарий",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1170,35 +1118,22 @@
       }
     }
   },
-  "notifMessageReceived": "Новое сообщение от {actor}",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "Получен комментарий",
   "notifPrefPackApproved": "Пак одобрен",
   "notifPrefPackRejected": "Пак отклонён",
   "notifPrefFriendRequest": "Запрос в друзья",
   "notifPrefFriendAccepted": "Друг добавлен",
-  "notifPrefMessageReceived": "Новое сообщение",
   "feedbackLoginRequiredTitle": "Войдите, чтобы отправить отзыв",
   "feedbackLoginRequiredBody": "Отзывы привязаны к вашему аккаунту MCCompanion, чтобы мы могли ответить вам прямо в приложении.",
   "feedbackLoginButton": "Войти",
   "rpBehaviorContentWarning": "Этот пак содержит данные пакета поведения, которые не работают на серверах. Текстуры при этом будут работать.",
   "rpInvalidPackFormat": "Это пак для Java Edition, он не поддерживается. Используйте ресурс-пак для Bedrock Edition.",
   "supportInboxTitle": "Входящие поддержки",
-  "customColour": "Свой цвет",
   "featuredServerLabel": "ИЗБРАННЫЙ СЕРВЕР",
-  "featuredServerTagline": "Заходи и играй.",
   "featuredServerPlay": "Играть",
   "rpUploadFailedCode": "Не удалось загрузить ({code})",
   "rpUploadFailed": "Не удалось загрузить: {error}",
-  "rpLoadFailed": "Не удалось загрузить паки",
   "rpRetry": "Повторить",
-  "rpSearchHint": "Поиск паков…",
   "rpMergeFailed": "Не удалось объединить: {error}",
   "rpMergerSize": "Размер",
   "rpMergerCreated": "Создано",
@@ -1252,16 +1187,6 @@
     }
   },
   "directPortBusy": "Не удалось открыть локальный порт. Сначала остановите текущее подключение.",
-  "rpBrowseTab": "Обзор",
-  "rpCategoryRealism": "Реализм",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "Мультяшный",
-  "rpCategoryDark": "Тёмный",
-  "rpCategoryMedieval": "Средневековье",
-  "rpCategoryNature": "Природа",
-  "rpCategoryThemed": "Тематический",
-  "rpCategoryOther": "Другое",
   "waitingForConsole": "Ожидание вашей консоли…",
   "consoleFound": "Консоль найдена",
   "consoleLanHint": "На консоли откройте Minecraft и найдите игру по LAN в разделе «Друзья».",
@@ -1278,7 +1203,7 @@
   },
   "termsAgreement": "Я принимаю {terms} и {privacy}.",
   "verifyEmailTitle": "Подтвердите почту",
-  "verifyEmailBody": "Нужно, чтобы комментировать, загружать скины и отправлять паки.",
+  "verifyEmailBody": "Нужно, чтобы оставлять комментарии.",
   "verifyEmailSent": "Отправлено, проверьте почту.",
   "verifyEmailSending": "Отправка…",
   "verifyEmailSend": "Отправить ссылку",
@@ -1338,9 +1263,31 @@
   "serverVoteFailed": "Не получилось, попробуйте ещё раз.",
   "serverVoteOffline": "Не удалось связаться с сервером. Проверьте подключение.",
   "feedbackViewYourReport": "Открыть ваше сообщение",
-  "showMore": "Ещё",
-  "showLess": "Свернуть",
   "lookupRecent": "Недавние",
-  "skinsRemovalNotice": "Скины будут удалены в следующем обновлении. Экспортируйте те, что хотите сохранить.",
-  "feedbackRpNotice": "Мы не отвечаем на обращения о ресурспаках. Некоторые паки просто не работают, а некоторые серверы отклоняют пользовательские паки."
+  "feedbackRpNotice": "Мы не отвечаем на обращения о ресурспаках. Некоторые паки просто не работают, а некоторые серверы отклоняют пользовательские паки.",
+  "consoleConnecting": "Подключение консоли…",
+  "consoleHandedOver": "Подключение через relay",
+  "consoleHandedOverHint": "Через несколько секунд консоль должна переключиться на ваш сервер. Ничего не происходит? Попробуйте подключиться снова.",
+  "consoleConnectFailed": "Не удалось связаться с relay",
+  "consoleConnectFailedHint": "Проверьте подключение и попробуйте снова.",
+  "lookupOnMccompanion": "В MCCompanion",
+  "friendsStateLabel": "Друзья",
+  "inviteFriend": "Пригласить друга",
+  "inviteFriendHint": "Поделитесь ссылкой-приглашением. Тот, кто её откроет, сразу станет вашим другом.",
+  "inviteShareText": "Добавь меня в друзья в MCCompanion: {url}",
+  "inviteUnavailable": "Не удалось создать ссылку-приглашение. Попробуйте позже.",
+  "friendsPlayingNow": "Друзья сейчас играют",
+  "joinFriendServer": "Присоединиться",
+  "notifPrefFriendSession": "Друг начинает играть",
+  "notifPrefFriendOnline": "Друг в сети",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "Отключено, пока вы отображаетесь не в сети",
+  "rpWrongFileType": "Этот файл не .mcpack и не .zip. Выбери файл пакета ресурсов.",
+  "commentsTitle": "Комментарии",
+  "commentsEmpty": "Комментариев пока нет. Будь первым.",
+  "commentsHint": "Напиши комментарий…",
+  "commentsSignIn": "Войди, чтобы комментировать.",
+  "commentsVerifyEmail": "Подтверди почту, чтобы комментировать.",
+  "commentsRestricted": "Сейчас ты не можешь комментировать.",
+  "commentsFailed": "Не получилось. Попробуй ещё раз."
 }

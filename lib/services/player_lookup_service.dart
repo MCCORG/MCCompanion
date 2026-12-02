@@ -10,31 +10,6 @@ class PlayerLookupService {
   static const String _base = AppConstants.apiBase;
   static const Duration _timeout = Duration(seconds: 12);
 
-  static Future<({JavaProfile? profile, LookupError? error})> lookupJava(
-    String identifier,
-  ) async {
-    try {
-      final res = await http
-          .get(
-            Uri.parse(
-              '$_base/api/lookup/java/${Uri.encodeComponent(identifier)}',
-            ),
-            headers: await ApiClientBase.headers(),
-          )
-          .timeout(_timeout);
-      if (res.statusCode == 404) {
-        return (profile: null, error: LookupError.notFound);
-      }
-      if (res.statusCode == 200) {
-        final body = jsonDecode(res.body) as Map<String, dynamic>;
-        return (profile: JavaProfile.fromJson(body), error: null);
-      }
-      return (profile: null, error: LookupError.failed);
-    } catch (e) {
-      return (profile: null, error: LookupError.network);
-    }
-  }
-
   static Future<({CombinedProfile? result, LookupError? error})> lookupCombined(
     String identifier,
   ) async {
@@ -60,34 +35,6 @@ class PlayerLookupService {
       return (result: null, error: LookupError.failed);
     } catch (e) {
       return (result: null, error: LookupError.network);
-    }
-  }
-
-  static Future<({BedrockProfile? profile, LookupError? error})> lookupBedrock(
-    String identifier,
-  ) async {
-    try {
-      final res = await http
-          .get(
-            Uri.parse(
-              '$_base/api/lookup/bedrock/${Uri.encodeComponent(identifier)}',
-            ),
-            headers: await ApiClientBase.headers(),
-          )
-          .timeout(_timeout);
-      if (res.statusCode == 404) {
-        return (profile: null, error: LookupError.notFound);
-      }
-      if (res.statusCode == 503) {
-        return (profile: null, error: LookupError.bedrockUnavailable);
-      }
-      if (res.statusCode == 200) {
-        final body = jsonDecode(res.body) as Map<String, dynamic>;
-        return (profile: BedrockProfile.fromJson(body), error: null);
-      }
-      return (profile: null, error: LookupError.failed);
-    } catch (e) {
-      return (profile: null, error: LookupError.network);
     }
   }
 }

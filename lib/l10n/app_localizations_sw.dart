@@ -217,7 +217,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get stopBroadcasting => 'Simamisha Utangazaji';
 
   @override
-  String get startFriendsMode => 'Anza Hali ya Marafiki';
+  String get startFriendsMode => 'Anza Friend Bot';
 
   @override
   String get startBroadcasting => 'Anza Kutangaza';
@@ -227,6 +227,9 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get labelFriends => 'Marafiki';
+
+  @override
+  String get labelFriendBot => 'Friend Bot';
 
   @override
   String get howToXboxTitle => 'Xbox / PS4-5 (LAN / proksi)';
@@ -239,7 +242,7 @@ class AppLocalizationsSw extends AppLocalizations {
       'Jinsi ya kuunganika (Xbox / PS4 / PS5):\r\n1. Hakikisha kifaa chako kinachoendesha MCCompanion na konsoli yako viko kwenye mtandao mmoja wa ndani.\r\n2. Kwenye programu, weka anwani na port ya seva yako ya Minecraft kisha bonyeza \"Anza Kutangaza\".\r\n3. Kwenye konsoli, fungua Minecraft → Play → tafuta LAN Worlds au kichupo cha Friends kisha sasisha orodha.\r\n4. Chagua seva ya LAN iitwayo \"MCCompanion\" ili kujiunga.\r\nVidokezo:\r\n- Ikiwa seva haionekani, hakikisha vifaa vyote viko kwenye subnet moja na programu bado inatangaza.\r\n- Baadhi ya miundo ya konsoli au router inaweza kuzuia ugunduzi wa LAN; jaribu kubadili mipangilio ya programu au router ikihitajika.';
 
   @override
-  String get howToFriendsTitle => 'Hali ya Marafiki';
+  String get howToFriendsTitle => 'Hali ya Friend Bot';
 
   @override
   String get howToFriendsSubtitle => 'Unganisha kupitia Marafiki';
@@ -268,14 +271,14 @@ class AppLocalizationsSw extends AppLocalizations {
       '⚠️ Hili si tatizo la MCCompanion!\r\n\r\nMCCompanion ilikuelekeza kwa mafanikio kwenye seva iliyoombwa. Ujumbe wa \"Multiplayer Connection Failed\" unaonyesha kuwa seva lengwa haipatikani kwa sasa. Sababu zinazowezekana:\r\n\r\n• Seva lengwa ya Minecraft iko nje ya mtandao au imeelemewa\r\n• Seva inahitaji toleo la mteja lililosasishwa au toleo maalum\r\n• Matatizo ya mtandao kati ya relay na seva lengwa\r\n\r\nJaribu kuunganika kwenye seva tofauti au wasiliana na msaada wa seva husika. Tatizo likiendelea kwenye seva nyingi, washa hali ya utatuzi kwenye MCCompanion na uangalie kumbukumbu.';
 
   @override
-  String get helpFriendsModeTitle => 'Hali ya Marafiki haifanyi kazi';
+  String get helpFriendsModeTitle => 'Hali ya Friend Bot haifanyi kazi';
 
   @override
   String get helpFriendsModeSubtitle => 'Matatizo ya kawaida ya marafiki';
 
   @override
   String get helpFriendsModeBody =>
-      'Vidokezo vya utatuzi wa hali ya Marafiki:\r\n\r\n1. Hakikisha akaunti ya rafiki ya relay imeongezwa/imekubaliwa kwenye konsoli (ikiwa inahitajika).\r\n2. Jaribu kuanzisha tena mchezo na kusasisha kichupo cha Friends/LAN baada ya kuwasha hali ya Marafiki.\r\n\r\nIkiwa seva bado haionekani kwa marafiki, washa hali ya utatuzi na uangalie kumbukumbu ili kutambua makosa.';
+      'Vidokezo vya utatuzi wa hali ya Friend Bot:\r\n\r\n1. Hakikisha akaunti ya rafiki ya relay imeongezwa/imekubaliwa kwenye konsoli (ikiwa inahitajika).\r\n2. Jaribu kuanzisha tena mchezo na kusasisha kichupo cha Friends/LAN baada ya kuwasha hali ya Friend Bot.\r\n\r\nIkiwa seva bado haionekani kwa marafiki, washa hali ya utatuzi na uangalie kumbukumbu ili kutambua makosa.';
 
   @override
   String get changeLanguageTitle => 'Badilisha lugha';
@@ -626,8 +629,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get createAccount => 'Fungua Akaunti';
 
   @override
-  String get signInSubtitle =>
-      'Ingia ili kufikia wasifu wako, marafiki na mazungumzo.';
+  String get signInSubtitle => 'Ingia ili kufikia wasifu wako na marafiki.';
 
   @override
   String get passwordHint => 'Nenosiri';
@@ -698,7 +700,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get linkAccountsHint =>
-      'Unganisha akaunti zako za Minecraft ili kuonyesha skin na takwimu zako.';
+      'Unganisha akaunti zako za Minecraft ili marafiki wakupate kwa gamertag yako.';
 
   @override
   String get linkXbox => 'Unganisha Xbox';
@@ -726,9 +728,6 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get noFriendsYet => 'Bado hakuna marafiki';
-
-  @override
-  String get noFriendsSub => 'Ongeza marafiki ili waonekane hapa.';
 
   @override
   String onlineFriendsLabel(Object count) {
@@ -1116,9 +1115,6 @@ class AppLocalizationsSw extends AppLocalizations {
   String get featureLabelConnector => 'Kiunganishi';
 
   @override
-  String get featureLabelSkins => 'Ngozi';
-
-  @override
   String get featureLabelPartners => 'Orodha ya seva';
 
   @override
@@ -1152,7 +1148,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get feedbackTitleHintBug =>
-      'mfano: Programu inaanguka wakati wa kufungua kihariri cha ngozi';
+      'mfano: Programu inaanguka wakati wa kufungua orodha ya seva';
 
   @override
   String get feedbackTitleHintFeature =>
@@ -1229,7 +1225,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get friendsHowToNote =>
-      '⚠️ Kila wakati unapotaka kucheza, lazima kwanza uanzishe hali ya Marafiki kwenye programu ya MCCompanion. Unaweza kufunga programu baada ya kuanzisha.';
+      '⚠️ Kila wakati unapotaka kucheza, lazima kwanza uanzishe hali ya Friend Bot kwenye programu ya MCCompanion. Unaweza kufunga programu baada ya kuanzisha.';
 
   @override
   String get friendsBotLoadError =>
@@ -1262,15 +1258,6 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get copyLabel => 'Nakili';
-
-  @override
-  String get skinSavedToDocuments => 'Skin imehifadhiwa kwenye Nyaraka';
-
-  @override
-  String get skinMenuExport => 'Hamisha';
-
-  @override
-  String get skinMenuDelete => 'Futa';
 
   @override
   String get rpScreenTitle => 'Kifurushi cha Rasilimali';
@@ -1380,36 +1367,6 @@ class AppLocalizationsSw extends AppLocalizations {
   String get rpUploadTab => 'Pakia';
 
   @override
-  String get rpBrowseTab => 'Vinjari';
-
-  @override
-  String get rpCategoryRealism => 'Uhalisia';
-
-  @override
-  String get rpCategoryFaithful => 'Faithful';
-
-  @override
-  String get rpCategoryPvp => 'PvP';
-
-  @override
-  String get rpCategoryCartoon => 'Katuni';
-
-  @override
-  String get rpCategoryDark => 'Giza';
-
-  @override
-  String get rpCategoryMedieval => 'Zama za Kati';
-
-  @override
-  String get rpCategoryNature => 'Asili';
-
-  @override
-  String get rpCategoryThemed => 'Yenye mandhari';
-
-  @override
-  String get rpCategoryOther => 'Nyingine';
-
-  @override
   String get rpUploadButton => 'Gusa ili kuchagua kifurushi chako';
 
   @override
@@ -1461,23 +1418,10 @@ class AppLocalizationsSw extends AppLocalizations {
   String get rpActiveOnConnect => 'Inafanya kazi: inatumika unapounganisha';
 
   @override
-  String get rpBrowseSubtitle => 'Pakiti zilizochaguliwa, tayari kutumika';
-
-  @override
-  String get rpBrowseEmpty => 'Hakuna pakiti zinazopatikana bado';
-
-  @override
-  String get rpBrowseEmptyHint => 'Rudi baadaye kwa pakiti zilizochaguliwa.';
-
-  @override
   String get rpReplaceFile => 'Badilisha na faili nyingine';
 
   @override
   String get rpDropToUpload => 'Acha ili kupakia';
-
-  @override
-  String get rpTabBrowseInfo =>
-      'Vinjari pakiti zilizochaguliwa na MCCompanion. Gusa Tumia ili kuamsha pakiti mara moja, bila kupakia au kiungo.';
 
   @override
   String get rpTabUploadInfo =>
@@ -1509,25 +1453,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get shareProfileTooltip => 'Shiriki wasifu';
 
   @override
-  String get profileFallbackTitle => 'Wasifu';
-
-  @override
   String get noUsersFound => 'Hakuna watumiaji waliopatikana';
-
-  @override
-  String get skinLabel => 'NGOZI';
-
-  @override
-  String get skinsLabel => 'NGOZI';
-
-  @override
-  String get javaEditionBadge => 'Java';
-
-  @override
-  String get bedrockEditionBadge => 'Bedrock';
-
-  @override
-  String get downloadLabel => 'Pakua';
 
   @override
   String get justNow => 'Sasa hivi';
@@ -1548,36 +1474,7 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get rpPackInfo => 'Maelezo';
-
-  @override
-  String get rpUseThisPack => 'Tumia pakiti hii';
-
-  @override
-  String get rpViewOnWebsite => 'Tazama kwenye tovuti →';
-
-  @override
-  String rpDownloads(int count) {
-    return 'Vipakuliwa $count';
-  }
-
-  @override
-  String get skinsSavedToMySkins => 'Imehifadhiwa katika Ngozi Zangu';
-
-  @override
-  String get skinsEmptyLocalSkins => 'Bado hakuna skin zilizohifadhiwa.';
-
-  @override
   String get sectionRecentActivity => 'Shughuli za hivi karibuni';
-
-  @override
-  String get activityNoEvents => 'Hakuna shughuli za hivi karibuni bado.';
-
-  @override
-  String get activitySkinUploaded => 'Skin imepakiwa';
-
-  @override
-  String get activitySkinLiked => 'Skin imependwa';
 
   @override
   String get activityPackSubmitted => 'Pakiti imetumwa';
@@ -1628,13 +1525,8 @@ class AppLocalizationsSw extends AppLocalizations {
   String get notifSomeone => 'Mtu fulani';
 
   @override
-  String notifSkinLiked(String actor) {
-    return '$actor alipenda skin yako';
-  }
-
-  @override
   String notifCommentReceived(String actor) {
-    return '$actor alitoa maoni kwenye skin yako';
+    return '$actor ameacha maoni';
   }
 
   @override
@@ -1654,11 +1546,6 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String notifMessageReceived(String actor) {
-    return 'Ujumbe mpya kutoka $actor';
-  }
-
-  @override
   String get notifPrefCommentReceived => 'Maoni yamepokelewa';
 
   @override
@@ -1674,9 +1561,6 @@ class AppLocalizationsSw extends AppLocalizations {
   String get notifPrefFriendAccepted => 'Rafiki ameongezwa';
 
   @override
-  String get notifPrefMessageReceived => 'Ujumbe mpya';
-
-  @override
   String get feedbackLoginRequiredTitle => 'Ingia ili kutuma maoni';
 
   @override
@@ -1690,13 +1574,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get supportInboxTitle => 'Kikasha cha usaidizi';
 
   @override
-  String get customColour => 'Rangi yako';
-
-  @override
   String get featuredServerLabel => 'SEVA ILIYOANGAZIWA';
-
-  @override
-  String get featuredServerTagline => 'Jiunge uanze kucheza.';
 
   @override
   String get featuredServerPlay => 'Cheza';
@@ -1712,13 +1590,7 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get rpLoadFailed => 'Imeshindwa kupakia pakiti';
-
-  @override
   String get rpRetry => 'Jaribu tena';
-
-  @override
-  String get rpSearchHint => 'Tafuta pakiti…';
 
   @override
   String rpMergeFailed(String error) {
@@ -1882,21 +1754,21 @@ class AppLocalizationsSw extends AppLocalizations {
       'Kwenye kiweko chako, fungua Minecraft na utafute mchezo wa LAN chini ya Marafiki.';
 
   @override
-  String get consoleConnecting => 'Connecting your console…';
+  String get consoleConnecting => 'Inaunganisha konsoli yako…';
 
   @override
-  String get consoleHandedOver => 'Joining through the relay';
+  String get consoleHandedOver => 'Inajiunga kupitia relay';
 
   @override
   String get consoleHandedOverHint =>
-      'Your console should switch to your server in a few seconds. Nothing happening? Try joining again.';
+      'Konsoli yako inapaswa kuhamia kwenye seva yako baada ya sekunde chache. Hakuna kinachotokea? Jaribu kujiunga tena.';
 
   @override
-  String get consoleConnectFailed => 'Could not reach the relay';
+  String get consoleConnectFailed => 'Imeshindwa kufikia relay';
 
   @override
   String get consoleConnectFailedHint =>
-      'Check your connection, then try joining again.';
+      'Angalia muunganisho wako, kisha jaribu kujiunga tena.';
 
   @override
   String get localNetworkBlocked =>
@@ -1916,8 +1788,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get verifyEmailTitle => 'Thibitisha barua pepe yako';
 
   @override
-  String get verifyEmailBody =>
-      'Inahitajika kabla ya kutoa maoni, kupakia skins au kuwasilisha pakiti.';
+  String get verifyEmailBody => 'Inahitajika kabla ya kutoa maoni.';
 
   @override
   String get verifyEmailSent => 'Imetumwa, angalia kikasha chako.';
@@ -2083,19 +1954,73 @@ class AppLocalizationsSw extends AppLocalizations {
   String get feedbackViewYourReport => 'Angalia ripoti yako';
 
   @override
-  String get showMore => 'Zaidi';
-
-  @override
-  String get showLess => 'Punguza';
-
-  @override
   String get lookupRecent => 'Za hivi karibuni';
-
-  @override
-  String get skinsRemovalNotice =>
-      'Skin zitaondolewa katika sasisho lijalo. Hamisha skin unazotaka kuhifadhi.';
 
   @override
   String get feedbackRpNotice =>
       'Hatujibu ripoti kuhusu resource pack. Baadhi ya pack hazifanyi kazi tu, na baadhi ya seva hukataa pack maalum.';
+
+  @override
+  String get lookupOnMccompanion => 'Kwenye MCCompanion';
+
+  @override
+  String get friendsStateLabel => 'Marafiki';
+
+  @override
+  String get inviteFriend => 'Alika rafiki';
+
+  @override
+  String get inviteFriendHint =>
+      'Shiriki kiungo chako cha mwaliko. Atakayekifungua anakuwa rafiki yako mara moja.';
+
+  @override
+  String inviteShareText(String url) {
+    return 'Niongeze kama rafiki kwenye MCCompanion: $url';
+  }
+
+  @override
+  String get inviteUnavailable =>
+      'Imeshindwa kuunda kiungo cha mwaliko. Jaribu tena baadaye.';
+
+  @override
+  String get friendsPlayingNow => 'Marafiki wanaocheza sasa';
+
+  @override
+  String get joinFriendServer => 'Jiunge';
+
+  @override
+  String get notifPrefFriendSession => 'Rafiki anaanza kucheza';
+
+  @override
+  String get notifPrefFriendOnline => 'Rafiki yuko mtandaoni';
+
+  @override
+  String get shareServerHiddenOffline =>
+      'Imezimwa wakati unaonekana nje ya mtandao';
+
+  @override
+  String get rpWrongFileType =>
+      'Faili hiyo si .mcpack wala .zip. Chagua faili ya resource pack.';
+
+  @override
+  String get commentsTitle => 'Maoni';
+
+  @override
+  String get commentsEmpty => 'Bado hakuna maoni. Kuwa wa kwanza.';
+
+  @override
+  String get commentsHint => 'Andika maoni…';
+
+  @override
+  String get commentsSignIn => 'Ingia ili kutoa maoni.';
+
+  @override
+  String get commentsVerifyEmail =>
+      'Thibitisha barua pepe yako ili kutoa maoni.';
+
+  @override
+  String get commentsRestricted => 'Huwezi kutoa maoni kwa sasa.';
+
+  @override
+  String get commentsFailed => 'Imeshindikana kutuma. Jaribu tena.';
 }

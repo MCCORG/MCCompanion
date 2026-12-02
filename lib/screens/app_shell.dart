@@ -1,3 +1,4 @@
+import '../services/social_badge.dart';
 import 'dart:async';
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +16,7 @@ import '../widgets/console/console_widget.dart';
 import '../mobile/navigation/bottom_nav_bar.dart';
 import '../mobile/navigation/info_menu.dart';
 import '../mobile/navigation/app_sidebar.dart';
-import '../widgets/featured_server_banner.dart';
+import '../widgets/featured_server_hero.dart';
 import '../util/logger.dart';
 import '../util/partners_servers.dart';
 import '../services/partners_servers_service.dart';
@@ -26,12 +27,12 @@ import '../widgets/landing/landing_customize_sheet.dart';
 import 'connector_screen.dart';
 import 'how_to_screen.dart';
 import 'support_screen.dart';
-import 'skins_screen.dart';
 import 'server_list_screen.dart';
 import 'player_lookup_screen.dart';
 import 'manage_servers_screen.dart';
 import 'resource_pack_screen.dart';
 import 'profile_screen.dart';
+import 'server_detail_screen.dart';
 import 'public_profile_screen.dart';
 import 'server_tracker_screen.dart';
 import 'feedback_screen.dart';
@@ -66,19 +67,18 @@ const int _pageHome = _pageConnector;
 const int _pagePartners = 1;
 const int _pageManageServers = 2;
 const int _pageAddEditServer = 3;
-const int _pageSkins = 4;
-const int _pageProfile = 5;
-const int _pagePlayerLookup = 6;
-const int _pageServerTracker = 7;
+const int _pageProfile = 4;
+const int _pagePlayerLookup = 5;
+const int _pageServerTracker = 6;
 const int _profileFriendsTab = 1;
 const int _profileRequestsTab = 2;
 const int _profileNotificationsTab = 3;
 const int _profileSupportTab = 4;
-const int _pageFeedback = 8;
-const int _pageResourcePack = 9;
-const int _pageHowTo = 10;
-const int _pageSupport = 11;
-const int _pageCustomize = 12;
+const int _pageFeedback = 7;
+const int _pageResourcePack = 8;
+const int _pageHowTo = 9;
+const int _pageSupport = 10;
+const int _pageCustomize = 11;
 
 class AppShell extends StatefulWidget {
   final RelaySelection? initialRelay;
@@ -104,7 +104,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   final GlobalKey<ManageServersScreenState> _manageServersKey = GlobalKey();
   final GlobalKey<HomeScreenState> _connectorKey = GlobalKey();
-  final GlobalKey<SkinsScreenState> _skinsKey = GlobalKey();
   final GlobalKey<ProfileScreenState> _profileKey = GlobalKey();
   bool _openedFromNotification = false;
   bool _loginFromTracker = false;
@@ -163,6 +162,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     });
 
     PushNotificationService.init(onNotificationTap: _handleNotificationTap);
+    PushNotificationService.onForegroundMessage = _onForegroundPush;
+    SocialBadge.pendingRequests.addListener(_onCustomizationChanged);
     HomeCustomizationService.instance.addListener(_onCustomizationChanged);
     ThemeService.instance.addListener(_onCustomizationChanged);
     _initDeepLinks();
@@ -238,13 +239,14 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   void _handleDeepLink(Uri uri) {
     String? username;
+    final invite = uri.queryParameters['invite'];
     if (uri.scheme == 'mccompanion' && uri.host == 'user') {
       username = uri.pathSegments.isNotEmpty ? uri.pathSegments.first : null;
     } else if (_isWebLink(uri, '/u')) {
       username = uri.queryParameters['name'];
     }
     if (username != null && username.isNotEmpty) {
-      _openPublicProfile(username);
+      _openPublicProfile(username, invite: invite);
       return;
     }
 
@@ -271,7 +273,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     });
   }
 
-  void _openPublicProfile(String username) {
+  void _openPublicProfile(String username, {String? invite}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final nav = _contentNavigator;
@@ -279,6 +281,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         MaterialPageRoute(
           builder: (_) => PublicProfileScreen(
             username: username,
+            inviteToken: invite,
             onGoToHome: () {
               nav.pop();
               _goTo(_pageHome);
@@ -378,6 +381,13 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     );
   }
 
+  void _onForegroundPush(RemoteMessage message) {
+    final type = message.data['type'];
+    if (type == 'friend_request' || type == 'friend_accepted') {
+      unawaited(UserService.getSocialInit(forceRefresh: true));
+    }
+  }
+
   void _handleNotificationTap(RemoteMessage message) {
     _openedFromNotification = true;
     final type = message.data['type'] as String? ?? 'unknown';
@@ -385,9 +395,18 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     switch (type) {
       case 'friend_request':
         _goToProfileTab(_profileRequestsTab);
+      case 'friend_session':
+        final ip = message.data['serverIp'] as String?;
+        if (ip != null && ip.isNotEmpty) {
+          _openJoinLink({
+            'ip': ip,
+            'port': '${message.data['serverPort'] ?? ''}',
+          });
+        } else {
+          _goToProfileTab(_profileFriendsTab);
+        }
       case 'friend_accepted':
       case 'friend_online':
-      case 'friend_session':
         _goToProfileTab(_profileFriendsTab);
       case 'feedback':
       case 'feedback_status':
@@ -405,13 +424,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       case 'admin_feedback':
       case 'admin_support_message':
         _goToProfileTab(_profileSupportTab);
-      case 'skin_liked':
+      case 'comment_received'
+          when message.data['targetType'] == 'server' &&
+              '${message.data['targetId'] ?? ''}'.isNotEmpty:
+        _openServerPage('${message.data['targetId']}');
       case 'comment_received':
-      case 'pack_approved':
-      case 'pack_rejected':
-      case 'message_received':
       case 'admin_report':
-      case 'admin_pack_submitted':
         _goToProfileTab(_profileNotificationsTab);
       case 'server_online':
       case 'server_offline':
@@ -421,6 +439,22 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       default:
         _goTo(_pageHome);
     }
+  }
+
+  void _openServerPage(String slug) {
+    _contentNavigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => ServerDetailScreen.fromSlug(
+          slug: slug,
+          onPlay: (server) {
+            _contentNavigator.pop();
+            _ipController.text = server.host;
+            _portController.text = server.port.toString();
+            _goTo(_pageConnector);
+          },
+        ),
+      ),
+    );
   }
 
   void _goToProfileTab(int tab) {
@@ -434,9 +468,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     _desktopNavKey.currentState?.popUntil((r) => r.isFirst);
     if (page == _pageConnector) {
       _connectorKey.currentState?.loadUserServers();
-    }
-    if (page == _pageSkins) {
-      _skinsKey.currentState?.refresh();
     }
     setState(() {
       _pageIndex = page;
@@ -471,7 +502,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     _pageHowTo => 'connector',
     _pagePartners => 'servers',
     _pageServerTracker => 'tracker',
-    _pageSkins => 'skins',
     _pagePlayerLookup => 'lookup',
     _pageProfile => 'profile',
     _pageCustomize => 'customize',
@@ -530,12 +560,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       onTap: () => _goTo(_pageServerTracker),
     ),
     ClientSection(
-      id: 'skins',
-      icon: Icons.checkroom_rounded,
-      label: loc.featureLabelSkins,
-      onTap: () => _goTo(_pageSkins),
-    ),
-    ClientSection(
       id: 'lookup',
       icon: Icons.search_rounded,
       label: loc.featureLabelLookup,
@@ -573,12 +597,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       icon: Icons.person_rounded,
       label: loc.navProfile,
       onTap: _openProfile,
+      badge: SocialBadge.pendingRequests.value,
     ),
   ];
 
   VoidCallback _navCallbackFor(AppFeature feature) => switch (feature) {
     AppFeature.connector => () => _goTo(_pageConnector),
-    AppFeature.skins => () => _goTo(_pageSkins),
     AppFeature.partners => () => _goTo(_pagePartners),
     AppFeature.lookup => () => _goTo(_pagePlayerLookup),
     AppFeature.tracker => () => _goTo(_pageServerTracker),
@@ -586,7 +610,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   bool _isNavFeatureActive(AppFeature feature) {
     return switch (feature) {
-      AppFeature.skins => _pageIndex == _pageSkins,
       AppFeature.partners => _pageIndex == _pagePartners,
       AppFeature.lookup => _pageIndex == _pagePlayerLookup,
       AppFeature.tracker => _pageIndex == _pageServerTracker,
@@ -625,8 +648,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     switch (_pageIndex) {
       case _pageConnector:
         return 'connector';
-      case _pageSkins:
-        return 'skins';
       case _pageProfile:
         return 'profile';
       case _pagePartners:
@@ -669,6 +690,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _noticeTimer?.cancel();
     RelayService.selection.removeListener(_onRelayServiceChanged);
+    SocialBadge.pendingRequests.removeListener(_onCustomizationChanged);
+    PushNotificationService.onForegroundMessage = null;
     _authSub?.cancel();
     _linkSub?.cancel();
     PresenceService.disconnect();
@@ -689,7 +712,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     );
 
     if (state == AppLifecycleState.resumed) {
-      if (AuthService.currentUser != null) PresenceService.reconnectIfNeeded();
+      if (AuthService.currentUser != null) {
+        PresenceService.reconnectIfNeeded();
+        unawaited(UserService.getSocialInit(forceRefresh: true));
+      }
       unawaited(RegionDetector.refreshInBackground());
     }
   }
@@ -828,7 +854,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        FeaturedServerBanner(
+        FeaturedServerHero(
           partnerServersFuture: _partnerServersFuture,
           ipController: _ipController,
           portController: _portController,
@@ -899,12 +925,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         },
         onCancel: () => setState(() => _pageIndex = _pageManageServers),
       ),
-      SkinsScreen(key: _skinsKey, onBack: () => _goTo(_pageHome)),
       ProfileScreen(
         key: _profileKey,
         onGoToHome: () => _goTo(_pageHome),
         onGoToConnector: () => _goTo(_pageConnector),
-        onGoToSkins: () => _goTo(_pageSkins),
+        onOpenServer: _openServerPage,
         onLoggedIn: () {
           if (_loginFromTracker) {
             _loginFromTracker = false;

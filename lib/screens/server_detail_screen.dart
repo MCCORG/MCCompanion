@@ -11,6 +11,7 @@ import '../theme/app_tokens.dart';
 import '../util/directory_server.dart';
 import '../widgets/components/app_toast.dart';
 import '../layout/bar_inset.dart';
+import '../widgets/server_comments.dart';
 
 class ServerDetailScreen extends StatefulWidget {
   const ServerDetailScreen({
@@ -205,6 +206,8 @@ class _ServerDetailScreenState extends State<ServerDetailScreen> {
                     ],
                     const SizedBox(height: DsSpace.section),
                     _votesCard(l),
+                    const SizedBox(height: DsSpace.section),
+                    ServerComments(host: server.host),
                   ],
                 ),
               ),

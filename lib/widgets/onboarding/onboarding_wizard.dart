@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../design/design.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/home_customization_service.dart';
 import '../../services/theme_service.dart';
-import '../../theme/app_theme.dart';
 import '../landing/landing_customize_sheet.dart';
-import '../../theme/app_tokens.dart';
 
 class AppThemePreset {
   final String id;
@@ -193,38 +192,47 @@ class _OnboardingWizardState extends State<OnboardingWizard> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: AppTheme.surface,
-      shape: RoundedRectangleBorder(borderRadius: AppRadius.large),
-      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: DsSpace.gutter,
+        vertical: DsSpace.xxl,
+      ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 500),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(28),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _StepIndicator(current: _step, total: _totalSteps),
-              const SizedBox(height: 28),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 220),
-                transitionBuilder: (child, anim) => FadeTransition(
-                  opacity: anim,
-                  child: SlideTransition(
-                    position: Tween<Offset>(
-                      begin: const Offset(0.04, 0),
-                      end: Offset.zero,
-                    ).animate(anim),
-                    child: child,
+        child: Container(
+          decoration: BoxDecoration(
+            color: DsColor.surface,
+            borderRadius: DsRadius.cardR,
+            border: Border.all(color: DsColor.line),
+          ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(DsSpace.xl),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _StepIndicator(current: _step, total: _totalSteps),
+                const SizedBox(height: DsSpace.xl),
+                AnimatedSwitcher(
+                  duration: DsDuration.normal,
+                  transitionBuilder: (child, anim) => FadeTransition(
+                    opacity: anim,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0.04, 0),
+                        end: Offset.zero,
+                      ).animate(anim),
+                      child: child,
+                    ),
+                  ),
+                  child: KeyedSubtree(
+                    key: ValueKey(_step),
+                    child: _buildStep(context),
                   ),
                 ),
-                child: KeyedSubtree(
-                  key: ValueKey(_step),
-                  child: _buildStep(context),
-                ),
-              ),
-              const SizedBox(height: 28),
-              _buildFooter(context),
-            ],
+                const SizedBox(height: DsSpace.xl),
+                _buildFooter(context),
+              ],
+            ),
           ),
         ),
       ),
@@ -259,55 +267,22 @@ class _OnboardingWizardState extends State<OnboardingWizard> {
         Row(
           children: [
             if (_step > 0)
-              TextButton(
+              DsButton(
+                label: l.back,
                 onPressed: _back,
-                child: Text(
-                  l.back,
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.6),
-                    fontSize: 14,
-                  ),
-                ),
-              )
-            else
-              const SizedBox.shrink(),
-            const Spacer(),
-            GestureDetector(
-              onTap: _next,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 28,
-                  vertical: 13,
-                ),
-                decoration: BoxDecoration(
-                  color: AppTheme.accent,
-                  borderRadius: AppRadius.medium,
-                ),
-                child: Text(
-                  isLast ? l.done : l.next,
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
-                  ),
-                ),
+                tone: DsButtonTone.quiet,
               ),
-            ),
+            const Spacer(),
+            DsButton(label: isLast ? l.done : l.next, onPressed: _next),
           ],
         ),
         if (isLast) ...[
-          const SizedBox(height: 14),
-          GestureDetector(
-            onTap: () => _finish(customize: true),
-            child: Text(
-              l.onboardingCustomizeDetail,
-              style: TextStyle(
-                color: AppTheme.accent,
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+          const SizedBox(height: DsSpace.sm),
+          DsButton(
+            label: l.onboardingCustomizeDetail,
+            onPressed: () => _finish(customize: true),
+            tone: DsButtonTone.quiet,
+            size: DsButtonSize.small,
           ),
         ],
       ],
@@ -327,16 +302,34 @@ class _StepIndicator extends StatelessWidget {
       children: List.generate(total, (i) {
         final active = i == current;
         return AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
-          margin: const EdgeInsets.symmetric(horizontal: 4),
+          duration: DsDuration.normal,
+          margin: const EdgeInsets.symmetric(horizontal: DsSpace.xs),
           width: active ? 24 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: active ? AppTheme.accent : AppTheme.borderLight,
-            borderRadius: BorderRadius.circular(4),
+            color: active ? DsColor.accent : DsColor.lineStrong,
+            borderRadius: DsRadius.pillR,
           ),
         );
       }),
+    );
+  }
+}
+
+class _StepTitle extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  const _StepTitle({required this.title, required this.subtitle});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: DsType.title),
+        const SizedBox(height: DsSpace.xs),
+        Text(subtitle, style: DsType.label),
+      ],
     );
   }
 }
@@ -348,114 +341,121 @@ class _ThemeStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          AppLocalizations.of(context)!.onboardingThemeTitle,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-          ),
+        _StepTitle(
+          title: l.onboardingThemeTitle,
+          subtitle: l.onboardingThemeSubtitle,
         ),
-        const SizedBox(height: 6),
-        Text(
-          AppLocalizations.of(context)!.onboardingThemeSubtitle,
-          style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.6),
-            fontSize: 13,
-            height: 1.5,
-          ),
-        ),
-        const SizedBox(height: 20),
+        const SizedBox(height: DsSpace.lg),
         GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: themePresets.length,
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
+            mainAxisSpacing: DsSpace.sm,
+            crossAxisSpacing: DsSpace.sm,
             childAspectRatio: 1.7,
           ),
           itemBuilder: (_, i) {
             final t = themePresets[i];
-            final isSelected = t.id == selected.id;
-            final accent = t.accent.color;
-            final bg = t.bg.base;
-            final card = t.card.color;
-            return GestureDetector(
+            return _ThemeTile(
+              preset: t,
+              selected: t.id == selected.id,
               onTap: () => onChanged(t),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                decoration: BoxDecoration(
-                  color: bg,
-                  borderRadius: AppRadius.medium,
-                  border: Border.all(
-                    color: isSelected ? accent : AppTheme.borderGray,
-                    width: isSelected ? 2 : 1,
-                  ),
-                  boxShadow: isSelected
-                      ? [
-                          BoxShadow(
-                            color: accent.withValues(alpha: 0.25),
-                            blurRadius: 10,
-                          ),
-                        ]
-                      : null,
-                ),
-                padding: const EdgeInsets.all(10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        _MiniCard(bg: card, accent: accent),
-                        const SizedBox(width: 6),
-                        _MiniCard(bg: card, accent: accent, wide: true),
-                        const Spacer(),
-                        if (isSelected)
-                          Container(
-                            width: 18,
-                            height: 18,
-                            decoration: BoxDecoration(
-                              color: accent,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.check_rounded,
-                              color: Colors.black,
-                              size: 12,
-                            ),
-                          ),
-                      ],
-                    ),
-                    const Spacer(),
-                    Container(
-                      width: 28,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: accent,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      t.label,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             );
           },
         ),
       ],
+    );
+  }
+}
+
+class _ThemeTile extends StatelessWidget {
+  final AppThemePreset preset;
+  final bool selected;
+  final VoidCallback onTap;
+  const _ThemeTile({
+    required this.preset,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = preset.accent.color;
+    final card = preset.card.color;
+    final onAccent = accent.computeLuminance() > 0.45
+        ? Colors.black
+        : Colors.white;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: DsRadius.controlR,
+        child: DsHover(
+          borderRadius: DsRadius.controlR,
+          child: AnimatedContainer(
+            duration: DsDuration.fast,
+            decoration: BoxDecoration(
+              color: preset.bg.base,
+              borderRadius: DsRadius.controlR,
+              border: Border.all(
+                color: selected ? accent : DsColor.line,
+                width: selected ? 2 : 1,
+              ),
+            ),
+            padding: const EdgeInsets.all(DsSpace.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    _MiniCard(bg: card, accent: accent),
+                    const SizedBox(width: DsSpace.xs),
+                    _MiniCard(bg: card, accent: accent, wide: true),
+                    const Spacer(),
+                    if (selected)
+                      Container(
+                        width: 18,
+                        height: 18,
+                        decoration: BoxDecoration(
+                          color: accent,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.check_rounded,
+                          color: onAccent,
+                          size: 12,
+                        ),
+                      ),
+                  ],
+                ),
+                const Spacer(),
+                Container(
+                  width: 28,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: accent,
+                    borderRadius: DsRadius.pillR,
+                  ),
+                ),
+                const SizedBox(height: DsSpace.xs),
+                Text(
+                  preset.label,
+                  style: DsType.caption.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -473,7 +473,7 @@ class _MiniCard extends StatelessWidget {
       height: 22,
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(3),
+        borderRadius: BorderRadius.circular(DsSpace.xs),
       ),
       padding: const EdgeInsets.all(3),
       child: Column(
@@ -484,7 +484,7 @@ class _MiniCard extends StatelessWidget {
             width: wide ? 18 : 8,
             decoration: BoxDecoration(
               color: accent.withValues(alpha: 0.8),
-              borderRadius: BorderRadius.circular(1),
+              borderRadius: DsRadius.pillR,
             ),
           ),
           const SizedBox(height: 2),
@@ -518,32 +518,19 @@ class _NavStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l.onboardingNavTitle,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-          ),
+        _StepTitle(
+          title: l.onboardingNavTitle,
+          subtitle: l.onboardingNavSubtitle,
         ),
-        const SizedBox(height: 6),
-        Text(
-          l.onboardingNavSubtitle,
-          style: TextStyle(
-            color: Colors.white.withValues(alpha: 0.6),
-            fontSize: 13,
-            height: 1.5,
-          ),
-        ),
-        const SizedBox(height: 20),
+        const SizedBox(height: DsSpace.lg),
         _NavPreview(left: navLeft, right: navRight, l: l),
-        const SizedBox(height: 20),
+        const SizedBox(height: DsSpace.lg),
         LandingNavEditor(
           label: l.onboardingNavLeftLabel,
           selected: navLeft,
           onChanged: onLeftChanged,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: DsSpace.md),
         LandingNavEditor(
           label: l.onboardingNavRightLabel,
           selected: navRight,
@@ -564,62 +551,52 @@ class _NavPreview extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppTheme.surfaceRaised,
-        borderRadius: AppRadius.large,
-        border: Border.all(color: AppTheme.borderGray),
+        color: DsColor.inset,
+        borderRadius: DsRadius.cardR,
+        border: Border.all(color: DsColor.line),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      padding: const EdgeInsets.symmetric(
+        horizontal: DsSpace.md,
+        vertical: DsSpace.md,
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           _NavItem(
             icon: Icons.dns_rounded,
             label: AppFeature.partners.label(l),
-            active: false,
           ),
-          if (left != null)
-            _NavItem(
-              icon: _iconFor(left!),
-              label: left!.label(l),
-              active: false,
-              color: Color(left!.colorValue),
-            )
-          else
-            _NavItem(
-              icon: Icons.remove_rounded,
-              label: l.onboardingNavPreviewEmpty,
-              active: false,
-            ),
+          _slot(left),
           _NavItem(
             icon: Icons.electrical_services_rounded,
             label: l.onboardingNavPreviewConnector,
             active: true,
           ),
-          if (right != null)
-            _NavItem(
-              icon: _iconFor(right!),
-              label: right!.label(l),
-              active: false,
-              color: Color(right!.colorValue),
-            )
-          else
-            _NavItem(
-              icon: Icons.remove_rounded,
-              label: l.onboardingNavPreviewEmpty,
-              active: false,
-            ),
+          _slot(right),
           _NavItem(
             icon: Icons.person_rounded,
             label: l.onboardingNavPreviewProfile,
-            active: false,
           ),
         ],
       ),
     );
   }
 
+  Widget _slot(AppFeature? feature) {
+    if (feature == null) {
+      return _NavItem(
+        icon: Icons.remove_rounded,
+        label: l.onboardingNavPreviewEmpty,
+      );
+    }
+    return _NavItem(
+      icon: _iconFor(feature),
+      label: feature.label(l),
+      color: Color(feature.colorValue),
+    );
+  }
+
   IconData _iconFor(AppFeature f) => switch (f) {
-    AppFeature.skins => Icons.face_rounded,
     AppFeature.partners => Icons.dns_rounded,
     AppFeature.lookup => Icons.search_rounded,
     AppFeature.tracker => Icons.monitor_heart_rounded,
@@ -635,24 +612,24 @@ class _NavItem extends StatelessWidget {
   const _NavItem({
     required this.icon,
     required this.label,
-    required this.active,
+    this.active = false,
     this.color,
   });
 
   @override
   Widget build(BuildContext context) {
-    final c = active ? AppTheme.accent : (color ?? AppTheme.textMuted);
+    final c = active ? DsColor.accent : (color ?? DsColor.textFaint);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 22, color: c),
-        const SizedBox(height: 4),
+        const SizedBox(height: DsSpace.xs),
         Text(
           label,
-          style: TextStyle(
+          style: DsType.caption.copyWith(
             color: c,
             fontSize: 10,
-            fontWeight: active ? FontWeight.w700 : FontWeight.w400,
+            fontWeight: active ? FontWeight.w700 : FontWeight.w500,
           ),
         ),
       ],

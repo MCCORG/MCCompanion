@@ -27,13 +27,25 @@ class PresenceService {
   static Stream<({String uid, bool online})> get presenceStream =>
       _presenceController.stream;
 
+  static final Map<String, bool> _known = {};
+  static bool? isOnline(String uid) => _known[uid];
+
   static bool _connected = false;
+  static bool _connecting = false;
+  static int _session = 0;
   static Timer? _reconnectTimer;
 
   static Future<void> connect() async {
-    if (_connected) return;
-    final token = await AuthService.getIdToken();
-    if (token == null) return;
+    if (_connected || _connecting) return;
+    _connecting = true;
+    final session = _session;
+    final String? token;
+    try {
+      token = await AuthService.getIdToken();
+    } finally {
+      _connecting = false;
+    }
+    if (token == null || _connected || session != _session) return;
 
     try {
       _channel = WebSocketChannel.connect(
@@ -49,6 +61,7 @@ class PresenceService {
             final json = jsonDecode(raw as String) as Map<String, dynamic>;
             final type = json['type'] as String?;
             if (type == 'presence') {
+              _known[json['uid'] as String] = json['online'] as bool;
               _presenceController.add((
                 uid: json['uid'] as String,
                 online: json['online'] as bool,
@@ -90,6 +103,8 @@ class PresenceService {
   }
 
   static void disconnect() {
+    _session++;
+    _known.clear();
     _reconnectTimer?.cancel();
     _sub?.cancel();
     _channel?.sink.close();

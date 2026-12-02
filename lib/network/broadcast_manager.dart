@@ -133,7 +133,7 @@ class BroadcastManager {
     final usedRelayName = _relayNameForIp(relayIp);
 
     logger.info(
-      'Sending config (DNS mode) to MCCompanion server "$usedRelayName" ($relayIp) via API $relayBase...',
+      'Sending config (Friend Bot) to MCCompanion server "$usedRelayName" ($relayIp) via API $relayBase...',
     );
 
     try {

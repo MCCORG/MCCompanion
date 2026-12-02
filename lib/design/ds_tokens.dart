@@ -23,7 +23,6 @@ class DsRadius {
 
   static const double control = 14;
   static const double card = 18;
-  static const double sheet = 24;
   static const double pill = 999;
 
   static BorderRadius get controlR => BorderRadius.circular(control);

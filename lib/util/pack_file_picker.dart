@@ -90,8 +90,15 @@ PackInspection inspectPackBytes(List<int> bytes) {
   );
 }
 
-Future<List<PlatformFile>> pickPackFiles({bool allowMultiple = false}) async {
-  final bool useAny = !kIsWeb && Platform.isAndroid;
+bool isPackFileName(String name) {
+  final n = name.toLowerCase();
+  return n.endsWith('.mcpack') || n.endsWith('.zip');
+}
+
+Future<({List<PlatformFile> files, bool rejected})> pickPackFiles({
+  bool allowMultiple = false,
+}) async {
+  final bool useAny = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
   final bool needsData = kIsWeb || Platform.isAndroid;
 
@@ -102,10 +109,8 @@ Future<List<PlatformFile>> pickPackFiles({bool allowMultiple = false}) async {
     withData: needsData,
   );
 
-  if (result == null) return [];
+  if (result == null) return (files: <PlatformFile>[], rejected: false);
 
-  return result.files.where((f) {
-    final n = f.name.toLowerCase();
-    return n.endsWith('.mcpack') || n.endsWith('.zip');
-  }).toList();
+  final files = result.files.where((f) => isPackFileName(f.name)).toList();
+  return (files: files, rejected: files.length < result.files.length);
 }

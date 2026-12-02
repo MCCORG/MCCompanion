@@ -63,7 +63,8 @@ class NotificationApiService {
         final list = <AppNotification>[];
         for (final e in (body['notifications'] as List<dynamic>? ?? [])) {
           try {
-            list.add(AppNotification.fromJson(e as Map<String, dynamic>));
+            final n = AppNotification.fromJson(e as Map<String, dynamic>);
+            list.add(n);
           } catch (e, st) {
             swallowed('NotificationApi.getNotifications', e, st);
           }

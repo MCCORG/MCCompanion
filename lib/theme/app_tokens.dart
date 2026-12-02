@@ -10,6 +10,5 @@ class AppRadius {
   static BorderRadius get small => BorderRadius.circular(sm);
   static BorderRadius get medium => BorderRadius.circular(md);
   static BorderRadius get large => BorderRadius.circular(lg);
-  static BorderRadius get panel => BorderRadius.circular(xl);
   static BorderRadius get rounded => BorderRadius.circular(pill);
 }

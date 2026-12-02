@@ -119,7 +119,7 @@
   "savedServers": "已保存的服务器",
   "manageServers": "管理服务器",
   "stopBroadcasting": "停止广播",
-  "startFriendsMode": "启动好友模式",
+  "startFriendsMode": "启动 Friend Bot",
   "startBroadcasting": "开始广播",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "好友",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "好友模式",
+  "howToFriendsTitle": "Friend Bot 模式",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "好友模式无法工作",
+  "helpFriendsModeTitle": "Friend Bot 模式无法工作",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "好友模式故障排除提示：\r\n\r\n1. 确保 Relay 好友账号已在主机上添加/接受（如有需要）。\r\n2. 启用好友模式后，尝试重新启动游戏并刷新 Friends/LAN 标签页。\r\n\r\n如果服务器仍未显示给好友，请启用调试模式并检查日志以识别错误。",
+  "helpFriendsModeBody": "Friend Bot 模式故障排除提示：\r\n\r\n1. 确保 Relay 好友账号已在主机上添加/接受（如有需要）。\r\n2. 启用Friend Bot 模式后，尝试重新启动游戏并刷新 Friends/LAN 标签页。\r\n\r\n如果服务器仍未显示给好友，请启用调试模式并检查日志以识别错误。",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "关联你的 Minecraft 账号以显示皮肤和统计数据。",
+  "linkAccountsHint": "关联你的 Minecraft 账号，好友就能通过玩家代号找到你。",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "没有账号?立即创建",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "添加好友后会显示在这里。",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "还没有好友",
   "@noFriendsYet": {
@@ -800,7 +796,7 @@
   "@serversSection": {
     "description": "Section label above servers panel in connection panel"
   },
-  "signInSubtitle": "登录以访问你的个人资料、好友和聊天。",
+  "signInSubtitle": "登录以访问你的个人资料和好友。",
   "@signInSubtitle": {
     "description": "Subtitle on the sign-in screen"
   },
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "出错了,请重试。",
   "javaCodeCopied": "代码已复制到剪贴板",
   "featureLabelConnector": "连接器",
-  "featureLabelSkins": "皮肤",
   "featureLabelPartners": "服务器列表",
   "featureLabelLookup": "查找",
   "featureLabelTracker": "服务器追踪器",
@@ -954,7 +949,7 @@
   "feedbackBugReport": "错误报告",
   "feedbackFeatureRequest": "功能请求",
   "feedbackTitleLabel": "标题",
-  "feedbackTitleHintBug": "例如：打开皮肤编辑器时应用崩溃",
+  "feedbackTitleHintBug": "例如：打开服务器列表时应用崩溃",
   "feedbackTitleHintFeature": "例如：在服务器列表中显示玩家延迟",
   "feedbackWhatHappened": "发生了什么？",
   "feedbackDescribeIdea": "描述你的想法",
@@ -976,7 +971,7 @@
   "friendsHowToStep2": "将下方的一个机器人添加为 Xbox 好友。",
   "friendsHowToStep3": "打开 Minecraft，前往好友选项卡。",
   "friendsHowToStep4": "在局域网世界中找到你的服务器并加入。",
-  "friendsHowToNote": "⚠️ 每次想玩时，请先在 MCCompanion 应用中启动好友模式。启动后可以关闭应用。",
+  "friendsHowToNote": "⚠️ 每次想玩时，请先在 MCCompanion 应用中启动Friend Bot 模式。启动后可以关闭应用。",
   "friendsBotLoadError": "⚠️ 无法加载机器人列表，请稍后重试。",
   "regionEurope": "欧洲",
   "regionUnitedStates": "美国",
@@ -986,9 +981,6 @@
   "botFriendCount": "{current} / {max} 好友",
   "botCopied": "已复制 {gamertag}",
   "copyLabel": "复制",
-  "skinSavedToDocuments": "皮肤已保存到文稿",
-  "skinMenuExport": "导出",
-  "skinMenuDelete": "删除",
   "rpScreenTitle": "资源包",
   "rpWhatWorks": "有效的方式",
   "rpSupportedBedrockOnly": "仅限基岩版（.mcpack 或 .zip）",
@@ -1031,12 +1023,8 @@
   "rpDisabled": "已禁用",
   "rpNoPackSelected": "未选择资源包",
   "rpActiveOnConnect": "已激活: 连接时自动应用",
-  "rpBrowseSubtitle": "精选资源包，即刻可用",
-  "rpBrowseEmpty": "暂无可用资源包",
-  "rpBrowseEmptyHint": "稍后再来查看精选资源包。",
   "rpReplaceFile": "替换为其他文件",
   "rpDropToUpload": "拖放以上传",
-  "rpTabBrowseInfo": "浏览 MCCompanion 精选的资源包。点击使用即可立即激活: 无需上传或链接。",
   "rpTabUploadInfo": "上传您自己的 .mcpack 或 .zip 文件。MCCompanion 将其安全存储在云端，每次连接时自动发送到您的主机。",
   "rpTabMergeInfo": "将 2 至 4 个资源包合并为一个。合并后的资源包将上传至 MCCompanion Cloud 并自动激活。",
   "shareLabel": "分享",
@@ -1046,13 +1034,7 @@
   "uploadFailed": "上传失败",
   "profileLinkCopied": "个人资料链接已复制！",
   "shareProfileTooltip": "分享主页",
-  "profileFallbackTitle": "主页",
   "noUsersFound": "未找到用户",
-  "skinLabel": "皮肤",
-  "skinsLabel": "皮肤",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "基岩版",
-  "downloadLabel": "下载",
   "justNow": "刚刚",
   "minutesAgo": "{count}分钟前",
   "hoursAgo": "{count}小时前",
@@ -1068,33 +1050,7 @@
   "onboardingNavPreviewProfile": "个人资料",
   "onboardingNavPreviewEmpty": "空",
   "onboardingCustomizeDetail": "详细自定义 →",
-  "rpPackInfo": "信息",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "使用此包",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "在网站上查看 →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} 次下载",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "已保存到我的皮肤",
-  "skinsEmptyLocalSkins": "还没有已保存的皮肤。",
   "sectionRecentActivity": "最近动态",
-  "activityNoEvents": "暂无最近动态。",
-  "activitySkinUploaded": "上传了皮肤",
-  "activitySkinLiked": "点赞了皮肤",
   "activityPackSubmitted": "提交了资源包",
   "activityPackApproved": "资源包已通过",
   "activityPackRejected": "资源包未通过",
@@ -1136,15 +1092,7 @@
   "notifMarkAllRead": "全部标为已读",
   "notifEmpty": "暂无通知。点赞、评论和好友动态将显示在此处。",
   "notifSomeone": "某人",
-  "notifSkinLiked": "{actor}喜欢了你的皮肤",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor}评论了你的皮肤",
+  "notifCommentReceived": "{actor} 发表了评论",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1170,35 +1118,22 @@
       }
     }
   },
-  "notifMessageReceived": "来自{actor}的新消息",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "收到评论",
   "notifPrefPackApproved": "资源包通过",
   "notifPrefPackRejected": "资源包被拒",
   "notifPrefFriendRequest": "好友请求",
   "notifPrefFriendAccepted": "添加好友",
-  "notifPrefMessageReceived": "新消息",
   "feedbackLoginRequiredTitle": "登录以发送反馈",
   "feedbackLoginRequiredBody": "反馈会关联到你的 MCCompanion 账号，以便我们直接在应用内回复你。",
   "feedbackLoginButton": "登录",
   "rpBehaviorContentWarning": "此材质包包含行为包数据，在服务器上无法生效。贴图仍然可以正常使用。",
   "rpInvalidPackFormat": "这是 Java 版材质包，不受支持。请使用基岩版资源包。",
   "supportInboxTitle": "支持收件箱",
-  "customColour": "自定义颜色",
   "featuredServerLabel": "精选服务器",
-  "featuredServerTagline": "进来一起玩吧。",
   "featuredServerPlay": "开始玩",
   "rpUploadFailedCode": "上传失败（{code}）",
   "rpUploadFailed": "上传失败：{error}",
-  "rpLoadFailed": "无法加载材质包",
   "rpRetry": "重试",
-  "rpSearchHint": "搜索材质包…",
   "rpMergeFailed": "合并失败：{error}",
   "rpMergerSize": "大小",
   "rpMergerCreated": "创建时间",
@@ -1252,16 +1187,6 @@
     }
   },
   "directPortBusy": "无法打开本地端口。请先停止当前连接。",
-  "rpBrowseTab": "浏览",
-  "rpCategoryRealism": "写实",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "卡通",
-  "rpCategoryDark": "暗色",
-  "rpCategoryMedieval": "中世纪",
-  "rpCategoryNature": "自然",
-  "rpCategoryThemed": "主题",
-  "rpCategoryOther": "其他",
   "waitingForConsole": "正在等待主机…",
   "consoleFound": "已找到主机",
   "consoleLanHint": "在主机上打开 Minecraft，并在“好友”中查找局域网游戏。",
@@ -1278,7 +1203,7 @@
   },
   "termsAgreement": "我同意{terms}和{privacy}。",
   "verifyEmailTitle": "验证你的邮箱",
-  "verifyEmailBody": "评论、上传皮肤或提交材质包前需要先验证。",
+  "verifyEmailBody": "评论前需要先验证。",
   "verifyEmailSent": "已发送，请查看收件箱。",
   "verifyEmailSending": "发送中…",
   "verifyEmailSend": "发送链接",
@@ -1338,9 +1263,31 @@
   "serverVoteFailed": "操作未成功，请重试。",
   "serverVoteOffline": "无法连接服务器，请检查网络。",
   "feedbackViewYourReport": "查看你的反馈",
-  "showMore": "展开",
-  "showLess": "收起",
   "lookupRecent": "最近",
-  "skinsRemovalNotice": "皮肤功能将在下次更新中移除。请导出你想保留的皮肤。",
-  "feedbackRpNotice": "我们不会回复与资源包相关的反馈。有些资源包本来就无法使用，也有些服务器会拒绝自定义资源包。"
+  "feedbackRpNotice": "我们不会回复与资源包相关的反馈。有些资源包本来就无法使用，也有些服务器会拒绝自定义资源包。",
+  "consoleConnecting": "正在连接你的主机…",
+  "consoleHandedOver": "正在通过中继加入",
+  "consoleHandedOverHint": "几秒内你的主机应会切换到你的服务器。没有反应？请重新加入。",
+  "consoleConnectFailed": "无法连接到中继",
+  "consoleConnectFailedHint": "请检查网络连接，然后重新加入。",
+  "lookupOnMccompanion": "在 MCCompanion 上",
+  "friendsStateLabel": "已是好友",
+  "inviteFriend": "邀请好友",
+  "inviteFriendHint": "分享你的邀请链接。打开链接的人会立即成为你的好友。",
+  "inviteShareText": "在 MCCompanion 上加我为好友：{url}",
+  "inviteUnavailable": "无法创建邀请链接。请稍后再试。",
+  "friendsPlayingNow": "正在游戏的好友",
+  "joinFriendServer": "加入",
+  "notifPrefFriendSession": "好友开始游戏",
+  "notifPrefFriendOnline": "好友上线",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "显示为离线时关闭",
+  "rpWrongFileType": "该文件不是 .mcpack 或 .zip。请选择资源包文件。",
+  "commentsTitle": "评论",
+  "commentsEmpty": "还没有评论，来发第一条吧。",
+  "commentsHint": "写下评论…",
+  "commentsSignIn": "登录后即可评论。",
+  "commentsVerifyEmail": "验证邮箱后即可评论。",
+  "commentsRestricted": "你暂时无法评论。",
+  "commentsFailed": "发布失败，请重试。"
 }

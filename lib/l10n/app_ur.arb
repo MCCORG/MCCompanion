@@ -119,7 +119,7 @@
   "savedServers": "محفوظ شدہ سرورز",
   "manageServers": "سرورز منظم کریں",
   "stopBroadcasting": "براڈکاسٹنگ بند کریں",
-  "startFriendsMode": "دوست موڈ شروع کریں",
+  "startFriendsMode": "Friend Bot شروع کریں",
   "startBroadcasting": "براڈکاسٹنگ شروع کریں",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "دوست",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "دوست موڈ",
+  "howToFriendsTitle": "Friend Bot موڈ",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "دوست موڈ کام نہیں کرتا",
+  "helpFriendsModeTitle": "Friend Bot موڈ کام نہیں کرتا",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "دوست موڈ کے لیے مسئلہ حل کرنے کی تجاویز:\r\n\r\n1. یقینی بنائیں کہ relay دوست اکاؤنٹ کنسول پر شامل/قبول کیا گیا ہے (اگر ضرورت ہو)۔\r\n2. دوست موڈ فعال کرنے کے بعد گیم دوبارہ شروع کریں اور Friends/LAN ٹیب ریفریش کریں۔\r\n\r\nاگر سرور اب بھی دوستوں کو نظر نہیں آتا تو ڈیبگ موڈ فعال کریں اور غلطیوں کی شناخت کے لیے لاگز چیک کریں۔",
+  "helpFriendsModeBody": "Friend Bot موڈ کے لیے مسئلہ حل کرنے کی تجاویز:\r\n\r\n1. یقینی بنائیں کہ relay دوست اکاؤنٹ کنسول پر شامل/قبول کیا گیا ہے (اگر ضرورت ہو)۔\r\n2. Friend Bot موڈ فعال کرنے کے بعد گیم دوبارہ شروع کریں اور Friends/LAN ٹیب ریفریش کریں۔\r\n\r\nاگر سرور اب بھی دوستوں کو نظر نہیں آتا تو ڈیبگ موڈ فعال کریں اور غلطیوں کی شناخت کے لیے لاگز چیک کریں۔",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "اپنی اسکنز اور اعداد و شمار دکھانے کے لیے اپنے Minecraft اکاؤنٹس منسلک کریں۔",
+  "linkAccountsHint": "اپنے Minecraft اکاؤنٹس لنک کریں تاکہ دوست آپ کو آپ کے گیمر ٹیگ سے ڈھونڈ سکیں۔",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "اکاؤنٹ نہیں ہے؟ بنائیں",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "دوست شامل کریں تو وہ یہاں نظر آئیں گے۔",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "ابھی کوئی دوست نہیں",
   "@noFriendsYet": {
@@ -800,7 +796,7 @@
   "@serversSection": {
     "description": "Section label above servers panel in connection panel"
   },
-  "signInSubtitle": "اپنی پروفائل، دوستوں اور چیٹس تک رسائی کے لیے سائن اِن کریں۔",
+  "signInSubtitle": "اپنی پروفائل اور دوستوں تک رسائی کے لیے سائن اِن کریں۔",
   "@signInSubtitle": {
     "description": "Subtitle on the sign-in screen"
   },
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "کچھ غلط ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔",
   "javaCodeCopied": "کوڈ کلپ بورڈ پر کاپی ہو گیا",
   "featureLabelConnector": "کنیکٹر",
-  "featureLabelSkins": "اسکنز",
   "featureLabelPartners": "سرورز کی فہرست",
   "featureLabelLookup": "تلاش",
   "featureLabelTracker": "سرور ٹریکر",
@@ -950,7 +945,7 @@
   "feedbackBugReport": "بگ رپورٹ",
   "feedbackFeatureRequest": "فیچر کی درخواست",
   "feedbackTitleLabel": "عنوان",
-  "feedbackTitleHintBug": "مثلاً: سکن ایڈیٹر کھولتے وقت ایپ کریش ہوتی ہے",
+  "feedbackTitleHintBug": "مثلاً: سرور فہرست کھولتے وقت ایپ کریش ہوتی ہے",
   "feedbackTitleHintFeature": "مثلاً: سرور لسٹ میں کھلاڑی کی پنگ دکھائیں",
   "feedbackWhatHappened": "کیا ہوا؟",
   "feedbackDescribeIdea": "اپنا خیال بیان کریں",
@@ -972,7 +967,7 @@
   "friendsHowToStep2": "نیچے دیے گئے کسی ایک بوٹ کو Xbox پر دوست کے طور پر شامل کریں۔",
   "friendsHowToStep3": "Minecraft کھولیں اور Friends ٹیب پر جائیں۔",
   "friendsHowToStep4": "LAN Worlds میں اپنا سرور تلاش کریں اور شامل ہوں۔",
-  "friendsHowToNote": "⚠️ ہر بار کھیلنے سے پہلے MCCompanion ایپ میں Friends mode شروع کریں۔ شروع کرنے کے بعد ایپ بند کی جا سکتی ہے۔",
+  "friendsHowToNote": "⚠️ ہر بار کھیلنے سے پہلے MCCompanion ایپ میں Friend Bot موڈ شروع کریں۔ شروع کرنے کے بعد ایپ بند کی جا سکتی ہے۔",
   "friendsBotLoadError": "⚠️ بوٹ لسٹ لوڈ نہیں ہو سکی۔ بعد میں دوبارہ کوشش کریں۔",
   "regionEurope": "یورپ",
   "regionUnitedStates": "ریاستہائے متحدہ",
@@ -982,9 +977,6 @@
   "botFriendCount": "{current} / {max} دوست",
   "botCopied": "{gamertag} کاپی کیا گیا",
   "copyLabel": "کاپی کریں",
-  "skinSavedToDocuments": "اسکن دستاویزات میں محفوظ ہوگیا",
-  "skinMenuExport": "برآمد کریں",
-  "skinMenuDelete": "حذف کریں",
   "rpScreenTitle": "ریسورس پیک",
   "rpWhatWorks": "کیا کام کرتا ہے",
   "rpSupportedBedrockOnly": "صرف Bedrock Edition (.mcpack یا .zip)",
@@ -1027,12 +1019,8 @@
   "rpDisabled": "غیر فعال",
   "rpNoPackSelected": "کوئی ریسورس پیک منتخب نہیں",
   "rpActiveOnConnect": "فعال: کنیکٹ ہونے پر لاگو ہوتا ہے",
-  "rpBrowseSubtitle": "منتخب شدہ پیک، استعمال کے لیے تیار",
-  "rpBrowseEmpty": "ابھی کوئی پیک دستیاب نہیں",
-  "rpBrowseEmptyHint": "منتخب شدہ پیکس کے لیے بعد میں دیکھیں۔",
   "rpReplaceFile": "کسی دوسری فائل سے تبدیل کریں",
   "rpDropToUpload": "اپ لوڈ کرنے کے لیے چھوڑیں",
-  "rpTabBrowseInfo": "MCCompanion کے منتخب کردہ پیکس براؤز کریں۔ فوری طور پر پیک کو فعال کرنے کے لیے استعمال کریں ٹیپ کریں, کوئی اپ لوڈ یا لنک کی ضرورت نہیں۔",
   "rpTabUploadInfo": "اپنی .mcpack یا .zip فائل اپ لوڈ کریں۔ MCCompanion اسے کلاؤڈ میں محفوظ رکھتا ہے اور ہر بار کنیکٹ ہونے پر آپ کے کنسول پر بھیجتا ہے۔",
   "rpTabMergeInfo": "2 سے 4 پیکس کو ایک میں ضم کریں۔ ضم شدہ پیک MCCompanion Cloud پر اپ لوڈ ہوتا ہے اور خودکار طور پر فعال ہو جاتا ہے۔",
   "shareLabel": "شیئر کریں",
@@ -1042,13 +1030,7 @@
   "uploadFailed": "اپلوڈ ناکام",
   "profileLinkCopied": "پروفائل لنک کاپی ہو گیا!",
   "shareProfileTooltip": "پروفائل شیئر کریں",
-  "profileFallbackTitle": "پروفائل",
   "noUsersFound": "کوئی صارف نہیں ملا",
-  "skinLabel": "SKIN",
-  "skinsLabel": "اسکنز",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "ڈاؤنلوڈ",
   "justNow": "ابھی",
   "minutesAgo": "{count}م پہلے",
   "hoursAgo": "{count}گ پہلے",
@@ -1064,33 +1046,7 @@
   "onboardingNavPreviewProfile": "پروفائل",
   "onboardingNavPreviewEmpty": "خالی",
   "onboardingCustomizeDetail": "تفصیل میں اپنی مرضی کے مطابق بنائیں →",
-  "rpPackInfo": "معلومات",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "یہ پیک استعمال کریں",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "ویب سائٹ پر دیکھیں →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} ڈاؤنلوڈ",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "میری اسکنز میں محفوظ ہو گیا",
-  "skinsEmptyLocalSkins": "ابھی تک کوئی محفوظ اسکن نہیں۔",
   "sectionRecentActivity": "حالیہ سرگرمی",
-  "activityNoEvents": "ابھی تک کوئی حالیہ سرگرمی نہیں۔",
-  "activitySkinUploaded": "اسکن اپلوڈ کی",
-  "activitySkinLiked": "اسکن پسند کی",
   "activityPackSubmitted": "پیک جمع کیا",
   "activityPackApproved": "پیک منظور ہوا",
   "activityPackRejected": "پیک منظور نہیں ہوا",
@@ -1132,15 +1088,7 @@
   "notifMarkAllRead": "سب کو پڑھا ہوا نشان لگائیں",
   "notifEmpty": "ابھی کوئی اطلاع نہیں۔ لائکس، تبصرے اور دوستوں کی سرگرمی یہاں نظر آئے گی۔",
   "notifSomeone": "کسی نے",
-  "notifSkinLiked": "{actor} نے آپ کی اسکن پسند کی",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} نے آپ کی اسکن پر تبصرہ کیا",
+  "notifCommentReceived": "{actor} نے تبصرہ کیا",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1166,20 +1114,11 @@
       }
     }
   },
-  "notifMessageReceived": "{actor} کا نیا پیغام",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "تبصرہ موصول",
   "notifPrefPackApproved": "پیک منظور",
   "notifPrefPackRejected": "پیک مسترد",
   "notifPrefFriendRequest": "دوستی کی درخواست",
   "notifPrefFriendAccepted": "دوست شامل",
-  "notifPrefMessageReceived": "نیا پیغام",
   "feedbackLoginRequiredTitle": "رائے بھیجنے کے لیے لاگ ان کریں",
   "feedbackLoginRequiredBody": "رائے آپ کے MCCompanion اکاؤنٹ سے منسلک ہوتی ہے تاکہ ہم ایپ میں براہِ راست آپ کو جواب دے سکیں۔",
   "feedbackLoginButton": "لاگ ان",
@@ -1187,15 +1126,11 @@
   "rpInvalidPackFormat": "یہ Java Edition پیک ہے اور تعاون یافتہ نہیں۔ براہ کرم Bedrock Edition ریسورس پیک استعمال کریں۔",
   "accountActions": "اکاؤنٹ",
   "supportInboxTitle": "سپورٹ ان باکس",
-  "customColour": "اپنی مرضی کا رنگ",
   "featuredServerLabel": "نمایاں سرور",
-  "featuredServerTagline": "شامل ہوں اور کھیلنا شروع کریں۔",
   "featuredServerPlay": "کھیلیں",
   "rpUploadFailedCode": "اپ لوڈ ناکام ({code})",
   "rpUploadFailed": "اپ لوڈ ناکام: {error}",
-  "rpLoadFailed": "پیک لوڈ نہیں ہو سکے",
   "rpRetry": "دوبارہ کوشش کریں",
-  "rpSearchHint": "پیک تلاش کریں…",
   "rpMergeFailed": "مرج ناکام: {error}",
   "rpMergerSize": "سائز",
   "rpMergerCreated": "بنایا گیا",
@@ -1249,16 +1184,6 @@
     }
   },
   "directPortBusy": "مقامی پورٹ نہیں کھل سکا۔ پہلے موجودہ کنکشن بند کریں۔",
-  "rpBrowseTab": "براؤز",
-  "rpCategoryRealism": "حقیقت پسند",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "کارٹون",
-  "rpCategoryDark": "ڈارک",
-  "rpCategoryMedieval": "قرونِ وسطیٰ",
-  "rpCategoryNature": "قدرت",
-  "rpCategoryThemed": "تھیم والے",
-  "rpCategoryOther": "دیگر",
   "waitingForConsole": "آپ کے کنسول کا انتظار ہے…",
   "consoleFound": "کنسول مل گیا",
   "consoleLanHint": "اپنے کنسول پر Minecraft کھولیں اور دوست میں LAN گیم تلاش کریں۔",
@@ -1275,7 +1200,7 @@
   },
   "termsAgreement": "میں {terms} اور {privacy} سے اتفاق کرتا ہوں۔",
   "verifyEmailTitle": "اپنا ای میل تصدیق کریں",
-  "verifyEmailBody": "تبصرہ کرنے، سکن اپ لوڈ کرنے یا پیک جمع کرانے سے پہلے ضروری ہے۔",
+  "verifyEmailBody": "تبصرہ کرنے سے پہلے ضروری ہے۔",
   "verifyEmailSent": "بھیج دیا گیا، اپنا ان باکس دیکھیں۔",
   "verifyEmailSending": "بھیجا جا رہا ہے…",
   "verifyEmailSend": "لنک بھیجیں",
@@ -1335,9 +1260,31 @@
   "serverVoteFailed": "یہ کام نہیں کیا، براہ کرم دوبارہ کوشش کریں۔",
   "serverVoteOffline": "سرور تک رسائی نہیں ہو سکی۔ اپنا کنکشن چیک کریں۔",
   "feedbackViewYourReport": "اپنی رپورٹ دیکھیں",
-  "showMore": "مزید",
-  "showLess": "کم",
   "lookupRecent": "حالیہ",
-  "skinsRemovalNotice": "اگلی اپ ڈیٹ میں اسکنز ہٹا دی جائیں گی۔ جنہیں رکھنا چاہتے ہیں انہیں ایکسپورٹ کریں۔",
-  "feedbackRpNotice": "ہم ریسورس پیک سے متعلق رپورٹس کا جواب نہیں دیتے۔ کچھ پیک بس کام نہیں کرتے، اور کچھ سرور حسبِ ضرورت پیک مسترد کر دیتے ہیں۔"
+  "feedbackRpNotice": "ہم ریسورس پیک سے متعلق رپورٹس کا جواب نہیں دیتے۔ کچھ پیک بس کام نہیں کرتے، اور کچھ سرور حسبِ ضرورت پیک مسترد کر دیتے ہیں۔",
+  "consoleConnecting": "آپ کا کنسول جوڑا جا رہا ہے…",
+  "consoleHandedOver": "relay کے ذریعے شامل ہو رہے ہیں",
+  "consoleHandedOverHint": "چند سیکنڈ میں آپ کا کنسول آپ کے سرور پر منتقل ہو جانا چاہیے۔ کچھ نہیں ہو رہا؟ دوبارہ شامل ہونے کی کوشش کریں۔",
+  "consoleConnectFailed": "relay تک رسائی نہیں ہو سکی",
+  "consoleConnectFailedHint": "اپنا کنکشن چیک کریں، پھر دوبارہ شامل ہونے کی کوشش کریں۔",
+  "lookupOnMccompanion": "MCCompanion پر",
+  "friendsStateLabel": "دوست",
+  "inviteFriend": "کسی دوست کو مدعو کریں",
+  "inviteFriendHint": "اپنا دعوتی لنک شیئر کریں۔ جو اسے کھولے گا وہ فوراً آپ کا دوست بن جائے گا۔",
+  "inviteShareText": "MCCompanion پر مجھے دوست کے طور پر شامل کریں: {url}",
+  "inviteUnavailable": "دعوتی لنک نہیں بن سکا۔ بعد میں دوبارہ کوشش کریں۔",
+  "friendsPlayingNow": "ابھی کھیلنے والے دوست",
+  "joinFriendServer": "شامل ہوں",
+  "notifPrefFriendSession": "کوئی دوست کھیلنا شروع کرے",
+  "notifPrefFriendOnline": "کوئی دوست آن لائن آئے",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "جب تک آپ آف لائن دکھائی دیتے ہیں، بند رہتا ہے",
+  "rpWrongFileType": "یہ فائل .mcpack یا .zip نہیں ہے۔ ریسورس پیک فائل منتخب کریں۔",
+  "commentsTitle": "تبصرے",
+  "commentsEmpty": "ابھی کوئی تبصرہ نہیں۔ پہلے آپ کریں۔",
+  "commentsHint": "تبصرہ لکھیں…",
+  "commentsSignIn": "تبصرہ کرنے کے لیے سائن اِن کریں۔",
+  "commentsVerifyEmail": "تبصرہ کرنے کے لیے اپنی ای میل کی تصدیق کریں۔",
+  "commentsRestricted": "آپ ابھی تبصرہ نہیں کر سکتے۔",
+  "commentsFailed": "پوسٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
 }

@@ -24,6 +24,12 @@
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_minecraft._udp</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>This app uses the local network to detect and broadcast Minecraft LAN servers.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Jens Collaert. All rights reserved.</string>
 	<key>NSMainNibFile</key>
