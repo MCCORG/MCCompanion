@@ -150,7 +150,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           _lastSignedInUid = user.uid;
           unawaited(PushNotificationService.onUserSignedIn());
         }
-        unawaited(ServerTrackerService.instance.start());
+        unawaited(ServerTrackerService.instance.start(userId: user.uid));
         unawaited(SubscriptionService.instance.init(user.uid));
         _warmLikelyScreens();
       } else {
