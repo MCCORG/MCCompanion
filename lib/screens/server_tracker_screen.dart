@@ -97,32 +97,26 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
     // subscriptions stayed alive and setState ran once per past sign in.
     _sub?.cancel();
     _slotsSub?.cancel();
-    _sub = ServerTrackerService.instance.serversStream.listen((servers) {
-      if (mounted) {
+    final service = ServerTrackerService.instance;
+    _sub = service.serversStream.listen((servers) {
+      if (mounted && service.userId == userId) {
         setState(() {
           _servers = servers;
           _loading = false;
         });
       }
     });
-    _slotsSub = ServerTrackerService.instance.slotsStream.listen((slots) {
-      if (mounted) setState(() => _slots = slots);
+    _slotsSub = service.slotsStream.listen((slots) {
+      if (mounted && service.userId == userId) setState(() => _slots = slots);
     });
-    final service = ServerTrackerService.instance;
-    final cached = service.servers;
-    if (service.userId == userId && cached.isNotEmpty) {
-      _servers = cached;
+    if (service.userId == userId) {
+      _servers = service.servers;
       _slots = service.slots;
       _loading = false;
     } else {
       _servers = [];
-      _slots = service.userId == userId ? service.slots : null;
+      _slots = null;
       _loading = true;
-      if (service.userId == userId) {
-        unawaited(service.refresh());
-      } else {
-        unawaited(service.start(userId: userId));
-      }
     }
   }
 
