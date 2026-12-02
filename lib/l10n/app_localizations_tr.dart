@@ -218,7 +218,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get stopBroadcasting => 'Yayını Durdur';
 
   @override
-  String get startFriendsMode => 'Arkadaş Modunu başlat';
+  String get startFriendsMode => 'Friend Bot\'u başlat';
 
   @override
   String get startBroadcasting => 'Yayına Başla';
@@ -228,6 +228,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get labelFriends => 'Arkadaşlar';
+
+  @override
+  String get labelFriendBot => 'Friend Bot';
 
   @override
   String get howToXboxTitle => 'Xbox / PS4-5 (LAN / vekil)';
@@ -240,7 +243,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Xbox / PS4 / PS5 için bağlanma adımları:\n1. MCCompanion çalıştıran cihazınızın ve konsolunuzun aynı yerel ağda olduğundan emin olun.\n2. Uygulamada Minecraft sunucu adresinizi ve portunuzu girin, ardından \"Yayına Başla\" düğmesine basın.\n3. Konsolda Minecraft → Oyna bölümünü açın, LAN Dünyaları veya Arkadaşlar sekmesini bulun ve listeyi yenileyin.\n4. Katılmak için \"MCCompanion\" adlı LAN sunucusunu seçin.\nNotlar:\n- Sunucu görünmüyorsa, iki cihazın da aynı alt ağda olduğunu ve uygulamanın hâlâ yayın yaptığını doğrulayın.\n- Bazı konsol modelleri veya yönlendiriciler LAN keşfini engelleyebilir; gerekirse uygulama ya da yönlendirici ayarlarını değiştirerek tekrar deneyin.';
 
   @override
-  String get howToFriendsTitle => 'Arkadaş modu';
+  String get howToFriendsTitle => 'Friend Bot modu';
 
   @override
   String get howToFriendsSubtitle => 'Arkadaşlarla bağlan';
@@ -267,14 +270,14 @@ class AppLocalizationsTr extends AppLocalizations {
       '⚠️ Bu, MCCompanion ile ilgili bir sorun değildir!\n\nMCCompanion sizi istenen sunucuya başarıyla yönlendirdi. \"Çok Oyunculu Bağlantı Başarısız\" mesajı, hedef sunucunun şu anda erişilemez olduğunu gösterir. Olası nedenler:\n\n• Hedef Minecraft sunucusu çevrimdışı veya aşırı yüklü olabilir\n• Sunucu güncel bir istemci sürümü ya da belirli bir sürüm gerektiriyor olabilir\n• Aktarıcı ile hedef sunucu arasında ağ sorunları olabilir\n\nFarklı bir sunucuya bağlanmayı deneyin veya sunucunun destek ekibiyle iletişime geçin. Sorun birden fazla sunucuda sürerse, MCCompanion\'te Hata Ayıklama Modunu etkinleştirip kayıtları kontrol edin.';
 
   @override
-  String get helpFriendsModeTitle => 'Arkadaş modu çalışmıyor';
+  String get helpFriendsModeTitle => 'Friend Bot modu çalışmıyor';
 
   @override
   String get helpFriendsModeSubtitle => 'Yaygın arkadaş sorunları';
 
   @override
   String get helpFriendsModeBody =>
-      'Arkadaş modu için sorun giderme ipuçları:\n\n1. Aktarıcı arkadaş hesabının konsolda eklendiğinden/kabul edildiğinden emin olun (gerekiyorsa).\n2. Arkadaş modunu etkinleştirdikten sonra oyunu yeniden başlatmayı ve Arkadaşlar/LAN sekmesini yenilemeyi deneyin.\n\nSunucu arkadaşlarınıza hâlâ görünmüyorsa hataları belirlemek için Hata Ayıklama Modunu etkinleştirin ve kayıtları kontrol edin.';
+      'Friend Bot modu için sorun giderme ipuçları:\n\n1. Aktarıcı arkadaş hesabının konsolda eklendiğinden/kabul edildiğinden emin olun (gerekiyorsa).\n2. Friend Bot modunu etkinleştirdikten sonra oyunu yeniden başlatmayı ve Arkadaşlar/LAN sekmesini yenilemeyi deneyin.\n\nSunucu arkadaşlarınıza hâlâ görünmüyorsa hataları belirlemek için Hata Ayıklama Modunu etkinleştirin ve kayıtları kontrol edin.';
 
   @override
   String get changeLanguageTitle => 'Dili değiştir';
@@ -683,7 +686,8 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get linkAccountsHint => 'Minecraft hesaplarınızı bağlayın.';
+  String get linkAccountsHint =>
+      'Arkadaşlarının seni oyuncu etiketinle bulabilmesi için Minecraft hesaplarını bağla.';
 
   @override
   String get linkXbox => 'Xbox\'ı bağla';
@@ -711,9 +715,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noFriendsYet => 'Henüz arkadaş yok';
-
-  @override
-  String get noFriendsSub => 'Arkadaş ekleyerek onları burada görün.';
 
   @override
   String onlineFriendsLabel(Object count) {
@@ -1094,9 +1095,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get featureLabelConnector => 'Bağlayıcı';
 
   @override
-  String get featureLabelSkins => 'Skinler';
-
-  @override
   String get featureLabelPartners => 'Sunucu listesi';
 
   @override
@@ -1129,7 +1127,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get feedbackTitleHintBug =>
-      'ör. Skin editörünü açarken uygulama çöküyor';
+      'ör. Sunucu listesini açarken uygulama çöküyor';
 
   @override
   String get feedbackTitleHintFeature =>
@@ -1205,7 +1203,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get friendsHowToNote =>
-      '⚠️ Her oynamak istediğinde önce MCCompanion uygulamasında Arkadaşlar modunu başlatman gerekir. Başlattıktan sonra uygulamayı kapatabilirsin.';
+      '⚠️ Her oynamak istediğinde önce MCCompanion uygulamasında Friend Bot modunu başlatman gerekir. Başlattıktan sonra uygulamayı kapatabilirsin.';
 
   @override
   String get friendsBotLoadError =>
@@ -1238,15 +1236,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get copyLabel => 'Kopyala';
-
-  @override
-  String get skinSavedToDocuments => 'Skin Belgeler klasörüne kaydedildi';
-
-  @override
-  String get skinMenuExport => 'Dışa Aktar';
-
-  @override
-  String get skinMenuDelete => 'Sil';
 
   @override
   String get rpScreenTitle => 'Kaynak Paketi';
@@ -1355,36 +1344,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get rpUploadTab => 'Yükle';
 
   @override
-  String get rpBrowseTab => 'Göz at';
-
-  @override
-  String get rpCategoryRealism => 'Gerçekçi';
-
-  @override
-  String get rpCategoryFaithful => 'Faithful';
-
-  @override
-  String get rpCategoryPvp => 'PvP';
-
-  @override
-  String get rpCategoryCartoon => 'Çizgi film';
-
-  @override
-  String get rpCategoryDark => 'Karanlık';
-
-  @override
-  String get rpCategoryMedieval => 'Ortaçağ';
-
-  @override
-  String get rpCategoryNature => 'Doğa';
-
-  @override
-  String get rpCategoryThemed => 'Temalı';
-
-  @override
-  String get rpCategoryOther => 'Diğer';
-
-  @override
   String get rpUploadButton => 'Paketini seçmek için dokun';
 
   @override
@@ -1435,24 +1394,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get rpActiveOnConnect => 'Aktif: bağlanırken uygulanır';
 
   @override
-  String get rpBrowseSubtitle => 'Seçilmiş paketler, kullanıma hazır';
-
-  @override
-  String get rpBrowseEmpty => 'Henüz paket yok';
-
-  @override
-  String get rpBrowseEmptyHint =>
-      'Seçilmiş paketler için daha sonra tekrar bakın.';
-
-  @override
   String get rpReplaceFile => 'Başka bir dosyayla değiştir';
 
   @override
   String get rpDropToUpload => 'Yüklemek için bırak';
-
-  @override
-  String get rpTabBrowseInfo =>
-      'MCCompanion tarafından seçilmiş paketlere göz atın. Anında bir paketi etkinleştirmek için Kullan\'a dokunun, yükleme veya bağlantı gerekmez.';
 
   @override
   String get rpTabUploadInfo =>
@@ -1484,25 +1429,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareProfileTooltip => 'Profili paylaş';
 
   @override
-  String get profileFallbackTitle => 'Profil';
-
-  @override
   String get noUsersFound => 'Kullanıcı bulunamadı';
-
-  @override
-  String get skinLabel => 'SKIN';
-
-  @override
-  String get skinsLabel => 'SKINLER';
-
-  @override
-  String get javaEditionBadge => 'Java';
-
-  @override
-  String get bedrockEditionBadge => 'Bedrock';
-
-  @override
-  String get downloadLabel => 'İndir';
 
   @override
   String get justNow => 'Az önce';
@@ -1523,36 +1450,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get rpPackInfo => 'Bilgi';
-
-  @override
-  String get rpUseThisPack => 'Bu paketi kullan';
-
-  @override
-  String get rpViewOnWebsite => 'Web sitesinde görüntüle →';
-
-  @override
-  String rpDownloads(int count) {
-    return '$count indirme';
-  }
-
-  @override
-  String get skinsSavedToMySkins => 'Skinlerime kaydedildi';
-
-  @override
-  String get skinsEmptyLocalSkins => 'Henüz kayıtlı skin yok.';
-
-  @override
   String get sectionRecentActivity => 'Son etkinlik';
-
-  @override
-  String get activityNoEvents => 'Henüz son etkinlik yok.';
-
-  @override
-  String get activitySkinUploaded => 'Skin yüklendi';
-
-  @override
-  String get activitySkinLiked => 'Skin beğenildi';
 
   @override
   String get activityPackSubmitted => 'Paket gönderildi';
@@ -1603,13 +1501,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get notifSomeone => 'Biri';
 
   @override
-  String notifSkinLiked(String actor) {
-    return '$actor skininizi beğendi';
-  }
-
-  @override
   String notifCommentReceived(String actor) {
-    return '$actor skininize yorum yaptı';
+    return '$actor bir yorum bıraktı';
   }
 
   @override
@@ -1629,11 +1522,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String notifMessageReceived(String actor) {
-    return '$actor adlı kişiden yeni mesaj';
-  }
-
-  @override
   String get notifPrefCommentReceived => 'Yorum alındı';
 
   @override
@@ -1647,9 +1535,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notifPrefFriendAccepted => 'Arkadaş eklendi';
-
-  @override
-  String get notifPrefMessageReceived => 'Yeni mesaj';
 
   @override
   String get feedbackLoginRequiredTitle =>
@@ -1666,13 +1551,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get supportInboxTitle => 'Destek kutusu';
 
   @override
-  String get customColour => 'Özel renk';
-
-  @override
   String get featuredServerLabel => 'ÖNE ÇIKAN SUNUCU';
-
-  @override
-  String get featuredServerTagline => 'Hemen katıl ve oynamaya başla.';
 
   @override
   String get featuredServerPlay => 'Oyna';
@@ -1688,13 +1567,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get rpLoadFailed => 'Paketler yüklenemedi';
-
-  @override
   String get rpRetry => 'Tekrar dene';
-
-  @override
-  String get rpSearchHint => 'Paket ara…';
 
   @override
   String rpMergeFailed(String error) {
@@ -1859,21 +1732,21 @@ class AppLocalizationsTr extends AppLocalizations {
       'Konsolunuzda Minecraft\'ı açın ve Arkadaşlar bölümünde bir LAN oyunu arayın.';
 
   @override
-  String get consoleConnecting => 'Connecting your console…';
+  String get consoleConnecting => 'Konsolun bağlanıyor…';
 
   @override
-  String get consoleHandedOver => 'Joining through the relay';
+  String get consoleHandedOver => 'Aktarıcı üzerinden katılınıyor';
 
   @override
   String get consoleHandedOverHint =>
-      'Your console should switch to your server in a few seconds. Nothing happening? Try joining again.';
+      'Konsolun birkaç saniye içinde sunucuna geçmeli. Bir şey olmuyor mu? Tekrar katılmayı dene.';
 
   @override
-  String get consoleConnectFailed => 'Could not reach the relay';
+  String get consoleConnectFailed => 'Aktarıcıya ulaşılamadı';
 
   @override
   String get consoleConnectFailedHint =>
-      'Check your connection, then try joining again.';
+      'Bağlantını kontrol et, sonra tekrar katılmayı dene.';
 
   @override
   String get localNetworkBlocked =>
@@ -1893,8 +1766,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get verifyEmailTitle => 'E-postanı doğrula';
 
   @override
-  String get verifyEmailBody =>
-      'Yorum yapmadan, skin yüklemeden veya paket göndermeden önce gerekli.';
+  String get verifyEmailBody => 'Yorum yapabilmek için gerekli.';
 
   @override
   String get verifyEmailSent => 'Gönderildi, gelen kutunu kontrol et.';
@@ -2060,19 +1932,71 @@ class AppLocalizationsTr extends AppLocalizations {
   String get feedbackViewYourReport => 'Bildiriminizi görüntüle';
 
   @override
-  String get showMore => 'Daha fazla';
-
-  @override
-  String get showLess => 'Daha az';
-
-  @override
   String get lookupRecent => 'Son aramalar';
-
-  @override
-  String get skinsRemovalNotice =>
-      'Skin\'ler bir sonraki güncellemede kaldırılacak. Saklamak istediklerini dışa aktar.';
 
   @override
   String get feedbackRpNotice =>
       'Kaynak paketleriyle ilgili bildirimlere yanıt vermiyoruz. Bazı paketler hiç çalışmıyor ve bazı sunucular özel paketleri reddediyor.';
+
+  @override
+  String get lookupOnMccompanion => 'MCCompanion\'da';
+
+  @override
+  String get friendsStateLabel => 'Arkadaşsınız';
+
+  @override
+  String get inviteFriend => 'Arkadaş davet et';
+
+  @override
+  String get inviteFriendHint =>
+      'Davet bağlantını paylaş. Açan kişi anında arkadaşın olur.';
+
+  @override
+  String inviteShareText(String url) {
+    return 'MCCompanion\'da beni arkadaş olarak ekle: $url';
+  }
+
+  @override
+  String get inviteUnavailable =>
+      'Davet bağlantısı oluşturulamadı. Daha sonra tekrar dene.';
+
+  @override
+  String get friendsPlayingNow => 'Şu an oynayan arkadaşlar';
+
+  @override
+  String get joinFriendServer => 'Katıl';
+
+  @override
+  String get notifPrefFriendSession => 'Bir arkadaş oynamaya başlıyor';
+
+  @override
+  String get notifPrefFriendOnline => 'Bir arkadaş çevrimiçi oluyor';
+
+  @override
+  String get shareServerHiddenOffline => 'Çevrimdışı göründüğün sürece kapalı';
+
+  @override
+  String get rpWrongFileType =>
+      'Bu dosya .mcpack veya .zip değil. Bir kaynak paketi dosyası seç.';
+
+  @override
+  String get commentsTitle => 'Yorumlar';
+
+  @override
+  String get commentsEmpty => 'Henüz yorum yok. İlk sen ol.';
+
+  @override
+  String get commentsHint => 'Bir yorum yaz…';
+
+  @override
+  String get commentsSignIn => 'Yorum yapmak için giriş yap.';
+
+  @override
+  String get commentsVerifyEmail => 'Yorum yapmak için e-postanı doğrula.';
+
+  @override
+  String get commentsRestricted => 'Şu anda yorum yapamazsın.';
+
+  @override
+  String get commentsFailed => 'Gönderilemedi. Tekrar dene.';
 }

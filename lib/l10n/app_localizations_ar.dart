@@ -215,7 +215,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stopBroadcasting => 'إيقاف البث';
 
   @override
-  String get startFriendsMode => 'بدء وضع الأصدقاء';
+  String get startFriendsMode => 'تشغيل Friend Bot';
 
   @override
   String get startBroadcasting => 'بدء البث';
@@ -225,6 +225,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get labelFriends => 'الأصدقاء';
+
+  @override
+  String get labelFriendBot => 'Friend Bot';
 
   @override
   String get howToXboxTitle => 'Xbox / PS4-5 (شبكة محلية / وكيل)';
@@ -237,7 +240,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'كيفية الاتصال (Xbox / PS4 / PS5):\r\n1. تأكد من أن الجهاز الذي يشغّل MCCompanion ووحدة التحكم الخاصة بك على نفس الشبكة المحلية.\r\n2. في التطبيق، أدخل عنوان خادم Minecraft والمنفذ ثم اضغط على \\\"بدء البث\\\".\r\n3. على وحدة التحكم افتح Minecraft → لعب → وابحث عن عوالم الشبكة المحلية أو تبويب الأصدقاء ثم حدّث القائمة.\r\n4. اختر خادم الشبكة المحلية المسمى \\\"MCCompanion\\\" للانضمام.\r\nملاحظات:\r\n- إذا لم يظهر الخادم، فتأكد من أن الجهازين على نفس الشبكة الفرعية وأن التطبيق ما يزال يبث.\r\n- قد تمنع بعض طرازات وحدات التحكم أو أجهزة التوجيه اكتشاف الشبكة المحلية؛ جرّب تغيير إعدادات التطبيق أو جهاز التوجيه عند الحاجة.';
 
   @override
-  String get howToFriendsTitle => 'وضع الأصدقاء';
+  String get howToFriendsTitle => 'وضع Friend Bot';
 
   @override
   String get howToFriendsSubtitle => 'الاتصال عبر الأصدقاء';
@@ -265,14 +268,14 @@ class AppLocalizationsAr extends AppLocalizations {
       '⚠️ هذه ليست مشكلة في MCCompanion!\r\n\r\nلقد قام MCCompanion بإعادتك بنجاح إلى الخادم المطلوب. تشير رسالة \\\"فشل اتصال اللعب الجماعي\\\" إلى أن الخادم الهدف غير متاح حاليًا. الأسباب المحتملة:\r\n\r\n• خادم Minecraft الهدف غير متصل أو مثقل بالتحميل\r\n• يتطلب الخادم إصدار عميل محدثًا أو إصدارًا معينًا\r\n• توجد مشكلات في الشبكة بين Relay والخادم الهدف\r\n\r\nحاول الاتصال بخادم مختلف أو تواصل مع دعم الخادم. إذا استمرت المشكلة على عدة خوادم، فعّل وضع التصحيح في MCCompanion وافحص السجلات.';
 
   @override
-  String get helpFriendsModeTitle => 'وضع الأصدقاء لا يعمل';
+  String get helpFriendsModeTitle => 'وضع Friend Bot لا يعمل';
 
   @override
   String get helpFriendsModeSubtitle => 'مشكلات الأصدقاء الشائعة';
 
   @override
   String get helpFriendsModeBody =>
-      'نصائح استكشاف أخطاء وضع الأصدقاء وإصلاحها:\r\n\r\n1. تأكد من إضافة/قبول حساب صديق Relay على وحدة التحكم (إذا لزم الأمر).\r\n2. جرّب إعادة تشغيل اللعبة وتحديث تبويب Friends/LAN بعد تفعيل وضع الأصدقاء.\r\n\r\nإذا كان الخادم لا يزال لا يظهر للأصدقاء، ففعّل وضع التصحيح وافحص السجلات لتحديد الأخطاء.';
+      'نصائح استكشاف أخطاء وضع Friend Bot وإصلاحها:\r\n\r\n1. تأكد من إضافة/قبول حساب صديق Relay على وحدة التحكم (إذا لزم الأمر).\r\n2. جرّب إعادة تشغيل اللعبة وتحديث تبويب Friends/LAN بعد تفعيل وضع Friend Bot.\r\n\r\nإذا كان الخادم لا يزال لا يظهر للأصدقاء، ففعّل وضع التصحيح وافحص السجلات لتحديد الأخطاء.';
 
   @override
   String get changeLanguageTitle => 'تغيير اللغة';
@@ -622,8 +625,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createAccount => 'إنشاء حساب';
 
   @override
-  String get signInSubtitle =>
-      'سجّل الدخول للوصول إلى ملفك الشخصي وأصدقائك ومحادثاتك.';
+  String get signInSubtitle => 'سجّل الدخول للوصول إلى ملفك الشخصي وأصدقائك.';
 
   @override
   String get passwordHint => 'كلمة المرور';
@@ -691,7 +693,8 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get linkAccountsHint => 'اربط حسابات Minecraft لعرض أشكالك وإحصاءاتك.';
+  String get linkAccountsHint =>
+      'اربط حسابات Minecraft الخاصة بك ليتمكن أصدقاؤك من العثور عليك عبر اسم اللاعب.';
 
   @override
   String get linkXbox => 'ربط Xbox';
@@ -719,9 +722,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noFriendsYet => 'لا يوجد أصدقاء بعد';
-
-  @override
-  String get noFriendsSub => 'أضف أصدقاء ليظهروا هنا.';
 
   @override
   String onlineFriendsLabel(Object count) {
@@ -1104,9 +1104,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get featureLabelConnector => 'موصّل';
 
   @override
-  String get featureLabelSkins => 'سكنز';
-
-  @override
   String get featureLabelPartners => 'قائمة الخوادم';
 
   @override
@@ -1137,7 +1134,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedbackTitleLabel => 'العنوان';
 
   @override
-  String get feedbackTitleHintBug => 'مثال: التطبيق يتعطل عند فتح محرر السكن';
+  String get feedbackTitleHintBug =>
+      'مثال: التطبيق يتعطل عند فتح قائمة الخوادم';
 
   @override
   String get feedbackTitleHintFeature =>
@@ -1210,7 +1208,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get friendsHowToNote =>
-      '⚠️ في كل مرة تريد اللعب، يجب عليك أولاً تشغيل وضع الأصدقاء في تطبيق MCCompanion. يمكنك إغلاق التطبيق بعد التشغيل.';
+      '⚠️ في كل مرة تريد اللعب، يجب عليك أولاً تشغيل وضع Friend Bot في تطبيق MCCompanion. يمكنك إغلاق التطبيق بعد التشغيل.';
 
   @override
   String get friendsBotLoadError =>
@@ -1243,15 +1241,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get copyLabel => 'نسخ';
-
-  @override
-  String get skinSavedToDocuments => 'تم حفظ السكن في المستندات';
-
-  @override
-  String get skinMenuExport => 'تصدير';
-
-  @override
-  String get skinMenuDelete => 'حذف';
 
   @override
   String get rpScreenTitle => 'حزمة الموارد';
@@ -1356,36 +1345,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rpUploadTab => 'رفع';
 
   @override
-  String get rpBrowseTab => 'تصفّح';
-
-  @override
-  String get rpCategoryRealism => 'واقعي';
-
-  @override
-  String get rpCategoryFaithful => 'Faithful';
-
-  @override
-  String get rpCategoryPvp => 'PvP';
-
-  @override
-  String get rpCategoryCartoon => 'كرتوني';
-
-  @override
-  String get rpCategoryDark => 'داكن';
-
-  @override
-  String get rpCategoryMedieval => 'العصور الوسطى';
-
-  @override
-  String get rpCategoryNature => 'الطبيعة';
-
-  @override
-  String get rpCategoryThemed => 'بموضوع معين';
-
-  @override
-  String get rpCategoryOther => 'أخرى';
-
-  @override
   String get rpUploadButton => 'اضغط لاختيار الحزمة';
 
   @override
@@ -1436,23 +1395,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rpActiveOnConnect => 'نشط: يُطبَّق عند الاتصال';
 
   @override
-  String get rpBrowseSubtitle => 'حزم منتقاة، جاهزة للاستخدام';
-
-  @override
-  String get rpBrowseEmpty => 'لا توجد حزم متاحة بعد';
-
-  @override
-  String get rpBrowseEmptyHint => 'تفقد لاحقًا للحصول على حزم منتقاة.';
-
-  @override
   String get rpReplaceFile => 'استبدل بملف آخر';
 
   @override
   String get rpDropToUpload => 'أفلت للرفع';
-
-  @override
-  String get rpTabBrowseInfo =>
-      'تصفح الحزم التي اختارها MCCompanion. اضغط استخدام لتفعيل حزمة فورًا, دون رفع أو رابط.';
 
   @override
   String get rpTabUploadInfo =>
@@ -1484,25 +1430,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareProfileTooltip => 'مشاركة الملف الشخصي';
 
   @override
-  String get profileFallbackTitle => 'الملف الشخصي';
-
-  @override
   String get noUsersFound => 'لم يتم العثور على مستخدمين';
-
-  @override
-  String get skinLabel => 'سكن';
-
-  @override
-  String get skinsLabel => 'سكنات';
-
-  @override
-  String get javaEditionBadge => 'Java';
-
-  @override
-  String get bedrockEditionBadge => 'Bedrock';
-
-  @override
-  String get downloadLabel => 'تنزيل';
 
   @override
   String get justNow => 'الآن';
@@ -1523,36 +1451,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get rpPackInfo => 'معلومات';
-
-  @override
-  String get rpUseThisPack => 'استخدم هذه الحزمة';
-
-  @override
-  String get rpViewOnWebsite => 'عرض على الموقع →';
-
-  @override
-  String rpDownloads(int count) {
-    return '$count تنزيلات';
-  }
-
-  @override
-  String get skinsSavedToMySkins => 'تم الحفظ في سكناتي';
-
-  @override
-  String get skinsEmptyLocalSkins => 'لا توجد سكنات محفوظة بعد.';
-
-  @override
   String get sectionRecentActivity => 'النشاط الأخير';
-
-  @override
-  String get activityNoEvents => 'لا يوجد نشاط حديث بعد.';
-
-  @override
-  String get activitySkinUploaded => 'تم رفع السكن';
-
-  @override
-  String get activitySkinLiked => 'أُعجب بالسكن';
 
   @override
   String get activityPackSubmitted => 'تم إرسال الحزمة';
@@ -1603,13 +1502,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifSomeone => 'شخص ما';
 
   @override
-  String notifSkinLiked(String actor) {
-    return '$actor أعجب بسكنك';
-  }
-
-  @override
   String notifCommentReceived(String actor) {
-    return '$actor علّق على سكنك';
+    return '$actor ترك تعليقًا';
   }
 
   @override
@@ -1629,11 +1523,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String notifMessageReceived(String actor) {
-    return 'رسالة جديدة من $actor';
-  }
-
-  @override
   String get notifPrefCommentReceived => 'تعليق مستلم';
 
   @override
@@ -1649,9 +1538,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifPrefFriendAccepted => 'صديق مضاف';
 
   @override
-  String get notifPrefMessageReceived => 'رسالة جديدة';
-
-  @override
   String get feedbackLoginRequiredTitle => 'سجّل الدخول لإرسال الملاحظات';
 
   @override
@@ -1665,13 +1551,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supportInboxTitle => 'بريد الدعم';
 
   @override
-  String get customColour => 'لون مخصص';
-
-  @override
   String get featuredServerLabel => 'خادم مميز';
-
-  @override
-  String get featuredServerTagline => 'انضم وابدأ اللعب.';
 
   @override
   String get featuredServerPlay => 'العب';
@@ -1687,13 +1567,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get rpLoadFailed => 'تعذر تحميل الحزم';
-
-  @override
   String get rpRetry => 'أعد المحاولة';
-
-  @override
-  String get rpSearchHint => 'ابحث عن حزم…';
 
   @override
   String rpMergeFailed(String error) {
@@ -1856,21 +1730,21 @@ class AppLocalizationsAr extends AppLocalizations {
       'على جهاز الألعاب، افتح Minecraft وابحث ضمن الأصدقاء عن لعبة LAN.';
 
   @override
-  String get consoleConnecting => 'Connecting your console…';
+  String get consoleConnecting => 'جارٍ توصيل وحدة التحكم…';
 
   @override
-  String get consoleHandedOver => 'Joining through the relay';
+  String get consoleHandedOver => 'جارٍ الانضمام عبر الـ Relay';
 
   @override
   String get consoleHandedOverHint =>
-      'Your console should switch to your server in a few seconds. Nothing happening? Try joining again.';
+      'يجب أن تنتقل وحدة التحكم إلى خادمك خلال ثوانٍ. لا يحدث شيء؟ حاول الانضمام مرة أخرى.';
 
   @override
-  String get consoleConnectFailed => 'Could not reach the relay';
+  String get consoleConnectFailed => 'تعذّر الوصول إلى الـ Relay';
 
   @override
   String get consoleConnectFailedHint =>
-      'Check your connection, then try joining again.';
+      'تحقق من اتصالك، ثم حاول الانضمام مرة أخرى.';
 
   @override
   String get localNetworkBlocked =>
@@ -1890,8 +1764,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get verifyEmailTitle => 'أكّد بريدك الإلكتروني';
 
   @override
-  String get verifyEmailBody =>
-      'مطلوب قبل التعليق أو رفع الجلود أو إرسال الحزم.';
+  String get verifyEmailBody => 'مطلوب قبل أن تتمكن من التعليق.';
 
   @override
   String get verifyEmailSent => 'تم الإرسال، تحقّق من بريدك.';
@@ -2054,19 +1927,70 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedbackViewYourReport => 'عرض بلاغك';
 
   @override
-  String get showMore => 'المزيد';
-
-  @override
-  String get showLess => 'أقل';
-
-  @override
   String get lookupRecent => 'الأخيرة';
-
-  @override
-  String get skinsRemovalNotice =>
-      'ستتم إزالة السكنات في التحديث القادم. صدّر السكنات التي تريد الاحتفاظ بها.';
 
   @override
   String get feedbackRpNotice =>
       'لا نرد على البلاغات المتعلقة بحزم الموارد. بعض الحزم لا تعمل ببساطة، وبعض الخوادم ترفض الحزم المخصصة.';
+
+  @override
+  String get lookupOnMccompanion => 'على MCCompanion';
+
+  @override
+  String get friendsStateLabel => 'أصدقاء';
+
+  @override
+  String get inviteFriend => 'ادعُ صديقًا';
+
+  @override
+  String get inviteFriendHint => 'شارك رابط الدعوة. من يفتحه يصبح صديقك فورًا.';
+
+  @override
+  String inviteShareText(String url) {
+    return 'أضفني كصديق على MCCompanion: $url';
+  }
+
+  @override
+  String get inviteUnavailable =>
+      'تعذّر إنشاء رابط دعوة. حاول مرة أخرى لاحقًا.';
+
+  @override
+  String get friendsPlayingNow => 'أصدقاء يلعبون الآن';
+
+  @override
+  String get joinFriendServer => 'انضم';
+
+  @override
+  String get notifPrefFriendSession => 'صديق يبدأ اللعب';
+
+  @override
+  String get notifPrefFriendOnline => 'صديق يصبح متصلًا';
+
+  @override
+  String get shareServerHiddenOffline => 'معطّل ما دمت تظهر غير متصل';
+
+  @override
+  String get rpWrongFileType =>
+      'هذا الملف ليس .mcpack أو .zip. اختر ملف حزمة موارد.';
+
+  @override
+  String get commentsTitle => 'التعليقات';
+
+  @override
+  String get commentsEmpty => 'لا توجد تعليقات بعد. كن أول من يعلّق.';
+
+  @override
+  String get commentsHint => 'اكتب تعليقًا…';
+
+  @override
+  String get commentsSignIn => 'سجّل الدخول للتعليق.';
+
+  @override
+  String get commentsVerifyEmail => 'أكّد بريدك الإلكتروني للتعليق.';
+
+  @override
+  String get commentsRestricted => 'لا يمكنك التعليق الآن.';
+
+  @override
+  String get commentsFailed => 'تعذّر النشر. حاول مرة أخرى.';
 }

@@ -217,7 +217,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get stopBroadcasting => 'ब्रॉडकास्टिंग बंद करें';
 
   @override
-  String get startFriendsMode => 'मित्र मोड शुरू करें';
+  String get startFriendsMode => 'Friend Bot शुरू करें';
 
   @override
   String get startBroadcasting => 'ब्रॉडकास्टिंग शुरू करें';
@@ -227,6 +227,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get labelFriends => 'दोस्त';
+
+  @override
+  String get labelFriendBot => 'Friend Bot';
 
   @override
   String get howToXboxTitle => 'Xbox / PS4-5 (LAN / प्रॉक्सी)';
@@ -239,7 +242,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'कैसे कनेक्ट करें (Xbox / PS4 / PS5):\r\n1. सुनिश्चित करें कि MCCompanion चलाने वाला आपका डिवाइस और आपका कंसोल एक ही लोकल नेटवर्क पर हैं।\r\n2. ऐप में अपना Minecraft server address और port दर्ज करें और \\\"ब्रॉडकास्टिंग शुरू करें\\\" दबाएँ।\r\n3. कंसोल पर Minecraft → Play खोलें → LAN Worlds या Friends टैब देखें और सूची को रिफ्रेश करें।\r\n4. जुड़ने के लिए \\\"MCCompanion\\\" नाम वाले LAN server को चुनें।\r\nनोट्स:\r\n- यदि सर्वर दिखाई नहीं देता, तो पुष्टि करें कि दोनों डिवाइस एक ही subnet पर हैं और ऐप अभी भी ब्रॉडकास्ट कर रही है।\r\n- कुछ कंसोल मॉडल या राउटर LAN discovery को ब्लॉक कर सकते हैं; जरूरत पड़ने पर ऐप या राउटर सेटिंग्स बदलकर देखें।';
 
   @override
-  String get howToFriendsTitle => 'मित्र मोड';
+  String get howToFriendsTitle => 'Friend Bot मोड';
 
   @override
   String get howToFriendsSubtitle => 'फ्रेंड्स से कनेक्ट करें';
@@ -266,14 +269,14 @@ class AppLocalizationsHi extends AppLocalizations {
       '⚠️ यह MCCompanion की समस्या नहीं है!\r\n\r\nMCCompanion ने आपको सफलतापूर्वक अनुरोधित सर्वर पर रीडायरेक्ट कर दिया। \\\"Multiplayer Connection Failed\\\" संदेश का अर्थ है कि लक्ष्य सर्वर इस समय पहुँच से बाहर है। संभावित कारण:\r\n\r\n• लक्ष्य Minecraft सर्वर ऑफ़लाइन है या अत्यधिक लोड में है\r\n• सर्वर को अपडेटेड client version या किसी विशेष edition की आवश्यकता है\r\n• relay और लक्ष्य सर्वर के बीच नेटवर्क समस्याएँ हैं\r\n\r\nकिसी दूसरे सर्वर से कनेक्ट करने का प्रयास करें या सर्वर के support से संपर्क करें। यदि समस्या कई सर्वरों पर बनी रहती है, तो MCCompanion में Debug Mode सक्षम करें और logs जाँचें।';
 
   @override
-  String get helpFriendsModeTitle => 'मित्र मोड काम नहीं कर रहा';
+  String get helpFriendsModeTitle => 'Friend Bot मोड काम नहीं कर रहा';
 
   @override
   String get helpFriendsModeSubtitle => 'सामान्य मित्र समस्याएँ';
 
   @override
   String get helpFriendsModeBody =>
-      'मित्र मोड के लिए समस्या-निवारण सुझाव:\r\n\r\n1. सुनिश्चित करें कि relay friend account कंसोल पर जोड़ा/स्वीकार किया गया है (यदि आवश्यक हो)।\r\n2. मित्र मोड सक्षम करने के बाद गेम को पुनः आरंभ करें और Friends/LAN टैब को रिफ्रेश करें।\r\n\r\nयदि सर्वर अब भी मित्रों को दिखाई नहीं देता, तो त्रुटियाँ पहचानने के लिए Debug Mode सक्षम करें और logs जाँचें।';
+      'Friend Bot मोड के लिए समस्या-निवारण सुझाव:\r\n\r\n1. सुनिश्चित करें कि relay friend account कंसोल पर जोड़ा/स्वीकार किया गया है (यदि आवश्यक हो)।\r\n2. Friend Bot मोड सक्षम करने के बाद गेम को पुनः आरंभ करें और Friends/LAN टैब को रिफ्रेश करें।\r\n\r\nयदि सर्वर अब भी मित्रों को दिखाई नहीं देता, तो त्रुटियाँ पहचानने के लिए Debug Mode सक्षम करें और logs जाँचें।';
 
   @override
   String get changeLanguageTitle => 'भाषा बदलें';
@@ -625,7 +628,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get signInSubtitle =>
-      'अपनी प्रोफ़ाइल, मित्रों और चैट तक पहुँचने के लिए साइन इन करें।';
+      'अपनी प्रोफ़ाइल और मित्रों तक पहुँचने के लिए साइन इन करें।';
 
   @override
   String get passwordHint => 'पासवर्ड';
@@ -694,7 +697,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get linkAccountsHint =>
-      'अपनी स्किन और आँकड़े दिखाने के लिए अपने Minecraft खाते लिंक करें।';
+      'अपने Minecraft अकाउंट लिंक करें ताकि दोस्त आपको आपके गेमरटैग से ढूँढ सकें।';
 
   @override
   String get linkXbox => 'Xbox लिंक करें';
@@ -722,9 +725,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noFriendsYet => 'अभी कोई मित्र नहीं';
-
-  @override
-  String get noFriendsSub => 'मित्र जोड़ें, वे यहाँ दिखेंगे।';
 
   @override
   String onlineFriendsLabel(Object count) {
@@ -1116,9 +1116,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get featureLabelConnector => 'कनेक्टर';
 
   @override
-  String get featureLabelSkins => 'स्किन्स';
-
-  @override
   String get featureLabelPartners => 'सर्वर सूची';
 
   @override
@@ -1150,7 +1147,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get feedbackTitleHintBug =>
-      'उदा. स्किन एडिटर खोलने पर ऐप क्रैश होता है';
+      'उदा. सर्वर सूची खोलने पर ऐप क्रैश होता है';
 
   @override
   String get feedbackTitleHintFeature =>
@@ -1225,7 +1222,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get friendsHowToNote =>
-      '⚠️ हर बार खेलने से पहले MCCompanion ऐप में Friends mode शुरू करें। शुरू करने के बाद ऐप बंद किया जा सकता है।';
+      '⚠️ हर बार खेलने से पहले MCCompanion ऐप में Friend Bot मोड शुरू करें। शुरू करने के बाद ऐप बंद किया जा सकता है।';
 
   @override
   String get friendsBotLoadError =>
@@ -1258,15 +1255,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get copyLabel => 'कॉपी करें';
-
-  @override
-  String get skinSavedToDocuments => 'स्किन डॉक्युमेंट्स में सेव हुई';
-
-  @override
-  String get skinMenuExport => 'निर्यात';
-
-  @override
-  String get skinMenuDelete => 'हटाएं';
 
   @override
   String get rpScreenTitle => 'रिसोर्स पैक';
@@ -1371,36 +1359,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get rpUploadTab => 'अपलोड';
 
   @override
-  String get rpBrowseTab => 'ब्राउज़';
-
-  @override
-  String get rpCategoryRealism => 'यथार्थवादी';
-
-  @override
-  String get rpCategoryFaithful => 'Faithful';
-
-  @override
-  String get rpCategoryPvp => 'PvP';
-
-  @override
-  String get rpCategoryCartoon => 'कार्टून';
-
-  @override
-  String get rpCategoryDark => 'डार्क';
-
-  @override
-  String get rpCategoryMedieval => 'मध्यकालीन';
-
-  @override
-  String get rpCategoryNature => 'प्रकृति';
-
-  @override
-  String get rpCategoryThemed => 'थीम आधारित';
-
-  @override
-  String get rpCategoryOther => 'अन्य';
-
-  @override
   String get rpUploadButton => 'अपना पैक चुनने के लिए टैप करें';
 
   @override
@@ -1452,23 +1410,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get rpActiveOnConnect => 'सक्रिय: कनेक्ट होने पर लागू होता है';
 
   @override
-  String get rpBrowseSubtitle => 'क्यूरेटेड पैक, उपयोग के लिए तैयार';
-
-  @override
-  String get rpBrowseEmpty => 'अभी कोई पैक उपलब्ध नहीं';
-
-  @override
-  String get rpBrowseEmptyHint => 'क्यूरेटेड पैक के लिए बाद में वापस आएं।';
-
-  @override
   String get rpReplaceFile => 'किसी अन्य फ़ाइल से बदलें';
 
   @override
   String get rpDropToUpload => 'अपलोड करने के लिए छोड़ें';
-
-  @override
-  String get rpTabBrowseInfo =>
-      'MCCompanion द्वारा चुने गए पैक ब्राउज़ करें। तुरंत पैक सक्रिय करने के लिए उपयोग करें टैप करें, कोई अपलोड या लिंक की जरूरत नहीं।';
 
   @override
   String get rpTabUploadInfo =>
@@ -1500,25 +1445,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shareProfileTooltip => 'प्रोफ़ाइल शेयर करें';
 
   @override
-  String get profileFallbackTitle => 'प्रोफ़ाइल';
-
-  @override
   String get noUsersFound => 'कोई उपयोगकर्ता नहीं मिला';
-
-  @override
-  String get skinLabel => 'SKIN';
-
-  @override
-  String get skinsLabel => 'स्किन';
-
-  @override
-  String get javaEditionBadge => 'Java';
-
-  @override
-  String get bedrockEditionBadge => 'Bedrock';
-
-  @override
-  String get downloadLabel => 'डाउनलोड';
 
   @override
   String get justNow => 'अभी';
@@ -1539,36 +1466,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get rpPackInfo => 'जानकारी';
-
-  @override
-  String get rpUseThisPack => 'यह पैक उपयोग करें';
-
-  @override
-  String get rpViewOnWebsite => 'वेबसाइट पर देखें →';
-
-  @override
-  String rpDownloads(int count) {
-    return '$count डाउनलोड';
-  }
-
-  @override
-  String get skinsSavedToMySkins => 'मेरे स्किन्स में सहेजा गया';
-
-  @override
-  String get skinsEmptyLocalSkins => 'अभी तक कोई सहेजी गई स्किन नहीं है।';
-
-  @override
   String get sectionRecentActivity => 'हालिया गतिविधि';
-
-  @override
-  String get activityNoEvents => 'अभी तक कोई हालिया गतिविधि नहीं।';
-
-  @override
-  String get activitySkinUploaded => 'स्किन अपलोड की';
-
-  @override
-  String get activitySkinLiked => 'स्किन पसंद की';
 
   @override
   String get activityPackSubmitted => 'पैक सबमिट किया';
@@ -1619,13 +1517,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notifSomeone => 'किसी ने';
 
   @override
-  String notifSkinLiked(String actor) {
-    return '$actor ने आपकी स्किन पसंद की';
-  }
-
-  @override
   String notifCommentReceived(String actor) {
-    return '$actor ने आपकी स्किन पर टिप्पणी की';
+    return '$actor ने टिप्पणी की';
   }
 
   @override
@@ -1645,11 +1538,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String notifMessageReceived(String actor) {
-    return '$actor का नया संदेश';
-  }
-
-  @override
   String get notifPrefCommentReceived => 'टिप्पणी मिली';
 
   @override
@@ -1663,9 +1551,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notifPrefFriendAccepted => 'मित्र जोड़ा गया';
-
-  @override
-  String get notifPrefMessageReceived => 'नया संदेश';
 
   @override
   String get feedbackLoginRequiredTitle =>
@@ -1682,13 +1567,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get supportInboxTitle => 'सपोर्ट इनबॉक्स';
 
   @override
-  String get customColour => 'कस्टम रंग';
-
-  @override
   String get featuredServerLabel => 'फ़ीचर्ड सर्वर';
-
-  @override
-  String get featuredServerTagline => 'जुड़िए और खेलना शुरू कीजिए।';
 
   @override
   String get featuredServerPlay => 'खेलें';
@@ -1704,13 +1583,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get rpLoadFailed => 'पैक लोड नहीं हो सके';
-
-  @override
   String get rpRetry => 'फिर कोशिश करें';
-
-  @override
-  String get rpSearchHint => 'पैक खोजें…';
 
   @override
   String rpMergeFailed(String error) {
@@ -1874,21 +1747,21 @@ class AppLocalizationsHi extends AppLocalizations {
       'अपने कंसोल पर Minecraft खोलें और दोस्त में LAN गेम खोजें।';
 
   @override
-  String get consoleConnecting => 'Connecting your console…';
+  String get consoleConnecting => 'आपका कंसोल कनेक्ट हो रहा है…';
 
   @override
-  String get consoleHandedOver => 'Joining through the relay';
+  String get consoleHandedOver => 'relay के ज़रिए जुड़ रहे हैं';
 
   @override
   String get consoleHandedOverHint =>
-      'Your console should switch to your server in a few seconds. Nothing happening? Try joining again.';
+      'कुछ सेकंड में आपका कंसोल आपके सर्वर पर चला जाना चाहिए। कुछ नहीं हो रहा? फिर से जुड़ने की कोशिश करें।';
 
   @override
-  String get consoleConnectFailed => 'Could not reach the relay';
+  String get consoleConnectFailed => 'relay तक नहीं पहुँच सके';
 
   @override
   String get consoleConnectFailedHint =>
-      'Check your connection, then try joining again.';
+      'अपना कनेक्शन जाँचें, फिर से जुड़ने की कोशिश करें।';
 
   @override
   String get localNetworkBlocked =>
@@ -1908,8 +1781,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get verifyEmailTitle => 'अपना ईमेल सत्यापित करें';
 
   @override
-  String get verifyEmailBody =>
-      'टिप्पणी करने, स्किन अपलोड करने या पैक भेजने से पहले ज़रूरी है।';
+  String get verifyEmailBody => 'टिप्पणी करने से पहले ज़रूरी है।';
 
   @override
   String get verifyEmailSent => 'भेज दिया गया, अपना इनबॉक्स देखें।';
@@ -2074,19 +1946,73 @@ class AppLocalizationsHi extends AppLocalizations {
   String get feedbackViewYourReport => 'अपनी रिपोर्ट देखें';
 
   @override
-  String get showMore => 'और';
-
-  @override
-  String get showLess => 'कम';
-
-  @override
   String get lookupRecent => 'हाल के';
-
-  @override
-  String get skinsRemovalNotice =>
-      'अगले अपडेट में स्किन हटा दी जाएँगी। जिन्हें रखना चाहते हैं उन्हें एक्सपोर्ट करें।';
 
   @override
   String get feedbackRpNotice =>
       'हम रिसोर्स पैक से जुड़ी रिपोर्ट का जवाब नहीं देते। कुछ पैक बस काम नहीं करते, और कुछ सर्वर कस्टम पैक अस्वीकार कर देते हैं।';
+
+  @override
+  String get lookupOnMccompanion => 'MCCompanion पर';
+
+  @override
+  String get friendsStateLabel => 'दोस्त';
+
+  @override
+  String get inviteFriend => 'दोस्त को आमंत्रित करें';
+
+  @override
+  String get inviteFriendHint =>
+      'अपना आमंत्रण लिंक शेयर करें। जो इसे खोलेगा वह तुरंत आपका दोस्त बन जाएगा।';
+
+  @override
+  String inviteShareText(String url) {
+    return 'MCCompanion पर मुझे दोस्त के रूप में जोड़ें: $url';
+  }
+
+  @override
+  String get inviteUnavailable =>
+      'आमंत्रण लिंक नहीं बन सका। बाद में फिर कोशिश करें।';
+
+  @override
+  String get friendsPlayingNow => 'अभी खेल रहे दोस्त';
+
+  @override
+  String get joinFriendServer => 'जुड़ें';
+
+  @override
+  String get notifPrefFriendSession => 'कोई दोस्त खेलना शुरू करे';
+
+  @override
+  String get notifPrefFriendOnline => 'कोई दोस्त ऑनलाइन आए';
+
+  @override
+  String get shareServerHiddenOffline =>
+      'जब तक आप ऑफ़लाइन दिखते हैं, बंद रहता है';
+
+  @override
+  String get rpWrongFileType =>
+      'यह फ़ाइल .mcpack या .zip नहीं है। कोई रिसोर्स पैक फ़ाइल चुनें।';
+
+  @override
+  String get commentsTitle => 'टिप्पणियाँ';
+
+  @override
+  String get commentsEmpty => 'अभी कोई टिप्पणी नहीं। पहले आप करें।';
+
+  @override
+  String get commentsHint => 'टिप्पणी लिखें…';
+
+  @override
+  String get commentsSignIn => 'टिप्पणी करने के लिए साइन इन करें।';
+
+  @override
+  String get commentsVerifyEmail =>
+      'टिप्पणी करने के लिए अपना ईमेल सत्यापित करें।';
+
+  @override
+  String get commentsRestricted => 'आप अभी टिप्पणी नहीं कर सकते।';
+
+  @override
+  String get commentsFailed => 'पोस्ट नहीं हो सका। फिर से कोशिश करें।';
 }

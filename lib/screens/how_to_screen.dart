@@ -29,7 +29,7 @@ extension HowToKindInfo on HowToKind {
 
   String title(AppLocalizations l) => switch (this) {
     HowToKind.xbox => l.labelXbox,
-    HowToKind.friends => l.labelFriends,
+    HowToKind.friends => l.labelFriendBot,
   };
 
   String subtitle(AppLocalizations l) => switch (this) {

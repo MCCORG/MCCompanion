@@ -41,6 +41,7 @@ class UserModel with DisplayableName {
   final String? javaUuid;
   final List<JavaAccount> javaAccounts;
   final List<BedrockAccount> bedrockAccounts;
+  final String? friendshipStatus;
 
   const UserModel({
     required this.username,
@@ -57,6 +58,7 @@ class UserModel with DisplayableName {
     this.javaUuid,
     this.javaAccounts = const [],
     this.bedrockAccounts = const [],
+    this.friendshipStatus,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -81,6 +83,7 @@ class UserModel with DisplayableName {
       javaUuid: json['javaUuid'] as String?,
       javaAccounts: javaList,
       bedrockAccounts: bedrockList,
+      friendshipStatus: json['friendshipStatus'] as String?,
     );
   }
 }

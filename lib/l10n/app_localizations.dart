@@ -420,7 +420,7 @@ abstract class AppLocalizations {
   /// **'⚠️ Invalid port number (1-65535)'**
   String get invalidPort;
 
-  /// Confirmation toast after a DNS mode config reaches the relay
+  /// Confirmation toast after the connection settings reach the relay
   ///
   /// In en, this message translates to:
   /// **'Data sent to MCCompanion servers'**
@@ -525,7 +525,7 @@ abstract class AppLocalizations {
   /// No description provided for @startFriendsMode.
   ///
   /// In en, this message translates to:
-  /// **'Start Friends Mode'**
+  /// **'Start Friend Bot'**
   String get startFriendsMode;
 
   /// No description provided for @startBroadcasting.
@@ -545,6 +545,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Friends'**
   String get labelFriends;
+
+  /// No description provided for @labelFriendBot.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend Bot'**
+  String get labelFriendBot;
 
   /// Title for the Xbox / PS4-5 how-to modal
   ///
@@ -567,7 +573,7 @@ abstract class AppLocalizations {
   /// Title for the Friends-mode how-to modal
   ///
   /// In en, this message translates to:
-  /// **'Friends mode'**
+  /// **'Friend Bot mode'**
   String get howToFriendsTitle;
 
   /// Short subtitle for Friends menu tile
@@ -615,7 +621,7 @@ abstract class AppLocalizations {
   /// Title for Friends mode troubleshooting
   ///
   /// In en, this message translates to:
-  /// **'Friends mode does not work'**
+  /// **'Friend Bot mode does not work'**
   String get helpFriendsModeTitle;
 
   /// Short subtitle for Friends-mode troubleshooting tile
@@ -627,7 +633,7 @@ abstract class AppLocalizations {
   /// Detailed placeholder for Friends mode troubleshooting
   ///
   /// In en, this message translates to:
-  /// **'Friends mode troubleshooting tips:\n\n1. Make sure the relay friend account is added/accepted on the console (if required).\n2. Try restarting the game and refreshing the Friends/LAN tab after enabling Friends mode.\n\nIf the server still doesn\'t appear to friends, enable Debug Mode and check logs to identify errors.'**
+  /// **'Friend Bot mode troubleshooting tips:\n\n1. Make sure the relay friend account is added/accepted on the console (if required).\n2. Try restarting the game and refreshing the Friends/LAN tab after enabling Friend Bot mode.\n\nIf the server still doesn\'t appear to friends, enable Debug Mode and check logs to identify errors.'**
   String get helpFriendsModeBody;
 
   /// Title for the language selection dialog
@@ -1257,7 +1263,7 @@ abstract class AppLocalizations {
   /// Subtitle on the sign-in screen
   ///
   /// In en, this message translates to:
-  /// **'Sign in to access your profile, friends, and chats.'**
+  /// **'Sign in to access your profile and friends.'**
   String get signInSubtitle;
 
   /// Hint text for password field
@@ -1383,7 +1389,7 @@ abstract class AppLocalizations {
   /// Hint when no accounts are linked
   ///
   /// In en, this message translates to:
-  /// **'Link your Minecraft accounts to show your skins and stats.'**
+  /// **'Link your Minecraft accounts so friends can find you by your gamertag.'**
   String get linkAccountsHint;
 
   /// Button to link an Xbox/Bedrock account
@@ -1439,12 +1445,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No friends yet'**
   String get noFriendsYet;
-
-  /// Empty state subtitle on friends tab
-  ///
-  /// In en, this message translates to:
-  /// **'Add friends to see them here.'**
-  String get noFriendsSub;
 
   /// Section label for online friends
   ///
@@ -2148,12 +2148,6 @@ abstract class AppLocalizations {
   /// **'Connector'**
   String get featureLabelConnector;
 
-  /// No description provided for @featureLabelSkins.
-  ///
-  /// In en, this message translates to:
-  /// **'Skins'**
-  String get featureLabelSkins;
-
   /// No description provided for @featureLabelPartners.
   ///
   /// In en, this message translates to:
@@ -2217,7 +2211,7 @@ abstract class AppLocalizations {
   /// Hint text for title field when type is bug
   ///
   /// In en, this message translates to:
-  /// **'e.g. App crashes when opening skin editor'**
+  /// **'e.g. App crashes when opening the server list'**
   String get feedbackTitleHintBug;
 
   /// Hint text for title field when type is feature
@@ -2349,7 +2343,7 @@ abstract class AppLocalizations {
   /// Friends how-to: warning note about starting mode
   ///
   /// In en, this message translates to:
-  /// **'⚠️ Every time you want to play, you need to start Friends mode in the MCCompanion app first. You can close the app after starting.'**
+  /// **'⚠️ Every time you want to play, you need to start Friend Bot mode in the MCCompanion app first. You can close the app after starting.'**
   String get friendsHowToNote;
 
   /// Friends how-to: error when bot list fails to load
@@ -2405,24 +2399,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy'**
   String get copyLabel;
-
-  /// Toast when skin is saved to documents
-  ///
-  /// In en, this message translates to:
-  /// **'Skin saved to Documents'**
-  String get skinSavedToDocuments;
-
-  /// Skin context menu: export option
-  ///
-  /// In en, this message translates to:
-  /// **'Export'**
-  String get skinMenuExport;
-
-  /// Skin context menu: delete option
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get skinMenuDelete;
 
   /// Title of the resource pack screen
   ///
@@ -2598,66 +2574,6 @@ abstract class AppLocalizations {
   /// **'Upload'**
   String get rpUploadTab;
 
-  /// No description provided for @rpBrowseTab.
-  ///
-  /// In en, this message translates to:
-  /// **'Browse'**
-  String get rpBrowseTab;
-
-  /// No description provided for @rpCategoryRealism.
-  ///
-  /// In en, this message translates to:
-  /// **'Realism'**
-  String get rpCategoryRealism;
-
-  /// No description provided for @rpCategoryFaithful.
-  ///
-  /// In en, this message translates to:
-  /// **'Faithful'**
-  String get rpCategoryFaithful;
-
-  /// No description provided for @rpCategoryPvp.
-  ///
-  /// In en, this message translates to:
-  /// **'PvP'**
-  String get rpCategoryPvp;
-
-  /// No description provided for @rpCategoryCartoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Cartoon'**
-  String get rpCategoryCartoon;
-
-  /// No description provided for @rpCategoryDark.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get rpCategoryDark;
-
-  /// No description provided for @rpCategoryMedieval.
-  ///
-  /// In en, this message translates to:
-  /// **'Medieval'**
-  String get rpCategoryMedieval;
-
-  /// No description provided for @rpCategoryNature.
-  ///
-  /// In en, this message translates to:
-  /// **'Nature'**
-  String get rpCategoryNature;
-
-  /// No description provided for @rpCategoryThemed.
-  ///
-  /// In en, this message translates to:
-  /// **'Themed'**
-  String get rpCategoryThemed;
-
-  /// No description provided for @rpCategoryOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get rpCategoryOther;
-
   /// Upload area primary label
   ///
   /// In en, this message translates to:
@@ -2748,24 +2664,6 @@ abstract class AppLocalizations {
   /// **'Active: applied on connect'**
   String get rpActiveOnConnect;
 
-  /// Subtitle shown at the top of the Browse tab
-  ///
-  /// In en, this message translates to:
-  /// **'Curated packs, ready to use'**
-  String get rpBrowseSubtitle;
-
-  /// Empty state title in Browse tab
-  ///
-  /// In en, this message translates to:
-  /// **'No packs available yet'**
-  String get rpBrowseEmpty;
-
-  /// Empty state subtitle in Browse tab
-  ///
-  /// In en, this message translates to:
-  /// **'Check back later for curated packs.'**
-  String get rpBrowseEmptyHint;
-
   /// Button to replace the currently uploaded pack file
   ///
   /// In en, this message translates to:
@@ -2777,12 +2675,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drop to upload'**
   String get rpDropToUpload;
-
-  /// Info text shown under the Browse tab
-  ///
-  /// In en, this message translates to:
-  /// **'Browse curated packs selected by MCCompanion. Tap Use to activate a pack instantly, no upload or link needed.'**
-  String get rpTabBrowseInfo;
 
   /// Info text shown under the Upload tab
   ///
@@ -2838,47 +2730,11 @@ abstract class AppLocalizations {
   /// **'Share profile'**
   String get shareProfileTooltip;
 
-  /// AppBar title when profile user is not yet loaded
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get profileFallbackTitle;
-
   /// Empty state in user search
   ///
   /// In en, this message translates to:
   /// **'No users found'**
   String get noUsersFound;
-
-  /// Label when user has exactly one skin
-  ///
-  /// In en, this message translates to:
-  /// **'SKIN'**
-  String get skinLabel;
-
-  /// Label when user has multiple skins
-  ///
-  /// In en, this message translates to:
-  /// **'SKINS'**
-  String get skinsLabel;
-
-  /// Java edition badge on skin/account
-  ///
-  /// In en, this message translates to:
-  /// **'Java'**
-  String get javaEditionBadge;
-
-  /// Bedrock edition badge on skin/account
-  ///
-  /// In en, this message translates to:
-  /// **'Bedrock'**
-  String get bedrockEditionBadge;
-
-  /// Download button label
-  ///
-  /// In en, this message translates to:
-  /// **'Download'**
-  String get downloadLabel;
 
   /// Relative time: less than 2 minutes ago
   ///
@@ -2904,65 +2760,11 @@ abstract class AppLocalizations {
   /// **'{count}d ago'**
   String daysAgo(int count);
 
-  /// rpPackInfo label
-  ///
-  /// In en, this message translates to:
-  /// **'Info'**
-  String get rpPackInfo;
-
-  /// rpUseThisPack label
-  ///
-  /// In en, this message translates to:
-  /// **'Use this pack'**
-  String get rpUseThisPack;
-
-  /// rpViewOnWebsite label
-  ///
-  /// In en, this message translates to:
-  /// **'View on website →'**
-  String get rpViewOnWebsite;
-
-  /// Download count label
-  ///
-  /// In en, this message translates to:
-  /// **'{count} downloads'**
-  String rpDownloads(int count);
-
-  /// Toast when cloud skin is saved to local library
-  ///
-  /// In en, this message translates to:
-  /// **'Saved to My Skins'**
-  String get skinsSavedToMySkins;
-
-  /// Empty state for local skins tab
-  ///
-  /// In en, this message translates to:
-  /// **'No saved skins yet.'**
-  String get skinsEmptyLocalSkins;
-
   /// Section header for the recent activity feed in the profile tab
   ///
   /// In en, this message translates to:
   /// **'Recent Activity'**
   String get sectionRecentActivity;
-
-  /// Shown when the activity feed is empty
-  ///
-  /// In en, this message translates to:
-  /// **'No recent activity yet.'**
-  String get activityNoEvents;
-
-  /// Activity feed row: user uploaded a skin
-  ///
-  /// In en, this message translates to:
-  /// **'Uploaded skin'**
-  String get activitySkinUploaded;
-
-  /// Activity feed row: user liked a skin
-  ///
-  /// In en, this message translates to:
-  /// **'Liked a skin'**
-  String get activitySkinLiked;
 
   /// Activity feed row: user submitted a resource pack
   ///
@@ -3042,16 +2844,10 @@ abstract class AppLocalizations {
   /// **'Someone'**
   String get notifSomeone;
 
-  /// Notification title: someone liked the user's skin
+  /// Notification title: someone commented on a server the user owns
   ///
   /// In en, this message translates to:
-  /// **'{actor} liked your skin'**
-  String notifSkinLiked(String actor);
-
-  /// Notification title: someone commented on the user's skin
-  ///
-  /// In en, this message translates to:
-  /// **'{actor} commented on your skin'**
+  /// **'{actor} left a comment'**
   String notifCommentReceived(String actor);
 
   /// Notification title: a submitted pack was approved
@@ -3077,12 +2873,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{actor} accepted your request'**
   String notifFriendAccepted(String actor);
-
-  /// Notification title: new direct message received
-  ///
-  /// In en, this message translates to:
-  /// **'New message from {actor}'**
-  String notifMessageReceived(String actor);
 
   /// Notification preference toggle label: comment received
   ///
@@ -3114,12 +2904,6 @@ abstract class AppLocalizations {
   /// **'Friend accepted'**
   String get notifPrefFriendAccepted;
 
-  /// Notification preference toggle label: new message
-  ///
-  /// In en, this message translates to:
-  /// **'New message'**
-  String get notifPrefMessageReceived;
-
   /// Title shown when user must log in before sending feedback
   ///
   /// In en, this message translates to:
@@ -3144,23 +2928,11 @@ abstract class AppLocalizations {
   /// **'Support inbox'**
   String get supportInboxTitle;
 
-  /// No description provided for @customColour.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom colour'**
-  String get customColour;
-
   /// No description provided for @featuredServerLabel.
   ///
   /// In en, this message translates to:
   /// **'FEATURED SERVER'**
   String get featuredServerLabel;
-
-  /// No description provided for @featuredServerTagline.
-  ///
-  /// In en, this message translates to:
-  /// **'Hop in and start playing.'**
-  String get featuredServerTagline;
 
   /// No description provided for @featuredServerPlay.
   ///
@@ -3180,23 +2952,11 @@ abstract class AppLocalizations {
   /// **'Upload failed: {error}'**
   String rpUploadFailed(String error);
 
-  /// No description provided for @rpLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load packs'**
-  String get rpLoadFailed;
-
   /// No description provided for @rpRetry.
   ///
   /// In en, this message translates to:
   /// **'Retry'**
   String get rpRetry;
-
-  /// No description provided for @rpSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search packs…'**
-  String get rpSearchHint;
 
   /// No description provided for @rpMergeFailed.
   ///
@@ -3549,7 +3309,7 @@ abstract class AppLocalizations {
   /// No description provided for @verifyEmailBody.
   ///
   /// In en, this message translates to:
-  /// **'Needed before you can comment, upload skins or submit packs.'**
+  /// **'Needed before you can comment.'**
   String get verifyEmailBody;
 
   /// No description provided for @verifyEmailSent.
@@ -3858,35 +3618,131 @@ abstract class AppLocalizations {
   /// **'View your report'**
   String get feedbackViewYourReport;
 
-  /// No description provided for @showMore.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get showMore;
-
-  /// No description provided for @showLess.
-  ///
-  /// In en, this message translates to:
-  /// **'Less'**
-  String get showLess;
-
   /// No description provided for @lookupRecent.
   ///
   /// In en, this message translates to:
   /// **'Recent'**
   String get lookupRecent;
 
-  /// No description provided for @skinsRemovalNotice.
-  ///
-  /// In en, this message translates to:
-  /// **'Skins will be removed in the next update. Export the skins you want to keep.'**
-  String get skinsRemovalNotice;
-
   /// No description provided for @feedbackRpNotice.
   ///
   /// In en, this message translates to:
   /// **'We can\'t answer reports about resource packs. Some packs simply don\'t work, and some servers reject custom packs.'**
   String get feedbackRpNotice;
+
+  /// No description provided for @lookupOnMccompanion.
+  ///
+  /// In en, this message translates to:
+  /// **'On MCCompanion'**
+  String get lookupOnMccompanion;
+
+  /// No description provided for @friendsStateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get friendsStateLabel;
+
+  /// No description provided for @inviteFriend.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend'**
+  String get inviteFriend;
+
+  /// No description provided for @inviteFriendHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your invite link. Whoever opens it becomes your friend right away.'**
+  String get inviteFriendHint;
+
+  /// No description provided for @inviteShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add me as a friend on MCCompanion: {url}'**
+  String inviteShareText(String url);
+
+  /// No description provided for @inviteUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create an invite link. Try again later.'**
+  String get inviteUnavailable;
+
+  /// No description provided for @friendsPlayingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends playing now'**
+  String get friendsPlayingNow;
+
+  /// No description provided for @joinFriendServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get joinFriendServer;
+
+  /// No description provided for @notifPrefFriendSession.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend starts playing'**
+  String get notifPrefFriendSession;
+
+  /// No description provided for @notifPrefFriendOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend comes online'**
+  String get notifPrefFriendOnline;
+
+  /// No description provided for @shareServerHiddenOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Off while you appear offline'**
+  String get shareServerHiddenOffline;
+
+  /// Shown when the picked file is not a .mcpack or .zip resource pack
+  ///
+  /// In en, this message translates to:
+  /// **'That file is not a .mcpack or .zip. Pick a resource pack file.'**
+  String get rpWrongFileType;
+
+  /// Heading above the comments on a server page
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get commentsTitle;
+
+  /// Shown under the heading when a server has no comments yet
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet. Be the first.'**
+  String get commentsEmpty;
+
+  /// Placeholder in the field for a new comment
+  ///
+  /// In en, this message translates to:
+  /// **'Write a comment…'**
+  String get commentsHint;
+
+  /// Shown instead of the comment field when signed out
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to comment.'**
+  String get commentsSignIn;
+
+  /// Error when posting a comment before verifying the email address
+  ///
+  /// In en, this message translates to:
+  /// **'Verify your email to comment.'**
+  String get commentsVerifyEmail;
+
+  /// Error when an account is not allowed to comment
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t comment right now.'**
+  String get commentsRestricted;
+
+  /// Error when posting or deleting a comment failed
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t post that. Try again.'**
+  String get commentsFailed;
 }
 
 class _AppLocalizationsDelegate

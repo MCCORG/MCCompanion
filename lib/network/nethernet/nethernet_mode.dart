@@ -26,7 +26,6 @@ class NetherNetMode {
   void Function()? onUpdate;
   void Function()? onLocalNetworkBlocked;
 
-  final Completer<void> _firstClient = Completer<void>();
   final ValueNotifier<bool> clientSeen = ValueNotifier(false);
   final ValueNotifier<NetherNetPhase> phase = ValueNotifier(
     NetherNetPhase.waiting,
@@ -35,8 +34,6 @@ class NetherNetMode {
   NetherNetMode({required this.logger});
 
   bool get running => _discovery?.running ?? false;
-
-  int get peerCount => _discovery?.peers.length ?? 0;
 
   Future<NetherNetModeResult> start({
     required String serverName,
@@ -81,7 +78,6 @@ class NetherNetMode {
       if (phase.value == NetherNetPhase.waiting) {
         phase.value = NetherNetPhase.consoleFound;
       }
-      if (!_firstClient.isCompleted) _firstClient.complete();
       if (count == 1) _log('Client found at ${address.address}');
     };
 
@@ -105,22 +101,13 @@ class NetherNetMode {
     }
 
     _discovery = discovery;
+    await discovery.primeLocalNetwork();
     _scanTimer = Timer.periodic(
       const Duration(seconds: 2),
       (_) => discovery.broadcastAdvertisement(),
     );
     _log('Broadcasting as "$serverName"');
     return const NetherNetModeResult(true);
-  }
-
-  Future<bool> waitForClient(Duration timeout) async {
-    if (_firstClient.isCompleted) return true;
-    try {
-      await _firstClient.future.timeout(timeout);
-      return true;
-    } on TimeoutException {
-      return false;
-    }
   }
 
   Future<void> _forwardOffer(

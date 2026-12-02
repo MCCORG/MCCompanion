@@ -294,6 +294,28 @@ class NetherNetDiscovery {
     }
   }
 
+  Future<bool?> primeLocalNetwork() async {
+    final addresses = await _lanAddresses();
+    if (addresses == null) return null;
+    if (addresses.isEmpty) return false;
+    final packet = NetherNetProtocol.buildDiscoveryPacket(
+      packetId: NetherNetProtocol.idDiscoveryRequest,
+      networkId: networkId,
+    );
+    for (final address in addresses) {
+      final octets = address.rawAddress;
+      final neighbour = octets[3] == 1 ? 2 : 1;
+      _send(
+        packet,
+        InternetAddress.fromRawAddress(
+          Uint8List.fromList([octets[0], octets[1], octets[2], neighbour]),
+        ),
+        NetherNetProtocol.discoveryPort,
+      );
+    }
+    return true;
+  }
+
   static const _wanInterfacePrefixes = [
     'pdp_ip',
     'rmnet',
@@ -315,29 +337,39 @@ class NetherNetDiscovery {
     if (now.difference(_broadcastTargetsAt) < _broadcastTargetsTtl) {
       return _broadcastTargets;
     }
+    final addresses = await _lanAddresses();
+    if (addresses == null) return const [];
+    final result = [
+      for (final address in addresses)
+        InternetAddress.fromRawAddress(
+          Uint8List.fromList([
+            address.rawAddress[0],
+            address.rawAddress[1],
+            address.rawAddress[2],
+            255,
+          ]),
+        ),
+    ];
+    _broadcastTargets = result;
+    _broadcastTargetsAt = now;
+    return result;
+  }
+
+  Future<List<InternetAddress>?> _lanAddresses() async {
     try {
       final interfaces = await NetworkInterface.list(
         type: InternetAddressType.IPv4,
       );
-      final result = <InternetAddress>[];
-      for (final interface in interfaces) {
-        final name = interface.name.toLowerCase();
-        if (_wanInterfacePrefixes.any(name.startsWith)) continue;
-        for (final address in interface.addresses) {
-          if (address.isLoopback || address.isLinkLocal) continue;
-          final octets = address.rawAddress;
-          result.add(
-            InternetAddress.fromRawAddress(
-              Uint8List.fromList([octets[0], octets[1], octets[2], 255]),
-            ),
-          );
-        }
-      }
-      _broadcastTargets = result;
-      _broadcastTargetsAt = now;
-      return result;
+      return [
+        for (final interface in interfaces)
+          if (!_wanInterfacePrefixes.any(
+            interface.name.toLowerCase().startsWith,
+          ))
+            for (final address in interface.addresses)
+              if (!address.isLoopback && !address.isLinkLocal) address,
+      ];
     } catch (_) {
-      return const [];
+      return null;
     }
   }
 

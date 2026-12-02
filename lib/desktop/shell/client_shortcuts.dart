@@ -31,8 +31,6 @@ class ClientShortcuts {
 
   static String get settingsHint => _hint(',');
 
-  static String get consoleHint => _hint('L');
-
   static Map<ShortcutActivator, VoidCallback> bindings({
     required List<ClientSection> sections,
     required List<ClientSection> footer,

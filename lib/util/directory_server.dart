@@ -47,13 +47,6 @@ class DirectoryServer {
 
   String get connectAddress => port == 19132 ? host : '$host:$port';
 
-  String? get blurb {
-    final own = description?.trim();
-    if (own != null && own.isNotEmpty) return own;
-    final broadcast = motd?.trim();
-    return (broadcast != null && broadcast.isNotEmpty) ? broadcast : null;
-  }
-
   ServerEdition get editionBadge {
     if (crossplay) return ServerEdition.crossplay;
     return edition == 'java' ? ServerEdition.java : ServerEdition.bedrock;

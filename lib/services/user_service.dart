@@ -1,3 +1,4 @@
+import 'social_badge.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -28,6 +29,9 @@ class UserService {
       _moderation?.isActive == true ? _moderation : null;
 
   static UserModel? _cachedMe;
+
+  static String? get knownUsername =>
+      _cachedMe?.username ?? _cachedSocial?.user?.username;
   static DateTime? _cachedMeAt;
   static Future<UserModel?>? _meInFlight;
 
@@ -80,9 +84,10 @@ class UserService {
     _cachedMeAt = null;
     _cachedSocial = null;
     _cachedSocialAt = null;
+    SocialBadge.reset();
   }
 
-  static const termsVersion = '2026-08-25';
+  static const termsVersion = '2026-11-14';
 
   static Future<bool> sendVerificationEmail() async {
     try {
@@ -163,10 +168,11 @@ class UserService {
           (jsonDecode(res.body) as Map<String, dynamic>)['user']
               as Map<String, dynamic>,
         );
-
-        _cachedMe = user;
-        _cachedMeAt = DateTime.now();
-        return user;
+        _cachedMe = null;
+        _cachedMeAt = null;
+        _cachedSocial = null;
+        _cachedSocialAt = null;
+        return await getMe(forceRefresh: true) ?? user;
       }
     } catch (e) {
       debugPrint('[UserService.updateMe] $e');
@@ -503,6 +509,7 @@ class UserService {
         );
         _cachedSocial = result;
         _cachedSocialAt = DateTime.now();
+        SocialBadge.pendingRequests.value = result.friendRequests.length;
         return result;
       }
     } catch (e) {
@@ -545,9 +552,11 @@ class UserService {
         final list =
             (jsonDecode(res.body) as Map<String, dynamic>)['requests']
                 as List<dynamic>;
-        return list
+        final requests = list
             .map((e) => FriendRequest.fromJson(e as Map<String, dynamic>))
             .toList();
+        SocialBadge.pendingRequests.value = requests.length;
+        return requests;
       }
     } catch (e) {
       debugPrint('[UserService.getFriendRequests] $e');
@@ -555,15 +564,54 @@ class UserService {
     return [];
   }
 
-  static Future<String?> sendFriendRequest(String username) async {
+  static Future<void> sessionHeartbeat() async {
+    try {
+      await http
+          .post(
+            Uri.parse('$_base/api/users/me/session/heartbeat'),
+            headers: await ApiClientBase.headers(),
+          )
+          .timeout(_timeout);
+    } catch (e) {
+      debugPrint('[UserService.sessionHeartbeat] $e');
+    }
+  }
+
+  static Future<String?> getFriendInviteUrl() async {
+    try {
+      final res = await http
+          .get(
+            Uri.parse('$_base/api/users/me/friend-invite'),
+            headers: await ApiClientBase.headers(),
+          )
+          .timeout(_timeout);
+      if (res.statusCode == 200) {
+        return (jsonDecode(res.body) as Map<String, dynamic>)['url'] as String?;
+      }
+    } catch (e) {
+      debugPrint('[UserService.getFriendInviteUrl] $e');
+    }
+    return null;
+  }
+
+  static const nowFriends = 'now_friends';
+
+  static Future<String?> sendFriendRequest(
+    String username, {
+    String? invite,
+  }) async {
     try {
       final res = await http
           .post(
             Uri.parse('$_base/api/users/me/friends/$username'),
             headers: await ApiClientBase.headers(),
+            body: invite == null ? null : jsonEncode({'invite': invite}),
           )
           .timeout(_timeout);
-      if (res.statusCode == 201) return null;
+      if (res.statusCode == 201) {
+        final status = (jsonDecode(res.body) as Map<String, dynamic>)['status'];
+        return status == 'friends' ? nowFriends : null;
+      }
       return (jsonDecode(res.body) as Map<String, dynamic>)['error'] as String?;
     } catch (e) {
       debugPrint('[UserService.sendFriendRequest] $e');

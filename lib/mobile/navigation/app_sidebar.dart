@@ -1,3 +1,4 @@
+import '../../services/social_badge.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_tokens.dart';
@@ -168,12 +169,38 @@ class AppTopBar extends StatelessWidget {
                 borderRadius: AppRadius.rounded,
                 child: Padding(
                   padding: const EdgeInsets.all(11),
-                  child: Icon(
-                    Icons.person_rounded,
-                    size: 22,
-                    color: profileActive
-                        ? AppTheme.brand
-                        : AppTheme.textSecondary,
+                  child: ValueListenableBuilder<int>(
+                    valueListenable: SocialBadge.pendingRequests,
+                    builder: (context, pending, icon) => Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        icon!,
+                        if (pending > 0)
+                          Positioned(
+                            top: -2,
+                            right: -3,
+                            child: Container(
+                              width: 10,
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: AppTheme.error,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppTheme.background,
+                                  width: 1.5,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    child: Icon(
+                      Icons.person_rounded,
+                      size: 22,
+                      color: profileActive
+                          ? AppTheme.brand
+                          : AppTheme.textSecondary,
+                    ),
                   ),
                 ),
               ),

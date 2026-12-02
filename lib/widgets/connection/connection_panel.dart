@@ -12,7 +12,7 @@ import '../../util/partners_servers.dart';
 import '../../services/navigation_controller.dart';
 import '../../util/howto_prefs.dart';
 import '../../widgets/dialogs/howto_dialogs.dart';
-import '../../widgets/featured_server_banner.dart';
+import '../../widgets/featured_server_hero.dart';
 import '../../design/design.dart';
 import 'link_panel.dart';
 
@@ -189,7 +189,7 @@ class _ConnectionPanelState extends State<ConnectionPanel> {
 
   String _modeLabel(PanelMode mode, AppLocalizations loc) => switch (mode) {
     PanelMode.lan => loc.labelXbox,
-    PanelMode.friends => loc.labelFriends,
+    PanelMode.friends => loc.labelFriendBot,
   };
 
   @override
@@ -213,7 +213,7 @@ class _ConnectionPanelState extends State<ConnectionPanel> {
     );
   }
 
-  Widget _hero(bool broadcasting) => FeaturedServerBanner(
+  Widget _hero(bool broadcasting) => FeaturedServerHero(
     partnerServersFuture: widget.partnerServersFuture,
     ipController: widget.ipController,
     portController: widget.portController,
@@ -221,9 +221,19 @@ class _ConnectionPanelState extends State<ConnectionPanel> {
   );
 
   Widget _buildNarrowLayout(bool broadcasting, AppLocalizations loc) {
+    final column = _narrowColumn(broadcasting, loc);
+    final minHeight = widget.availableHeight;
+    if (minHeight == null || minHeight <= 0) return column;
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: minHeight),
+      child: column,
+    );
+  }
+
+  Widget _narrowColumn(bool broadcasting, AppLocalizations loc) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _hero(broadcasting),
         Padding(
@@ -274,6 +284,7 @@ class _ConnectionPanelState extends State<ConnectionPanel> {
             ],
           ),
         ),
+        const SizedBox.shrink(),
       ],
     );
   }

@@ -25,12 +25,13 @@ class ServerListCard extends StatelessWidget {
     final version = server.usefulVersion;
     final meta = [?version, ...server.tags.take(2)].join('  ·  ');
     final banner = server.bannerUrl;
+    final faint = DsType.caption.copyWith(color: DsColor.textSoft);
 
     return DsCard(
       onTap: onOpenDetails,
       highlighted: server.featured,
       accent: DsColor.warning,
-      padding: const EdgeInsets.all(DsSpace.lg),
+      padding: const EdgeInsets.all(DsSpace.md + 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -39,7 +40,6 @@ class ServerListCard extends StatelessWidget {
             const SizedBox(height: DsSpace.md),
           ],
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _Icon(server: server, size: 44),
               const SizedBox(width: DsSpace.md),
@@ -48,11 +48,25 @@ class ServerListCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      server.name,
-                      style: DsType.bodyStrong,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    Row(
+                      children: [
+                        Text(
+                          '#$rank',
+                          style: DsType.mono.copyWith(
+                            color: DsColor.textFaint,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(width: DsSpace.xs + 2),
+                        Expanded(
+                          child: Text(
+                            server.name,
+                            style: DsType.bodyStrong,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: DsSpace.xxs),
                     Text(
@@ -61,66 +75,10 @@ class ServerListCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: DsSpace.sm),
-                    Wrap(
-                      spacing: DsSpace.sm - 2,
-                      runSpacing: DsSpace.xs,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        if (server.featured)
-                          DsBadge(
-                            label: l.serverBadgeFeatured,
-                            color: DsColor.warning,
-                          ),
-                        DsBadge(
-                          label: switch (edition) {
-                            ServerEdition.java => l.serverEditionJava,
-                            ServerEdition.bedrock => l.serverEditionBedrock,
-                            ServerEdition.crossplay => l.serverEditionCrossplay,
-                          },
-                          color: switch (edition) {
-                            ServerEdition.java => DsColor.warning,
-                            ServerEdition.bedrock => DsColor.info,
-                            ServerEdition.crossplay => DsColor.accent,
-                          },
-                        ),
-                        if (meta.isNotEmpty) Text(meta, style: DsType.caption),
-                      ],
-                    ),
                   ],
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: DsSpace.md),
-          Row(
-            children: [
-              Text(
-                '#$rank',
-                style: DsType.mono.copyWith(
-                  color: DsColor.textFaint,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(width: DsSpace.md),
-              Icon(
-                Icons.people_outline_rounded,
-                size: 15,
-                color: DsColor.textFaint,
-              ),
-              const SizedBox(width: DsSpace.xs + 1),
-              Text(
-                server.avgPlayers.round().toString(),
-                style: DsType.caption.copyWith(color: DsColor.textSoft),
-              ),
-              const SizedBox(width: DsSpace.md),
-              Icon(Icons.schedule_rounded, size: 15, color: DsColor.textFaint),
-              const SizedBox(width: DsSpace.xs + 1),
-              Text(
-                '${server.uptime}%',
-                style: DsType.caption.copyWith(color: DsColor.textSoft),
-              ),
-              const Spacer(),
+              const SizedBox(width: DsSpace.sm),
               DsButton(
                 label: l.serverCardPlay,
                 icon: Icons.play_arrow_rounded,
@@ -129,8 +87,61 @@ class ServerListCard extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: DsSpace.md),
+          Wrap(
+            spacing: DsSpace.sm,
+            runSpacing: DsSpace.xs + 2,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (server.featured)
+                DsBadge(label: l.serverBadgeFeatured, color: DsColor.warning),
+              DsBadge(
+                label: switch (edition) {
+                  ServerEdition.java => l.serverEditionJava,
+                  ServerEdition.bedrock => l.serverEditionBedrock,
+                  ServerEdition.crossplay => l.serverEditionCrossplay,
+                },
+                color: switch (edition) {
+                  ServerEdition.java => DsColor.warning,
+                  ServerEdition.bedrock => DsColor.info,
+                  ServerEdition.crossplay => DsColor.accent,
+                },
+              ),
+              _Stat(
+                icon: Icons.people_outline_rounded,
+                text: server.avgPlayers.round().toString(),
+                style: faint,
+              ),
+              _Stat(
+                icon: Icons.schedule_rounded,
+                text: '${server.uptime}%',
+                style: faint,
+              ),
+              if (meta.isNotEmpty) Text(meta, style: DsType.caption),
+            ],
+          ),
         ],
       ),
+    );
+  }
+}
+
+class _Stat extends StatelessWidget {
+  const _Stat({required this.icon, required this.text, required this.style});
+
+  final IconData icon;
+  final String text;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 14, color: DsColor.textFaint),
+        const SizedBox(width: DsSpace.xs),
+        Text(text, style: style),
+      ],
     );
   }
 }

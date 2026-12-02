@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../screens/server_detail_screen.dart';
@@ -8,20 +9,13 @@ import '../services/server_status_service.dart';
 import '../services/theme_service.dart';
 import '../widgets/components/app_toast.dart';
 import '../l10n/app_localizations.dart';
-import '../theme/app_tokens.dart';
 
 class FeaturedServerHero extends StatefulWidget {
-  static const double defaultHeight = 190;
-
   final Future<List<FeaturedServer>>? partnerServersFuture;
   final TextEditingController ipController;
   final TextEditingController portController;
   final bool broadcasting;
   final VoidCallback? onSelected;
-  final BorderRadius borderRadius;
-  final double height;
-  final double topInset;
-  final double bottomInset;
 
   const FeaturedServerHero({
     super.key,
@@ -30,10 +24,6 @@ class FeaturedServerHero extends StatefulWidget {
     required this.portController,
     this.broadcasting = false,
     this.onSelected,
-    this.borderRadius = const BorderRadius.all(Radius.circular(20)),
-    this.height = defaultHeight,
-    this.topInset = 0,
-    this.bottomInset = 0,
   });
 
   @override
@@ -46,60 +36,6 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
   int _heroBgPage = 0;
   Timer? _heroTimer;
   final Map<String, Future<ServerStatus>> _statusCache = {};
-  bool _descExpanded = false;
-
-  static const TextStyle _descStyle = TextStyle(fontSize: 11, height: 1.35);
-
-  double _descWidthFor(double boxWidth) {
-    final logoSlot = min(150.0, boxWidth * 0.38);
-    return min(220.0, boxWidth - logoSlot - 22);
-  }
-
-  double _descHeight(String text, double width, int? maxLines) {
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: _descStyle),
-      maxLines: maxLines,
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: width);
-    return painter.height;
-  }
-
-  bool _descOverflows(String text, double width) {
-    final painter = TextPainter(
-      text: TextSpan(text: text, style: _descStyle),
-      maxLines: 2,
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: width);
-    return painter.didExceedMaxLines;
-  }
-
-  String _descriptionFor(BuildContext context, FeaturedServer? server) =>
-      server?.description.isNotEmpty == true
-      ? server!.description
-      : AppLocalizations.of(context)!.featuredServerTagline;
-
-  static const double _toggleHeight = 20;
-
-  double _extraHeight(BuildContext context, double boxWidth) {
-    final width = _descWidthFor(boxWidth);
-    if (width <= 0) return 0;
-    final pages = _featuredServers.isEmpty
-        ? <FeaturedServer?>[null]
-        : _featuredServers;
-    var extra = 0.0;
-    var anyOverflow = false;
-    for (final server in pages) {
-      final text = _descriptionFor(context, server);
-      if (!_descOverflows(text, width)) continue;
-      anyOverflow = true;
-      if (!_descExpanded) continue;
-      final full = _descHeight(text, width, null);
-      final capped = _descHeight(text, width, 2);
-      extra = max(extra, full - capped);
-    }
-    if (!anyOverflow) return 0;
-    return extra + _toggleHeight;
-  }
 
   @override
   void initState() {
@@ -161,233 +97,178 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
     );
   }
 
+  static const double _height = 164;
+
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final boxWidth = constraints.maxWidth.isFinite
-            ? constraints.maxWidth
-            : MediaQuery.sizeOf(context).width;
-        return ClipRRect(
-          borderRadius: widget.borderRadius,
-          child: SizedBox(
-            height:
-                widget.height +
-                widget.topInset +
-                widget.bottomInset +
-                _extraHeight(context, boxWidth),
-            child: Stack(
-              fit: StackFit.expand,
+    final l = AppLocalizations.of(context)!;
+    return SizedBox(
+      height: _height,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (_featuredServers.isEmpty)
+            _page(context, null)
+          else
+            PageView.builder(
+              controller: _heroBgController,
+              onPageChanged: (i) => setState(() => _heroBgPage = i),
+              itemCount: _featuredServers.length,
+              itemBuilder: (context, i) => _page(context, _featuredServers[i]),
+            ),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (_featuredServers.isEmpty)
-                  _heroPage(context, null)
-                else
-                  PageView.builder(
-                    controller: _heroBgController,
-                    onPageChanged: (i) => setState(() => _heroBgPage = i),
-                    itemCount: _featuredServers.length,
-                    itemBuilder: (context, i) =>
-                        _heroPage(context, _featuredServers[i]),
-                  ),
-
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    14,
-                    14 + widget.topInset,
-                    14,
-                    14,
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _heroBadge(
-                        icon: Icons.star_rounded,
-                        label: AppLocalizations.of(
-                          context,
-                        )!.featuredServerLabel,
-                      ),
-                      const Spacer(),
-                      if (_featuredServers.length > 1)
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: List.generate(
-                            _featuredServers.length.clamp(0, 6),
-                            (i) {
-                              final active =
-                                  i == _heroBgPage % _featuredServers.length;
-                              return AnimatedContainer(
-                                duration: const Duration(milliseconds: 300),
-                                margin: const EdgeInsets.only(left: 4),
-                                width: active ? 14 : 5,
-                                height: 5,
-                                decoration: BoxDecoration(
-                                  color: active
-                                      ? Colors.white
-                                      : Colors.white.withValues(alpha: 0.25),
-                                  borderRadius: BorderRadius.circular(3),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                    ],
-                  ),
+                _heroBadge(
+                  icon: Icons.star_rounded,
+                  label: l.featuredServerLabel,
                 ),
+                const Spacer(),
+                if (_featuredServers.length > 1) _indicator(),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _page(BuildContext context, FeaturedServer? server) {
+    final iconUrl = server?.iconUrl;
+    final hasIcon = iconUrl != null && iconUrl.isNotEmpty;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final logoSlot = min(120.0, box.maxWidth * 0.32);
+        return GestureDetector(
+          onTap: server?.slug == null ? null : () => _openServer(server!),
+          behavior: HitTestBehavior.opaque,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Container(color: ThemeService.instance.background),
+              if (hasIcon)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 8, top: 18),
+                    child: SizedBox(
+                      width: logoSlot,
+                      height: _height - 30,
+                      child: Image.network(
+                        iconUrl,
+                        fit: BoxFit.contain,
+                        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                      ),
+                    ),
+                  ),
+                ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(14, 46, logoSlot + 16, 14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            server?.name ?? 'MCCompanion',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                              height: 1.15,
+                              color: ThemeService.instance.textPrimary,
+                            ),
+                          ),
+                        ),
+                        if (server?.slug != null) ...[
+                          const SizedBox(width: 8),
+                          Icon(
+                            Icons.info_outline_rounded,
+                            size: 20,
+                            color: AppTheme.accent,
+                          ),
+                        ],
+                      ],
+                    ),
+                    if (server != null && server.description.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        server.description
+                            .replaceAll(RegExp(r'\s+'), ' ')
+                            .trim(),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12,
+                          height: 1.35,
+                          color: ThemeService.instance.textPrimary.withValues(
+                            alpha: 0.65,
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        if (server != null)
+                          Flexible(
+                            child: _HeroStatusBadge(
+                              statusFuture: _getHeroStatus(server),
+                            ),
+                          )
+                        else
+                          _staticStatusBadge(
+                            dot: AppTheme.textMuted,
+                            label: '...',
+                          ),
+                        const SizedBox(width: 8),
+                        _playButton(context, server, widget.broadcasting),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         );
       },
     );
   }
 
-  Widget _heroPage(BuildContext context, FeaturedServer? server) {
-    final broadcasting = widget.broadcasting;
-    final iconUrl = server?.iconUrl;
-    final hasIcon = iconUrl != null && iconUrl.isNotEmpty;
-
-    return LayoutBuilder(
-      builder: (context, box) {
-        final logoSlot = min(150.0, box.maxWidth * 0.38);
-        final textWidth = box.maxWidth - logoSlot - 22;
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            Container(color: ThemeService.instance.background),
-            if (hasIcon) ...[
-              Align(
-                alignment: Alignment.centerRight,
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: SizedBox(
-                    width: logoSlot,
-                    height: widget.height * 0.79,
-                    child: Image.network(
-                      iconUrl,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                    ),
+  Widget _indicator() {
+    final count = _featuredServers.length.clamp(0, 6);
+    final active = _heroBgPage % _featuredServers.length;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(count, (i) {
+        return Container(
+          margin: const EdgeInsets.only(left: 4),
+          width: 18,
+          height: 3,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: i < active ? 0.9 : 0.22),
+            borderRadius: BorderRadius.circular(2),
+          ),
+          child: i == active
+              ? TweenAnimationBuilder<double>(
+                  key: ValueKey(_heroBgPage),
+                  tween: Tween(begin: 0, end: 1),
+                  duration: const Duration(seconds: 5),
+                  builder: (_, value, _) => FractionallySizedBox(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: value,
+                    child: const ColoredBox(color: Colors.white),
                   ),
-                ),
-              ),
-            ],
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                14,
-                46 + widget.topInset,
-                14,
-                14 + widget.bottomInset,
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: server?.slug == null
-                          ? null
-                          : () => _openServer(server!),
-                      behavior: HitTestBehavior.opaque,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          ConstrainedBox(
-                            constraints: BoxConstraints(maxWidth: textWidth),
-                            child: Text(
-                              server?.name ?? 'MCCompanion',
-                              style: TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w800,
-                                height: 1.15,
-                                color: ThemeService.instance.textPrimary,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Builder(
-                            builder: (context) {
-                              final descWidth = min(220.0, textWidth);
-                              final text = _descriptionFor(context, server);
-                              final overflows = _descOverflows(text, descWidth);
-                              final l = AppLocalizations.of(context)!;
-                              return ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  maxWidth: descWidth,
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      text,
-                                      maxLines: _descExpanded ? null : 2,
-                                      style: _descStyle.copyWith(
-                                        color: ThemeService.instance.textPrimary
-                                            .withValues(alpha: 0.60),
-                                      ),
-                                    ),
-                                    if (overflows)
-                                      GestureDetector(
-                                        onTap: () => setState(
-                                          () => _descExpanded = !_descExpanded,
-                                        ),
-                                        behavior: HitTestBehavior.opaque,
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: 2,
-                                            bottom: 2,
-                                          ),
-                                          child: Text(
-                                            _descExpanded
-                                                ? l.showLess
-                                                : l.showMore,
-                                            style: TextStyle(
-                                              color: AppTheme.accent,
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                          const SizedBox(height: 10),
-                          ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxWidth: box.maxWidth - 28,
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (server != null)
-                                  Flexible(
-                                    child: _HeroStatusBadge(
-                                      statusFuture: _getHeroStatus(server),
-                                    ),
-                                  )
-                                else
-                                  _staticStatusBadge(
-                                    dot: AppTheme.textMuted,
-                                    label: '...',
-                                  ),
-                                const SizedBox(width: 8),
-                                _playButton(context, server, broadcasting),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+                )
+              : null,
         );
-      },
+      }),
     );
   }
 
@@ -397,6 +278,7 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
     bool broadcasting,
   ) {
     final disabled = server == null || broadcasting;
+    final fg = disabled ? Colors.white.withValues(alpha: 0.4) : Colors.black;
     return GestureDetector(
       onTap: disabled
           ? null
@@ -413,33 +295,24 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
             },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+        height: 28,
+        padding: const EdgeInsets.only(left: 9, right: 12),
         decoration: BoxDecoration(
-          color: disabled
-              ? Colors.white.withValues(alpha: 0.08)
-              : AppTheme.accent,
-          borderRadius: AppRadius.rounded,
+          color: disabled ? Colors.white.withValues(alpha: 0.10) : Colors.white,
+          borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            Icon(Icons.play_arrow_rounded, color: fg, size: 15),
+            const SizedBox(width: 3),
             Text(
               AppLocalizations.of(context)!.featuredServerPlay,
               style: TextStyle(
-                color: disabled
-                    ? ThemeService.instance.textPrimary.withValues(alpha: 0.35)
-                    : Colors.black,
-                fontSize: 13,
-                fontWeight: FontWeight.w800,
+                color: fg,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
               ),
-            ),
-            const SizedBox(width: 4),
-            Icon(
-              Icons.play_arrow_rounded,
-              color: disabled
-                  ? ThemeService.instance.textPrimary.withValues(alpha: 0.35)
-                  : Colors.black,
-              size: 15,
             ),
           ],
         ),
@@ -448,25 +321,20 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
   }
 
   Widget _heroBadge({required IconData icon, required String label}) {
-    return Container(
+    return _Glass(
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.45),
-        borderRadius: AppRadius.large,
-        border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
-      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 11, color: AppTheme.accent),
+          Icon(icon, size: 12, color: AppTheme.accent),
           const SizedBox(width: 5),
           Text(
             label,
-            style: TextStyle(
-              color: ThemeService.instance.textPrimary,
-              fontSize: 10,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 10.5,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.2,
+              letterSpacing: 0.6,
             ),
           ),
         ],
@@ -475,13 +343,8 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
   }
 
   Widget _staticStatusBadge({required Color dot, required String label}) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.45),
-        borderRadius: AppRadius.large,
-        border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
-      ),
+    return _Glass(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -546,46 +409,125 @@ class _HeroStatusBadge extends StatelessWidget {
     required String label,
     required String? sub,
   }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.45),
-        borderRadius: AppRadius.large,
-        border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
-      ),
+    final live = sub != null;
+    return _Glass(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 6,
-            height: 6,
-            decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
-          ),
+          live
+              ? _PulseDot(color: dot)
+              : Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+                ),
           const SizedBox(width: 6),
           Text(
-            label,
+            live ? sub : label,
             style: const TextStyle(
               color: Colors.white,
               fontSize: 11,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w700,
+              fontFeatures: [FontFeature.tabularFigures()],
             ),
           ),
-          if (sub != null) ...[
-            const SizedBox(width: 6),
-            Container(width: 1, height: 10, color: Colors.white24),
-            const SizedBox(width: 6),
-            const Icon(Icons.people_rounded, size: 11, color: Colors.white70),
+          if (live) ...[
             const SizedBox(width: 4),
             Text(
-              sub,
+              label.toLowerCase(),
               style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.80),
+                color: Colors.white.withValues(alpha: 0.65),
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
               ),
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+class _Glass extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  const _Glass({required this.child, required this.padding});
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(99);
+    return ClipRRect(
+      borderRadius: radius,
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+        child: Container(
+          padding: padding,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.10),
+            borderRadius: radius,
+            border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class _PulseDot extends StatefulWidget {
+  final Color color;
+  const _PulseDot({required this.color});
+
+  @override
+  State<_PulseDot> createState() => _PulseDotState();
+}
+
+class _PulseDotState extends State<_PulseDot>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 6,
+      height: 6,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (_, _) {
+          final t = _controller.value;
+          return Stack(
+            alignment: Alignment.center,
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                width: 6 + 8 * t,
+                height: 6 + 8 * t,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: widget.color.withValues(alpha: 0.45 * (1 - t)),
+                ),
+              ),
+              Container(
+                width: 6,
+                height: 6,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: widget.color,
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

@@ -119,7 +119,7 @@
   "savedServers": "Kaydedilen sunucular",
   "manageServers": "Sunucuları yönet",
   "stopBroadcasting": "Yayını Durdur",
-  "startFriendsMode": "Arkadaş Modunu başlat",
+  "startFriendsMode": "Friend Bot'u başlat",
   "startBroadcasting": "Yayına Başla",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "Arkadaşlar",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "Arkadaş modu",
+  "howToFriendsTitle": "Friend Bot modu",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "Arkadaş modu çalışmıyor",
+  "helpFriendsModeTitle": "Friend Bot modu çalışmıyor",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "Arkadaş modu için sorun giderme ipuçları:\n\n1. Aktarıcı arkadaş hesabının konsolda eklendiğinden/kabul edildiğinden emin olun (gerekiyorsa).\n2. Arkadaş modunu etkinleştirdikten sonra oyunu yeniden başlatmayı ve Arkadaşlar/LAN sekmesini yenilemeyi deneyin.\n\nSunucu arkadaşlarınıza hâlâ görünmüyorsa hataları belirlemek için Hata Ayıklama Modunu etkinleştirin ve kayıtları kontrol edin.",
+  "helpFriendsModeBody": "Friend Bot modu için sorun giderme ipuçları:\n\n1. Aktarıcı arkadaş hesabının konsolda eklendiğinden/kabul edildiğinden emin olun (gerekiyorsa).\n2. Friend Bot modunu etkinleştirdikten sonra oyunu yeniden başlatmayı ve Arkadaşlar/LAN sekmesini yenilemeyi deneyin.\n\nSunucu arkadaşlarınıza hâlâ görünmüyorsa hataları belirlemek için Hata Ayıklama Modunu etkinleştirin ve kayıtları kontrol edin.",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "Minecraft hesaplarınızı bağlayın.",
+  "linkAccountsHint": "Arkadaşlarının seni oyuncu etiketinle bulabilmesi için Minecraft hesaplarını bağla.",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "Hesabınız yok mu? Oluşturun",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "Arkadaş ekleyerek onları burada görün.",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "Henüz arkadaş yok",
   "@noFriendsYet": {
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "Bir şeyler ters gitti. Tekrar deneyin.",
   "javaCodeCopied": "Kod panoya kopyalandı",
   "featureLabelConnector": "Bağlayıcı",
-  "featureLabelSkins": "Skinler",
   "featureLabelPartners": "Sunucu listesi",
   "featureLabelLookup": "Arama",
   "featureLabelTracker": "Sunucu Takipçisi",
@@ -954,7 +949,7 @@
   "feedbackBugReport": "Hata Raporu",
   "feedbackFeatureRequest": "Özellik İsteği",
   "feedbackTitleLabel": "Başlık",
-  "feedbackTitleHintBug": "ör. Skin editörünü açarken uygulama çöküyor",
+  "feedbackTitleHintBug": "ör. Sunucu listesini açarken uygulama çöküyor",
   "feedbackTitleHintFeature": "ör. Sunucu listesinde oyuncu pingi göster",
   "feedbackWhatHappened": "Ne oldu?",
   "feedbackDescribeIdea": "Fikrinden bahset",
@@ -976,7 +971,7 @@
   "friendsHowToStep2": "Aşağıdaki botlardan birini Xbox'ta arkadaş olarak ekle.",
   "friendsHowToStep3": "Minecraft'ı aç ve Arkadaşlar sekmesine git.",
   "friendsHowToStep4": "LAN Dünyaları altında sunucunu bul ve katıl.",
-  "friendsHowToNote": "⚠️ Her oynamak istediğinde önce MCCompanion uygulamasında Arkadaşlar modunu başlatman gerekir. Başlattıktan sonra uygulamayı kapatabilirsin.",
+  "friendsHowToNote": "⚠️ Her oynamak istediğinde önce MCCompanion uygulamasında Friend Bot modunu başlatman gerekir. Başlattıktan sonra uygulamayı kapatabilirsin.",
   "friendsBotLoadError": "⚠️ Bot listesi yüklenemedi. Daha sonra tekrar deneyin.",
   "regionEurope": "Avrupa",
   "regionUnitedStates": "Amerika Birleşik Devletleri",
@@ -986,9 +981,6 @@
   "botFriendCount": "{current} / {max} arkadaş",
   "botCopied": "{gamertag} kopyalandı",
   "copyLabel": "Kopyala",
-  "skinSavedToDocuments": "Skin Belgeler klasörüne kaydedildi",
-  "skinMenuExport": "Dışa Aktar",
-  "skinMenuDelete": "Sil",
   "rpScreenTitle": "Kaynak Paketi",
   "rpWhatWorks": "Çalışanlar",
   "rpSupportedBedrockOnly": "Yalnızca Bedrock Edition (.mcpack veya .zip)",
@@ -1031,12 +1023,8 @@
   "rpDisabled": "Devre dışı",
   "rpNoPackSelected": "Kaynak paketi seçilmedi",
   "rpActiveOnConnect": "Aktif: bağlanırken uygulanır",
-  "rpBrowseSubtitle": "Seçilmiş paketler, kullanıma hazır",
-  "rpBrowseEmpty": "Henüz paket yok",
-  "rpBrowseEmptyHint": "Seçilmiş paketler için daha sonra tekrar bakın.",
   "rpReplaceFile": "Başka bir dosyayla değiştir",
   "rpDropToUpload": "Yüklemek için bırak",
-  "rpTabBrowseInfo": "MCCompanion tarafından seçilmiş paketlere göz atın. Anında bir paketi etkinleştirmek için Kullan'a dokunun, yükleme veya bağlantı gerekmez.",
   "rpTabUploadInfo": "Kendi .mcpack veya .zip dosyanızı yükleyin. MCCompanion onu bulutta güvenle saklar ve her bağlandığınızda konsolunuza gönderir.",
   "rpTabMergeInfo": "2 ila 4 paketi tek bir pakette birleştirin. Birleştirilen paket MCCompanion Cloud'a yüklenir ve otomatik olarak etkinleştirilir.",
   "shareLabel": "Paylaş",
@@ -1046,13 +1034,7 @@
   "uploadFailed": "Yükleme başarısız",
   "profileLinkCopied": "Profil bağlantısı kopyalandı!",
   "shareProfileTooltip": "Profili paylaş",
-  "profileFallbackTitle": "Profil",
   "noUsersFound": "Kullanıcı bulunamadı",
-  "skinLabel": "SKIN",
-  "skinsLabel": "SKINLER",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "İndir",
   "justNow": "Az önce",
   "minutesAgo": "{count}d önce",
   "hoursAgo": "{count}s önce",
@@ -1068,33 +1050,7 @@
   "onboardingNavPreviewProfile": "Profil",
   "onboardingNavPreviewEmpty": "Boş",
   "onboardingCustomizeDetail": "Ayrıntılı özelleştir →",
-  "rpPackInfo": "Bilgi",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "Bu paketi kullan",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "Web sitesinde görüntüle →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} indirme",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "Skinlerime kaydedildi",
-  "skinsEmptyLocalSkins": "Henüz kayıtlı skin yok.",
   "sectionRecentActivity": "Son etkinlik",
-  "activityNoEvents": "Henüz son etkinlik yok.",
-  "activitySkinUploaded": "Skin yüklendi",
-  "activitySkinLiked": "Skin beğenildi",
   "activityPackSubmitted": "Paket gönderildi",
   "activityPackApproved": "Paket onaylandı",
   "activityPackRejected": "Paket onaylanmadı",
@@ -1136,15 +1092,7 @@
   "notifMarkAllRead": "Tümünü okundu işaretle",
   "notifEmpty": "Henüz bildirim yok. Beğeniler, yorumlar ve arkadaş etkinlikleri burada görünecek.",
   "notifSomeone": "Biri",
-  "notifSkinLiked": "{actor} skininizi beğendi",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} skininize yorum yaptı",
+  "notifCommentReceived": "{actor} bir yorum bıraktı",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1170,35 +1118,22 @@
       }
     }
   },
-  "notifMessageReceived": "{actor} adlı kişiden yeni mesaj",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "Yorum alındı",
   "notifPrefPackApproved": "Paket onaylandı",
   "notifPrefPackRejected": "Paket reddedildi",
   "notifPrefFriendRequest": "Arkadaşlık isteği",
   "notifPrefFriendAccepted": "Arkadaş eklendi",
-  "notifPrefMessageReceived": "Yeni mesaj",
   "feedbackLoginRequiredTitle": "Geri bildirim göndermek için giriş yapın",
   "feedbackLoginRequiredBody": "Geri bildirim, size doğrudan uygulama içinden yanıt verebilmemiz için MCCompanion hesabınıza bağlıdır.",
   "feedbackLoginButton": "Giriş yap",
   "rpBehaviorContentWarning": "Bu paket, sunucularda çalışmayan davranış paketi verileri içeriyor. Dokular yine de çalışacaktır.",
   "rpInvalidPackFormat": "Bu bir Java Edition paketi ve desteklenmiyor. Lütfen Bedrock Edition kaynak paketi kullanın.",
   "supportInboxTitle": "Destek kutusu",
-  "customColour": "Özel renk",
   "featuredServerLabel": "ÖNE ÇIKAN SUNUCU",
-  "featuredServerTagline": "Hemen katıl ve oynamaya başla.",
   "featuredServerPlay": "Oyna",
   "rpUploadFailedCode": "Yükleme başarısız ({code})",
   "rpUploadFailed": "Yükleme başarısız: {error}",
-  "rpLoadFailed": "Paketler yüklenemedi",
   "rpRetry": "Tekrar dene",
-  "rpSearchHint": "Paket ara…",
   "rpMergeFailed": "Birleştirme başarısız: {error}",
   "rpMergerSize": "Boyut",
   "rpMergerCreated": "Oluşturuldu",
@@ -1252,16 +1187,6 @@
     }
   },
   "directPortBusy": "Yerel bağlantı noktası açılamadı. Önce mevcut bağlantıyı durdurun.",
-  "rpBrowseTab": "Göz at",
-  "rpCategoryRealism": "Gerçekçi",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "Çizgi film",
-  "rpCategoryDark": "Karanlık",
-  "rpCategoryMedieval": "Ortaçağ",
-  "rpCategoryNature": "Doğa",
-  "rpCategoryThemed": "Temalı",
-  "rpCategoryOther": "Diğer",
   "waitingForConsole": "Konsolunuz bekleniyor…",
   "consoleFound": "Konsol bulundu",
   "consoleLanHint": "Konsolunuzda Minecraft'ı açın ve Arkadaşlar bölümünde bir LAN oyunu arayın.",
@@ -1278,7 +1203,7 @@
   },
   "termsAgreement": "{terms} ve {privacy} kabul ediyorum.",
   "verifyEmailTitle": "E-postanı doğrula",
-  "verifyEmailBody": "Yorum yapmadan, skin yüklemeden veya paket göndermeden önce gerekli.",
+  "verifyEmailBody": "Yorum yapabilmek için gerekli.",
   "verifyEmailSent": "Gönderildi, gelen kutunu kontrol et.",
   "verifyEmailSending": "Gönderiliyor…",
   "verifyEmailSend": "Bağlantı gönder",
@@ -1338,9 +1263,31 @@
   "serverVoteFailed": "Bu işe yaramadı, lütfen tekrar deneyin.",
   "serverVoteOffline": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edin.",
   "feedbackViewYourReport": "Bildiriminizi görüntüle",
-  "showMore": "Daha fazla",
-  "showLess": "Daha az",
   "lookupRecent": "Son aramalar",
-  "skinsRemovalNotice": "Skin'ler bir sonraki güncellemede kaldırılacak. Saklamak istediklerini dışa aktar.",
-  "feedbackRpNotice": "Kaynak paketleriyle ilgili bildirimlere yanıt vermiyoruz. Bazı paketler hiç çalışmıyor ve bazı sunucular özel paketleri reddediyor."
+  "feedbackRpNotice": "Kaynak paketleriyle ilgili bildirimlere yanıt vermiyoruz. Bazı paketler hiç çalışmıyor ve bazı sunucular özel paketleri reddediyor.",
+  "consoleConnecting": "Konsolun bağlanıyor…",
+  "consoleHandedOver": "Aktarıcı üzerinden katılınıyor",
+  "consoleHandedOverHint": "Konsolun birkaç saniye içinde sunucuna geçmeli. Bir şey olmuyor mu? Tekrar katılmayı dene.",
+  "consoleConnectFailed": "Aktarıcıya ulaşılamadı",
+  "consoleConnectFailedHint": "Bağlantını kontrol et, sonra tekrar katılmayı dene.",
+  "lookupOnMccompanion": "MCCompanion'da",
+  "friendsStateLabel": "Arkadaşsınız",
+  "inviteFriend": "Arkadaş davet et",
+  "inviteFriendHint": "Davet bağlantını paylaş. Açan kişi anında arkadaşın olur.",
+  "inviteShareText": "MCCompanion'da beni arkadaş olarak ekle: {url}",
+  "inviteUnavailable": "Davet bağlantısı oluşturulamadı. Daha sonra tekrar dene.",
+  "friendsPlayingNow": "Şu an oynayan arkadaşlar",
+  "joinFriendServer": "Katıl",
+  "notifPrefFriendSession": "Bir arkadaş oynamaya başlıyor",
+  "notifPrefFriendOnline": "Bir arkadaş çevrimiçi oluyor",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "Çevrimdışı göründüğün sürece kapalı",
+  "rpWrongFileType": "Bu dosya .mcpack veya .zip değil. Bir kaynak paketi dosyası seç.",
+  "commentsTitle": "Yorumlar",
+  "commentsEmpty": "Henüz yorum yok. İlk sen ol.",
+  "commentsHint": "Bir yorum yaz…",
+  "commentsSignIn": "Yorum yapmak için giriş yap.",
+  "commentsVerifyEmail": "Yorum yapmak için e-postanı doğrula.",
+  "commentsRestricted": "Şu anda yorum yapamazsın.",
+  "commentsFailed": "Gönderilemedi. Tekrar dene."
 }

@@ -10,7 +10,6 @@ class ProfileDesktopSidebar extends StatelessWidget {
   final VoidCallback onAddFriend;
   final VoidCallback? onGoToHome;
   final VoidCallback? onGoToConnector;
-  final VoidCallback? onGoToSkins;
   final Widget? nav;
 
   const ProfileDesktopSidebar({
@@ -19,7 +18,6 @@ class ProfileDesktopSidebar extends StatelessWidget {
     required this.onAddFriend,
     this.onGoToHome,
     this.onGoToConnector,
-    this.onGoToSkins,
     this.nav,
   });
 
@@ -29,7 +27,6 @@ class ProfileDesktopSidebar extends StatelessWidget {
         builder: (_) => UserSearchScreen(
           onGoToHome: onGoToHome,
           onGoToConnector: onGoToConnector,
-          onGoToSkins: onGoToSkins,
         ),
       ),
     );

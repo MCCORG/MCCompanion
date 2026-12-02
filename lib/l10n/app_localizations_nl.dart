@@ -219,7 +219,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get stopBroadcasting => 'Uitzenden stoppen';
 
   @override
-  String get startFriendsMode => 'Start vrienden modus';
+  String get startFriendsMode => 'Start Friend Bot';
 
   @override
   String get startBroadcasting => 'Uitzending starten';
@@ -229,6 +229,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get labelFriends => 'Vrienden';
+
+  @override
+  String get labelFriendBot => 'Friend Bot';
 
   @override
   String get howToXboxTitle => 'Broadcast (Xbox, PlayStation, Switch)';
@@ -241,7 +244,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Hoe verbinden (Xbox / PlayStation / Nintendo Switch):\n1. Zorg dat het apparaat met MCCompanion en je console op hetzelfde lokale netwerk zitten.\n2. Vul in de app het adres en de poort van je Minecraft-server in en druk op \"Uitzending starten\".\n3. Open op de console Minecraft → Spelen → tabblad Vrienden (of LAN-werelden) en ververs de lijst.\n4. Kies de LAN-server \"MCCompanion\" om te joinen.\nOpmerkingen:\n- Dit werkt hetzelfde op Xbox, PlayStation en Nintendo Switch. Je hoeft geen DNS aan te passen.\n- Verschijnt de server niet, controleer dan of beide apparaten op hetzelfde netwerk zitten en de app nog uitzendt.\n- Sommige routers blokkeren LAN-detectie; probeer een ander netwerk of pas je routerinstellingen aan.';
 
   @override
-  String get howToFriendsTitle => 'Vrienden modus';
+  String get howToFriendsTitle => 'Friend Bot-modus';
 
   @override
   String get howToFriendsSubtitle => 'Verbind via Friends';
@@ -269,7 +272,7 @@ class AppLocalizationsNl extends AppLocalizations {
       '⚠️ Dit is geen probleem met MCCompanion!\n\nMCCompanion heeft je met succes doorgestuurd naar de server. Het bericht \"Multiplayer Verbinding Mislukt\" geeft aan dat de doelserver op dit moment niet bereikbaar is. Mogelijke redenen:\n\n• De doel Minecraft-server is offline of overgeladen\n• De server vereist een bijgewerkte clientversie of specifieke editie\n• Netwerkproblemen tussen het relais en de doelserver\n\nProbeer verbinding te maken met een andere server of neem contact op met de ondersteuning van de server. Als het probleem aanhoudt voor meerdere servers, schakel dan Debug Mode in MCCompanion in en controleer de logs.';
 
   @override
-  String get helpFriendsModeTitle => 'Vrienden modus werkt niet';
+  String get helpFriendsModeTitle => 'Friend Bot-modus werkt niet';
 
   @override
   String get helpFriendsModeSubtitle =>
@@ -277,7 +280,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpFriendsModeBody =>
-      'Vrienden-modus probleemoplossingstips:\n\n1. Zorg ervoor dat de relay account is toegevoegd/geaccepteerd in de console (indien nodig).\n2. Zorg ervoor dat zowel jij als je vrienden zichtbaarheid / NAT instellingen hebben die aanwezigheid toestaan.\n3. Probeer het spel opnieuw te starten en het tabblad Vrienden/LAN te verversen na het inschakelen van Vrienden-modus.\n\nAls de server nog steeds niet bij vrienden verschijnt, schakel dan Debugmodus in en controleer de logs om fouten te identificeren.';
+      'Friend Bot-modus probleemoplossingstips:\n\n1. Zorg ervoor dat de relay account is toegevoegd/geaccepteerd in de console (indien nodig).\n2. Zorg ervoor dat zowel jij als je vrienden zichtbaarheid / NAT instellingen hebben die aanwezigheid toestaan.\n3. Probeer het spel opnieuw te starten en het tabblad Vrienden/LAN te verversen na het inschakelen van Friend Bot-modus.\n\nAls de server nog steeds niet bij vrienden verschijnt, schakel dan Debugmodus in en controleer de logs om fouten te identificeren.';
 
   @override
   String get changeLanguageTitle => 'Taal wijzigen';
@@ -628,7 +631,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get signInSubtitle =>
-      'Log in om toegang te krijgen tot je profiel, vrienden en chats.';
+      'Log in om toegang te krijgen tot je profiel en vrienden.';
 
   @override
   String get passwordHint => 'Wachtwoord';
@@ -698,7 +701,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get linkAccountsHint =>
-      'Koppel je Minecraft-accounts om je skins en stats te tonen.';
+      'Koppel je Minecraft-accounts zodat vrienden je op je gamertag kunnen vinden.';
 
   @override
   String get linkXbox => 'Xbox koppelen';
@@ -726,9 +729,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noFriendsYet => 'Nog geen vrienden';
-
-  @override
-  String get noFriendsSub => 'Voeg vrienden toe om ze hier te zien.';
 
   @override
   String onlineFriendsLabel(Object count) {
@@ -1115,9 +1115,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get featureLabelConnector => 'Connector';
 
   @override
-  String get featureLabelSkins => 'Skins';
-
-  @override
   String get featureLabelPartners => 'Serverlijst';
 
   @override
@@ -1150,7 +1147,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get feedbackTitleHintBug =>
-      'bijv. App crasht bij openen van de skin-editor';
+      'bijv. App crasht bij openen van de serverlijst';
 
   @override
   String get feedbackTitleHintFeature =>
@@ -1226,7 +1223,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get friendsHowToNote =>
-      '⚠️ Elke keer dat je wilt spelen, moet je eerst Vriendenmodus starten in de MCCompanion-app. Je kunt de app daarna sluiten.';
+      '⚠️ Elke keer dat je wilt spelen, moet je eerst de Friend Bot-modus starten in de MCCompanion-app. Je kunt de app daarna sluiten.';
 
   @override
   String get friendsBotLoadError =>
@@ -1259,15 +1256,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get copyLabel => 'Kopieer';
-
-  @override
-  String get skinSavedToDocuments => 'Skin opgeslagen in Documenten';
-
-  @override
-  String get skinMenuExport => 'Exporteren';
-
-  @override
-  String get skinMenuDelete => 'Verwijderen';
 
   @override
   String get rpScreenTitle => 'Resourcepakket';
@@ -1375,36 +1363,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get rpUploadTab => 'Uploaden';
 
   @override
-  String get rpBrowseTab => 'Bladeren';
-
-  @override
-  String get rpCategoryRealism => 'Realisme';
-
-  @override
-  String get rpCategoryFaithful => 'Faithful';
-
-  @override
-  String get rpCategoryPvp => 'PvP';
-
-  @override
-  String get rpCategoryCartoon => 'Cartoon';
-
-  @override
-  String get rpCategoryDark => 'Donker';
-
-  @override
-  String get rpCategoryMedieval => 'Middeleeuws';
-
-  @override
-  String get rpCategoryNature => 'Natuur';
-
-  @override
-  String get rpCategoryThemed => 'Thema';
-
-  @override
-  String get rpCategoryOther => 'Overig';
-
-  @override
   String get rpUploadButton => 'Tik om je pack te kiezen';
 
   @override
@@ -1455,23 +1413,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get rpActiveOnConnect => 'Actief: toegepast bij verbinding';
 
   @override
-  String get rpBrowseSubtitle => 'Gecureerde packs, klaar voor gebruik';
-
-  @override
-  String get rpBrowseEmpty => 'Nog geen packs beschikbaar';
-
-  @override
-  String get rpBrowseEmptyHint => 'Kom later terug voor gecureerde packs.';
-
-  @override
   String get rpReplaceFile => 'Vervang door een ander bestand';
 
   @override
   String get rpDropToUpload => 'Laat los om te uploaden';
-
-  @override
-  String get rpTabBrowseInfo =>
-      'Blader door packs geselecteerd door MCCompanion. Tik op Gebruik om een pack direct te activeren, geen upload of link nodig.';
 
   @override
   String get rpTabUploadInfo =>
@@ -1503,25 +1448,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get shareProfileTooltip => 'Profiel delen';
 
   @override
-  String get profileFallbackTitle => 'Profiel';
-
-  @override
   String get noUsersFound => 'Geen gebruikers gevonden';
-
-  @override
-  String get skinLabel => 'SKIN';
-
-  @override
-  String get skinsLabel => 'SKINS';
-
-  @override
-  String get javaEditionBadge => 'Java';
-
-  @override
-  String get bedrockEditionBadge => 'Bedrock';
-
-  @override
-  String get downloadLabel => 'Downloaden';
 
   @override
   String get justNow => 'Zojuist';
@@ -1542,36 +1469,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get rpPackInfo => 'Info';
-
-  @override
-  String get rpUseThisPack => 'Gebruik dit pack';
-
-  @override
-  String get rpViewOnWebsite => 'Bekijk op website →';
-
-  @override
-  String rpDownloads(int count) {
-    return '$count downloads';
-  }
-
-  @override
-  String get skinsSavedToMySkins => 'Opgeslagen in Mijn Skins';
-
-  @override
-  String get skinsEmptyLocalSkins => 'Nog geen opgeslagen skins.';
-
-  @override
   String get sectionRecentActivity => 'Recente activiteit';
-
-  @override
-  String get activityNoEvents => 'Nog geen recente activiteit.';
-
-  @override
-  String get activitySkinUploaded => 'Skin geüpload';
-
-  @override
-  String get activitySkinLiked => 'Skin geliket';
 
   @override
   String get activityPackSubmitted => 'Pack ingediend';
@@ -1622,13 +1520,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get notifSomeone => 'Iemand';
 
   @override
-  String notifSkinLiked(String actor) {
-    return '$actor vindt je skin leuk';
-  }
-
-  @override
   String notifCommentReceived(String actor) {
-    return '$actor reageerde op je skin';
+    return '$actor heeft gereageerd';
   }
 
   @override
@@ -1648,11 +1541,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String notifMessageReceived(String actor) {
-    return 'Nieuw bericht van $actor';
-  }
-
-  @override
   String get notifPrefCommentReceived => 'Reactie ontvangen';
 
   @override
@@ -1668,9 +1556,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get notifPrefFriendAccepted => 'Vriend toegevoegd';
 
   @override
-  String get notifPrefMessageReceived => 'Nieuw bericht';
-
-  @override
   String get feedbackLoginRequiredTitle => 'Log in om feedback te sturen';
 
   @override
@@ -1684,13 +1569,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get supportInboxTitle => 'Supportinbox';
 
   @override
-  String get customColour => 'Eigen kleur';
-
-  @override
   String get featuredServerLabel => 'UITGELICHTE SERVER';
-
-  @override
-  String get featuredServerTagline => 'Spring erin en begin met spelen.';
 
   @override
   String get featuredServerPlay => 'Spelen';
@@ -1706,13 +1585,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get rpLoadFailed => 'Kon packs niet laden';
-
-  @override
   String get rpRetry => 'Opnieuw';
-
-  @override
-  String get rpSearchHint => 'Zoek packs…';
 
   @override
   String rpMergeFailed(String error) {
@@ -1910,8 +1783,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get verifyEmailTitle => 'Bevestig je e-mailadres';
 
   @override
-  String get verifyEmailBody =>
-      'Nodig voordat je kunt reageren, skins uploaden of packs indienen.';
+  String get verifyEmailBody => 'Nodig voordat je kunt reageren.';
 
   @override
   String get verifyEmailSent => 'Verstuurd, kijk in je inbox.';
@@ -2079,19 +1951,71 @@ class AppLocalizationsNl extends AppLocalizations {
   String get feedbackViewYourReport => 'Bekijk je melding';
 
   @override
-  String get showMore => 'Meer';
-
-  @override
-  String get showLess => 'Minder';
-
-  @override
   String get lookupRecent => 'Recent';
-
-  @override
-  String get skinsRemovalNotice =>
-      'Skins worden met de volgende update verwijderd. Exporteer de skins die je wilt bewaren.';
 
   @override
   String get feedbackRpNotice =>
       'We beantwoorden geen meldingen over resource packs. Sommige packs werken gewoon niet, en sommige servers weigeren eigen packs.';
+
+  @override
+  String get lookupOnMccompanion => 'Op MCCompanion';
+
+  @override
+  String get friendsStateLabel => 'Vrienden';
+
+  @override
+  String get inviteFriend => 'Nodig een vriend uit';
+
+  @override
+  String get inviteFriendHint =>
+      'Deel je uitnodigingslink. Wie hem opent, is meteen je vriend.';
+
+  @override
+  String inviteShareText(String url) {
+    return 'Voeg me toe als vriend op MCCompanion: $url';
+  }
+
+  @override
+  String get inviteUnavailable =>
+      'Kon geen uitnodigingslink maken. Probeer het later opnieuw.';
+
+  @override
+  String get friendsPlayingNow => 'Vrienden spelen nu';
+
+  @override
+  String get joinFriendServer => 'Meedoen';
+
+  @override
+  String get notifPrefFriendSession => 'Een vriend begint te spelen';
+
+  @override
+  String get notifPrefFriendOnline => 'Een vriend komt online';
+
+  @override
+  String get shareServerHiddenOffline => 'Uit zolang je offline verschijnt';
+
+  @override
+  String get rpWrongFileType =>
+      'Dat bestand is geen .mcpack of .zip. Kies een resource pack-bestand.';
+
+  @override
+  String get commentsTitle => 'Reacties';
+
+  @override
+  String get commentsEmpty => 'Nog geen reacties. Wees de eerste.';
+
+  @override
+  String get commentsHint => 'Schrijf een reactie…';
+
+  @override
+  String get commentsSignIn => 'Log in om te reageren.';
+
+  @override
+  String get commentsVerifyEmail => 'Bevestig je e-mail om te reageren.';
+
+  @override
+  String get commentsRestricted => 'Je kunt nu niet reageren.';
+
+  @override
+  String get commentsFailed => 'Dat lukte niet. Probeer het opnieuw.';
 }

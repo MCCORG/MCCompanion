@@ -119,7 +119,7 @@
   "savedServers": "保存されたサーバー",
   "manageServers": "サーバーを管理",
   "stopBroadcasting": "ブロードキャスト停止",
-  "startFriendsMode": "Friends モード開始",
+  "startFriendsMode": "Friend Bot を開始",
   "startBroadcasting": "ブロードキャスト開始",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "友達",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "Friends モード",
+  "howToFriendsTitle": "Friend Bot モード",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "Friends モードが動作しない",
+  "helpFriendsModeTitle": "Friend Bot モードが動作しない",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "フレンドモードのトラブルシューティング:\r\n\r\n1. relay フレンドアカウントがコンソールで追加/承認されていることを確認してください（必要な場合）。\r\n2. フレンドモードを有効にしたあと、ゲームを再起動して Friends/LAN タブを更新してみてください。\r\n\r\nそれでもサーバーが友達に表示されない場合は、デバッグモードを有効にしてログを確認し、エラーを特定してください。",
+  "helpFriendsModeBody": "Friend Bot モードのトラブルシューティング:\r\n\r\n1. relay フレンドアカウントがコンソールで追加/承認されていることを確認してください（必要な場合）。\r\n2. Friend Bot モードを有効にしたあと、ゲームを再起動して Friends/LAN タブを更新してみてください。\r\n\r\nそれでもサーバーが友達に表示されない場合は、デバッグモードを有効にしてログを確認し、エラーを特定してください。",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "Minecraft アカウントを連携して、スキンや統計を表示しましょう。",
+  "linkAccountsHint": "Minecraft アカウントを連携すると、フレンドがゲーマータグであなたを見つけられます。",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "アカウントをお持ちでないですか?作成する",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "フレンドを追加すると、ここに表示されます。",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "まだフレンドがいません",
   "@noFriendsYet": {
@@ -800,7 +796,7 @@
   "@serversSection": {
     "description": "Section label above servers panel in connection panel"
   },
-  "signInSubtitle": "サインインして、プロフィール、フレンド、チャットを利用しましょう。",
+  "signInSubtitle": "サインインして、プロフィールとフレンドを利用しましょう。",
   "@signInSubtitle": {
     "description": "Subtitle on the sign-in screen"
   },
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "問題が発生しました。もう一度お試しください。",
   "javaCodeCopied": "コードをクリップボードにコピーしました",
   "featureLabelConnector": "コネクター",
-  "featureLabelSkins": "スキン",
   "featureLabelPartners": "サーバー一覧",
   "featureLabelLookup": "検索",
   "featureLabelTracker": "サーバートラッカー",
@@ -954,7 +949,7 @@
   "feedbackBugReport": "バグ報告",
   "feedbackFeatureRequest": "機能リクエスト",
   "feedbackTitleLabel": "タイトル",
-  "feedbackTitleHintBug": "例: スキンエディターを開くとアプリがクラッシュする",
+  "feedbackTitleHintBug": "例: サーバーリストを開くとアプリがクラッシュする",
   "feedbackTitleHintFeature": "例: サーバーリストにプレイヤーのpingを表示する",
   "feedbackWhatHappened": "何が起きましたか？",
   "feedbackDescribeIdea": "アイデアを説明してください",
@@ -976,7 +971,7 @@
   "friendsHowToStep2": "下記のボットをXboxで友達に追加する。",
   "friendsHowToStep3": "Minecraftを開いてフレンドタブに移動する。",
   "friendsHowToStep4": "LANワールドでサーバーを探して参加する。",
-  "friendsHowToNote": "⚠️ プレイするたびに、まずMCCompanionアプリでフレンドモードを起動してください。起動後はアプリを閉じても大丈夫です。",
+  "friendsHowToNote": "⚠️ プレイするたびに、まずMCCompanionアプリでFriend Bot モードを起動してください。起動後はアプリを閉じても大丈夫です。",
   "friendsBotLoadError": "⚠️ ボットリストを読み込めませんでした。後でもう一度お試しください。",
   "regionEurope": "ヨーロッパ",
   "regionUnitedStates": "アメリカ",
@@ -986,9 +981,6 @@
   "botFriendCount": "{current} / {max} フレンド",
   "botCopied": "{gamertag} をコピーしました",
   "copyLabel": "コピー",
-  "skinSavedToDocuments": "スキンを書類に保存しました",
-  "skinMenuExport": "エクスポート",
-  "skinMenuDelete": "削除",
   "rpScreenTitle": "リソースパック",
   "rpWhatWorks": "動作するもの",
   "rpSupportedBedrockOnly": "統合版のみ（.mcpack または .zip）",
@@ -1031,12 +1023,8 @@
   "rpDisabled": "無効",
   "rpNoPackSelected": "リソースパックが選択されていません",
   "rpActiveOnConnect": "有効, 接続時に適用されます",
-  "rpBrowseSubtitle": "厳選パック、すぐに使えます",
-  "rpBrowseEmpty": "まだパックはありません",
-  "rpBrowseEmptyHint": "後ほど厳選パックをご確認ください。",
   "rpReplaceFile": "別のファイルに置き換える",
   "rpDropToUpload": "ドロップしてアップロード",
-  "rpTabBrowseInfo": "MCCompanionが厳選したパックを閲覧できます。「使用」をタップすると即座にパックを有効化できます, アップロードやリンク不要。",
   "rpTabUploadInfo": "独自の.mcpackまたは.zipファイルをアップロードします。MCCompanionがクラウドに安全に保存し、接続のたびにコンソールに送信します。",
   "rpTabMergeInfo": "2〜4つのパックを1つに統合します。統合されたパックはMCCompanion Cloudにアップロードされ、自動的に有効化されます。",
   "shareLabel": "シェア",
@@ -1046,13 +1034,7 @@
   "uploadFailed": "アップロード失敗",
   "profileLinkCopied": "プロフィールリンクをコピーしました！",
   "shareProfileTooltip": "プロフィールをシェア",
-  "profileFallbackTitle": "プロフィール",
   "noUsersFound": "ユーザーが見つかりません",
-  "skinLabel": "スキン",
-  "skinsLabel": "スキン",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "ダウンロード",
   "justNow": "たった今",
   "minutesAgo": "{count}分前",
   "hoursAgo": "{count}時間前",
@@ -1068,33 +1050,7 @@
   "onboardingNavPreviewProfile": "プロフィール",
   "onboardingNavPreviewEmpty": "空",
   "onboardingCustomizeDetail": "詳しくカスタマイズ →",
-  "rpPackInfo": "詳細",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "このパックを使う",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "ウェブサイトで見る →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} ダウンロード",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "マイスキンに保存しました",
-  "skinsEmptyLocalSkins": "保存済みのスキンはまだありません。",
   "sectionRecentActivity": "最近のアクティビティ",
-  "activityNoEvents": "まだアクティビティはありません。",
-  "activitySkinUploaded": "スキンをアップロード",
-  "activitySkinLiked": "スキンにいいね",
   "activityPackSubmitted": "パックを送信",
   "activityPackApproved": "パックが承認されました",
   "activityPackRejected": "パックが承認されませんでした",
@@ -1136,15 +1092,7 @@
   "notifMarkAllRead": "すべて既読にする",
   "notifEmpty": "まだ通知はありません。いいね、コメント、フレンドのアクティビティがここに表示されます。",
   "notifSomeone": "誰か",
-  "notifSkinLiked": "{actor}があなたのスキンにいいねしました",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor}があなたのスキンにコメントしました",
+  "notifCommentReceived": "{actor} がコメントしました",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1170,35 +1118,22 @@
       }
     }
   },
-  "notifMessageReceived": "{actor}からの新しいメッセージ",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "コメント受信",
   "notifPrefPackApproved": "パック承認",
   "notifPrefPackRejected": "パック拒否",
   "notifPrefFriendRequest": "フレンド申請",
   "notifPrefFriendAccepted": "フレンド追加",
-  "notifPrefMessageReceived": "新しいメッセージ",
   "feedbackLoginRequiredTitle": "フィードバックを送信するにはログインしてください",
   "feedbackLoginRequiredBody": "フィードバックはMCCompanionアカウントに紐づけられ、アプリ内で直接返信できます。",
   "feedbackLoginButton": "ログイン",
   "rpBehaviorContentWarning": "このパックにはビヘイビアーパックのデータが含まれており、サーバーでは動作しません。テクスチャは引き続き使えます。",
   "rpInvalidPackFormat": "これはJava Editionのパックのため対応していません。Bedrock Editionのリソースパックを使用してください。",
   "supportInboxTitle": "サポート受信箱",
-  "customColour": "カスタムカラー",
   "featuredServerLabel": "注目のサーバー",
-  "featuredServerTagline": "参加してすぐに遊べます。",
   "featuredServerPlay": "プレイ",
   "rpUploadFailedCode": "アップロードに失敗しました（{code}）",
   "rpUploadFailed": "アップロードに失敗しました: {error}",
-  "rpLoadFailed": "パックを読み込めませんでした",
   "rpRetry": "再試行",
-  "rpSearchHint": "パックを検索…",
   "rpMergeFailed": "結合に失敗しました: {error}",
   "rpMergerSize": "サイズ",
   "rpMergerCreated": "作成日",
@@ -1252,16 +1187,6 @@
     }
   },
   "directPortBusy": "ローカルポートを開けませんでした。先に現在の接続を停止してください。",
-  "rpBrowseTab": "探す",
-  "rpCategoryRealism": "リアル",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "カートゥーン",
-  "rpCategoryDark": "ダーク",
-  "rpCategoryMedieval": "中世",
-  "rpCategoryNature": "自然",
-  "rpCategoryThemed": "テーマ",
-  "rpCategoryOther": "その他",
   "waitingForConsole": "コンソールを待っています…",
   "consoleFound": "コンソールが見つかりました",
   "consoleLanHint": "コンソールでMinecraftを開き、友達からLANゲームを探してください。",
@@ -1278,7 +1203,7 @@
   },
   "termsAgreement": "{terms}と{privacy}に同意します。",
   "verifyEmailTitle": "メールアドレスを確認",
-  "verifyEmailBody": "コメント、スキンのアップロード、パックの投稿にはメール確認が必要です。",
+  "verifyEmailBody": "コメントするにはメール確認が必要です。",
   "verifyEmailSent": "送信しました。受信トレイをご確認ください。",
   "verifyEmailSending": "送信中…",
   "verifyEmailSend": "リンクを送信",
@@ -1338,9 +1263,31 @@
   "serverVoteFailed": "うまくいきませんでした。もう一度お試しください。",
   "serverVoteOffline": "サーバーに接続できませんでした。通信環境をご確認ください。",
   "feedbackViewYourReport": "送信した内容を見る",
-  "showMore": "もっと見る",
-  "showLess": "閉じる",
   "lookupRecent": "最近",
-  "skinsRemovalNotice": "次のアップデートでスキンは削除されます。残したいスキンはエクスポートしてください。",
-  "feedbackRpNotice": "リソースパックに関する報告には返信しておりません。一部のパックは単に動作しないことがあり、サーバーがカスタムパックを拒否する場合もあります。"
+  "feedbackRpNotice": "リソースパックに関する報告には返信しておりません。一部のパックは単に動作しないことがあり、サーバーがカスタムパックを拒否する場合もあります。",
+  "consoleConnecting": "コンソールに接続中…",
+  "consoleHandedOver": "リレー経由で参加中",
+  "consoleHandedOverHint": "数秒でコンソールがサーバーに切り替わるはずです。何も起きない場合は、もう一度参加してください。",
+  "consoleConnectFailed": "リレーに接続できません",
+  "consoleConnectFailedHint": "接続を確認してから、もう一度参加してください。",
+  "lookupOnMccompanion": "MCCompanion 上",
+  "friendsStateLabel": "フレンド",
+  "inviteFriend": "フレンドを招待",
+  "inviteFriendHint": "招待リンクを共有しましょう。開いた人はすぐにフレンドになります。",
+  "inviteShareText": "MCCompanion でフレンドになろう: {url}",
+  "inviteUnavailable": "招待リンクを作成できませんでした。後でもう一度お試しください。",
+  "friendsPlayingNow": "プレイ中のフレンド",
+  "joinFriendServer": "参加",
+  "notifPrefFriendSession": "フレンドがプレイを開始",
+  "notifPrefFriendOnline": "フレンドがオンラインになった",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "オフライン表示中はオフになります",
+  "rpWrongFileType": "このファイルは .mcpack でも .zip でもありません。リソースパックのファイルを選んでください。",
+  "commentsTitle": "コメント",
+  "commentsEmpty": "まだコメントはありません。最初のコメントをどうぞ。",
+  "commentsHint": "コメントを書く…",
+  "commentsSignIn": "コメントするにはサインインしてください。",
+  "commentsVerifyEmail": "コメントするにはメールを確認してください。",
+  "commentsRestricted": "現在コメントできません。",
+  "commentsFailed": "投稿できませんでした。もう一度お試しください。"
 }

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../design/design.dart';
 import '../../l10n/app_localizations.dart';
 
-enum RpInputMode { browse, upload, merge }
+enum RpInputMode { upload, merge }
 
 class RpTabBar extends StatelessWidget {
   final RpInputMode mode;
@@ -18,11 +18,6 @@ class RpTabBar extends StatelessWidget {
       value: mode,
       onChanged: onSelect,
       options: [
-        DsOption(
-          value: RpInputMode.browse,
-          label: l.rpBrowseTab,
-          icon: Icons.explore_rounded,
-        ),
         DsOption(
           value: RpInputMode.upload,
           label: l.rpUploadTab,

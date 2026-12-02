@@ -119,7 +119,7 @@
   "savedServers": "सहेजे गए सर्वर",
   "manageServers": "सर्वर प्रबंधित करें",
   "stopBroadcasting": "ब्रॉडकास्टिंग बंद करें",
-  "startFriendsMode": "मित्र मोड शुरू करें",
+  "startFriendsMode": "Friend Bot शुरू करें",
   "startBroadcasting": "ब्रॉडकास्टिंग शुरू करें",
   "labelXbox": "Xbox/PS4-5",
   "labelFriends": "दोस्त",
@@ -135,7 +135,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "मित्र मोड",
+  "howToFriendsTitle": "Friend Bot मोड",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +167,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "मित्र मोड काम नहीं कर रहा",
+  "helpFriendsModeTitle": "Friend Bot मोड काम नहीं कर रहा",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +175,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "मित्र मोड के लिए समस्या-निवारण सुझाव:\r\n\r\n1. सुनिश्चित करें कि relay friend account कंसोल पर जोड़ा/स्वीकार किया गया है (यदि आवश्यक हो)।\r\n2. मित्र मोड सक्षम करने के बाद गेम को पुनः आरंभ करें और Friends/LAN टैब को रिफ्रेश करें।\r\n\r\nयदि सर्वर अब भी मित्रों को दिखाई नहीं देता, तो त्रुटियाँ पहचानने के लिए Debug Mode सक्षम करें और logs जाँचें।",
+  "helpFriendsModeBody": "Friend Bot मोड के लिए समस्या-निवारण सुझाव:\r\n\r\n1. सुनिश्चित करें कि relay friend account कंसोल पर जोड़ा/स्वीकार किया गया है (यदि आवश्यक हो)।\r\n2. Friend Bot मोड सक्षम करने के बाद गेम को पुनः आरंभ करें और Friends/LAN टैब को रिफ्रेश करें।\r\n\r\nयदि सर्वर अब भी मित्रों को दिखाई नहीं देता, तो त्रुटियाँ पहचानने के लिए Debug Mode सक्षम करें और logs जाँचें।",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -491,7 +491,7 @@
   "@legalSection": {
     "description": "Section header in Info sheet"
   },
-  "linkAccountsHint": "अपनी स्किन और आँकड़े दिखाने के लिए अपने Minecraft खाते लिंक करें।",
+  "linkAccountsHint": "अपने Minecraft अकाउंट लिंक करें ताकि दोस्त आपको आपके गेमरटैग से ढूँढ सकें।",
   "@linkAccountsHint": {
     "description": "Hint when no accounts are linked"
   },
@@ -522,10 +522,6 @@
   "noAccountYet": "खाता नहीं है? बनाएँ",
   "@noAccountYet": {
     "description": "Toggle to switch to register mode"
-  },
-  "noFriendsSub": "मित्र जोड़ें, वे यहाँ दिखेंगे।",
-  "@noFriendsSub": {
-    "description": "Empty state subtitle on friends tab"
   },
   "noFriendsYet": "अभी कोई मित्र नहीं",
   "@noFriendsYet": {
@@ -800,7 +796,7 @@
   "@serversSection": {
     "description": "Section label above servers panel in connection panel"
   },
-  "signInSubtitle": "अपनी प्रोफ़ाइल, मित्रों और चैट तक पहुँचने के लिए साइन इन करें।",
+  "signInSubtitle": "अपनी प्रोफ़ाइल और मित्रों तक पहुँचने के लिए साइन इन करें।",
   "@signInSubtitle": {
     "description": "Subtitle on the sign-in screen"
   },
@@ -937,7 +933,6 @@
   "javaSomethingWrong": "कुछ गड़बड़ हो गई। कृपया फिर से प्रयास करें।",
   "javaCodeCopied": "कोड क्लिपबोर्ड पर कॉपी हो गया",
   "featureLabelConnector": "कनेक्टर",
-  "featureLabelSkins": "स्किन्स",
   "featureLabelPartners": "सर्वर सूची",
   "featureLabelLookup": "खोज",
   "featureLabelTracker": "सर्वर ट्रैकर",
@@ -954,7 +949,7 @@
   "feedbackBugReport": "बग रिपोर्ट",
   "feedbackFeatureRequest": "फीचर अनुरोध",
   "feedbackTitleLabel": "शीर्षक",
-  "feedbackTitleHintBug": "उदा. स्किन एडिटर खोलने पर ऐप क्रैश होता है",
+  "feedbackTitleHintBug": "उदा. सर्वर सूची खोलने पर ऐप क्रैश होता है",
   "feedbackTitleHintFeature": "उदा. सर्वर सूची में प्लेयर का पिंग दिखाएं",
   "feedbackWhatHappened": "क्या हुआ?",
   "feedbackDescribeIdea": "अपना विचार बताएं",
@@ -976,7 +971,7 @@
   "friendsHowToStep2": "नीचे दिए गए किसी एक बॉट को Xbox पर मित्र के रूप में जोड़ें।",
   "friendsHowToStep3": "Minecraft खोलें और Friends टैब पर जाएं।",
   "friendsHowToStep4": "LAN Worlds में अपना सर्वर खोजें और शामिल हों।",
-  "friendsHowToNote": "⚠️ हर बार खेलने से पहले MCCompanion ऐप में Friends mode शुरू करें। शुरू करने के बाद ऐप बंद किया जा सकता है।",
+  "friendsHowToNote": "⚠️ हर बार खेलने से पहले MCCompanion ऐप में Friend Bot मोड शुरू करें। शुरू करने के बाद ऐप बंद किया जा सकता है।",
   "friendsBotLoadError": "⚠️ बॉट सूची लोड नहीं हो सकी। बाद में पुनः प्रयास करें।",
   "regionEurope": "यूरोप",
   "regionUnitedStates": "संयुक्त राज्य अमेरिका",
@@ -986,9 +981,6 @@
   "botFriendCount": "{current} / {max} मित्र",
   "botCopied": "{gamertag} कॉपी किया गया",
   "copyLabel": "कॉपी करें",
-  "skinSavedToDocuments": "स्किन डॉक्युमेंट्स में सेव हुई",
-  "skinMenuExport": "निर्यात",
-  "skinMenuDelete": "हटाएं",
   "rpScreenTitle": "रिसोर्स पैक",
   "rpWhatWorks": "क्या काम करता है",
   "rpSupportedBedrockOnly": "केवल Bedrock Edition (.mcpack या .zip)",
@@ -1031,12 +1023,8 @@
   "rpDisabled": "अक्षम",
   "rpNoPackSelected": "कोई संसाधन पैक चुना नहीं गया",
   "rpActiveOnConnect": "सक्रिय: कनेक्ट होने पर लागू होता है",
-  "rpBrowseSubtitle": "क्यूरेटेड पैक, उपयोग के लिए तैयार",
-  "rpBrowseEmpty": "अभी कोई पैक उपलब्ध नहीं",
-  "rpBrowseEmptyHint": "क्यूरेटेड पैक के लिए बाद में वापस आएं।",
   "rpReplaceFile": "किसी अन्य फ़ाइल से बदलें",
   "rpDropToUpload": "अपलोड करने के लिए छोड़ें",
-  "rpTabBrowseInfo": "MCCompanion द्वारा चुने गए पैक ब्राउज़ करें। तुरंत पैक सक्रिय करने के लिए उपयोग करें टैप करें, कोई अपलोड या लिंक की जरूरत नहीं।",
   "rpTabUploadInfo": "अपनी खुद की .mcpack या .zip फ़ाइल अपलोड करें। MCCompanion इसे क्लाउड में सुरक्षित रखता है और हर बार कनेक्ट होने पर आपके कंसोल पर भेजता है।",
   "rpTabMergeInfo": "2 से 4 पैक को एक में मिलाएं। मर्ज किया गया पैक MCCompanion Cloud पर अपलोड होता है और स्वतः सक्रिय हो जाता है।",
   "shareLabel": "शेयर करें",
@@ -1046,13 +1034,7 @@
   "uploadFailed": "अपलोड विफल",
   "profileLinkCopied": "प्रोफ़ाइल लिंक कॉपी हो गया!",
   "shareProfileTooltip": "प्रोफ़ाइल शेयर करें",
-  "profileFallbackTitle": "प्रोफ़ाइल",
   "noUsersFound": "कोई उपयोगकर्ता नहीं मिला",
-  "skinLabel": "SKIN",
-  "skinsLabel": "स्किन",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "डाउनलोड",
   "justNow": "अभी",
   "minutesAgo": "{count}मि पहले",
   "hoursAgo": "{count}घ पहले",
@@ -1068,33 +1050,7 @@
   "onboardingNavPreviewProfile": "प्रोफ़ाइल",
   "onboardingNavPreviewEmpty": "खाली",
   "onboardingCustomizeDetail": "विस्तार से अनुकूलित करें →",
-  "rpPackInfo": "जानकारी",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "यह पैक उपयोग करें",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "वेबसाइट पर देखें →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} डाउनलोड",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "मेरे स्किन्स में सहेजा गया",
-  "skinsEmptyLocalSkins": "अभी तक कोई सहेजी गई स्किन नहीं है।",
   "sectionRecentActivity": "हालिया गतिविधि",
-  "activityNoEvents": "अभी तक कोई हालिया गतिविधि नहीं।",
-  "activitySkinUploaded": "स्किन अपलोड की",
-  "activitySkinLiked": "स्किन पसंद की",
   "activityPackSubmitted": "पैक सबमिट किया",
   "activityPackApproved": "पैक स्वीकृत",
   "activityPackRejected": "पैक अस्वीकृत",
@@ -1136,15 +1092,7 @@
   "notifMarkAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
   "notifEmpty": "अभी कोई सूचना नहीं। लाइक, टिप्पणियां और मित्र गतिविधि यहां दिखेंगी।",
   "notifSomeone": "किसी ने",
-  "notifSkinLiked": "{actor} ने आपकी स्किन पसंद की",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} ने आपकी स्किन पर टिप्पणी की",
+  "notifCommentReceived": "{actor} ने टिप्पणी की",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -1170,35 +1118,22 @@
       }
     }
   },
-  "notifMessageReceived": "{actor} का नया संदेश",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "टिप्पणी मिली",
   "notifPrefPackApproved": "पैक स्वीकृत",
   "notifPrefPackRejected": "पैक अस्वीकृत",
   "notifPrefFriendRequest": "मित्र अनुरोध",
   "notifPrefFriendAccepted": "मित्र जोड़ा गया",
-  "notifPrefMessageReceived": "नया संदेश",
   "feedbackLoginRequiredTitle": "प्रतिक्रिया भेजने के लिए लॉग इन करें",
   "feedbackLoginRequiredBody": "प्रतिक्रिया आपके MCCompanion खाते से जुड़ी होती है ताकि हम ऐप में सीधे आपको जवाब दे सकें।",
   "feedbackLoginButton": "लॉग इन",
   "rpBehaviorContentWarning": "इस पैक में बिहेवियर पैक डेटा है, जो सर्वर पर काम नहीं करेगा। टेक्सचर फिर भी काम करेंगे।",
   "rpInvalidPackFormat": "यह Java Edition पैक है और समर्थित नहीं है। कृपया Bedrock Edition रिसोर्स पैक इस्तेमाल करें।",
   "supportInboxTitle": "सपोर्ट इनबॉक्स",
-  "customColour": "कस्टम रंग",
   "featuredServerLabel": "फ़ीचर्ड सर्वर",
-  "featuredServerTagline": "जुड़िए और खेलना शुरू कीजिए।",
   "featuredServerPlay": "खेलें",
   "rpUploadFailedCode": "अपलोड विफल ({code})",
   "rpUploadFailed": "अपलोड विफल: {error}",
-  "rpLoadFailed": "पैक लोड नहीं हो सके",
   "rpRetry": "फिर कोशिश करें",
-  "rpSearchHint": "पैक खोजें…",
   "rpMergeFailed": "मर्ज विफल: {error}",
   "rpMergerSize": "आकार",
   "rpMergerCreated": "बनाया गया",
@@ -1252,16 +1187,6 @@
     }
   },
   "directPortBusy": "लोकल पोर्ट नहीं खुल सका। पहले मौजूदा कनेक्शन बंद करें।",
-  "rpBrowseTab": "ब्राउज़",
-  "rpCategoryRealism": "यथार्थवादी",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "कार्टून",
-  "rpCategoryDark": "डार्क",
-  "rpCategoryMedieval": "मध्यकालीन",
-  "rpCategoryNature": "प्रकृति",
-  "rpCategoryThemed": "थीम आधारित",
-  "rpCategoryOther": "अन्य",
   "waitingForConsole": "आपके कंसोल का इंतज़ार है…",
   "consoleFound": "कंसोल मिल गया",
   "consoleLanHint": "अपने कंसोल पर Minecraft खोलें और दोस्त में LAN गेम खोजें।",
@@ -1278,7 +1203,7 @@
   },
   "termsAgreement": "मैं {terms} और {privacy} से सहमत हूँ।",
   "verifyEmailTitle": "अपना ईमेल सत्यापित करें",
-  "verifyEmailBody": "टिप्पणी करने, स्किन अपलोड करने या पैक भेजने से पहले ज़रूरी है।",
+  "verifyEmailBody": "टिप्पणी करने से पहले ज़रूरी है।",
   "verifyEmailSent": "भेज दिया गया, अपना इनबॉक्स देखें।",
   "verifyEmailSending": "भेजा जा रहा है…",
   "verifyEmailSend": "लिंक भेजें",
@@ -1338,9 +1263,31 @@
   "serverVoteFailed": "यह काम नहीं आया, कृपया फिर कोशिश करें।",
   "serverVoteOffline": "सर्वर से संपर्क नहीं हो सका। अपना कनेक्शन जाँचें।",
   "feedbackViewYourReport": "अपनी रिपोर्ट देखें",
-  "showMore": "और",
-  "showLess": "कम",
   "lookupRecent": "हाल के",
-  "skinsRemovalNotice": "अगले अपडेट में स्किन हटा दी जाएँगी। जिन्हें रखना चाहते हैं उन्हें एक्सपोर्ट करें।",
-  "feedbackRpNotice": "हम रिसोर्स पैक से जुड़ी रिपोर्ट का जवाब नहीं देते। कुछ पैक बस काम नहीं करते, और कुछ सर्वर कस्टम पैक अस्वीकार कर देते हैं।"
+  "feedbackRpNotice": "हम रिसोर्स पैक से जुड़ी रिपोर्ट का जवाब नहीं देते। कुछ पैक बस काम नहीं करते, और कुछ सर्वर कस्टम पैक अस्वीकार कर देते हैं।",
+  "consoleConnecting": "आपका कंसोल कनेक्ट हो रहा है…",
+  "consoleHandedOver": "relay के ज़रिए जुड़ रहे हैं",
+  "consoleHandedOverHint": "कुछ सेकंड में आपका कंसोल आपके सर्वर पर चला जाना चाहिए। कुछ नहीं हो रहा? फिर से जुड़ने की कोशिश करें।",
+  "consoleConnectFailed": "relay तक नहीं पहुँच सके",
+  "consoleConnectFailedHint": "अपना कनेक्शन जाँचें, फिर से जुड़ने की कोशिश करें।",
+  "lookupOnMccompanion": "MCCompanion पर",
+  "friendsStateLabel": "दोस्त",
+  "inviteFriend": "दोस्त को आमंत्रित करें",
+  "inviteFriendHint": "अपना आमंत्रण लिंक शेयर करें। जो इसे खोलेगा वह तुरंत आपका दोस्त बन जाएगा।",
+  "inviteShareText": "MCCompanion पर मुझे दोस्त के रूप में जोड़ें: {url}",
+  "inviteUnavailable": "आमंत्रण लिंक नहीं बन सका। बाद में फिर कोशिश करें।",
+  "friendsPlayingNow": "अभी खेल रहे दोस्त",
+  "joinFriendServer": "जुड़ें",
+  "notifPrefFriendSession": "कोई दोस्त खेलना शुरू करे",
+  "notifPrefFriendOnline": "कोई दोस्त ऑनलाइन आए",
+  "labelFriendBot": "Friend Bot",
+  "shareServerHiddenOffline": "जब तक आप ऑफ़लाइन दिखते हैं, बंद रहता है",
+  "rpWrongFileType": "यह फ़ाइल .mcpack या .zip नहीं है। कोई रिसोर्स पैक फ़ाइल चुनें।",
+  "commentsTitle": "टिप्पणियाँ",
+  "commentsEmpty": "अभी कोई टिप्पणी नहीं। पहले आप करें।",
+  "commentsHint": "टिप्पणी लिखें…",
+  "commentsSignIn": "टिप्पणी करने के लिए साइन इन करें।",
+  "commentsVerifyEmail": "टिप्पणी करने के लिए अपना ईमेल सत्यापित करें।",
+  "commentsRestricted": "आप अभी टिप्पणी नहीं कर सकते।",
+  "commentsFailed": "पोस्ट नहीं हो सका। फिर से कोशिश करें।"
 }

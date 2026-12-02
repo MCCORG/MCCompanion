@@ -239,7 +239,15 @@ class _LinkPanelState<T> extends State<LinkPanel<T>>
                       const SizedBox(width: DsSpace.sm - 2),
                     ],
                     Expanded(
-                      child: Text(widget.packLabel, style: DsType.bodyStrong),
+                      child: Text(
+                        widget.packLabel.replaceAll(
+                          RegExp(r'\.(mcpack|zip)$', caseSensitive: false),
+                          '',
+                        ),
+                        style: DsType.bodyStrong,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ],
                 ),

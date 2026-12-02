@@ -39,7 +39,11 @@ class ServerTrackerService {
     if (foreground && wasBackground && _running) unawaited(_load());
   }
 
+  int _generation = 0;
+
   void stop() {
+    _generation++;
+    _loading = null;
     _timer?.cancel();
     _timer = null;
     _running = false;
@@ -64,8 +68,9 @@ class ServerTrackerService {
   }
 
   Future<void> _fetch() async {
+    final generation = _generation;
     final data = await TrackerApiService.getServers();
-    if (data == null) return;
+    if (data == null || generation != _generation) return;
 
     _slots = data.slots;
     if (!_slotsController.isClosed) _slotsController.add(_slots);

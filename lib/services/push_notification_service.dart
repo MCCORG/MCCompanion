@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -17,9 +18,12 @@ class PushNotificationService {
       !Platform.isWindows && !Platform.isLinux;
 
   static bool _initialized = false;
+  static void Function(RemoteMessage message)? _onTap;
+  static void Function(RemoteMessage message)? onForegroundMessage;
   static StreamSubscription<String>? _tokenRefreshSub;
   static StreamSubscription<RemoteMessage>? _messageOpenedSub;
   static StreamSubscription<RemoteMessage>? _foregroundSub;
+  static StreamSubscription<RemoteMessage>? _foregroundHookSub;
 
   static final _localNotifications = FlutterLocalNotificationsPlugin();
   static const _androidChannel = AndroidNotificationChannel(
@@ -33,6 +37,7 @@ class PushNotificationService {
     void Function(RemoteMessage message)? onNotificationTap,
   }) async {
     if (!_supportsPushNotifications) return;
+    _onTap = onNotificationTap;
     if (_initialized) return;
     _initialized = true;
 
@@ -63,7 +68,7 @@ class PushNotificationService {
           android: AndroidInitializationSettings('@drawable/ic_notification'),
         ),
         onDidReceiveNotificationResponse: (details) {
-          unawaited(openLink(details.payload));
+          _handleLocalTap(details.payload);
         },
       );
 
@@ -91,11 +96,15 @@ class PushNotificationService {
                 icon: '@drawable/ic_notification',
               ),
             ),
-            payload: message.data['url'] ?? message.data['type'],
+            payload: message.data['url'] ?? jsonEncode(message.data),
           );
         }
       });
     }
+
+    _foregroundHookSub = FirebaseMessaging.onMessage.listen((message) {
+      onForegroundMessage?.call(message);
+    });
 
     _tokenRefreshSub = _fcm.onTokenRefresh.listen((newToken) {
       UserService.registerFcmToken(newToken);
@@ -108,6 +117,34 @@ class PushNotificationService {
     final initial = await _fcm.getInitialMessage();
     if (initial != null) {
       onNotificationTap?.call(initial);
+    }
+  }
+
+  static void _handleLocalTap(String? payload) {
+    if (payload == null || payload.isEmpty) return;
+    if (payload.startsWith('https://')) {
+      unawaited(openLink(payload));
+      return;
+    }
+    try {
+      final data = jsonDecode(payload);
+      if (data is Map) {
+        _onTap?.call(
+          RemoteMessage(data: data.map((k, v) => MapEntry('$k', v))),
+        );
+      }
+    } catch (e) {
+      debugPrint('[FCM] local tap payload error: $e');
+    }
+  }
+
+  static Future<void> onUserSigningOut() async {
+    if (!_supportsPushNotifications) return;
+    try {
+      final token = await _fcm.getToken();
+      if (token != null) await UserService.unregisterFcmToken(token);
+    } catch (e) {
+      debugPrint('[FCM] unregister on sign out error: $e');
     }
   }
 
@@ -125,6 +162,8 @@ class PushNotificationService {
     await _tokenRefreshSub?.cancel();
     await _messageOpenedSub?.cancel();
     await _foregroundSub?.cancel();
+    await _foregroundHookSub?.cancel();
+    _foregroundHookSub = null;
     _tokenRefreshSub = null;
     _messageOpenedSub = null;
     _foregroundSub = null;

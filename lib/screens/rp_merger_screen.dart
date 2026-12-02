@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:archive/archive_io.dart';
@@ -83,6 +84,8 @@ class RpMergerWidget extends StatefulWidget {
   State<RpMergerWidget> createState() => _RpMergerWidgetState();
 }
 
+const _uploadTimeout = Duration(minutes: 3);
+
 class _RpMergerWidgetState extends State<RpMergerWidget> {
   final List<_PackEntry> _packs = [];
   final List<_SavedMerge> _saved = [];
@@ -160,6 +163,7 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
     } catch (_) {
       return;
     }
+    if (!mounted) return;
     final inspection = inspectPackBytes(bytes);
     if (!_validatePack(inspection)) return;
     final name =
@@ -197,6 +201,7 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
     final unique = '${DateTime.now().millisecondsSinceEpoch}_$safeName';
     final tmpFile = File('${tmp.path}/$unique');
     await tmpFile.writeAsBytes(bytes);
+    if (!mounted) return;
     setState(
       () => _packs.add(
         _PackEntry(
@@ -212,11 +217,16 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
 
   Future<void> _pickPack() async {
     if (_packs.length >= 4) return;
-    final picked = await pickPackFiles(allowMultiple: true);
+    final (files: picked, :rejected) = await pickPackFiles(allowMultiple: true);
+    if (!mounted) return;
+    setState(
+      () => _error = rejected
+          ? AppLocalizations.of(context)!.rpWrongFileType
+          : null,
+    );
     if (picked.isEmpty) return;
-    setState(() => _error = null);
     for (final f in picked) {
-      if (_packs.length >= 4) break;
+      if (!mounted || _packs.length >= 4) break;
       if (f.bytes != null) {
         await _addPackFromBytes(f.bytes!, name: f.name, size: f.size);
       } else if (f.path != null) {
@@ -368,8 +378,10 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
         ),
       );
 
-      final streamed = await request.send();
-      final body = await streamed.stream.bytesToString();
+      final streamed = await request.send().timeout(_uploadTimeout);
+      final body = await streamed.stream.bytesToString().timeout(
+        _uploadTimeout,
+      );
 
       if (streamed.statusCode == 200) {
         final data = jsonDecode(body) as Map<String, dynamic>;
@@ -401,7 +413,8 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
   }
 
   void _deleteSaved(String id) async {
-    final merge = _saved.firstWhere((m) => m.id == id);
+    final merge = _saved.where((m) => m.id == id).firstOrNull;
+    if (merge == null) return;
     setState(() => _saved.removeWhere((m) => m.id == id));
     _saveSavedState();
     try {

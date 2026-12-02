@@ -119,10 +119,11 @@
   "savedServers": "Opgeslagen servers",
   "manageServers": "Beheer servers",
   "stopBroadcasting": "Uitzenden stoppen",
-  "startFriendsMode": "Start vrienden modus",
+  "startFriendsMode": "Start Friend Bot",
   "startBroadcasting": "Uitzending starten",
   "labelXbox": "Broadcast",
   "labelFriends": "Vrienden",
+  "labelFriendBot": "Friend Bot",
   "howToXboxTitle": "Broadcast (Xbox, PlayStation, Switch)",
   "@howToXboxTitle": {
     "description": "Title for the Xbox / PS4-5 how-to modal"
@@ -135,7 +136,7 @@
   "@howToXboxBody": {
     "description": "Detailed steps for Xbox/PS4-5 how-to modal"
   },
-  "howToFriendsTitle": "Vrienden modus",
+  "howToFriendsTitle": "Friend Bot-modus",
   "@howToFriendsTitle": {
     "description": "Title for the Friends-mode how-to modal"
   },
@@ -167,7 +168,7 @@
   "@helpMultiplayerFailedBody": {
     "description": "Explanation shown when multiplayer connection failed appears"
   },
-  "helpFriendsModeTitle": "Vrienden modus werkt niet",
+  "helpFriendsModeTitle": "Friend Bot-modus werkt niet",
   "@helpFriendsModeTitle": {
     "description": "Title for Friends mode troubleshooting"
   },
@@ -175,7 +176,7 @@
   "@helpFriendsModeSubtitle": {
     "description": "Short subtitle for Friends-mode troubleshooting tile"
   },
-  "helpFriendsModeBody": "Vrienden-modus probleemoplossingstips:\n\n1. Zorg ervoor dat de relay account is toegevoegd/geaccepteerd in de console (indien nodig).\n2. Zorg ervoor dat zowel jij als je vrienden zichtbaarheid / NAT instellingen hebben die aanwezigheid toestaan.\n3. Probeer het spel opnieuw te starten en het tabblad Vrienden/LAN te verversen na het inschakelen van Vrienden-modus.\n\nAls de server nog steeds niet bij vrienden verschijnt, schakel dan Debugmodus in en controleer de logs om fouten te identificeren.",
+  "helpFriendsModeBody": "Friend Bot-modus probleemoplossingstips:\n\n1. Zorg ervoor dat de relay account is toegevoegd/geaccepteerd in de console (indien nodig).\n2. Zorg ervoor dat zowel jij als je vrienden zichtbaarheid / NAT instellingen hebben die aanwezigheid toestaan.\n3. Probeer het spel opnieuw te starten en het tabblad Vrienden/LAN te verversen na het inschakelen van Friend Bot-modus.\n\nAls de server nog steeds niet bij vrienden verschijnt, schakel dan Debugmodus in en controleer de logs om fouten te identificeren.",
   "@helpFriendsModeBody": {
     "description": "Detailed placeholder for Friends mode troubleshooting"
   },
@@ -310,11 +311,10 @@
   "googleSignInFailed": "Google aanmelding mislukt. Probeer opnieuw.",
   "incorrectEmailOrPassword": "Onjuist e-mail of wachtwoord",
   "invalidEmailError": "Het e-mailadres is niet geldig",
-  "linkAccountsHint": "Koppel je Minecraft-accounts om je skins en stats te tonen.",
+  "linkAccountsHint": "Koppel je Minecraft-accounts zodat vrienden je op je gamertag kunnen vinden.",
   "linkJava": "Java koppelen",
   "linkXbox": "Xbox koppelen",
   "noAccountYet": "Nog geen account? Maak er een",
-  "noFriendsSub": "Voeg vrienden toe om ze hier te zien.",
   "noFriendsYet": "Nog geen vrienden",
   "noPendingRequests": "Geen openstaande verzoeken",
   "offlineFriendsLabel": "{count} offline",
@@ -397,7 +397,7 @@
   "resetPasswordTitle": "Wachtwoord resetten",
   "send": "Versturen",
   "sendLink": "Link versturen",
-  "signInSubtitle": "Log in om toegang te krijgen tot je profiel, vrienden en chats.",
+  "signInSubtitle": "Log in om toegang te krijgen tot je profiel en vrienden.",
   "signOut": "Uitloggen",
   "somethingWentWrong": "Er is iets misgegaan. Probeer opnieuw.",
   "unlink": "Ontkoppelen",
@@ -519,7 +519,6 @@
   "javaSomethingWrong": "Er ging iets mis. Probeer opnieuw.",
   "javaCodeCopied": "Code gekopieerd naar klembord",
   "featureLabelConnector": "Connector",
-  "featureLabelSkins": "Skins",
   "featureLabelPartners": "Serverlijst",
   "featureLabelLookup": "Opzoeken",
   "featureLabelTracker": "Server Tracker",
@@ -536,7 +535,7 @@
   "feedbackBugReport": "Bugmelding",
   "feedbackFeatureRequest": "Functieverzoek",
   "feedbackTitleLabel": "Titel",
-  "feedbackTitleHintBug": "bijv. App crasht bij openen van de skin-editor",
+  "feedbackTitleHintBug": "bijv. App crasht bij openen van de serverlijst",
   "feedbackTitleHintFeature": "bijv. Toon ping van speler in de serverlijst",
   "feedbackWhatHappened": "Wat is er gebeurd?",
   "feedbackDescribeIdea": "Beschrijf je idee",
@@ -558,7 +557,7 @@
   "friendsHowToStep2": "Voeg een van de bots hieronder toe als vriend op Xbox.",
   "friendsHowToStep3": "Open Minecraft en ga naar het tabblad Vrienden.",
   "friendsHowToStep4": "Zoek naar je server onder LAN-werelden en sluit je aan.",
-  "friendsHowToNote": "⚠️ Elke keer dat je wilt spelen, moet je eerst Vriendenmodus starten in de MCCompanion-app. Je kunt de app daarna sluiten.",
+  "friendsHowToNote": "⚠️ Elke keer dat je wilt spelen, moet je eerst de Friend Bot-modus starten in de MCCompanion-app. Je kunt de app daarna sluiten.",
   "friendsBotLoadError": "⚠️ Kan de botlijst niet laden. Probeer het later opnieuw.",
   "regionEurope": "Europa",
   "regionUnitedStates": "Verenigde Staten",
@@ -568,9 +567,6 @@
   "botFriendCount": "{current} / {max} vrienden",
   "botCopied": "{gamertag} gekopieerd",
   "copyLabel": "Kopieer",
-  "skinSavedToDocuments": "Skin opgeslagen in Documenten",
-  "skinMenuExport": "Exporteren",
-  "skinMenuDelete": "Verwijderen",
   "rpScreenTitle": "Resourcepakket",
   "rpWhatWorks": "Wat werkt",
   "rpSupportedBedrockOnly": "Alleen Bedrock Edition (.mcpack of .zip)",
@@ -600,16 +596,6 @@
   "rpNoEncryptedHint": "MCCompanion kan versleutelde packinhoud niet samenvoegen",
   "rpClearWhy": "Minecraft slaat resourcepakketten op via hun UUID. De samengevoegde pack behoudt de originele UUID van de server, als Minecraft de serverpack al gecacht heeft van een vorige sessie (vóór MCCompanion was ingeschakeld), downloadt het de nieuwe samengevoegde versie niet opnieuw. Wis de cache zodat Minecraft de verse samengevoegde pack oppikt.",
   "rpUploadTab": "Uploaden",
-  "rpBrowseTab": "Bladeren",
-  "rpCategoryRealism": "Realisme",
-  "rpCategoryFaithful": "Faithful",
-  "rpCategoryPvp": "PvP",
-  "rpCategoryCartoon": "Cartoon",
-  "rpCategoryDark": "Donker",
-  "rpCategoryMedieval": "Middeleeuws",
-  "rpCategoryNature": "Natuur",
-  "rpCategoryThemed": "Thema",
-  "rpCategoryOther": "Overig",
   "rpUploadButton": "Tik om je pack te kiezen",
   "rpUploadHint": ".mcpack of .zip • max. 100 MB",
   "rpUploading": "Uploaden...",
@@ -625,12 +611,8 @@
   "rpDisabled": "Uitgeschakeld",
   "rpNoPackSelected": "Geen resource pack geselecteerd",
   "rpActiveOnConnect": "Actief: toegepast bij verbinding",
-  "rpBrowseSubtitle": "Gecureerde packs, klaar voor gebruik",
-  "rpBrowseEmpty": "Nog geen packs beschikbaar",
-  "rpBrowseEmptyHint": "Kom later terug voor gecureerde packs.",
   "rpReplaceFile": "Vervang door een ander bestand",
   "rpDropToUpload": "Laat los om te uploaden",
-  "rpTabBrowseInfo": "Blader door packs geselecteerd door MCCompanion. Tik op Gebruik om een pack direct te activeren, geen upload of link nodig.",
   "rpTabUploadInfo": "Upload je eigen .mcpack of .zip bestand. MCCompanion slaat het veilig op in de cloud en stuurt het elke keer naar je console wanneer je verbindt.",
   "rpTabMergeInfo": "Combineer 2 tot 4 packs tot één. Het samengevoegde pack wordt geüpload naar MCCompanion Cloud en automatisch geactiveerd.",
   "shareLabel": "Delen",
@@ -640,13 +622,7 @@
   "uploadFailed": "Upload mislukt",
   "profileLinkCopied": "Profiellink gekopieerd!",
   "shareProfileTooltip": "Profiel delen",
-  "profileFallbackTitle": "Profiel",
   "noUsersFound": "Geen gebruikers gevonden",
-  "skinLabel": "SKIN",
-  "skinsLabel": "SKINS",
-  "javaEditionBadge": "Java",
-  "bedrockEditionBadge": "Bedrock",
-  "downloadLabel": "Downloaden",
   "justNow": "Zojuist",
   "minutesAgo": "{count}m geleden",
   "hoursAgo": "{count}u geleden",
@@ -662,33 +638,7 @@
   "onboardingNavPreviewProfile": "Profiel",
   "onboardingNavPreviewEmpty": "Leeg",
   "onboardingCustomizeDetail": "In detail aanpassen →",
-  "rpPackInfo": "Info",
-  "@rpPackInfo": {
-    "description": "rpPackInfo label"
-  },
-  "rpUseThisPack": "Gebruik dit pack",
-  "@rpUseThisPack": {
-    "description": "rpUseThisPack label"
-  },
-  "rpViewOnWebsite": "Bekijk op website →",
-  "@rpViewOnWebsite": {
-    "description": "rpViewOnWebsite label"
-  },
-  "rpDownloads": "{count} downloads",
-  "@rpDownloads": {
-    "description": "Download count label",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skinsSavedToMySkins": "Opgeslagen in Mijn Skins",
-  "skinsEmptyLocalSkins": "Nog geen opgeslagen skins.",
   "sectionRecentActivity": "Recente activiteit",
-  "activityNoEvents": "Nog geen recente activiteit.",
-  "activitySkinUploaded": "Skin geüpload",
-  "activitySkinLiked": "Skin geliket",
   "activityPackSubmitted": "Pack ingediend",
   "activityPackApproved": "Pack goedgekeurd",
   "activityPackRejected": "Pack niet goedgekeurd",
@@ -730,15 +680,7 @@
   "notifMarkAllRead": "Alles als gelezen markeren",
   "notifEmpty": "Nog geen meldingen. Likes, reacties en vriendenactiviteit verschijnen hier.",
   "notifSomeone": "Iemand",
-  "notifSkinLiked": "{actor} vindt je skin leuk",
-  "@notifSkinLiked": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
-  "notifCommentReceived": "{actor} reageerde op je skin",
+  "notifCommentReceived": "{actor} heeft gereageerd",
   "@notifCommentReceived": {
     "placeholders": {
       "actor": {
@@ -764,33 +706,20 @@
       }
     }
   },
-  "notifMessageReceived": "Nieuw bericht van {actor}",
-  "@notifMessageReceived": {
-    "placeholders": {
-      "actor": {
-        "type": "String"
-      }
-    }
-  },
   "notifPrefCommentReceived": "Reactie ontvangen",
   "notifPrefPackApproved": "Pack goedgekeurd",
   "notifPrefPackRejected": "Pack afgewezen",
   "notifPrefFriendRequest": "Vriendschapsverzoek",
   "notifPrefFriendAccepted": "Vriend toegevoegd",
-  "notifPrefMessageReceived": "Nieuw bericht",
   "feedbackLoginRequiredTitle": "Log in om feedback te sturen",
   "feedbackLoginRequiredBody": "Feedback is gekoppeld aan je MCCompanion-account zodat we je rechtstreeks in de app kunnen antwoorden.",
   "feedbackLoginButton": "Inloggen",
   "supportInboxTitle": "Supportinbox",
-  "customColour": "Eigen kleur",
   "featuredServerLabel": "UITGELICHTE SERVER",
-  "featuredServerTagline": "Spring erin en begin met spelen.",
   "featuredServerPlay": "Spelen",
   "rpUploadFailedCode": "Uploaden mislukt ({code})",
   "rpUploadFailed": "Uploaden mislukt: {error}",
-  "rpLoadFailed": "Kon packs niet laden",
   "rpRetry": "Opnieuw",
-  "rpSearchHint": "Zoek packs…",
   "rpMergeFailed": "Samenvoegen mislukt: {error}",
   "rpMergerSize": "Grootte",
   "rpMergerCreated": "Aangemaakt",
@@ -863,7 +792,7 @@
   },
   "termsAgreement": "Ik ga akkoord met de {terms} en het {privacy}.",
   "verifyEmailTitle": "Bevestig je e-mailadres",
-  "verifyEmailBody": "Nodig voordat je kunt reageren, skins uploaden of packs indienen.",
+  "verifyEmailBody": "Nodig voordat je kunt reageren.",
   "verifyEmailSent": "Verstuurd, kijk in je inbox.",
   "verifyEmailSending": "Versturen…",
   "verifyEmailSend": "Stuur link",
@@ -925,9 +854,25 @@
   "serverVoteFailed": "Dat werkte niet, probeer het opnieuw.",
   "serverVoteOffline": "Kon de server niet bereiken. Controleer je verbinding.",
   "feedbackViewYourReport": "Bekijk je melding",
-  "showMore": "Meer",
-  "showLess": "Minder",
   "lookupRecent": "Recent",
-  "skinsRemovalNotice": "Skins worden met de volgende update verwijderd. Exporteer de skins die je wilt bewaren.",
-  "feedbackRpNotice": "We beantwoorden geen meldingen over resource packs. Sommige packs werken gewoon niet, en sommige servers weigeren eigen packs."
+  "feedbackRpNotice": "We beantwoorden geen meldingen over resource packs. Sommige packs werken gewoon niet, en sommige servers weigeren eigen packs.",
+  "lookupOnMccompanion": "Op MCCompanion",
+  "friendsStateLabel": "Vrienden",
+  "inviteFriend": "Nodig een vriend uit",
+  "inviteFriendHint": "Deel je uitnodigingslink. Wie hem opent, is meteen je vriend.",
+  "inviteShareText": "Voeg me toe als vriend op MCCompanion: {url}",
+  "inviteUnavailable": "Kon geen uitnodigingslink maken. Probeer het later opnieuw.",
+  "friendsPlayingNow": "Vrienden spelen nu",
+  "joinFriendServer": "Meedoen",
+  "notifPrefFriendSession": "Een vriend begint te spelen",
+  "notifPrefFriendOnline": "Een vriend komt online",
+  "shareServerHiddenOffline": "Uit zolang je offline verschijnt",
+  "rpWrongFileType": "Dat bestand is geen .mcpack of .zip. Kies een resource pack-bestand.",
+  "commentsTitle": "Reacties",
+  "commentsEmpty": "Nog geen reacties. Wees de eerste.",
+  "commentsHint": "Schrijf een reactie…",
+  "commentsSignIn": "Log in om te reageren.",
+  "commentsVerifyEmail": "Bevestig je e-mail om te reageren.",
+  "commentsRestricted": "Je kunt nu niet reageren.",
+  "commentsFailed": "Dat lukte niet. Probeer het opnieuw."
 }

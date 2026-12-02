@@ -1,3 +1,4 @@
+import 'invite_friend_button.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
@@ -9,7 +10,6 @@ import 'profile_common.dart';
 import 'profile_header.dart';
 import 'profile_cards.dart';
 import 'profile_friend_tiles.dart';
-import 'profile_activity_feed.dart';
 import '../../layout/bar_inset.dart';
 
 class ProfileTab extends StatefulWidget {
@@ -104,14 +104,11 @@ class ProfileTabState extends State<ProfileTab> {
             const SizedBox(height: 8),
             ProfileServerVisibilityCard(
               shareServer: _effectiveShareServer,
+              appearOffline: _effectiveAppearOffline,
               onToggleShareServer: _toggleShareServer,
             ),
           ];
           final right = <Widget>[
-            ProfileSectionHeader(l.sectionRecentActivity),
-            const SizedBox(height: DsSpace.md),
-            const ProfileActivityFeed(),
-            const SizedBox(height: DsSpace.section),
             ProfileDangerZoneCard(
               onSignOut: widget.onSignOut,
               onDeleteAccount: widget.onDeleteAccount,
@@ -158,7 +155,6 @@ class ProfileFriendsTab extends StatelessWidget {
   final Future<void> Function(FriendModel) onRemove;
   final VoidCallback? onGoToHome;
   final VoidCallback? onGoToConnector;
-  final VoidCallback? onGoToSkins;
   const ProfileFriendsTab({
     super.key,
     required this.friends,
@@ -167,17 +163,23 @@ class ProfileFriendsTab extends StatelessWidget {
     required this.onRemove,
     this.onGoToHome,
     this.onGoToConnector,
-    this.onGoToSkins,
   });
 
   @override
   Widget build(BuildContext context) {
     if (loading) return const ProfileLoadingBody();
     if (friends.isEmpty) {
-      return ProfileEmptyBody(
-        icon: Icons.people_outline_rounded,
-        message: AppLocalizations.of(context)!.noFriendsYet,
-        sub: AppLocalizations.of(context)!.noFriendsSub,
+      return Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          ProfileEmptyBody(
+            icon: Icons.people_outline_rounded,
+            message: AppLocalizations.of(context)!.noFriendsYet,
+            sub: AppLocalizations.of(context)!.inviteFriendHint,
+          ),
+          const SizedBox(height: DsSpace.md),
+          const InviteFriendButton(),
+        ],
       );
     }
 
@@ -205,7 +207,6 @@ class ProfileFriendsTab extends StatelessWidget {
                     onRemove: () => onRemove(f),
                     onGoToHome: onGoToHome,
                     onGoToConnector: onGoToConnector,
-                    onGoToSkins: onGoToSkins,
                   ),
                 ),
             ],
@@ -216,6 +217,11 @@ class ProfileFriendsTab extends StatelessWidget {
               const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             ),
             children: [
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: InviteFriendButton(tone: DsButtonTone.neutral),
+              ),
+              const SizedBox(height: 12),
               if (online.isNotEmpty) ...[
                 ProfileSectionLabel(
                   AppLocalizations.of(

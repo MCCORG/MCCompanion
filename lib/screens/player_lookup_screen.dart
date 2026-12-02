@@ -12,6 +12,7 @@ import '../layout/platform.dart';
 import '../util/lookup_history.dart';
 import '../theme/app_tokens.dart';
 import '../widgets/components/app_toast.dart';
+import '../widgets/profile/add_friend_button.dart';
 import '../widgets/skin_3d_viewer.dart';
 import '../layout/bar_inset.dart';
 
@@ -105,10 +106,7 @@ class _PlayerLookupScreenState extends State<PlayerLookupScreen>
             runSpacing: DsSpace.sm,
             children: [
               for (final name in _recent)
-                ActionChip(
-                  label: Text(name),
-                  onPressed: () => _searchFor(name),
-                ),
+                _RecentChip(name: name, onTap: () => _searchFor(name)),
             ],
           ),
         ],
@@ -132,7 +130,7 @@ class _PlayerLookupScreenState extends State<PlayerLookupScreen>
         child: DsField(
           controller: _ctrl,
           hint: loc.playerLookupHint,
-          icon: Icons.manage_search_rounded,
+          icon: Icons.person_search_rounded,
           onSubmitted: (_) => _search(),
           textInputAction: TextInputAction.search,
         ),
@@ -150,6 +148,20 @@ class _PlayerLookupScreenState extends State<PlayerLookupScreen>
   Widget _results() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      if (_loading)
+        Padding(
+          padding: const EdgeInsets.only(top: DsSpace.xxl),
+          child: Center(
+            child: SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(
+                strokeWidth: 1.8,
+                color: DsColor.textFaint,
+              ),
+            ),
+          ),
+        ),
       if (_error != null) ...[
         const SizedBox(height: DsSpace.lg),
         _errorBox(_lookupErrorText(_error!)),
@@ -297,6 +309,45 @@ class _PlayerLookupScreenState extends State<PlayerLookupScreen>
   }
 }
 
+class _RecentChip extends StatelessWidget {
+  final String name;
+  final VoidCallback onTap;
+  const _RecentChip({required this.name, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: DsRadius.pillR,
+        child: DsHover(
+          borderRadius: DsRadius.pillR,
+          child: Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: DsSpace.md,
+              vertical: DsSpace.sm,
+            ),
+            decoration: BoxDecoration(
+              color: DsColor.surface,
+              borderRadius: DsRadius.pillR,
+              border: Border.all(color: DsColor.line),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.history_rounded, size: 15, color: DsColor.textFaint),
+                const SizedBox(width: DsSpace.xs + 2),
+                Text(name, style: DsType.label.copyWith(color: DsColor.text)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _CombinedResultCard extends StatelessWidget {
   final CombinedProfile result;
   const _CombinedResultCard({required this.result});
@@ -433,6 +484,10 @@ class _JavaCard extends StatelessWidget {
         canCopy: true,
         inline: compact,
       ),
+      if (profile.mccUser != null) ...[
+        const SizedBox(height: 12),
+        _MccAccountRow(account: profile.mccUser!),
+      ],
     ];
     return Container(
       decoration: BoxDecoration(
@@ -595,6 +650,10 @@ class _BedrockCard extends StatelessWidget {
         const SizedBox(height: 8),
         _InfoRow(label: l.playerLookupLabelTier, value: profile.tier!),
       ],
+      if (profile.mccUser != null) ...[
+        const SizedBox(height: 12),
+        _MccAccountRow(account: profile.mccUser!),
+      ],
     ];
     return Container(
       decoration: BoxDecoration(
@@ -629,6 +688,58 @@ class _BedrockCard extends StatelessWidget {
                 ...rows,
               ],
             ),
+    );
+  }
+}
+
+class _MccAccountRow extends StatelessWidget {
+  final LinkedAccount account;
+  const _MccAccountRow({required this.account});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return Container(
+      padding: const EdgeInsets.all(DsSpace.md),
+      decoration: BoxDecoration(
+        color: DsColor.surfaceQuiet,
+        borderRadius: DsRadius.controlR,
+        border: Border.all(color: DsColor.line),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.lookupOnMccompanion,
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  account.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: AppTheme.textPrimary,
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  '@${account.username}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: AppTheme.textMuted, fontSize: 11.5),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: DsSpace.sm),
+          AddFriendButton(username: account.username),
+        ],
+      ),
     );
   }
 }
