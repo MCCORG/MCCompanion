@@ -2018,4 +2018,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Dat lukte niet. Probeer het opnieuw.';
+
+  @override
+  String get friendInviteDialogTitle => 'Vriendschapsuitnodiging';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username heeft je uitgenodigd om vrienden te worden. Uitnodiging accepteren en nu vrienden worden?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Accepteren';
+
+  @override
+  String get rpPackTooLarge =>
+      'Dit pakket is te groot. Resourcepakketten mogen maximaal 256 MB zijn (uitgepakt 1 GB).';
 }

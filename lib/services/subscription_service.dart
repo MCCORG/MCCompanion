@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -24,6 +25,12 @@ class SubscriptionService extends ChangeNotifier {
   bool _initialized = false;
   bool _loading = false;
 
+  /// RevenueCat may be configured only once per process. After that, a change
+  /// of account goes through logIn/logOut so purchases are never attributed
+  /// to the previously signed-in user.
+  bool _purchasesConfigured = false;
+  String? _purchasesUid;
+
   SubscriptionStatus get status => _status;
   bool get loading => _loading;
   bool get isPro => _status.active;
@@ -38,16 +45,24 @@ class SubscriptionService extends ChangeNotifier {
     _initialized = true;
 
     try {
-      await Purchases.setLogLevel(LogLevel.warn);
+      if (!_purchasesConfigured) {
+        await Purchases.setLogLevel(LogLevel.warn);
 
-      final config = PurchasesConfiguration(
-        Platform.isIOS || Platform.isMacOS ? _rcAppleKey : _rcGoogleKey,
-      )..appUserID = firebaseUid;
+        final config = PurchasesConfiguration(
+          Platform.isIOS || Platform.isMacOS ? _rcAppleKey : _rcGoogleKey,
+        )..appUserID = firebaseUid;
 
-      await Purchases.configure(config);
+        await Purchases.configure(config);
+        _purchasesConfigured = true;
+        _purchasesUid = firebaseUid;
+
+        // Registered once for the lifetime of the process.
+        Purchases.addCustomerInfoUpdateListener((_) => refreshStatus());
+      } else if (_purchasesUid != firebaseUid) {
+        await Purchases.logIn(firebaseUid);
+        _purchasesUid = firebaseUid;
+      }
       await refreshStatus();
-
-      Purchases.addCustomerInfoUpdateListener((_) => refreshStatus());
     } catch (e) {
       debugPrint('[SubscriptionService] init error: $e');
     }
@@ -135,5 +150,15 @@ class SubscriptionService extends ChangeNotifier {
     _status = SubscriptionStatus.free;
     _initialized = false;
     notifyListeners();
+    if (_purchasesConfigured && _purchasesUid != null) {
+      _purchasesUid = null;
+      unawaited(
+        Purchases.logOut().then<void>(
+          (_) {},
+          onError: (Object e) =>
+              debugPrint('[SubscriptionService] logOut error: $e'),
+        ),
+      );
+    }
   }
 }

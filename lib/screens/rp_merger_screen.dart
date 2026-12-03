@@ -24,13 +24,33 @@ class _PackEntry {
   final String name;
   final int? size;
   final bool hasBehaviorContent;
+
+  /// True when [path] is a copy this screen wrote to the temp directory, so
+  /// it is ours to delete once the pack is no longer listed.
+  final bool isTempCopy;
   _PackEntry({
     required this.id,
     required this.path,
     required this.name,
     required this.size,
     this.hasBehaviorContent = false,
+    this.isTempCopy = false,
   });
+
+  void deleteTempCopy() {
+    if (!isTempCopy) return;
+    File(path).delete().then((_) {}, onError: (_) {});
+  }
+}
+
+class _DigestSink implements Sink<Digest> {
+  Digest? value;
+
+  @override
+  void add(Digest data) => value = data;
+
+  @override
+  void close() {}
 }
 
 class _SavedMerge {
@@ -102,6 +122,16 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
     _restoreState();
   }
 
+  @override
+  void dispose() {
+    // Packs picked as bytes were copied to the temp directory. They are not
+    // persisted, so remove them instead of leaving them behind.
+    for (final pack in _packs) {
+      pack.deleteTempCopy();
+    }
+    super.dispose();
+  }
+
   Future<void> _restoreState() async {
     final prefs = await SharedPreferences.getInstance();
     final rawSaved = prefs.getString(_kSavedKey);
@@ -144,9 +174,12 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
   bool _validatePack(PackInspection inspection) {
     if (!mounted) return false;
     if (inspection.format != PackFormat.bedrock) {
+      final l = AppLocalizations.of(context)!;
       AppToast.show(
         context,
-        message: AppLocalizations.of(context)!.rpInvalidPackFormat,
+        message: inspection.format == PackFormat.tooLarge
+            ? l.rpPackTooLarge
+            : l.rpInvalidPackFormat,
         icon: Icons.error_outline_rounded,
         color: AppTheme.error,
       );
@@ -159,7 +192,13 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
     if (_packs.length >= 4) return;
     List<int> bytes;
     try {
-      bytes = await File(path).readAsBytes();
+      final file = File(path);
+      // Check the size before reading, so a huge file never lands in memory.
+      if (await file.length() > maxPackFileBytes) {
+        _validatePack(const PackInspection(format: PackFormat.tooLarge));
+        return;
+      }
+      bytes = await file.readAsBytes();
     } catch (_) {
       return;
     }
@@ -210,6 +249,7 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
           name: displayName,
           size: size,
           hasBehaviorContent: inspection.hasBehaviorContent,
+          isTempCopy: true,
         ),
       ),
     );
@@ -236,6 +276,9 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
   }
 
   void _remove(String id) {
+    for (final pack in _packs.where((p) => p.id == id)) {
+      pack.deleteTempCopy();
+    }
     setState(() {
       _packs.removeWhere((p) => p.id == id);
       _error = null;
@@ -271,7 +314,13 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
       final merged = <String, List<int>>{};
       for (int i = _packs.length - 1; i >= 0; i--) {
         final bytes = await File(_packs[i].path).readAsBytes();
+        if (bytes.length > maxPackFileBytes) {
+          throw const FormatException('pack too large');
+        }
         final archive = ZipDecoder().decodeBytes(bytes);
+        if (packArchiveTooLarge(archive)) {
+          throw const FormatException('pack too large');
+        }
         final prefix = packRootPrefix(archive);
         for (final entry in archive) {
           if (!entry.isFile || isJunkPackEntry(entry.name)) continue;
@@ -292,9 +341,15 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
           final manifestJson =
               jsonDecode(utf8.decode(merged[manifestKey]!))
                   as Map<String, dynamic>;
-          final contentHash = sha256
-              .convert(merged.values.expand((b) => b).toList())
-              .toString();
+          // Hash chunk by chunk. Flattening every file into one List<int>
+          // first used about eight times the pack size in memory.
+          final digest = _DigestSink();
+          final hasher = sha256.startChunkedConversion(digest);
+          for (final chunk in merged.values) {
+            hasher.add(chunk);
+          }
+          hasher.close();
+          final contentHash = digest.value.toString();
           final header = manifestJson['header'] as Map<String, dynamic>? ?? {};
           header['uuid'] = _hashToUuid(contentHash);
           manifestJson['header'] = header;

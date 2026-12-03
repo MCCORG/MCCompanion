@@ -35,10 +35,21 @@ class NetherNetRelayClient {
       'nonce': ?nonce,
     });
     final json = await _post('/nethernet/offer', body);
-    final answer = json?['answer'] as String?;
-    if (answer == null) return null;
-    final raw = (json?['candidates'] as List?) ?? const [];
-    return (answer: answer, candidates: raw.cast<String>());
+    final answer = json?['answer'];
+    if (answer is! String || answer.isEmpty || answer.length > _maxSignal) {
+      return null;
+    }
+    // `cast<String>()` is lazy and would throw later, outside any try, on a
+    // malformed entry. Keep only well-formed candidates up front.
+    final raw = json?['candidates'];
+    final candidates = raw is List
+        ? raw
+              .whereType<String>()
+              .where((c) => c.isNotEmpty && c.length <= _maxSignal)
+              .take(_maxCandidates)
+              .toList()
+        : const <String>[];
+    return (answer: answer, candidates: candidates);
   }
 
   static const int _signalingPort = 19132;
@@ -87,6 +98,8 @@ class NetherNetRelayClient {
   }
 
   static const Duration _timeout = Duration(seconds: 15);
+  static const int _maxSignal = 16 * 1024;
+  static const int _maxCandidates = 32;
   static const Duration _infoTimeout = Duration(seconds: 3);
 
   Future<Map<String, dynamic>?> _post(String path, String body) async {
@@ -102,7 +115,8 @@ class NetherNetRelayClient {
       if (response.statusCode < 200 || response.statusCode >= 300) {
         throw HttpException('${response.statusCode}: $text');
       }
-      return jsonDecode(text) as Map<String, dynamic>;
+      final decoded = jsonDecode(text);
+      return decoded is Map<String, dynamic> ? decoded : null;
     } catch (_) {
       return null;
     }

@@ -2011,4 +2011,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Échec. Réessaie.';
+
+  @override
+  String get friendInviteDialogTitle => 'Invitation d\'ami';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username t\'a invité à devenir amis. Accepter l\'invitation et devenir amis maintenant ?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Accepter';
+
+  @override
+  String get rpPackTooLarge =>
+      'Ce pack est trop volumineux. Les packs de ressources peuvent faire au maximum 256 Mo (1 Go décompressés).';
 }

@@ -2011,4 +2011,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get commentsFailed => 'پوسٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get friendInviteDialogTitle => 'دوستی کی دعوت';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username نے آپ کو دوست بننے کی دعوت دی ہے۔ دعوت قبول کر کے ابھی دوست بنیں؟';
+  }
+
+  @override
+  String get friendInviteAccept => 'قبول کریں';
+
+  @override
+  String get rpPackTooLarge =>
+      'یہ پیک بہت بڑا ہے۔ ریسورس پیک زیادہ سے زیادہ 256 MB (ان پیک کرنے پر 1 GB) کا ہو سکتا ہے۔';
 }

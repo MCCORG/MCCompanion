@@ -1289,5 +1289,9 @@
   "commentsSignIn": "سجّل الدخول للتعليق.",
   "commentsVerifyEmail": "أكّد بريدك الإلكتروني للتعليق.",
   "commentsRestricted": "لا يمكنك التعليق الآن.",
-  "commentsFailed": "تعذّر النشر. حاول مرة أخرى."
+  "commentsFailed": "تعذّر النشر. حاول مرة أخرى.",
+  "friendInviteDialogTitle": "دعوة صداقة",
+  "friendInviteDialogBody": "دعاك @{username} لتصبحا صديقين. هل تقبل الدعوة وتصبحان صديقين الآن؟",
+  "friendInviteAccept": "قبول",
+  "rpPackTooLarge": "هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط)."
 }

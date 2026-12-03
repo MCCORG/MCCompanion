@@ -21,6 +21,21 @@ class UserService {
   static const String _base = AppConstants.apiBase;
   static const Duration _timeout = Duration(seconds: 8);
 
+  /// Encodes a value for use as exactly one URL path segment. Usernames can
+  /// arrive from deep links, so a raw `/`, `?`, `#` or dot segment must never
+  /// be able to change which endpoint a request with the user's token hits.
+  ///
+  /// `.`, `..` and the empty string cannot be expressed as a single segment:
+  /// Dart's `Uri` decodes `%2E` back to `.` and then removes dot segments. No
+  /// username looks like that, so they are refused with an [ArgumentError],
+  /// which every caller already catches as a failed request.
+  static String encodePathSegment(String value) {
+    if (value.isEmpty || value == '.' || value == '..') {
+      throw ArgumentError.value(value, 'value', 'not a valid path segment');
+    }
+    return Uri.encodeComponent(value);
+  }
+
   static bool _isAdmin = false;
   static bool get isAdmin => _isAdmin;
 
@@ -603,7 +618,9 @@ class UserService {
     try {
       final res = await http
           .post(
-            Uri.parse('$_base/api/users/me/friends/$username'),
+            Uri.parse(
+              '$_base/api/users/me/friends/${encodePathSegment(username)}',
+            ),
             headers: await ApiClientBase.headers(),
             body: invite == null ? null : jsonEncode({'invite': invite}),
           )
@@ -623,7 +640,9 @@ class UserService {
     try {
       final res = await http
           .patch(
-            Uri.parse('$_base/api/users/me/friends/$username/accept'),
+            Uri.parse(
+              '$_base/api/users/me/friends/${encodePathSegment(username)}/accept',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -638,7 +657,9 @@ class UserService {
     try {
       final res = await http
           .delete(
-            Uri.parse('$_base/api/users/me/friends/$username'),
+            Uri.parse(
+              '$_base/api/users/me/friends/${encodePathSegment(username)}',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -653,7 +674,9 @@ class UserService {
     try {
       final res = await http
           .get(
-            Uri.parse('$_base/api/users/$username/profile'),
+            Uri.parse(
+              '$_base/api/users/${encodePathSegment(username)}/profile',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -673,7 +696,9 @@ class UserService {
     try {
       final res = await http
           .get(
-            Uri.parse('$_base/api/users/me/friendship/$username'),
+            Uri.parse(
+              '$_base/api/users/me/friendship/${encodePathSegment(username)}',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -700,7 +725,9 @@ class UserService {
     try {
       final res = await http
           .get(
-            Uri.parse('$_base/api/users/$username/profile'),
+            Uri.parse(
+              '$_base/api/users/${encodePathSegment(username)}/profile',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
@@ -767,7 +794,9 @@ class UserService {
     try {
       final res = await http
           .post(
-            Uri.parse('$_base/api/users/me/block/$username'),
+            Uri.parse(
+              '$_base/api/users/me/block/${encodePathSegment(username)}',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);

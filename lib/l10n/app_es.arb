@@ -1289,5 +1289,9 @@
   "commentsSignIn": "Inicia sesión para comentar.",
   "commentsVerifyEmail": "Verifica tu correo para comentar.",
   "commentsRestricted": "Ahora mismo no puedes comentar.",
-  "commentsFailed": "No se pudo publicar. Inténtalo de nuevo."
+  "commentsFailed": "No se pudo publicar. Inténtalo de nuevo.",
+  "friendInviteDialogTitle": "Invitación de amistad",
+  "friendInviteDialogBody": "@{username} te ha invitado a ser amigos. ¿Aceptar la invitación y ser amigos ahora?",
+  "friendInviteAccept": "Aceptar",
+  "rpPackTooLarge": "Este paquete es demasiado grande. Los paquetes de recursos pueden ocupar como máximo 256 MB (1 GB descomprimidos)."
 }

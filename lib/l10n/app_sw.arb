@@ -1286,5 +1286,9 @@
   "commentsSignIn": "Ingia ili kutoa maoni.",
   "commentsVerifyEmail": "Thibitisha barua pepe yako ili kutoa maoni.",
   "commentsRestricted": "Huwezi kutoa maoni kwa sasa.",
-  "commentsFailed": "Imeshindikana kutuma. Jaribu tena."
+  "commentsFailed": "Imeshindikana kutuma. Jaribu tena.",
+  "friendInviteDialogTitle": "Mwaliko wa urafiki",
+  "friendInviteDialogBody": "@{username} amekualika muwe marafiki. Ukubali mwaliko na muwe marafiki sasa?",
+  "friendInviteAccept": "Kubali",
+  "rpPackTooLarge": "Kifurushi hiki ni kikubwa mno. Vifurushi vya rasilimali vinaweza kuwa hadi MB 256 (GB 1 vikifunguliwa)."
 }

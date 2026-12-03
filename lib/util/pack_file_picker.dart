@@ -4,7 +4,29 @@ import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 
-enum PackFormat { bedrock, java, invalid }
+enum PackFormat { bedrock, java, invalid, tooLarge }
+
+/// Largest pack file the app will open. Real resource packs are far smaller;
+/// the limit is there so a hostile file cannot exhaust memory.
+const int maxPackFileBytes = 256 * 1024 * 1024;
+
+/// Largest total uncompressed size, so a small "zip bomb" is refused before
+/// anything is inflated.
+const int maxPackUncompressedBytes = 1024 * 1024 * 1024;
+
+const int maxPackEntries = 50000;
+
+/// True when the archive's declared contents are too big to handle safely.
+bool packArchiveTooLarge(Archive archive) {
+  if (archive.length > maxPackEntries) return true;
+  var total = 0;
+  for (final f in archive) {
+    if (!f.isFile) continue;
+    total += f.size;
+    if (total > maxPackUncompressedBytes) return true;
+  }
+  return false;
+}
 
 class PackInspection {
   final PackFormat format;
@@ -39,11 +61,17 @@ String packRootPrefix(Archive archive) {
 }
 
 PackInspection inspectPackBytes(List<int> bytes) {
+  if (bytes.length > maxPackFileBytes) {
+    return const PackInspection(format: PackFormat.tooLarge);
+  }
   Archive archive;
   try {
     archive = ZipDecoder().decodeBytes(bytes);
   } catch (_) {
     return const PackInspection(format: PackFormat.invalid);
+  }
+  if (packArchiveTooLarge(archive)) {
+    return const PackInspection(format: PackFormat.tooLarge);
   }
 
   final prefix = packRootPrefix(archive);
