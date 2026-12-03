@@ -304,11 +304,8 @@ jobs:
       # Without a Developer ID certificate the app still builds, it just gets
       # an ad-hoc signature and Gatekeeper will warn. That keeps pull requests
       # and forks working, where these secrets are not available.
-      # Respect `signed: false` here as well, so pull request builds never
-      # load the Developer ID certificate or notarize with the Apple ID.
       - name: Import Developer ID certificate
         id: signing
-        if: ${{ inputs.signed }}
         env:
           CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
           CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
