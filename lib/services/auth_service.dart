@@ -55,7 +55,8 @@ class AuthService {
 
   static final FirebaseAuth _auth = FirebaseAuth.instance;
   static final GoogleSignIn _googleSignIn = GoogleSignIn(
-    serverClientId: '670852401318-1g70oikt58ouipfc09re6ik60odu5vhs.apps.googleusercontent.com',
+    serverClientId:
+        '670852401318-1g70oikt58ouipfc09re6ik60odu5vhs.apps.googleusercontent.com',
   );
 
   static final _desktopUserCtrl = StreamController<AuthUser?>.broadcast();
@@ -67,11 +68,23 @@ class AuthService {
   static Future<void>? _desktopRefreshInFlight;
   static int? _desktopRefreshGen;
 
+  static int _beginDesktopSessionTransition() {
+    final gen = ++_desktopSessionGen;
+    _desktopUser = null;
+    _desktopIdToken = null;
+    _desktopRefreshToken = null;
+    _desktopTokenExpiry = null;
+    _desktopRefreshInFlight = null;
+    _desktopRefreshGen = null;
+    return gen;
+  }
+
   static bool get _usesDesktopAuth => Platform.isWindows || Platform.isLinux;
 
   static const _linuxGoogleClientId = String.fromEnvironment(
     'GOOGLE_DESKTOP_CLIENT_ID',
-    defaultValue: '670852401318-8hcni7869tgj4fhl2oolbqnrqqhc6qop.apps.googleusercontent.com',
+    defaultValue:
+        '670852401318-8hcni7869tgj4fhl2oolbqnrqqhc6qop.apps.googleusercontent.com',
   );
   static const _linuxCallbackPort = 8123;
 
@@ -168,14 +181,12 @@ class AuthService {
       final result = await _auth.signInWithProvider(provider);
       final user = result.user;
       if (user == null) return;
-      final gen = ++_desktopSessionGen;
+      final gen = _beginDesktopSessionTransition();
       final token = await user.getIdToken();
       if (gen != _desktopSessionGen) return;
       _desktopIdToken = token;
       _desktopRefreshToken = null;
       _desktopTokenExpiry = DateTime.now().add(const Duration(hours: 1));
-      _desktopRefreshInFlight = null;
-      _desktopRefreshGen = null;
       _desktopUser = AuthUser._(
         uid: user.uid,
         email: user.email,
@@ -266,14 +277,12 @@ class AuthService {
       final result = await _auth.signInWithProvider(provider);
       final user = result.user;
       if (user == null) return;
-      final gen = ++_desktopSessionGen;
+      final gen = _beginDesktopSessionTransition();
       final token = await user.getIdToken();
       if (gen != _desktopSessionGen) return;
       _desktopIdToken = token;
       _desktopRefreshToken = null;
       _desktopTokenExpiry = DateTime.now().add(const Duration(hours: 1));
-      _desktopRefreshInFlight = null;
-      _desktopRefreshGen = null;
       _desktopUser = AuthUser._(
         uid: user.uid,
         email: user.email,
@@ -335,13 +344,7 @@ class AuthService {
   static Future<void> signOut() async {
     UserService.invalidateMe();
     if (_usesDesktopAuth) {
-      _desktopSessionGen++;
-      _desktopUser = null;
-      _desktopIdToken = null;
-      _desktopRefreshToken = null;
-      _desktopTokenExpiry = null;
-      _desktopRefreshInFlight = null;
-      _desktopRefreshGen = null;
+      _beginDesktopSessionTransition();
       _desktopUserCtrl.add(null);
       return;
     }
@@ -405,7 +408,9 @@ class AuthService {
     if (uid is! String || uid.isEmpty || idToken is! String) {
       throw FirebaseAuthException(code: 'unknown');
     }
-    final gen = ++_desktopSessionGen;
+    // Invalidate previous session credentials immediately so a concurrent
+    // getIdToken() cannot refresh the old account under the new generation.
+    final gen = _beginDesktopSessionTransition();
     final refreshToken = body['refreshToken'] as String?;
     final expiresIn = int.tryParse(body['expiresIn']?.toString() ?? '') ?? 3600;
     final expiry = DateTime.now().add(Duration(seconds: expiresIn));
@@ -415,8 +420,6 @@ class AuthService {
     _desktopIdToken = idToken;
     _desktopRefreshToken = refreshToken;
     _desktopTokenExpiry = expiry;
-    _desktopRefreshInFlight = null;
-    _desktopRefreshGen = null;
     _desktopUser = AuthUser._(
       uid: uid,
       email: (body['email'] as String?) ?? fallbackEmail,

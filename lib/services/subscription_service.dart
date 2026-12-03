@@ -34,6 +34,7 @@ class SubscriptionService extends ChangeNotifier {
   bool _purchasesConfigured = false;
   String? _purchasesUid;
   String? _desiredUid;
+  int _accountGen = 0;
   Future<void> _identityOp = Future<void>.value();
 
   SubscriptionStatus get status => _status;
@@ -46,12 +47,20 @@ class SubscriptionService extends ChangeNotifier {
       _status = SubscriptionStatus.free;
       return;
     }
-    _desiredUid = firebaseUid;
-    if (_initialized && _purchasesUid == firebaseUid) return;
+    final accountChanged = _desiredUid != firebaseUid;
+    if (accountChanged) {
+      _accountGen++;
+      _desiredUid = firebaseUid;
+      _status = SubscriptionStatus.free;
+      _loading = false;
+      notifyListeners();
+    }
+    if (_initialized && !accountChanged && _purchasesUid == firebaseUid) return;
     _initialized = true;
 
+    final gen = _accountGen;
     await _syncPurchasesIdentity();
-    if (_desiredUid == firebaseUid) {
+    if (gen == _accountGen && _desiredUid == firebaseUid) {
       await refreshStatus();
     }
   }
@@ -111,11 +120,20 @@ class SubscriptionService extends ChangeNotifier {
   }
 
   Future<void> refreshStatus() async {
+    final gen = _accountGen;
+    final expectedUid = _desiredUid;
+    if (expectedUid == null) {
+      _status = SubscriptionStatus.free;
+      _loading = false;
+      notifyListeners();
+      return;
+    }
     try {
       _loading = true;
       notifyListeners();
 
       final token = await AuthService.getIdToken();
+      if (gen != _accountGen || _desiredUid != expectedUid) return;
       if (token == null) {
         _status = SubscriptionStatus.free;
         return;
@@ -128,6 +146,7 @@ class SubscriptionService extends ChangeNotifier {
           )
           .timeout(_timeout);
 
+      if (gen != _accountGen || _desiredUid != expectedUid) return;
       if (res.statusCode == 200) {
         _status = SubscriptionStatus.fromJson(
           jsonDecode(res.body) as Map<String, dynamic>,
@@ -136,8 +155,10 @@ class SubscriptionService extends ChangeNotifier {
     } catch (e) {
       debugPrint('[SubscriptionService] refreshStatus error: $e');
     } finally {
-      _loading = false;
-      notifyListeners();
+      if (gen == _accountGen && _desiredUid == expectedUid) {
+        _loading = false;
+        notifyListeners();
+      }
     }
   }
 
@@ -201,8 +222,10 @@ class SubscriptionService extends ChangeNotifier {
   }
 
   void reset() {
+    _accountGen++;
     _desiredUid = null;
     _status = SubscriptionStatus.free;
+    _loading = false;
     _initialized = false;
     notifyListeners();
     if (_supportsSubscriptions) {
