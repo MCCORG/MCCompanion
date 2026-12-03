@@ -1286,5 +1286,9 @@
   "commentsSignIn": "تبصرہ کرنے کے لیے سائن اِن کریں۔",
   "commentsVerifyEmail": "تبصرہ کرنے کے لیے اپنی ای میل کی تصدیق کریں۔",
   "commentsRestricted": "آپ ابھی تبصرہ نہیں کر سکتے۔",
-  "commentsFailed": "پوسٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔"
+  "commentsFailed": "پوسٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+  "friendInviteDialogTitle": "دوستی کی دعوت",
+  "friendInviteDialogBody": "@{username} نے آپ کو دوست بننے کی دعوت دی ہے۔ دعوت قبول کر کے ابھی دوست بنیں؟",
+  "friendInviteAccept": "قبول کریں",
+  "rpPackTooLarge": "یہ پیک بہت بڑا ہے۔ ریسورس پیک زیادہ سے زیادہ 256 MB (ان پیک کرنے پر 1 GB) کا ہو سکتا ہے۔"
 }

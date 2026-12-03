@@ -1999,4 +1999,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Gönderilemedi. Tekrar dene.';
+
+  @override
+  String get friendInviteDialogTitle => 'Arkadaşlık daveti';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username seni arkadaş olmaya davet etti. Daveti kabul edip şimdi arkadaş olmak ister misin?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Kabul et';
+
+  @override
+  String get rpPackTooLarge =>
+      'Bu paket çok büyük. Kaynak paketleri en fazla 256 MB (açıldığında 1 GB) olabilir.';
 }

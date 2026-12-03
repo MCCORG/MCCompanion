@@ -6,6 +6,11 @@ on:
     tags: [ "**" ]
   workflow_dispatch:
 
+# The pushes authenticate with their own PATs. The GITHUB_TOKEN only needs
+# to read the repository, so do not hand these jobs the default write token.
+permissions:
+  contents: read
+
 jobs:
   # =====================================================================
   # PART 1: MIRROR TO GITLAB

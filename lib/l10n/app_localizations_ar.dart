@@ -1993,4 +1993,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commentsFailed => 'تعذّر النشر. حاول مرة أخرى.';
+
+  @override
+  String get friendInviteDialogTitle => 'دعوة صداقة';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return 'دعاك @$username لتصبحا صديقين. هل تقبل الدعوة وتصبحان صديقين الآن؟';
+  }
+
+  @override
+  String get friendInviteAccept => 'قبول';
+
+  @override
+  String get rpPackTooLarge =>
+      'هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط).';
 }

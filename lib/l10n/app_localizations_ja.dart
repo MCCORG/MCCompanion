@@ -1945,4 +1945,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get commentsFailed => '投稿できませんでした。もう一度お試しください。';
+
+  @override
+  String get friendInviteDialogTitle => 'フレンド招待';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username さんからフレンド招待が届いています。招待を承認して今すぐフレンドになりますか？';
+  }
+
+  @override
+  String get friendInviteAccept => '承認する';
+
+  @override
+  String get rpPackTooLarge => 'このパックは大きすぎます。リソースパックは最大 256 MB（展開後 1 GB）までです。';
 }

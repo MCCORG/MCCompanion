@@ -42,6 +42,24 @@ class NetherNetDiscovery {
   void Function(NetherNetSignal signal)? onSignal;
 
   final Map<String, int> _requestCounts = {};
+  final Map<String, DateTime> _lastResponseAt = {};
+
+  // Anyone on the LAN can send packets: the discovery key is public. Bound
+  // everything that grows with incoming traffic so a flood of spoofed
+  // sender ids or addresses cannot exhaust memory or the log.
+  static const int _maxPeers = 64;
+  static const int _maxTrackedAddresses = 256;
+  static const Duration _minResponseInterval = Duration(milliseconds: 250);
+  int _ignoredLogged = 0;
+  static const int _maxIgnoredLogs = 20;
+
+  static void _putBounded<K, V>(Map<K, V> map, K key, V value, int max) {
+    map.remove(key);
+    while (map.length >= max) {
+      map.remove(map.keys.first);
+    }
+    map[key] = value;
+  }
 
   NetherNetDiscovery({required this.logger, int? networkId})
     : networkId = networkId ?? _randomNetworkId();
@@ -143,6 +161,8 @@ class NetherNetDiscovery {
     _peers.clear();
     _peerPorts.clear();
     _requestCounts.clear();
+    _lastResponseAt.clear();
+    _ignoredLogged = 0;
     _broadcastTargetsAt = DateTime.fromMillisecondsSinceEpoch(0);
     logger.info('NetherNet discovery stopped');
   }
@@ -167,26 +187,37 @@ class NetherNetDiscovery {
     if (senderId == networkId) return;
 
     final isNewPeer = !_peers.containsKey(senderId);
-    _peers[senderId] = datagram.address;
-    _peerPorts[senderId] = datagram.port;
+    _putBounded(_peers, senderId, datagram.address, _maxPeers);
+    _putBounded(_peerPorts, senderId, datagram.port, _maxPeers);
     if (isNewPeer) onPeerSeen?.call(senderId, datagram.address);
 
     switch (packetId) {
       case NetherNetProtocol.idDiscoveryRequest:
         final key = datagram.address.address;
         final count = (_requestCounts[key] ?? 0) + 1;
-        _requestCounts[key] = count;
-        _sendResponse(datagram.address, datagram.port, 0);
+        _putBounded(_requestCounts, key, count, _maxTrackedAddresses);
+        // Answer each address at most a few times a second. Consoles ask
+        // about once a second; this keeps the pong from being usable as a
+        // traffic amplifier.
+        final now = DateTime.now();
+        final last = _lastResponseAt[key];
+        if (last == null || now.difference(last) >= _minResponseInterval) {
+          _putBounded(_lastResponseAt, key, now, _maxTrackedAddresses);
+          _sendResponse(datagram.address, datagram.port, 0);
+        }
         onDiscoveryRequest?.call(datagram.address, datagram.port, count);
         break;
       case NetherNetProtocol.idDiscoveryMessage:
         _handleMessage(body, senderId, datagram.address);
         break;
       default:
-        logger.info(
-          'NetherNet packet 0x${packetId.toRadixString(16)} from '
-          '${datagram.address.address} ignored',
-        );
+        if (_ignoredLogged < _maxIgnoredLogs) {
+          _ignoredLogged++;
+          logger.info(
+            'NetherNet packet 0x${packetId.toRadixString(16)} from '
+            '${datagram.address.address} ignored',
+          );
+        }
         break;
     }
   }
@@ -224,8 +255,9 @@ class NetherNetDiscovery {
       return;
     }
 
+    // Read exactly the declared length, not whatever trails it.
     final message = utf8.decode(
-      Uint8List.sublistView(body, 30),
+      Uint8List.sublistView(body, 30, 30 + declared),
       allowMalformed: true,
     );
     if (message == 'Ping') return;

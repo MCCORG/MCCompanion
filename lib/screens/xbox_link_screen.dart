@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../util/safe_url.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
@@ -98,10 +98,8 @@ class _XboxLinkScreenState extends State<XboxLinkScreen> {
 
   Future<void> _openLink() async {
     if (_verificationUri == null) return;
-    final uri = Uri.parse(_verificationUri!);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
+    // The verification address comes from the API: only ever open https.
+    await openSafeWebUrl(_verificationUri, allowHttp: false);
   }
 
   void _copyCode() {

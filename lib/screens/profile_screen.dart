@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
@@ -450,9 +452,8 @@ class ProfileScreenState extends State<ProfileScreen>
     if (ok) {
       AppToast.show(
         context,
-        message: AppLocalizations.of(
-          context,
-        )!.friendRequestAccepted(req.requesterUsername),
+        message: AppLocalizations.of(context)!
+            .friendRequestAccepted(req.requesterUsername),
         icon: Icons.check_circle_rounded,
         color: AppTheme.success,
       );
@@ -466,9 +467,8 @@ class ProfileScreenState extends State<ProfileScreen>
     if (ok) {
       AppToast.show(
         context,
-        message: AppLocalizations.of(
-          context,
-        )!.requestDeclined(req.requesterUsername),
+        message: AppLocalizations.of(context)!
+            .requestDeclined(req.requesterUsername),
         icon: Icons.close_rounded,
         color: AppTheme.textMuted,
       );
@@ -517,6 +517,14 @@ class ProfileScreenState extends State<ProfileScreen>
     try {
       await AuthService.currentUser?.delete();
     } catch (_) {
+      if (mounted) {
+        AppToast.show(
+          context,
+          message: l.couldNotDeleteAccount,
+          icon: Icons.error_outline_rounded,
+          color: AppTheme.error,
+        );
+      }
       await AuthService.signOut();
     }
   }

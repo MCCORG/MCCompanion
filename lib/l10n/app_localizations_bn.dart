@@ -2007,4 +2007,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get commentsFailed => 'পোস্ট করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get friendInviteDialogTitle => 'বন্ধুত্বের আমন্ত্রণ';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username আপনাকে বন্ধু হওয়ার আমন্ত্রণ জানিয়েছে। আমন্ত্রণ গ্রহণ করে এখনই বন্ধু হবেন?';
+  }
+
+  @override
+  String get friendInviteAccept => 'গ্রহণ করুন';
+
+  @override
+  String get rpPackTooLarge =>
+      'এই প্যাকটি খুব বড়। রিসোর্স প্যাক সর্বোচ্চ 256 MB হতে পারে (আনপ্যাক করার পর 1 GB)।';
 }

@@ -2007,4 +2007,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Gagal mengirim. Coba lagi.';
+
+  @override
+  String get friendInviteDialogTitle => 'Undangan teman';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username mengundangmu untuk berteman. Terima undangan dan berteman sekarang?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Terima';
+
+  @override
+  String get rpPackTooLarge =>
+      'Paket ini terlalu besar. Paket sumber daya maksimal 256 MB (1 GB setelah diekstrak).';
 }

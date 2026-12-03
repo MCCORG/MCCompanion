@@ -1289,5 +1289,9 @@
   "commentsSignIn": "Yorum yapmak için giriş yap.",
   "commentsVerifyEmail": "Yorum yapmak için e-postanı doğrula.",
   "commentsRestricted": "Şu anda yorum yapamazsın.",
-  "commentsFailed": "Gönderilemedi. Tekrar dene."
+  "commentsFailed": "Gönderilemedi. Tekrar dene.",
+  "friendInviteDialogTitle": "Arkadaşlık daveti",
+  "friendInviteDialogBody": "@{username} seni arkadaş olmaya davet etti. Daveti kabul edip şimdi arkadaş olmak ister misin?",
+  "friendInviteAccept": "Kabul et",
+  "rpPackTooLarge": "Bu paket çok büyük. Kaynak paketleri en fazla 256 MB (açıldığında 1 GB) olabilir."
 }
