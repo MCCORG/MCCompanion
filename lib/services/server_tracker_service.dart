@@ -19,15 +19,31 @@ class ServerTrackerService {
 
   List<TrackedServer> get servers => List.unmodifiable(_servers);
   TrackerSlots? get slots => _slots;
+  String? get userId => _userId;
 
   Timer? _timer;
   bool _running = false;
   bool _foreground = true;
+  String? _userId;
+  int _generation = 0;
+  int? _loadingGeneration;
 
-  Future<void> start() async {
-    if (_running) return;
+  Future<void> start({required String userId}) async {
+    if (_running && _userId == userId) return;
+
+    _timer?.cancel();
+    _timer = null;
     _running = true;
+    _userId = userId;
+    final generation = ++_generation;
+    _loading = null;
+    _loadingGeneration = null;
+    _servers = [];
+    _slots = null;
+    _publish();
+
     await _load();
+    if (!_running || generation != _generation) return;
     _timer = Timer.periodic(pollInterval, (_) {
       if (_foreground) _load();
     });
@@ -39,17 +55,18 @@ class ServerTrackerService {
     if (foreground && wasBackground && _running) unawaited(_load());
   }
 
-  int _generation = 0;
-
   void stop() {
-    _generation++;
-    _loading = null;
     _timer?.cancel();
     _timer = null;
     _running = false;
     _foreground = true;
+    _userId = null;
+    _generation++;
+    _loading = null;
+    _loadingGeneration = null;
     _servers = [];
     _slots = null;
+    _publish();
   }
 
   Future<void> refresh() => _load();
@@ -58,24 +75,28 @@ class ServerTrackerService {
 
   Future<void> _load() {
     final pending = _loading;
-    if (pending != null) return pending;
+    final generation = _generation;
+    if (pending != null && _loadingGeneration == generation) return pending;
 
-    final future = _fetch();
+    final future = _fetch(generation);
     _loading = future;
+    _loadingGeneration = generation;
     return future.whenComplete(() {
       if (identical(_loading, future)) _loading = null;
     });
   }
 
-  Future<void> _fetch() async {
-    final generation = _generation;
+  Future<void> _fetch(int generation) async {
     final data = await TrackerApiService.getServers();
-    if (data == null || generation != _generation) return;
+    if (data == null || !_running || generation != _generation) return;
 
     _slots = data.slots;
-    if (!_slotsController.isClosed) _slotsController.add(_slots);
-
     _servers = data.servers;
+    _publish();
+  }
+
+  void _publish() {
+    if (!_slotsController.isClosed) _slotsController.add(_slots);
     if (!_controller.isClosed) _controller.add(List.unmodifiable(_servers));
   }
 

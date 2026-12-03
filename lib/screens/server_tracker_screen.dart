@@ -43,6 +43,7 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
   bool _loading = true;
   bool _isLoggedIn = false;
   bool _refreshing = false;
+  String? _userId;
   Timer? _tickTimer;
 
   @override
@@ -70,34 +71,52 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
 
   void _checkAuth() {
     final user = AuthService.currentUser;
+    final userId = user?.uid;
+    if (_userId != userId) {
+      _userId = userId;
+      _servers = [];
+      _slots = null;
+      _selectedId = null;
+      _loading = user != null;
+    }
     _isLoggedIn = user != null;
-    if (_isLoggedIn) _startListening();
-    setState(() {});
+    if (userId != null) {
+      _startListening(userId);
+    } else {
+      _sub?.cancel();
+      _slotsSub?.cancel();
+      _sub = null;
+      _slotsSub = null;
+      _loading = false;
+    }
+    if (mounted) setState(() {});
   }
 
-  void _startListening() {
+  void _startListening(String userId) {
     // _checkAuth can fire again on any auth change, and without this the old
     // subscriptions stayed alive and setState ran once per past sign in.
     _sub?.cancel();
     _slotsSub?.cancel();
-    _sub = ServerTrackerService.instance.serversStream.listen((servers) {
-      if (mounted) {
+    final service = ServerTrackerService.instance;
+    _sub = service.serversStream.listen((servers) {
+      if (mounted && service.userId == userId) {
         setState(() {
           _servers = servers;
           _loading = false;
         });
       }
     });
-    _slotsSub = ServerTrackerService.instance.slotsStream.listen((slots) {
-      if (mounted) setState(() => _slots = slots);
+    _slotsSub = service.slotsStream.listen((slots) {
+      if (mounted && service.userId == userId) setState(() => _slots = slots);
     });
-    final cached = ServerTrackerService.instance.servers;
-    if (cached.isNotEmpty) {
-      _servers = cached;
-      _slots = ServerTrackerService.instance.slots;
+    if (service.userId == userId) {
+      _servers = service.servers;
+      _slots = service.slots;
       _loading = false;
     } else {
-      ServerTrackerService.instance.refresh();
+      _servers = [];
+      _slots = null;
+      _loading = true;
     }
   }
 
