@@ -147,6 +147,26 @@ void main() {
       }
       expect(packArchiveTooLarge(many), isTrue);
     });
+
+    test('readStreamBounded aborts as soon as the limit is exceeded', () async {
+      var chunksEmitted = 0;
+      Stream<List<int>> chunks(int count, int size) async* {
+        for (var i = 0; i < count; i++) {
+          chunksEmitted++;
+          yield Uint8List(size);
+        }
+      }
+
+      final ok = await readStreamBounded(chunks(3, 4), maxBytes: 12);
+      expect(ok.tooLarge, isFalse);
+      expect(ok.bytes?.length, 12);
+
+      chunksEmitted = 0;
+      final tooBig = await readStreamBounded(chunks(10, 4), maxBytes: 10);
+      expect(tooBig.tooLarge, isTrue);
+      expect(tooBig.bytes, isNull);
+      expect(chunksEmitted, 3);
+    });
   });
 
   group('NetherNet relay answers are validated', () {

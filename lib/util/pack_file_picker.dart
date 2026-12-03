@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:archive/archive.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
@@ -128,17 +130,62 @@ Future<({List<PlatformFile> files, bool rejected})> pickPackFiles({
 }) async {
   final bool useAny = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
-  final bool needsData = kIsWeb || Platform.isAndroid;
+  // Use a read stream instead of `withData: true` on Android/Web so oversized
+  // files are not buffered into memory before we check [maxPackFileBytes].
+  final bool needsStream = kIsWeb || Platform.isAndroid;
 
   final result = await FilePicker.platform.pickFiles(
     type: useAny ? FileType.any : FileType.custom,
     allowedExtensions: useAny ? null : ['mcpack', 'zip'],
     allowMultiple: allowMultiple,
-    withData: needsData,
+    withData: false,
+    withReadStream: needsStream,
   );
 
   if (result == null) return (files: <PlatformFile>[], rejected: false);
 
   final files = result.files.where((f) => isPackFileName(f.name)).toList();
   return (files: files, rejected: files.length < result.files.length);
+}
+
+/// Reads [stream] into memory while enforcing [maxBytes] incrementally so an
+/// oversized pack is aborted before exhausting memory.
+Future<({Uint8List? bytes, bool tooLarge})> readStreamBounded(
+  Stream<List<int>> stream, {
+  int maxBytes = maxPackFileBytes,
+}) async {
+  final builder = BytesBuilder(copy: false);
+  var total = 0;
+  await for (final chunk in stream) {
+    total += chunk.length;
+    if (total > maxBytes) {
+      return (bytes: null, tooLarge: true);
+    }
+    builder.add(chunk);
+  }
+  return (bytes: builder.takeBytes(), tooLarge: false);
+}
+
+/// Reads a picked [PlatformFile] with an upper size bound.
+Future<({Uint8List? bytes, bool tooLarge})> readPackBytesBounded(
+  PlatformFile file, {
+  int maxBytes = maxPackFileBytes,
+}) async {
+  if (file.size > maxBytes) {
+    return (bytes: null, tooLarge: true);
+  }
+  final existing = file.bytes;
+  if (existing != null) {
+    if (existing.length > maxBytes) {
+      return (bytes: null, tooLarge: true);
+    }
+    return (bytes: existing, tooLarge: false);
+  }
+  final stream =
+      file.readStream ??
+      (file.path != null ? File(file.path!).openRead() : null);
+  if (stream == null) {
+    return (bytes: null, tooLarge: false);
+  }
+  return readStreamBounded(stream, maxBytes: maxBytes);
 }

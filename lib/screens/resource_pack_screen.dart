@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+
 import '../constants/app_constants.dart';
 import 'rp_merger_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -90,14 +92,12 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
         return;
       }
       final file = files.first;
-      if (file.size > maxPackFileBytes) {
+      final (:bytes, :tooLarge) = await readPackBytesBounded(file);
+      if (!mounted) return;
+      if (tooLarge) {
         _rejectPack(PackFormat.tooLarge);
         return;
       }
-      final bytes =
-          file.bytes ??
-          (file.path != null ? await File(file.path!).readAsBytes() : null);
-      if (!mounted) return;
       if (bytes == null) {
         setState(() => _uploading = false);
         return;
@@ -212,9 +212,8 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
         setState(() => _uploading = false);
         AppToast.show(
           context,
-          message: AppLocalizations.of(
-            context,
-          )!.rpUploadFailedCode(streamed.statusCode),
+          message: AppLocalizations.of(context)!
+              .rpUploadFailedCode(streamed.statusCode),
           icon: Icons.error_outline_rounded,
           color: AppTheme.error,
         );

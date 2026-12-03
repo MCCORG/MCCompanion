@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:http/http.dart' as http;
+
 import '../constants/app_constants.dart';
 import '../models/subscription_model.dart';
 import 'auth_service.dart';
@@ -27,45 +29,85 @@ class SubscriptionService extends ChangeNotifier {
 
   /// RevenueCat may be configured only once per process. After that, a change
   /// of account goes through logIn/logOut so purchases are never attributed
-  /// to the previously signed-in user.
+  /// to the previously signed-in user. All identity transitions are serialized
+  /// through [_identityOp] and reconciled against [_desiredUid].
   bool _purchasesConfigured = false;
   String? _purchasesUid;
+  String? _desiredUid;
+  Future<void> _identityOp = Future<void>.value();
 
   SubscriptionStatus get status => _status;
   bool get loading => _loading;
   bool get isPro => _status.active;
 
   Future<void> init(String firebaseUid) async {
-    if (_initialized) return;
     if (!_supportsSubscriptions) {
       _initialized = true;
       _status = SubscriptionStatus.free;
       return;
     }
+    _desiredUid = firebaseUid;
+    if (_initialized && _purchasesUid == firebaseUid) return;
     _initialized = true;
 
-    try {
-      if (!_purchasesConfigured) {
-        await Purchases.setLogLevel(LogLevel.warn);
-
-        final config = PurchasesConfiguration(
-          Platform.isIOS || Platform.isMacOS ? _rcAppleKey : _rcGoogleKey,
-        )..appUserID = firebaseUid;
-
-        await Purchases.configure(config);
-        _purchasesConfigured = true;
-        _purchasesUid = firebaseUid;
-
-        // Registered once for the lifetime of the process.
-        Purchases.addCustomerInfoUpdateListener((_) => refreshStatus());
-      } else if (_purchasesUid != firebaseUid) {
-        await Purchases.logIn(firebaseUid);
-        _purchasesUid = firebaseUid;
-      }
+    await _syncPurchasesIdentity();
+    if (_desiredUid == firebaseUid) {
       await refreshStatus();
-    } catch (e) {
-      debugPrint('[SubscriptionService] init error: $e');
     }
+  }
+
+  Future<void> _syncPurchasesIdentity() {
+    final op = _identityOp.then((_) async {
+      while (true) {
+        final target = _desiredUid;
+        if (target == null) {
+          if (_purchasesConfigured && _purchasesUid != null) {
+            try {
+              await Purchases.logOut();
+            } catch (e) {
+              debugPrint('[SubscriptionService] logOut error: $e');
+            }
+            _purchasesUid = null;
+          }
+          if (_desiredUid == null) return;
+          continue;
+        }
+        if (!_purchasesConfigured) {
+          try {
+            await Purchases.setLogLevel(LogLevel.warn);
+
+            final config = PurchasesConfiguration(
+              Platform.isIOS || Platform.isMacOS ? _rcAppleKey : _rcGoogleKey,
+            )..appUserID = target;
+
+            await Purchases.configure(config);
+            _purchasesConfigured = true;
+            _purchasesUid = target;
+
+            // Registered once for the lifetime of the process.
+            Purchases.addCustomerInfoUpdateListener((_) => refreshStatus());
+          } catch (e) {
+            debugPrint('[SubscriptionService] init error: $e');
+            return;
+          }
+          // Re-check in case reset() or another init() arrived during configure.
+          continue;
+        }
+        if (_purchasesUid != target) {
+          try {
+            await Purchases.logIn(target);
+            _purchasesUid = target;
+          } catch (e) {
+            debugPrint('[SubscriptionService] logIn error: $e');
+            return;
+          }
+          continue;
+        }
+        return;
+      }
+    });
+    _identityOp = op.catchError((_) {});
+    return op;
   }
 
   Future<void> refreshStatus() async {
@@ -114,6 +156,12 @@ class SubscriptionService extends ChangeNotifier {
     if (!_supportsSubscriptions) {
       return (success: false, error: 'unsupported-platform');
     }
+    await _identityOp;
+    if (_desiredUid == null ||
+        !_purchasesConfigured ||
+        _purchasesUid != _desiredUid) {
+      return (success: false, error: 'not-signed-in');
+    }
     try {
       await Purchases.purchase(PurchaseParams.package(package));
       for (int i = 0; i < 5; i++) {
@@ -137,6 +185,12 @@ class SubscriptionService extends ChangeNotifier {
     if (!_supportsSubscriptions) {
       return (success: false, error: 'unsupported-platform');
     }
+    await _identityOp;
+    if (_desiredUid == null ||
+        !_purchasesConfigured ||
+        _purchasesUid != _desiredUid) {
+      return (success: false, error: 'not-signed-in');
+    }
     try {
       await Purchases.restorePurchases();
       await refreshStatus();
@@ -147,18 +201,12 @@ class SubscriptionService extends ChangeNotifier {
   }
 
   void reset() {
+    _desiredUid = null;
     _status = SubscriptionStatus.free;
     _initialized = false;
     notifyListeners();
-    if (_purchasesConfigured && _purchasesUid != null) {
-      _purchasesUid = null;
-      unawaited(
-        Purchases.logOut().then<void>(
-          (_) {},
-          onError: (Object e) =>
-              debugPrint('[SubscriptionService] logOut error: $e'),
-        ),
-      );
+    if (_supportsSubscriptions) {
+      unawaited(_syncPurchasesIdentity());
     }
   }
 }

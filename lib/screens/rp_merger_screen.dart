@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:archive/archive_io.dart';
 import 'package:crypto/crypto.dart';
 import 'package:desktop_drop/desktop_drop.dart';
@@ -8,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../constants/app_constants.dart';
 import '../l10n/app_localizations.dart';
 import '../services/auth_service.dart';
@@ -267,8 +269,16 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
     if (picked.isEmpty) return;
     for (final f in picked) {
       if (!mounted || _packs.length >= 4) break;
-      if (f.bytes != null) {
-        await _addPackFromBytes(f.bytes!, name: f.name, size: f.size);
+      if (f.readStream != null || f.bytes != null) {
+        final (:bytes, :tooLarge) = await readPackBytesBounded(f);
+        if (!mounted) break;
+        if (tooLarge) {
+          _validatePack(const PackInspection(format: PackFormat.tooLarge));
+          continue;
+        }
+        if (bytes != null) {
+          await _addPackFromBytes(bytes, name: f.name, size: bytes.length);
+        }
       } else if (f.path != null) {
         await _addPackFromPath(f.path!, size: f.size);
       }
@@ -313,7 +323,11 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
     try {
       final merged = <String, List<int>>{};
       for (int i = _packs.length - 1; i >= 0; i--) {
-        final bytes = await File(_packs[i].path).readAsBytes();
+        final file = File(_packs[i].path);
+        if (await file.length() > maxPackFileBytes) {
+          throw const FormatException('pack too large');
+        }
+        final bytes = await file.readAsBytes();
         if (bytes.length > maxPackFileBytes) {
           throw const FormatException('pack too large');
         }
@@ -338,9 +352,9 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
             );
       if (manifestKey.isNotEmpty) {
         try {
-          final manifestJson =
-              jsonDecode(utf8.decode(merged[manifestKey]!))
-                  as Map<String, dynamic>;
+          final manifestJson = jsonDecode(
+            utf8.decode(merged[manifestKey]!),
+          ) as Map<String, dynamic>;
           // Hash chunk by chunk. Flattening every file into one List<int>
           // first used about eight times the pack size in memory.
           final digest = _DigestSink();
