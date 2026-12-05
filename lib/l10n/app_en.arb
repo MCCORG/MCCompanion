@@ -3,7 +3,6 @@
   "console": "Console",
   "modeLabel": "Mode",
   "statusLabel": "Status",
-  "seeAll": "See all",
   "sectionHelp": "Help",
   "sectionAdvanced": "Advanced",
   "versionLabel": "Version",
@@ -972,10 +971,6 @@
   "@serverDescriptionExampleHint": {
     "description": "Example hint text for server description field"
   },
-  "editionLabel": "Edition",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
-  },
   "nameLabel": "Name",
   "@nameLabel": {
     "description": "Generic Name field label"
@@ -1533,22 +1528,6 @@
       }
     }
   },
-  "sectionRecentActivity": "Recent Activity",
-  "@sectionRecentActivity": {
-    "description": "Section header for the recent activity feed in the profile tab"
-  },
-  "activityPackSubmitted": "Submitted pack",
-  "@activityPackSubmitted": {
-    "description": "Activity feed row: user submitted a resource pack"
-  },
-  "activityPackApproved": "Pack approved",
-  "@activityPackApproved": {
-    "description": "Activity feed row: pack was approved"
-  },
-  "activityPackRejected": "Pack not approved",
-  "@activityPackRejected": {
-    "description": "Activity feed row: pack was not approved"
-  },
   "timeJustNow": "just now",
   "@timeJustNow": {
     "description": "Relative timestamp: less than a minute ago"
@@ -1574,15 +1553,6 @@
   "timeDaysAgo": "{count}d ago",
   "@timeDaysAgo": {
     "description": "Relative timestamp: X days ago",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "timeMonthsAgo": "{count}mo ago",
-  "@timeMonthsAgo": {
-    "description": "Relative timestamp: X months ago",
     "placeholders": {
       "count": {
         "type": "int"
@@ -1618,14 +1588,6 @@
       }
     }
   },
-  "notifPackApproved": "Pack approved",
-  "@notifPackApproved": {
-    "description": "Notification title: a submitted pack was approved"
-  },
-  "notifPackRejected": "Pack not approved",
-  "@notifPackRejected": {
-    "description": "Notification title: a submitted pack was rejected"
-  },
   "notifFriendRequest": "{actor} sent you a friend request",
   "@notifFriendRequest": {
     "description": "Notification title: someone sent a friend request",
@@ -1647,14 +1609,6 @@
   "notifPrefCommentReceived": "Comment received",
   "@notifPrefCommentReceived": {
     "description": "Notification preference toggle label: comment received"
-  },
-  "notifPrefPackApproved": "Pack approved",
-  "@notifPrefPackApproved": {
-    "description": "Notification preference toggle label: pack approved"
-  },
-  "notifPrefPackRejected": "Pack rejected",
-  "@notifPrefPackRejected": {
-    "description": "Notification preference toggle label: pack rejected"
   },
   "notifPrefFriendRequest": "Friend request",
   "@notifPrefFriendRequest": {
@@ -1951,5 +1905,6 @@
   },
   "@commentsFailed": {
     "description": "Error when posting or deleting a comment failed"
-  }
+  },
+  "rpRegisterFirst": "Finish setting up your account first, then upload your pack."
 }

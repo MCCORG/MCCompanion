@@ -26,13 +26,28 @@ import '../theme/app_tokens.dart';
 
 class ResourcePackScreen extends StatefulWidget {
   final VoidCallback onBack;
-  const ResourcePackScreen({super.key, required this.onBack});
+  final VoidCallback? onNeedsRegistration;
+  const ResourcePackScreen({
+    super.key,
+    required this.onBack,
+    this.onNeedsRegistration,
+  });
 
   @override
   State<ResourcePackScreen> createState() => _ResourcePackScreenState();
 }
 
 const _uploadTimeout = Duration(minutes: 3);
+
+bool _isNotRegistered(int status, String body) {
+  if (status != 403) return false;
+  try {
+    return (jsonDecode(body) as Map<String, dynamic>)['error'] ==
+        'not_registered';
+  } catch (_) {
+    return false;
+  }
+}
 
 class _ResourcePackScreenState extends State<ResourcePackScreen> {
   bool _enabled = false;
@@ -190,6 +205,16 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
           icon: Icons.cleaning_services_rounded,
           iconColor: AppTheme.info,
         );
+      } else if (_isNotRegistered(streamed.statusCode, body)) {
+        if (!mounted) return;
+        setState(() => _uploading = false);
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.rpRegisterFirst,
+          icon: Icons.person_add_alt_1_rounded,
+          color: AppTheme.warning,
+        );
+        widget.onNeedsRegistration?.call();
       } else {
         if (!mounted) return;
         setState(() => _uploading = false);
@@ -432,6 +457,7 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
       offstage: _mode != RpInputMode.merge,
       child: RpMergerWidget(
         key: const ValueKey('merger'),
+        onNeedsRegistration: widget.onNeedsRegistration,
         onActivated: (url, filename) {
           setState(() {
             _uploadedUrl = url;

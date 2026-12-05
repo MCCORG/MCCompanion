@@ -18,9 +18,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get statusLabel => 'Estado';
 
   @override
-  String get seeAll => 'Ver tudo';
-
-  @override
   String get sectionHelp => 'Ajuda';
 
   @override
@@ -915,9 +912,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get serverDescriptionExampleHint => 'Servidor survival com amigos';
 
   @override
-  String get editionLabel => 'Edição';
-
-  @override
   String get nameLabel => 'Nome';
 
   @override
@@ -1456,18 +1450,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Atividade recente';
-
-  @override
-  String get activityPackSubmitted => 'Pack enviado';
-
-  @override
-  String get activityPackApproved => 'Pack aprovado';
-
-  @override
-  String get activityPackRejected => 'Pack não aprovado';
-
-  @override
   String get timeJustNow => 'agora mesmo';
 
   @override
@@ -1483,11 +1465,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return 'há $count dias';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return 'há $count meses';
   }
 
   @override
@@ -1512,12 +1489,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Pack aprovado';
-
-  @override
-  String get notifPackRejected => 'Pack não aprovado';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor enviou uma solicitação de amizade';
   }
@@ -1529,12 +1500,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Comentário recebido';
-
-  @override
-  String get notifPrefPackApproved => 'Pack aprovado';
-
-  @override
-  String get notifPrefPackRejected => 'Pack rejeitado';
 
   @override
   String get notifPrefFriendRequest => 'Solicitação de amizade';
@@ -2006,4 +1971,8 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Não foi possível publicar. Tenta novamente.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Termine de configurar sua conta primeiro e depois envie seu pack.';
 }

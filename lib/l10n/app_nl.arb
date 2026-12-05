@@ -3,7 +3,6 @@
   "console": "Console",
   "modeLabel": "Modus",
   "statusLabel": "Status",
-  "seeAll": "Alles tonen",
   "sectionHelp": "Help",
   "sectionAdvanced": "Geavanceerd",
   "versionLabel": "Versie",
@@ -476,7 +475,6 @@
   "lastSeenLabel": "Laatst gezien",
   "displayNameRowLabel": "Weergavenaam",
   "usernameRowLabel": "Gebruikersnaam",
-  "editionLabel": "Editie",
   "nameLabel": "Naam",
   "nameValidationError": "Naam moet 1–50 tekens zijn",
   "profileSectionLabel": "Profiel",
@@ -638,10 +636,6 @@
   "onboardingNavPreviewProfile": "Profiel",
   "onboardingNavPreviewEmpty": "Leeg",
   "onboardingCustomizeDetail": "In detail aanpassen →",
-  "sectionRecentActivity": "Recente activiteit",
-  "activityPackSubmitted": "Pack ingediend",
-  "activityPackApproved": "Pack goedgekeurd",
-  "activityPackRejected": "Pack niet goedgekeurd",
   "timeJustNow": "zojuist",
   "timeMinutesAgo": "{count}m geleden",
   "@timeMinutesAgo": {
@@ -667,14 +661,6 @@
       }
     }
   },
-  "timeMonthsAgo": "{count}ma geleden",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "Meldingen",
   "sectionNotificationTypes": "Meldingstypen",
   "notifMarkAllRead": "Alles als gelezen markeren",
@@ -688,8 +674,6 @@
       }
     }
   },
-  "notifPackApproved": "Pack goedgekeurd",
-  "notifPackRejected": "Pack niet goedgekeurd",
   "notifFriendRequest": "{actor} stuurde je een vriendschapsverzoek",
   "@notifFriendRequest": {
     "placeholders": {
@@ -707,8 +691,6 @@
     }
   },
   "notifPrefCommentReceived": "Reactie ontvangen",
-  "notifPrefPackApproved": "Pack goedgekeurd",
-  "notifPrefPackRejected": "Pack afgewezen",
   "notifPrefFriendRequest": "Vriendschapsverzoek",
   "notifPrefFriendAccepted": "Vriend toegevoegd",
   "feedbackLoginRequiredTitle": "Log in om feedback te sturen",
@@ -874,5 +856,6 @@
   "commentsSignIn": "Log in om te reageren.",
   "commentsVerifyEmail": "Bevestig je e-mail om te reageren.",
   "commentsRestricted": "Je kunt nu niet reageren.",
-  "commentsFailed": "Dat lukte niet. Probeer het opnieuw."
+  "commentsFailed": "Dat lukte niet. Probeer het opnieuw.",
+  "rpRegisterFirst": "Rond eerst je account af, upload daarna je pack."
 }

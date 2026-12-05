@@ -3,7 +3,6 @@
   "console": "कंसोल",
   "modeLabel": "मोड",
   "statusLabel": "स्थिति",
-  "seeAll": "सभी देखें",
   "sectionHelp": "सहायता",
   "sectionAdvanced": "उन्नत",
   "versionLabel": "संस्करण",
@@ -412,10 +411,6 @@
   "editServer": "सर्वर संपादित करें",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "संस्करण",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "ईमेल पता",
   "@emailAddressHint": {
@@ -1050,10 +1045,6 @@
   "onboardingNavPreviewProfile": "प्रोफ़ाइल",
   "onboardingNavPreviewEmpty": "खाली",
   "onboardingCustomizeDetail": "विस्तार से अनुकूलित करें →",
-  "sectionRecentActivity": "हालिया गतिविधि",
-  "activityPackSubmitted": "पैक सबमिट किया",
-  "activityPackApproved": "पैक स्वीकृत",
-  "activityPackRejected": "पैक अस्वीकृत",
   "timeJustNow": "अभी-अभी",
   "timeMinutesAgo": "{count} मिनट पहले",
   "@timeMinutesAgo": {
@@ -1079,14 +1070,6 @@
       }
     }
   },
-  "timeMonthsAgo": "{count} महीने पहले",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "सूचनाएं",
   "sectionNotificationTypes": "सूचना प्रकार",
   "notifMarkAllRead": "सभी को पढ़ा हुआ चिह्नित करें",
@@ -1100,8 +1083,6 @@
       }
     }
   },
-  "notifPackApproved": "पैक स्वीकृत",
-  "notifPackRejected": "पैक अस्वीकृत",
   "notifFriendRequest": "{actor} ने आपको मित्र अनुरोध भेजा",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1119,8 +1100,6 @@
     }
   },
   "notifPrefCommentReceived": "टिप्पणी मिली",
-  "notifPrefPackApproved": "पैक स्वीकृत",
-  "notifPrefPackRejected": "पैक अस्वीकृत",
   "notifPrefFriendRequest": "मित्र अनुरोध",
   "notifPrefFriendAccepted": "मित्र जोड़ा गया",
   "feedbackLoginRequiredTitle": "प्रतिक्रिया भेजने के लिए लॉग इन करें",
@@ -1289,5 +1268,6 @@
   "commentsSignIn": "टिप्पणी करने के लिए साइन इन करें।",
   "commentsVerifyEmail": "टिप्पणी करने के लिए अपना ईमेल सत्यापित करें।",
   "commentsRestricted": "आप अभी टिप्पणी नहीं कर सकते।",
-  "commentsFailed": "पोस्ट नहीं हो सका। फिर से कोशिश करें।"
+  "commentsFailed": "पोस्ट नहीं हो सका। फिर से कोशिश करें।",
+  "rpRegisterFirst": "पहले अपना अकाउंट सेटअप पूरा करें, फिर अपना पैक अपलोड करें।"
 }

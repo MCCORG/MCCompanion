@@ -18,9 +18,6 @@ class AppLocalizationsSw extends AppLocalizations {
   String get statusLabel => 'Hali';
 
   @override
-  String get seeAll => 'Ona zote';
-
-  @override
   String get sectionHelp => 'Msaada';
 
   @override
@@ -926,9 +923,6 @@ class AppLocalizationsSw extends AppLocalizations {
   String get serverDescriptionExampleHint => 'Seva ya kuishi na marafiki';
 
   @override
-  String get editionLabel => 'Toleo';
-
-  @override
   String get nameLabel => 'Name';
 
   @override
@@ -1474,18 +1468,6 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Shughuli za hivi karibuni';
-
-  @override
-  String get activityPackSubmitted => 'Pakiti imetumwa';
-
-  @override
-  String get activityPackApproved => 'Pakiti imeidhinishwa';
-
-  @override
-  String get activityPackRejected => 'Pakiti haikuidhinishwa';
-
-  @override
   String get timeJustNow => 'sasa hivi';
 
   @override
@@ -1501,11 +1483,6 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return 'siku $count zilizopita';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return 'miezi $count iliyopita';
   }
 
   @override
@@ -1530,12 +1507,6 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Pakiti imeidhinishwa';
-
-  @override
-  String get notifPackRejected => 'Pakiti haikuidhinishwa';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor amekutumia ombi la urafiki';
   }
@@ -1547,12 +1518,6 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Maoni yamepokelewa';
-
-  @override
-  String get notifPrefPackApproved => 'Pakiti imeidhinishwa';
-
-  @override
-  String get notifPrefPackRejected => 'Pakiti imekataliwa';
 
   @override
   String get notifPrefFriendRequest => 'Ombi la urafiki';
@@ -2023,4 +1988,8 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Imeshindikana kutuma. Jaribu tena.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Kamilisha kwanza kuweka akaunti yako, kisha pakia pakiti yako.';
 }

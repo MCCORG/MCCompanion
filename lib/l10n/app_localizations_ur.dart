@@ -18,9 +18,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get statusLabel => 'حالت';
 
   @override
-  String get seeAll => 'سب دیکھیں';
-
-  @override
   String get sectionHelp => 'مدد';
 
   @override
@@ -924,9 +921,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get serverDescriptionExampleHint => 'دوستوں کے ساتھ سروائیول سرور';
 
   @override
-  String get editionLabel => 'ایڈیشن';
-
-  @override
   String get nameLabel => 'Name';
 
   @override
@@ -1463,18 +1457,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'حالیہ سرگرمی';
-
-  @override
-  String get activityPackSubmitted => 'پیک جمع کیا';
-
-  @override
-  String get activityPackApproved => 'پیک منظور ہوا';
-
-  @override
-  String get activityPackRejected => 'پیک منظور نہیں ہوا';
-
-  @override
   String get timeJustNow => 'ابھی';
 
   @override
@@ -1490,11 +1472,6 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '$count دن پہلے';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '$count مہینے پہلے';
   }
 
   @override
@@ -1519,12 +1496,6 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'پیک منظور ہوا';
-
-  @override
-  String get notifPackRejected => 'پیک منظور نہیں ہوا';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor نے آپ کو دوستی کی درخواست بھیجی';
   }
@@ -1536,12 +1507,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'تبصرہ موصول';
-
-  @override
-  String get notifPrefPackApproved => 'پیک منظور';
-
-  @override
-  String get notifPrefPackRejected => 'پیک مسترد';
 
   @override
   String get notifPrefFriendRequest => 'دوستی کی درخواست';
@@ -2011,4 +1976,8 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get commentsFailed => 'پوسٹ نہیں ہو سکا۔ دوبارہ کوشش کریں۔';
+
+  @override
+  String get rpRegisterFirst =>
+      'پہلے اپنا اکاؤنٹ سیٹ اپ مکمل کریں، پھر اپنا پیک اپ لوڈ کریں۔';
 }

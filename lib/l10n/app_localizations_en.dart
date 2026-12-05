@@ -18,9 +18,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusLabel => 'Status';
 
   @override
-  String get seeAll => 'See all';
-
-  @override
   String get sectionHelp => 'Help';
 
   @override
@@ -912,9 +909,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverDescriptionExampleHint => 'Survival server with friends';
 
   @override
-  String get editionLabel => 'Edition';
-
-  @override
   String get nameLabel => 'Name';
 
   @override
@@ -1450,18 +1444,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Recent Activity';
-
-  @override
-  String get activityPackSubmitted => 'Submitted pack';
-
-  @override
-  String get activityPackApproved => 'Pack approved';
-
-  @override
-  String get activityPackRejected => 'Pack not approved';
-
-  @override
   String get timeJustNow => 'just now';
 
   @override
@@ -1477,11 +1459,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '${count}d ago';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '${count}mo ago';
   }
 
   @override
@@ -1506,12 +1483,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Pack approved';
-
-  @override
-  String get notifPackRejected => 'Pack not approved';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor sent you a friend request';
   }
@@ -1523,12 +1494,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Comment received';
-
-  @override
-  String get notifPrefPackApproved => 'Pack approved';
-
-  @override
-  String get notifPrefPackRejected => 'Pack rejected';
 
   @override
   String get notifPrefFriendRequest => 'Friend request';
@@ -1995,4 +1960,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Couldn\'t post that. Try again.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Finish setting up your account first, then upload your pack.';
 }

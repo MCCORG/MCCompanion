@@ -67,6 +67,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (result.user != null) {
       await PushNotificationService.onUserSignedIn();
       unawaited(UserService.sendVerificationEmail());
+      if (!mounted) return;
       widget.onRegistered();
       return;
     }

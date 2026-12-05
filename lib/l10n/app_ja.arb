@@ -3,7 +3,6 @@
   "console": "コンソール",
   "modeLabel": "モード",
   "statusLabel": "ステータス",
-  "seeAll": "すべて表示",
   "sectionHelp": "ヘルプ",
   "sectionAdvanced": "詳細設定",
   "versionLabel": "バージョン",
@@ -412,10 +411,6 @@
   "editServer": "サーバーを編集",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "エディション",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "メールアドレス",
   "@emailAddressHint": {
@@ -1050,10 +1045,6 @@
   "onboardingNavPreviewProfile": "プロフィール",
   "onboardingNavPreviewEmpty": "空",
   "onboardingCustomizeDetail": "詳しくカスタマイズ →",
-  "sectionRecentActivity": "最近のアクティビティ",
-  "activityPackSubmitted": "パックを送信",
-  "activityPackApproved": "パックが承認されました",
-  "activityPackRejected": "パックが承認されませんでした",
   "timeJustNow": "今",
   "timeMinutesAgo": "{count}分前",
   "@timeMinutesAgo": {
@@ -1079,14 +1070,6 @@
       }
     }
   },
-  "timeMonthsAgo": "{count}か月前",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "通知",
   "sectionNotificationTypes": "通知の種類",
   "notifMarkAllRead": "すべて既読にする",
@@ -1100,8 +1083,6 @@
       }
     }
   },
-  "notifPackApproved": "パックが承認されました",
-  "notifPackRejected": "パックが承認されませんでした",
   "notifFriendRequest": "{actor}からフレンド申請が届きました",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1119,8 +1100,6 @@
     }
   },
   "notifPrefCommentReceived": "コメント受信",
-  "notifPrefPackApproved": "パック承認",
-  "notifPrefPackRejected": "パック拒否",
   "notifPrefFriendRequest": "フレンド申請",
   "notifPrefFriendAccepted": "フレンド追加",
   "feedbackLoginRequiredTitle": "フィードバックを送信するにはログインしてください",
@@ -1289,5 +1268,6 @@
   "commentsSignIn": "コメントするにはサインインしてください。",
   "commentsVerifyEmail": "コメントするにはメールを確認してください。",
   "commentsRestricted": "現在コメントできません。",
-  "commentsFailed": "投稿できませんでした。もう一度お試しください。"
+  "commentsFailed": "投稿できませんでした。もう一度お試しください。",
+  "rpRegisterFirst": "先にアカウントの設定を完了してから、パックをアップロードしてください。"
 }

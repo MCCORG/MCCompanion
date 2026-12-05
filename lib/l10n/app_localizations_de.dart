@@ -18,9 +18,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get statusLabel => 'Status';
 
   @override
-  String get seeAll => 'Alle anzeigen';
-
-  @override
   String get sectionHelp => 'Hilfe';
 
   @override
@@ -915,9 +912,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get serverDescriptionExampleHint => 'Survival-Server mit Freunden';
 
   @override
-  String get editionLabel => 'Edition';
-
-  @override
   String get nameLabel => 'Name';
 
   @override
@@ -1461,18 +1455,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Letzte Aktivitäten';
-
-  @override
-  String get activityPackSubmitted => 'Pack eingereicht';
-
-  @override
-  String get activityPackApproved => 'Pack genehmigt';
-
-  @override
-  String get activityPackRejected => 'Pack nicht genehmigt';
-
-  @override
   String get timeJustNow => 'gerade eben';
 
   @override
@@ -1488,11 +1470,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return 'vor $count Tagen';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return 'vor $count Mon.';
   }
 
   @override
@@ -1517,12 +1494,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Pack genehmigt';
-
-  @override
-  String get notifPackRejected => 'Pack nicht genehmigt';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor hat dir eine Freundschaftsanfrage geschickt';
   }
@@ -1534,12 +1505,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Kommentar erhalten';
-
-  @override
-  String get notifPrefPackApproved => 'Pack genehmigt';
-
-  @override
-  String get notifPrefPackRejected => 'Pack abgelehnt';
 
   @override
   String get notifPrefFriendRequest => 'Freundschaftsanfrage';
@@ -2014,4 +1979,8 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get commentsFailed =>
       'Das hat nicht geklappt. Versuch es noch einmal.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Richte zuerst dein Konto fertig ein und lade dann dein Pack hoch.';
 }

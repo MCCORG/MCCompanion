@@ -3,7 +3,6 @@
   "console": "Консоль",
   "modeLabel": "Режим",
   "statusLabel": "Статус",
-  "seeAll": "Показать все",
   "sectionHelp": "Помощь",
   "sectionAdvanced": "Дополнительно",
   "versionLabel": "Версия",
@@ -412,10 +411,6 @@
   "editServer": "Редактировать сервер",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "Издание",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "Адрес электронной почты",
   "@emailAddressHint": {
@@ -1050,10 +1045,6 @@
   "onboardingNavPreviewProfile": "Профиль",
   "onboardingNavPreviewEmpty": "Пусто",
   "onboardingCustomizeDetail": "Настроить подробнее →",
-  "sectionRecentActivity": "Последняя активность",
-  "activityPackSubmitted": "Пак отправлен",
-  "activityPackApproved": "Пак одобрен",
-  "activityPackRejected": "Пак не одобрен",
   "timeJustNow": "только что",
   "timeMinutesAgo": "{count} мин. назад",
   "@timeMinutesAgo": {
@@ -1079,14 +1070,6 @@
       }
     }
   },
-  "timeMonthsAgo": "{count} мес. назад",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "Уведомления",
   "sectionNotificationTypes": "Типы уведомлений",
   "notifMarkAllRead": "Отметить всё как прочитанное",
@@ -1100,8 +1083,6 @@
       }
     }
   },
-  "notifPackApproved": "Пак одобрен",
-  "notifPackRejected": "Пак не одобрен",
   "notifFriendRequest": "{actor} отправил вам запрос в друзья",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1119,8 +1100,6 @@
     }
   },
   "notifPrefCommentReceived": "Получен комментарий",
-  "notifPrefPackApproved": "Пак одобрен",
-  "notifPrefPackRejected": "Пак отклонён",
   "notifPrefFriendRequest": "Запрос в друзья",
   "notifPrefFriendAccepted": "Друг добавлен",
   "feedbackLoginRequiredTitle": "Войдите, чтобы отправить отзыв",
@@ -1289,5 +1268,6 @@
   "commentsSignIn": "Войди, чтобы комментировать.",
   "commentsVerifyEmail": "Подтверди почту, чтобы комментировать.",
   "commentsRestricted": "Сейчас ты не можешь комментировать.",
-  "commentsFailed": "Не получилось. Попробуй ещё раз."
+  "commentsFailed": "Не получилось. Попробуй ещё раз.",
+  "rpRegisterFirst": "Сначала завершите настройку аккаунта, затем загрузите пак."
 }

@@ -3,7 +3,6 @@
   "console": "Konsole",
   "modeLabel": "Modus",
   "statusLabel": "Status",
-  "seeAll": "Alle anzeigen",
   "sectionHelp": "Hilfe",
   "sectionAdvanced": "Erweitert",
   "versionLabel": "Version",
@@ -412,10 +411,6 @@
   "editServer": "Server bearbeiten",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "Edition",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "E-Mail-Adresse",
   "@emailAddressHint": {
@@ -1050,10 +1045,6 @@
   "onboardingNavPreviewProfile": "Profil",
   "onboardingNavPreviewEmpty": "Leer",
   "onboardingCustomizeDetail": "Im Detail anpassen →",
-  "sectionRecentActivity": "Letzte Aktivitäten",
-  "activityPackSubmitted": "Pack eingereicht",
-  "activityPackApproved": "Pack genehmigt",
-  "activityPackRejected": "Pack nicht genehmigt",
   "timeJustNow": "gerade eben",
   "timeMinutesAgo": "vor {count} Min.",
   "@timeMinutesAgo": {
@@ -1079,14 +1070,6 @@
       }
     }
   },
-  "timeMonthsAgo": "vor {count} Mon.",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "Benachrichtigungen",
   "sectionNotificationTypes": "Benachrichtigungstypen",
   "notifMarkAllRead": "Alle als gelesen markieren",
@@ -1100,8 +1083,6 @@
       }
     }
   },
-  "notifPackApproved": "Pack genehmigt",
-  "notifPackRejected": "Pack nicht genehmigt",
   "notifFriendRequest": "{actor} hat dir eine Freundschaftsanfrage geschickt",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1119,8 +1100,6 @@
     }
   },
   "notifPrefCommentReceived": "Kommentar erhalten",
-  "notifPrefPackApproved": "Pack genehmigt",
-  "notifPrefPackRejected": "Pack abgelehnt",
   "notifPrefFriendRequest": "Freundschaftsanfrage",
   "notifPrefFriendAccepted": "Freund hinzugefügt",
   "feedbackLoginRequiredTitle": "Melde dich an, um Feedback zu senden",
@@ -1289,5 +1268,6 @@
   "commentsSignIn": "Melde dich an, um zu kommentieren.",
   "commentsVerifyEmail": "Bestätige deine E-Mail, um zu kommentieren.",
   "commentsRestricted": "Du kannst gerade nicht kommentieren.",
-  "commentsFailed": "Das hat nicht geklappt. Versuch es noch einmal."
+  "commentsFailed": "Das hat nicht geklappt. Versuch es noch einmal.",
+  "rpRegisterFirst": "Richte zuerst dein Konto fertig ein und lade dann dein Pack hoch."
 }

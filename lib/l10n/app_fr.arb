@@ -3,7 +3,6 @@
   "console": "Console",
   "modeLabel": "Mode",
   "statusLabel": "Statut",
-  "seeAll": "Tout voir",
   "sectionHelp": "Aide",
   "sectionAdvanced": "Avancé",
   "versionLabel": "Version",
@@ -412,10 +411,6 @@
   "editServer": "Modifier le serveur",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "Édition",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "Adresse e-mail",
   "@emailAddressHint": {
@@ -1050,10 +1045,6 @@
   "onboardingNavPreviewProfile": "Profil",
   "onboardingNavPreviewEmpty": "Vide",
   "onboardingCustomizeDetail": "Personnaliser en détail →",
-  "sectionRecentActivity": "Activité récente",
-  "activityPackSubmitted": "Pack soumis",
-  "activityPackApproved": "Pack approuvé",
-  "activityPackRejected": "Pack non approuvé",
   "timeJustNow": "à l'instant",
   "timeMinutesAgo": "il y a {count} min",
   "@timeMinutesAgo": {
@@ -1079,14 +1070,6 @@
       }
     }
   },
-  "timeMonthsAgo": "il y a {count} mois",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "Notifications",
   "sectionNotificationTypes": "Types de notification",
   "notifMarkAllRead": "Tout marquer comme lu",
@@ -1100,8 +1083,6 @@
       }
     }
   },
-  "notifPackApproved": "Pack approuvé",
-  "notifPackRejected": "Pack non approuvé",
   "notifFriendRequest": "{actor} vous a envoyé une demande d'ami",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1119,8 +1100,6 @@
     }
   },
   "notifPrefCommentReceived": "Commentaire reçu",
-  "notifPrefPackApproved": "Pack approuvé",
-  "notifPrefPackRejected": "Pack rejeté",
   "notifPrefFriendRequest": "Demande d'ami",
   "notifPrefFriendAccepted": "Ami ajouté",
   "feedbackLoginRequiredTitle": "Connectez-vous pour envoyer un retour",
@@ -1289,5 +1268,6 @@
   "commentsSignIn": "Connecte-toi pour commenter.",
   "commentsVerifyEmail": "Confirme ton e-mail pour commenter.",
   "commentsRestricted": "Tu ne peux pas commenter pour le moment.",
-  "commentsFailed": "Échec. Réessaie."
+  "commentsFailed": "Échec. Réessaie.",
+  "rpRegisterFirst": "Termine d'abord la configuration de ton compte, puis envoie ton pack."
 }

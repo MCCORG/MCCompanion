@@ -18,9 +18,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statusLabel => 'Estado';
 
   @override
-  String get seeAll => 'Ver todo';
-
-  @override
   String get sectionHelp => 'Ayuda';
 
   @override
@@ -917,9 +914,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Servidor supervivencia con amigos';
 
   @override
-  String get editionLabel => 'Edición';
-
-  @override
   String get nameLabel => 'Nombre';
 
   @override
@@ -1462,18 +1456,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Actividad reciente';
-
-  @override
-  String get activityPackSubmitted => 'Pack enviado';
-
-  @override
-  String get activityPackApproved => 'Pack aprobado';
-
-  @override
-  String get activityPackRejected => 'Pack no aprobado';
-
-  @override
   String get timeJustNow => 'ahora mismo';
 
   @override
@@ -1489,11 +1471,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return 'hace $count días';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return 'hace $count meses';
   }
 
   @override
@@ -1518,12 +1495,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Pack aprobado';
-
-  @override
-  String get notifPackRejected => 'Pack no aprobado';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor te envió una solicitud de amistad';
   }
@@ -1535,12 +1506,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Comentario recibido';
-
-  @override
-  String get notifPrefPackApproved => 'Pack aprobado';
-
-  @override
-  String get notifPrefPackRejected => 'Pack rechazado';
 
   @override
   String get notifPrefFriendRequest => 'Solicitud de amistad';
@@ -2012,4 +1977,8 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get commentsFailed => 'No se pudo publicar. Inténtalo de nuevo.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Primero termina de configurar tu cuenta y luego sube tu pack.';
 }

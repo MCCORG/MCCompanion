@@ -144,12 +144,6 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get statusLabel;
 
-  /// No description provided for @seeAll.
-  ///
-  /// In en, this message translates to:
-  /// **'See all'**
-  String get seeAll;
-
   /// No description provided for @sectionHelp.
   ///
   /// In en, this message translates to:
@@ -1788,12 +1782,6 @@ abstract class AppLocalizations {
   /// **'Survival server with friends'**
   String get serverDescriptionExampleHint;
 
-  /// Label for the edition toggle in manage servers form
-  ///
-  /// In en, this message translates to:
-  /// **'Edition'**
-  String get editionLabel;
-
   /// Generic Name field label
   ///
   /// In en, this message translates to:
@@ -2760,30 +2748,6 @@ abstract class AppLocalizations {
   /// **'{count}d ago'**
   String daysAgo(int count);
 
-  /// Section header for the recent activity feed in the profile tab
-  ///
-  /// In en, this message translates to:
-  /// **'Recent Activity'**
-  String get sectionRecentActivity;
-
-  /// Activity feed row: user submitted a resource pack
-  ///
-  /// In en, this message translates to:
-  /// **'Submitted pack'**
-  String get activityPackSubmitted;
-
-  /// Activity feed row: pack was approved
-  ///
-  /// In en, this message translates to:
-  /// **'Pack approved'**
-  String get activityPackApproved;
-
-  /// Activity feed row: pack was not approved
-  ///
-  /// In en, this message translates to:
-  /// **'Pack not approved'**
-  String get activityPackRejected;
-
   /// Relative timestamp: less than a minute ago
   ///
   /// In en, this message translates to:
@@ -2807,12 +2771,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}d ago'**
   String timeDaysAgo(int count);
-
-  /// Relative timestamp: X months ago
-  ///
-  /// In en, this message translates to:
-  /// **'{count}mo ago'**
-  String timeMonthsAgo(int count);
 
   /// Section header for the notifications feed in the bell tab
   ///
@@ -2850,18 +2808,6 @@ abstract class AppLocalizations {
   /// **'{actor} left a comment'**
   String notifCommentReceived(String actor);
 
-  /// Notification title: a submitted pack was approved
-  ///
-  /// In en, this message translates to:
-  /// **'Pack approved'**
-  String get notifPackApproved;
-
-  /// Notification title: a submitted pack was rejected
-  ///
-  /// In en, this message translates to:
-  /// **'Pack not approved'**
-  String get notifPackRejected;
-
   /// Notification title: someone sent a friend request
   ///
   /// In en, this message translates to:
@@ -2879,18 +2825,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comment received'**
   String get notifPrefCommentReceived;
-
-  /// Notification preference toggle label: pack approved
-  ///
-  /// In en, this message translates to:
-  /// **'Pack approved'**
-  String get notifPrefPackApproved;
-
-  /// Notification preference toggle label: pack rejected
-  ///
-  /// In en, this message translates to:
-  /// **'Pack rejected'**
-  String get notifPrefPackRejected;
 
   /// Notification preference toggle label: friend request
   ///
@@ -3743,6 +3677,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t post that. Try again.'**
   String get commentsFailed;
+
+  /// No description provided for @rpRegisterFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting up your account first, then upload your pack.'**
+  String get rpRegisterFirst;
 }
 
 class _AppLocalizationsDelegate

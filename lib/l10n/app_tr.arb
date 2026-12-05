@@ -3,7 +3,6 @@
   "console": "Konsol",
   "modeLabel": "Mod",
   "statusLabel": "Durum",
-  "seeAll": "Tümünü gör",
   "sectionHelp": "Yardım",
   "sectionAdvanced": "Gelişmiş",
   "versionLabel": "Sürüm",
@@ -412,10 +411,6 @@
   "editServer": "Sunucuyu düzenle",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "Sürüm",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "E-posta adresi",
   "@emailAddressHint": {
@@ -1050,10 +1045,6 @@
   "onboardingNavPreviewProfile": "Profil",
   "onboardingNavPreviewEmpty": "Boş",
   "onboardingCustomizeDetail": "Ayrıntılı özelleştir →",
-  "sectionRecentActivity": "Son etkinlik",
-  "activityPackSubmitted": "Paket gönderildi",
-  "activityPackApproved": "Paket onaylandı",
-  "activityPackRejected": "Paket onaylanmadı",
   "timeJustNow": "şimdi",
   "timeMinutesAgo": "{count} dk önce",
   "@timeMinutesAgo": {
@@ -1079,14 +1070,6 @@
       }
     }
   },
-  "timeMonthsAgo": "{count} ay önce",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "Bildirimler",
   "sectionNotificationTypes": "Bildirim türleri",
   "notifMarkAllRead": "Tümünü okundu işaretle",
@@ -1100,8 +1083,6 @@
       }
     }
   },
-  "notifPackApproved": "Paket onaylandı",
-  "notifPackRejected": "Paket onaylanmadı",
   "notifFriendRequest": "{actor} size arkadaşlık isteği gönderdi",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1119,8 +1100,6 @@
     }
   },
   "notifPrefCommentReceived": "Yorum alındı",
-  "notifPrefPackApproved": "Paket onaylandı",
-  "notifPrefPackRejected": "Paket reddedildi",
   "notifPrefFriendRequest": "Arkadaşlık isteği",
   "notifPrefFriendAccepted": "Arkadaş eklendi",
   "feedbackLoginRequiredTitle": "Geri bildirim göndermek için giriş yapın",
@@ -1289,5 +1268,6 @@
   "commentsSignIn": "Yorum yapmak için giriş yap.",
   "commentsVerifyEmail": "Yorum yapmak için e-postanı doğrula.",
   "commentsRestricted": "Şu anda yorum yapamazsın.",
-  "commentsFailed": "Gönderilemedi. Tekrar dene."
+  "commentsFailed": "Gönderilemedi. Tekrar dene.",
+  "rpRegisterFirst": "Önce hesabını kurmayı bitir, sonra paketini yükle."
 }
