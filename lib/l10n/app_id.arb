@@ -3,7 +3,6 @@
   "console": "Konsol",
   "modeLabel": "Mode",
   "statusLabel": "Status",
-  "seeAll": "Lihat semua",
   "sectionHelp": "Bantuan",
   "sectionAdvanced": "Lanjutan",
   "versionLabel": "Versi",
@@ -412,10 +411,6 @@
   "editServer": "Edit Server",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "Edisi",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "Alamat email",
   "@emailAddressHint": {
@@ -1046,10 +1041,6 @@
   "onboardingNavPreviewProfile": "Profil",
   "onboardingNavPreviewEmpty": "Kosong",
   "onboardingCustomizeDetail": "Kustomisasi lebih lanjut →",
-  "sectionRecentActivity": "Aktivitas terbaru",
-  "activityPackSubmitted": "Pack dikirim",
-  "activityPackApproved": "Pack disetujui",
-  "activityPackRejected": "Pack tidak disetujui",
   "timeJustNow": "baru saja",
   "timeMinutesAgo": "{count} mnt lalu",
   "@timeMinutesAgo": {
@@ -1075,14 +1066,6 @@
       }
     }
   },
-  "timeMonthsAgo": "{count} bln lalu",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "Notifikasi",
   "sectionNotificationTypes": "Jenis notifikasi",
   "notifMarkAllRead": "Tandai semua sudah dibaca",
@@ -1096,8 +1079,6 @@
       }
     }
   },
-  "notifPackApproved": "Pack disetujui",
-  "notifPackRejected": "Pack tidak disetujui",
   "notifFriendRequest": "{actor} mengirim permintaan pertemanan",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1115,8 +1096,6 @@
     }
   },
   "notifPrefCommentReceived": "Komentar diterima",
-  "notifPrefPackApproved": "Pack disetujui",
-  "notifPrefPackRejected": "Pack ditolak",
   "notifPrefFriendRequest": "Permintaan pertemanan",
   "notifPrefFriendAccepted": "Teman ditambahkan",
   "feedbackLoginRequiredTitle": "Masuk untuk mengirim masukan",
@@ -1286,5 +1265,6 @@
   "commentsSignIn": "Masuk untuk berkomentar.",
   "commentsVerifyEmail": "Verifikasi email kamu untuk berkomentar.",
   "commentsRestricted": "Kamu tidak bisa berkomentar saat ini.",
-  "commentsFailed": "Gagal mengirim. Coba lagi."
+  "commentsFailed": "Gagal mengirim. Coba lagi.",
+  "rpRegisterFirst": "Selesaikan dulu pengaturan akunmu, lalu unggah pack-mu."
 }

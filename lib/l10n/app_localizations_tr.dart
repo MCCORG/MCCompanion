@@ -18,9 +18,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get statusLabel => 'Durum';
 
   @override
-  String get seeAll => 'Tümünü gör';
-
-  @override
   String get sectionHelp => 'Yardım';
 
   @override
@@ -908,9 +905,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Arkadaşlarla hayatta kalma sunucusu';
 
   @override
-  String get editionLabel => 'Sürüm';
-
-  @override
   String get nameLabel => 'Ad';
 
   @override
@@ -1450,18 +1444,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get sectionRecentActivity => 'Son etkinlik';
-
-  @override
-  String get activityPackSubmitted => 'Paket gönderildi';
-
-  @override
-  String get activityPackApproved => 'Paket onaylandı';
-
-  @override
-  String get activityPackRejected => 'Paket onaylanmadı';
-
-  @override
   String get timeJustNow => 'şimdi';
 
   @override
@@ -1477,11 +1459,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String timeDaysAgo(int count) {
     return '$count gün önce';
-  }
-
-  @override
-  String timeMonthsAgo(int count) {
-    return '$count ay önce';
   }
 
   @override
@@ -1506,12 +1483,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get notifPackApproved => 'Paket onaylandı';
-
-  @override
-  String get notifPackRejected => 'Paket onaylanmadı';
-
-  @override
   String notifFriendRequest(String actor) {
     return '$actor size arkadaşlık isteği gönderdi';
   }
@@ -1523,12 +1494,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notifPrefCommentReceived => 'Yorum alındı';
-
-  @override
-  String get notifPrefPackApproved => 'Paket onaylandı';
-
-  @override
-  String get notifPrefPackRejected => 'Paket reddedildi';
 
   @override
   String get notifPrefFriendRequest => 'Arkadaşlık isteği';
@@ -1999,4 +1964,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get commentsFailed => 'Gönderilemedi. Tekrar dene.';
+
+  @override
+  String get rpRegisterFirst =>
+      'Önce hesabını kurmayı bitir, sonra paketini yükle.';
 }

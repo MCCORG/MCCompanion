@@ -53,7 +53,6 @@ class NetherNetDiscovery {
 
   bool get running => _socket != null;
 
-  Map<int, InternetAddress> get peers => Map.unmodifiable(_peers);
 
   void setAdvertisement({
     required String serverName,

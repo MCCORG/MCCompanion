@@ -480,7 +480,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   void _openManageServers() => _goTo(_pageManageServers);
 
   void _openResourcePack() {
-    if (AuthService.currentUser == null) {
+    if (AuthService.currentUser == null ||
+        (_profileKey.currentState?.isNotRegistered ?? false)) {
       _loginFromRp = true;
       _goTo(_pageProfile);
     } else {
@@ -961,6 +962,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           onGoToLogin: () => _goTo(_pageProfile),
         ),
       ResourcePackScreen(
+        onNeedsRegistration: () {
+          _loginFromRp = true;
+          _goTo(_pageProfile);
+          _profileKey.currentState?.recheckAuth();
+        },
         onBack: () {
           _connectorKey.currentState?.reloadResourcePackUrl();
           _goTo(_pageConnector);

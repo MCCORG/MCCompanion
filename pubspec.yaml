@@ -2,7 +2,7 @@ name: MCCompanion
 description: "A Minecraft companion app."
 
 publish_to: 'none'
-version: 5.2.0+59
+version: 5.2.1+60
 
 environment:
   sdk: ^3.8.1

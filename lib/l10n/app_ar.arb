@@ -3,7 +3,6 @@
   "console": "وحدة التحكم",
   "modeLabel": "الوضع",
   "statusLabel": "الحالة",
-  "seeAll": "عرض الكل",
   "sectionHelp": "مساعدة",
   "sectionAdvanced": "متقدم",
   "versionLabel": "الإصدار",
@@ -412,10 +411,6 @@
   "editServer": "تعديل الخادم",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "الإصدار",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "البريد الإلكتروني",
   "@emailAddressHint": {
@@ -1050,10 +1045,6 @@
   "onboardingNavPreviewProfile": "الملف الشخصي",
   "onboardingNavPreviewEmpty": "فارغ",
   "onboardingCustomizeDetail": "تخصيص بالتفصيل ←",
-  "sectionRecentActivity": "النشاط الأخير",
-  "activityPackSubmitted": "تم إرسال الحزمة",
-  "activityPackApproved": "تمت الموافقة على الحزمة",
-  "activityPackRejected": "لم تتم الموافقة على الحزمة",
   "timeJustNow": "الآن",
   "timeMinutesAgo": "منذ {count} د",
   "@timeMinutesAgo": {
@@ -1079,14 +1070,6 @@
       }
     }
   },
-  "timeMonthsAgo": "منذ {count} أشهر",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "الإشعارات",
   "sectionNotificationTypes": "أنواع الإشعارات",
   "notifMarkAllRead": "تحديد الكل كمقروء",
@@ -1100,8 +1083,6 @@
       }
     }
   },
-  "notifPackApproved": "تمت الموافقة على الحزمة",
-  "notifPackRejected": "لم تتم الموافقة على الحزمة",
   "notifFriendRequest": "{actor} أرسل لك طلب صداقة",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1119,8 +1100,6 @@
     }
   },
   "notifPrefCommentReceived": "تعليق مستلم",
-  "notifPrefPackApproved": "حزمة موافق عليها",
-  "notifPrefPackRejected": "حزمة مرفوضة",
   "notifPrefFriendRequest": "طلب صداقة",
   "notifPrefFriendAccepted": "صديق مضاف",
   "feedbackLoginRequiredTitle": "سجّل الدخول لإرسال الملاحظات",
@@ -1289,5 +1268,6 @@
   "commentsSignIn": "سجّل الدخول للتعليق.",
   "commentsVerifyEmail": "أكّد بريدك الإلكتروني للتعليق.",
   "commentsRestricted": "لا يمكنك التعليق الآن.",
-  "commentsFailed": "تعذّر النشر. حاول مرة أخرى."
+  "commentsFailed": "تعذّر النشر. حاول مرة أخرى.",
+  "rpRegisterFirst": "أكمل إعداد حسابك أولاً، ثم ارفع الحزمة."
 }

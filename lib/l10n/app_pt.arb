@@ -3,7 +3,6 @@
   "console": "Console",
   "modeLabel": "Modo",
   "statusLabel": "Estado",
-  "seeAll": "Ver tudo",
   "sectionHelp": "Ajuda",
   "sectionAdvanced": "Avançado",
   "versionLabel": "Versão",
@@ -412,10 +411,6 @@
   "editServer": "Editar servidor",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "Edição",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "Endereço de email",
   "@emailAddressHint": {
@@ -1050,10 +1045,6 @@
   "onboardingNavPreviewProfile": "Perfil",
   "onboardingNavPreviewEmpty": "Vazio",
   "onboardingCustomizeDetail": "Personalizar em detalhes →",
-  "sectionRecentActivity": "Atividade recente",
-  "activityPackSubmitted": "Pack enviado",
-  "activityPackApproved": "Pack aprovado",
-  "activityPackRejected": "Pack não aprovado",
   "timeJustNow": "agora mesmo",
   "timeMinutesAgo": "há {count} min",
   "@timeMinutesAgo": {
@@ -1079,14 +1070,6 @@
       }
     }
   },
-  "timeMonthsAgo": "há {count} meses",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "Notificações",
   "sectionNotificationTypes": "Tipos de notificação",
   "notifMarkAllRead": "Marcar tudo como lido",
@@ -1100,8 +1083,6 @@
       }
     }
   },
-  "notifPackApproved": "Pack aprovado",
-  "notifPackRejected": "Pack não aprovado",
   "notifFriendRequest": "{actor} enviou uma solicitação de amizade",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1119,8 +1100,6 @@
     }
   },
   "notifPrefCommentReceived": "Comentário recebido",
-  "notifPrefPackApproved": "Pack aprovado",
-  "notifPrefPackRejected": "Pack rejeitado",
   "notifPrefFriendRequest": "Solicitação de amizade",
   "notifPrefFriendAccepted": "Amigo adicionado",
   "feedbackLoginRequiredTitle": "Inicie sessão para enviar feedback",
@@ -1289,5 +1268,6 @@
   "commentsSignIn": "Inicia sessão para comentar.",
   "commentsVerifyEmail": "Confirma o teu e-mail para comentar.",
   "commentsRestricted": "Não podes comentar neste momento.",
-  "commentsFailed": "Não foi possível publicar. Tenta novamente."
+  "commentsFailed": "Não foi possível publicar. Tenta novamente.",
+  "rpRegisterFirst": "Termine de configurar sua conta primeiro e depois envie seu pack."
 }

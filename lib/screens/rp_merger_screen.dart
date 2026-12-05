@@ -78,13 +78,28 @@ class _SavedMerge {
 
 class RpMergerWidget extends StatefulWidget {
   final void Function(String path, String filename) onActivated;
-  const RpMergerWidget({super.key, required this.onActivated});
+  final VoidCallback? onNeedsRegistration;
+  const RpMergerWidget({
+    super.key,
+    required this.onActivated,
+    this.onNeedsRegistration,
+  });
 
   @override
   State<RpMergerWidget> createState() => _RpMergerWidgetState();
 }
 
 const _uploadTimeout = Duration(minutes: 3);
+
+bool _isNotRegistered(int status, String body) {
+  if (status != 403) return false;
+  try {
+    return (jsonDecode(body) as Map<String, dynamic>)['error'] ==
+        'not_registered';
+  } catch (_) {
+    return false;
+  }
+}
 
 class _RpMergerWidgetState extends State<RpMergerWidget> {
   final List<_PackEntry> _packs = [];
@@ -395,6 +410,16 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
         if (!mounted) return;
         setState(() => _activatingId = null);
         widget.onActivated(url, merge.filename);
+      } else if (_isNotRegistered(streamed.statusCode, body)) {
+        if (!mounted) return;
+        setState(() => _activatingId = null);
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.rpRegisterFirst,
+          icon: Icons.person_add_alt_1_rounded,
+          color: AppTheme.warning,
+        );
+        widget.onNeedsRegistration?.call();
       } else {
         throw Exception('Upload failed (${streamed.statusCode})');
       }

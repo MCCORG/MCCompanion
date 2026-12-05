@@ -34,6 +34,7 @@ class UserService {
       _cachedMe?.username ?? _cachedSocial?.user?.username;
   static DateTime? _cachedMeAt;
   static Future<UserModel?>? _meInFlight;
+  static int _epoch = 0;
 
   static const _meCacheTtl = Duration(seconds: 30);
 
@@ -57,6 +58,7 @@ class UserService {
   }
 
   static Future<UserModel?> _fetchMe() async {
+    final epoch = _epoch;
     try {
       final res = await http
           .get(
@@ -69,6 +71,7 @@ class UserService {
         _isAdmin = body['isAdmin'] as bool? ?? false;
         _moderation = ModerationStatus.fromJson(body['moderation']);
         final user = UserModel.fromJson(body['user'] as Map<String, dynamic>);
+        if (epoch != _epoch) return user;
         _cachedMe = user;
         _cachedMeAt = DateTime.now();
         return user;
@@ -80,6 +83,9 @@ class UserService {
   }
 
   static void invalidateMe() {
+    _epoch++;
+    _meInFlight = null;
+    _socialInFlight = null;
     _cachedMe = null;
     _cachedMeAt = null;
     _cachedSocial = null;
@@ -124,6 +130,7 @@ class UserService {
           .timeout(_timeout);
       final body = jsonDecode(res.body) as Map<String, dynamic>;
       if (res.statusCode == 201) {
+        invalidateMe();
         return (
           user: UserModel.fromJson(body['user'] as Map<String, dynamic>),
           error: null,
@@ -481,6 +488,7 @@ class UserService {
   }
 
   static Future<SocialInit?> _fetchSocialInit() async {
+    final epoch = _epoch;
     try {
       final res = await http
           .get(
@@ -488,7 +496,7 @@ class UserService {
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
-      if (res.statusCode == 200) {
+      if (res.statusCode == 200 && epoch == _epoch) {
         final body = jsonDecode(res.body) as Map<String, dynamic>;
         _isAdmin = body['isAdmin'] as bool? ?? false;
         FeedbackService.unreadTickets.value =

@@ -3,7 +3,6 @@
   "console": "কনসোল",
   "modeLabel": "মোড",
   "statusLabel": "স্ট্যাটাস",
-  "seeAll": "সব দেখুন",
   "sectionHelp": "সহায়তা",
   "sectionAdvanced": "উন্নত",
   "versionLabel": "সংস্করণ",
@@ -412,10 +411,6 @@
   "editServer": "সার্ভার সম্পাদনা করুন",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "সংস্করণ",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "ইমেইল ঠিকানা",
   "@emailAddressHint": {
@@ -1050,10 +1045,6 @@
   "onboardingNavPreviewProfile": "প্রোফাইল",
   "onboardingNavPreviewEmpty": "খালি",
   "onboardingCustomizeDetail": "বিস্তারিত কাস্টমাইজ করুন →",
-  "sectionRecentActivity": "সাম্প্রতিক কার্যক্রম",
-  "activityPackSubmitted": "প্যাক জমা দেওয়া হয়েছে",
-  "activityPackApproved": "প্যাক অনুমোদিত",
-  "activityPackRejected": "প্যাক অনুমোদিত হয়নি",
   "timeJustNow": "এইমাত্র",
   "timeMinutesAgo": "{count} মিনিট আগে",
   "@timeMinutesAgo": {
@@ -1079,14 +1070,6 @@
       }
     }
   },
-  "timeMonthsAgo": "{count} মাস আগে",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "বিজ্ঞপ্তি",
   "sectionNotificationTypes": "বিজ্ঞপ্তির ধরন",
   "notifMarkAllRead": "সব পঠিত হিসেবে চিহ্নিত করুন",
@@ -1100,8 +1083,6 @@
       }
     }
   },
-  "notifPackApproved": "প্যাক অনুমোদিত",
-  "notifPackRejected": "প্যাক অনুমোদিত হয়নি",
   "notifFriendRequest": "{actor} আপনাকে বন্ধুত্বের অনুরোধ পাঠিয়েছে",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1119,8 +1100,6 @@
     }
   },
   "notifPrefCommentReceived": "মন্তব্য প্রাপ্ত",
-  "notifPrefPackApproved": "প্যাক অনুমোদিত",
-  "notifPrefPackRejected": "প্যাক প্রত্যাখ্যাত",
   "notifPrefFriendRequest": "বন্ধুত্বের অনুরোধ",
   "notifPrefFriendAccepted": "বন্ধু যোগ করা হয়েছে",
   "feedbackLoginRequiredTitle": "মতামত পাঠাতে লগ ইন করুন",
@@ -1289,5 +1268,6 @@
   "commentsSignIn": "মন্তব্য করতে সাইন ইন করুন।",
   "commentsVerifyEmail": "মন্তব্য করতে আপনার ইমেল যাচাই করুন।",
   "commentsRestricted": "এই মুহূর্তে আপনি মন্তব্য করতে পারবেন না।",
-  "commentsFailed": "পোস্ট করা যায়নি। আবার চেষ্টা করুন।"
+  "commentsFailed": "পোস্ট করা যায়নি। আবার চেষ্টা করুন।",
+  "rpRegisterFirst": "আগে তোমার অ্যাকাউন্ট সেটআপ শেষ করো, তারপর প্যাক আপলোড করো।"
 }

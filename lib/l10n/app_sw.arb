@@ -3,7 +3,6 @@
   "console": "Konsoli",
   "modeLabel": "Hali",
   "statusLabel": "Hali",
-  "seeAll": "Ona zote",
   "sectionHelp": "Msaada",
   "sectionAdvanced": "Kina",
   "versionLabel": "Toleo",
@@ -412,10 +411,6 @@
   "editServer": "Hariri Seva",
   "@editServer": {
     "description": "Title for edit server form in manage servers"
-  },
-  "editionLabel": "Toleo",
-  "@editionLabel": {
-    "description": "Label for the edition toggle in manage servers form"
   },
   "emailAddressHint": "Anwani ya barua pepe",
   "@emailAddressHint": {
@@ -1046,10 +1041,6 @@
   "onboardingNavPreviewProfile": "Wasifu",
   "onboardingNavPreviewEmpty": "Tupu",
   "onboardingCustomizeDetail": "Binafsisha kwa undani →",
-  "sectionRecentActivity": "Shughuli za hivi karibuni",
-  "activityPackSubmitted": "Pakiti imetumwa",
-  "activityPackApproved": "Pakiti imeidhinishwa",
-  "activityPackRejected": "Pakiti haikuidhinishwa",
   "timeJustNow": "sasa hivi",
   "timeMinutesAgo": "dakika {count} zilizopita",
   "@timeMinutesAgo": {
@@ -1075,14 +1066,6 @@
       }
     }
   },
-  "timeMonthsAgo": "miezi {count} iliyopita",
-  "@timeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "sectionNotifications": "Arifa",
   "sectionNotificationTypes": "Aina za arifa",
   "notifMarkAllRead": "Weka alama zote kama zilizosomwa",
@@ -1096,8 +1079,6 @@
       }
     }
   },
-  "notifPackApproved": "Pakiti imeidhinishwa",
-  "notifPackRejected": "Pakiti haikuidhinishwa",
   "notifFriendRequest": "{actor} amekutumia ombi la urafiki",
   "@notifFriendRequest": {
     "placeholders": {
@@ -1115,8 +1096,6 @@
     }
   },
   "notifPrefCommentReceived": "Maoni yamepokelewa",
-  "notifPrefPackApproved": "Pakiti imeidhinishwa",
-  "notifPrefPackRejected": "Pakiti imekataliwa",
   "notifPrefFriendRequest": "Ombi la urafiki",
   "notifPrefFriendAccepted": "Rafiki ameongezwa",
   "feedbackLoginRequiredTitle": "Ingia ili kutuma maoni",
@@ -1286,5 +1265,6 @@
   "commentsSignIn": "Ingia ili kutoa maoni.",
   "commentsVerifyEmail": "Thibitisha barua pepe yako ili kutoa maoni.",
   "commentsRestricted": "Huwezi kutoa maoni kwa sasa.",
-  "commentsFailed": "Imeshindikana kutuma. Jaribu tena."
+  "commentsFailed": "Imeshindikana kutuma. Jaribu tena.",
+  "rpRegisterFirst": "Kamilisha kwanza kuweka akaunti yako, kisha pakia pakiti yako."
 }
