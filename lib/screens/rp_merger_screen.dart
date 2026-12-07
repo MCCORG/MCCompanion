@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:archive/archive_io.dart';
 import 'package:crypto/crypto.dart';
 import 'package:desktop_drop/desktop_drop.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -242,10 +242,15 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
     if (picked.isEmpty) return;
     for (final f in picked) {
       if (!mounted || _packs.length >= 4) break;
-      if (f.bytes != null) {
-        await _addPackFromBytes(f.bytes!, name: f.name, size: f.size);
-      } else if (f.path != null) {
-        await _addPackFromPath(f.path!, size: f.size);
+      final size = f.lengthSync() ?? await f.length() ?? 0;
+      if (f.path != null) {
+        await _addPackFromPath(f.path!, size: size);
+      } else {
+        await _addPackFromBytes(
+          await f.readAsBytes(),
+          name: f.name,
+          size: size,
+        );
       }
     }
   }
@@ -307,9 +312,17 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
           final manifestJson =
               jsonDecode(utf8.decode(merged[manifestKey]!))
                   as Map<String, dynamic>;
-          final contentHash = sha256
-              .convert(merged.values.expand((b) => b).toList())
-              .toString();
+          late Digest digest;
+          final hashInput = sha256.startChunkedConversion(
+            ChunkedConversionSink<Digest>.withCallback(
+              (out) => digest = out.single,
+            ),
+          );
+          for (final bytes in merged.values) {
+            hashInput.add(bytes);
+          }
+          hashInput.close();
+          final contentHash = digest.toString();
           final header = manifestJson['header'] as Map<String, dynamic>? ?? {};
           header['uuid'] = _hashToUuid(contentHash);
           manifestJson['header'] = header;
@@ -326,7 +339,9 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
           }
           final newManifest = utf8.encode(jsonEncode(manifestJson));
           merged[manifestKey] = newManifest;
-        } catch (_) {}
+        } catch (e) {
+          debugPrint('[RpMerger] could not rewrite manifest: $e');
+        }
       }
 
       final outArchive = Archive();

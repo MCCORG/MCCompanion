@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/session_heartbeat.dart';
 import '../widgets/connection/friends_playing_strip.dart';
 import '../widgets/components/swipe_back.dart';
@@ -266,7 +266,9 @@ class HomeScreenState extends State<HomeScreen> {
         _cachedBedrockAccounts = accounts;
         _selectedBedrockXuid = validXuid;
       });
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('[Connector] could not load Bedrock accounts: $e');
+    }
   }
 
   String? _getBedrockGamertag() {

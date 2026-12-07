@@ -1,7 +1,7 @@
 import '../services/social_badge.dart';
 import 'dart:async';
 import 'package:app_links/app_links.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../services/navigation_controller.dart';
 import '../services/locale_provider.dart';

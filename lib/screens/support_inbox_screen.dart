@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
 import '../services/support_service.dart';
@@ -506,10 +506,14 @@ class _SupportChatScreenState extends State<SupportChatScreen> {
   void initState() {
     super.initState();
     _load();
-    _pollTimer = Timer.periodic(
-      const Duration(seconds: 10),
-      (_) => _load(silent: true),
-    );
+    _pollTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+      final state = WidgetsBinding.instance.lifecycleState;
+      if (state == AppLifecycleState.paused ||
+          state == AppLifecycleState.hidden) {
+        return;
+      }
+      _load(silent: true);
+    });
   }
 
   @override

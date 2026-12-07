@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../design/design.dart';
 import '../l10n/app_localizations.dart';
@@ -159,6 +159,7 @@ class _Banner extends StatelessWidget {
         aspectRatio: 468 / 60,
         child: Image.network(
           url,
+          cacheWidth: 1000,
           fit: BoxFit.cover,
           filterQuality: FilterQuality.none,
           errorBuilder: (_, _, _) => ColoredBox(color: DsColor.inset),
@@ -192,6 +193,8 @@ class _Icon extends StatelessWidget {
         child: server.iconUrl != null && server.iconUrl!.isNotEmpty
             ? Image.network(
                 server.iconUrl!,
+                cacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
+                    .round(),
                 width: size,
                 height: size,
                 fit: BoxFit.cover,

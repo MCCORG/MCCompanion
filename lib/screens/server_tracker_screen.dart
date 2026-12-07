@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/theme_service.dart';
 import '../l10n/app_localizations.dart';
 import '../models/tracked_server_model.dart';

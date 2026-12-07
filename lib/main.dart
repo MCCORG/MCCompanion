@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -7,6 +7,7 @@ import 'layout/ui_scale.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
+import 'services/auth_service.dart';
 import 'services/locale_provider.dart';
 import 'services/home_customization_service.dart';
 import 'services/theme_service.dart';
@@ -14,15 +15,22 @@ import 'services/distribution_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (!Platform.isLinux) {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+  Future<void> startFirebase() async {
+    if (!Platform.isLinux) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    }
+    await AuthService.restoreDesktopSession();
   }
-  await DistributionService.init();
-  await loadSavedLocale();
-  await HomeCustomizationService.instance.load();
-  await ThemeService.instance.load();
+
+  await Future.wait([
+    startFirebase(),
+    DistributionService.init(),
+    loadSavedLocale(),
+    HomeCustomizationService.instance.load(),
+    ThemeService.instance.load(),
+  ]);
 
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(

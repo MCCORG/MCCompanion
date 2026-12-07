@@ -4,7 +4,9 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'auth_service.dart';
 import 'user_service.dart';
 
 @pragma('vm:entry-point')
@@ -20,7 +22,9 @@ class PushNotificationService {
   static bool _initialized = false;
   static void Function(RemoteMessage message)? _onTap;
   static void Function(RemoteMessage message)? onForegroundMessage;
-  static StreamSubscription<String>? _tokenRefreshSub;
+  static StreamSubscription<String>? _registeredSub;
+  static String? _fid;
+  static const _kLegacyTokenMigrated = 'fcm_legacy_token_migrated';
   static StreamSubscription<RemoteMessage>? _messageOpenedSub;
   static StreamSubscription<RemoteMessage>? _foregroundSub;
   static StreamSubscription<RemoteMessage>? _foregroundHookSub;
@@ -64,7 +68,7 @@ class PushNotificationService {
 
     if (Platform.isAndroid) {
       await _localNotifications.initialize(
-        const InitializationSettings(
+        settings: const InitializationSettings(
           android: AndroidInitializationSettings('@drawable/ic_notification'),
         ),
         onDidReceiveNotificationResponse: (details) {
@@ -83,10 +87,13 @@ class PushNotificationService {
         final android = message.notification?.android;
         if (notification != null && android != null) {
           _localNotifications.show(
-            notification.hashCode,
-            notification.title,
-            notification.body,
-            NotificationDetails(
+            id:
+                (message.messageId ?? notification.hashCode.toString())
+                    .hashCode &
+                0x7fffffff,
+            title: notification.title,
+            body: notification.body,
+            notificationDetails: NotificationDetails(
               android: AndroidNotificationDetails(
                 _androidChannel.id,
                 _androidChannel.name,
@@ -106,8 +113,13 @@ class PushNotificationService {
       onForegroundMessage?.call(message);
     });
 
-    _tokenRefreshSub = _fcm.onTokenRefresh.listen((newToken) {
-      UserService.registerFcmToken(newToken);
+    _registeredSub = _fcm.onRegistered.listen((fid) {
+      final previous = _fid;
+      _fid = fid;
+      if (previous != null && previous != fid) {
+        unawaited(UserService.unregisterPushFid(previous));
+      }
+      unawaited(_sendFid(fid));
     });
 
     _messageOpenedSub = FirebaseMessaging.onMessageOpenedApp.listen((message) {
@@ -141,8 +153,8 @@ class PushNotificationService {
   static Future<void> onUserSigningOut() async {
     if (!_supportsPushNotifications) return;
     try {
-      final token = await _fcm.getToken();
-      if (token != null) await UserService.unregisterFcmToken(token);
+      final fid = _fid;
+      if (fid != null) await UserService.unregisterPushFid(fid);
     } catch (e) {
       debugPrint('[FCM] unregister on sign out error: $e');
     }
@@ -159,12 +171,12 @@ class PushNotificationService {
   }
 
   static Future<void> dispose() async {
-    await _tokenRefreshSub?.cancel();
+    await _registeredSub?.cancel();
     await _messageOpenedSub?.cancel();
     await _foregroundSub?.cancel();
     await _foregroundHookSub?.cancel();
     _foregroundHookSub = null;
-    _tokenRefreshSub = null;
+    _registeredSub = null;
     _messageOpenedSub = null;
     _foregroundSub = null;
     _initialized = false;
@@ -184,13 +196,30 @@ class PushNotificationService {
         }
       }
 
-      final token = await _fcm.getToken();
-      if (token != null) {
-        await UserService.registerFcmToken(token);
+      final fid = _fid;
+      if (fid != null) {
+        await _sendFid(fid);
+      } else {
+        await _fcm.register();
       }
     } catch (e) {
       debugPrint('[FCM] registerToken error: $e');
     }
+  }
+
+  static Future<void> _sendFid(String fid) async {
+    if (AuthService.currentUser == null) return;
+    final prefs = await SharedPreferences.getInstance();
+    String? legacy;
+    if (prefs.getBool(_kLegacyTokenMigrated) != true) {
+      try {
+        legacy = await _fcm.getToken();
+      } catch (e) {
+        debugPrint('[FCM] legacy token lookup failed: $e');
+      }
+    }
+    final ok = await UserService.registerPushFid(fid, replacesToken: legacy);
+    if (ok) await prefs.setBool(_kLegacyTokenMigrated, true);
   }
 
   static Future<void> onUserSignedIn() async {

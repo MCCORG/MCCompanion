@@ -484,7 +484,9 @@ class UserService {
   static Future<void> warmSocialInit() async {
     try {
       await getSocialInit();
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('[UserService] warmSocialInit failed: $e');
+    }
   }
 
   static Future<SocialInit?> _fetchSocialInit() async {
@@ -786,31 +788,36 @@ class UserService {
     }
   }
 
-  static Future<void> registerFcmToken(String token) async {
+  static Future<bool> registerPushFid(
+    String fid, {
+    String? replacesToken,
+  }) async {
     try {
-      await http
+      final res = await http
           .post(
             Uri.parse('$_base/api/users/me/fcm-token'),
             headers: await ApiClientBase.headers(),
-            body: jsonEncode({'token': token}),
+            body: jsonEncode({'fid': fid, 'replacesToken': ?replacesToken}),
           )
           .timeout(_timeout);
+      return res.statusCode == 200;
     } catch (e) {
-      debugPrint('[UserService.registerFcmToken] $e');
+      debugPrint('[UserService.registerPushFid] $e');
+      return false;
     }
   }
 
-  static Future<void> unregisterFcmToken(String token) async {
+  static Future<void> unregisterPushFid(String fid) async {
     try {
       await http
           .delete(
             Uri.parse('$_base/api/users/me/fcm-token'),
             headers: await ApiClientBase.headers(),
-            body: jsonEncode({'token': token}),
+            body: jsonEncode({'fid': fid}),
           )
           .timeout(_timeout);
     } catch (e) {
-      debugPrint('[UserService.unregisterFcmToken] $e');
+      debugPrint('[UserService.unregisterPushFid] $e');
     }
   }
 }

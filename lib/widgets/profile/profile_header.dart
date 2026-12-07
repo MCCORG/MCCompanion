@@ -1,7 +1,7 @@
 import 'dart:async';
 import '../../util/share_text.dart';
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../../l10n/app_localizations.dart';
@@ -118,12 +118,10 @@ class ProfileHeroState extends State<ProfileHero> {
   }
 
   Future<void> _pickAndUploadAvatar() async {
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.image,
-      allowMultiple: false,
-    );
-    if (!mounted || result == null || result.files.single.path == null) return;
-    final file = File(result.files.single.path!);
+    final picked = await FilePicker.pickFile(type: FileType.image);
+    final path = picked?.path;
+    if (!mounted || path == null) return;
+    final file = File(path);
     setState(() => _uploadingAvatar = true);
     try {
       final (:user, :error) = await UserService.uploadAvatar(file);

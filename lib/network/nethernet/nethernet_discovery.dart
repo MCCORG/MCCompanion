@@ -53,7 +53,6 @@ class NetherNetDiscovery {
 
   bool get running => _socket != null;
 
-
   void setAdvertisement({
     required String serverName,
     required String levelName,

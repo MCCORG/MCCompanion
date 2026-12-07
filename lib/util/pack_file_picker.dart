@@ -100,17 +100,12 @@ Future<({List<PlatformFile> files, bool rejected})> pickPackFiles({
 }) async {
   final bool useAny = !kIsWeb && (Platform.isAndroid || Platform.isIOS);
 
-  final bool needsData = kIsWeb || Platform.isAndroid;
+  final type = useAny ? FileType.any : FileType.custom;
+  final extensions = useAny ? null : ['mcpack', 'zip'];
+  final picked = allowMultiple
+      ? await FilePicker.pickFiles(type: type, allowedExtensions: extensions)
+      : [?await FilePicker.pickFile(type: type, allowedExtensions: extensions)];
 
-  final result = await FilePicker.platform.pickFiles(
-    type: useAny ? FileType.any : FileType.custom,
-    allowedExtensions: useAny ? null : ['mcpack', 'zip'],
-    allowMultiple: allowMultiple,
-    withData: needsData,
-  );
-
-  if (result == null) return (files: <PlatformFile>[], rejected: false);
-
-  final files = result.files.where((f) => isPackFileName(f.name)).toList();
-  return (files: files, rejected: files.length < result.files.length);
+  final files = picked.where((f) => isPackFileName(f.name)).toList();
+  return (files: files, rejected: files.length < picked.length);
 }

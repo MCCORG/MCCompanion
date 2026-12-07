@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -229,11 +229,15 @@ class _ServerDetailScreenState extends State<ServerDetailScreen> {
         if (hasBanner)
           ClipRRect(
             borderRadius: DsRadius.cardR,
-            child: Image.network(
-              server.bannerUrl!,
-              width: double.infinity,
-              fit: BoxFit.fitWidth,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            child: AspectRatio(
+              aspectRatio: 468 / 60,
+              child: Image.network(
+                server.bannerUrl!,
+                cacheWidth: 1200,
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.none,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
             ),
           ),
         SizedBox(height: hasBanner ? DsSpace.lg : 0),
@@ -252,6 +256,8 @@ class _ServerDetailScreenState extends State<ServerDetailScreen> {
                 ),
                 child: Image.network(
                   server.iconUrl!,
+                  cacheWidth: (64 * MediaQuery.devicePixelRatioOf(context))
+                      .round(),
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => const SizedBox.shrink(),
                 ),
