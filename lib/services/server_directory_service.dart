@@ -13,7 +13,7 @@ class ServerDirectoryService {
     String? search,
     String? tag,
     String? edition,
-    String sort = 'players',
+    String sort = 'votes',
     int? minPlayers,
     int? maxPlayers,
     int page = 0,
