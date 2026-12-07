@@ -24,7 +24,7 @@ flatpak-builder, and Python 3 with PyYAML. The commit must be available from
 the specified GitHub repository:
 
 ```bash
-flutpak generate --commit "$(git rev-parse HEAD)" --flutter 3.44.0
+flutpak generate --commit "$(git rev-parse HEAD)" --flutter 3.50.2
 python3 scripts/prepare_flathub_manifest.py \
   flatpak/generated/net.mccompanion.MCCompanion.yml \
   "$(git rev-parse HEAD)" MCCORG/MCCompanion 5.2.0 59 2026-01-01

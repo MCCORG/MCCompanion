@@ -9,6 +9,6 @@ icons:
   - size: 256x256
     path: flatpak/net.mccompanion.MCCompanion.png
 flutter:
-  ref: '3.44.0'
+  ref: '3.50.2'
 foreign-deps-ref: v0.9.0
 flutter-sdk-ref: v0.9.0
