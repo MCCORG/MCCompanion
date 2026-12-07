@@ -21,6 +21,7 @@ class PushNotificationService {
 
   static bool _initialized = false;
   static void Function(RemoteMessage message)? _onTap;
+  static RemoteMessage? _pendingTap;
   static void Function(RemoteMessage message)? onForegroundMessage;
   static StreamSubscription<String>? _registeredSub;
   static String? _fid;
@@ -42,6 +43,11 @@ class PushNotificationService {
   }) async {
     if (!_supportsPushNotifications) return;
     _onTap = onNotificationTap;
+    final pending = _pendingTap;
+    if (pending != null && onNotificationTap != null) {
+      _pendingTap = null;
+      onNotificationTap(pending);
+    }
     if (_initialized) return;
     _initialized = true;
 
@@ -122,14 +128,33 @@ class PushNotificationService {
       unawaited(_sendFid(fid));
     });
 
-    _messageOpenedSub = FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      onNotificationTap?.call(message);
-    });
+    _messageOpenedSub = FirebaseMessaging.onMessageOpenedApp.listen(
+      _deliverTap,
+    );
 
     final initial = await _fcm.getInitialMessage();
-    if (initial != null) {
-      onNotificationTap?.call(initial);
+    if (initial != null) _deliverTap(initial);
+
+    if (Platform.isAndroid) {
+      final launch = await _localNotifications
+          .getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp ?? false) {
+        _handleLocalTap(launch!.notificationResponse?.payload);
+      }
     }
+  }
+
+  static void detachTapHandler(void Function(RemoteMessage message) handler) {
+    if (_onTap == handler) _onTap = null;
+  }
+
+  static void _deliverTap(RemoteMessage message) {
+    final handler = _onTap;
+    if (handler == null) {
+      _pendingTap = message;
+      return;
+    }
+    handler(message);
   }
 
   static void _handleLocalTap(String? payload) {
@@ -141,9 +166,7 @@ class PushNotificationService {
     try {
       final data = jsonDecode(payload);
       if (data is Map) {
-        _onTap?.call(
-          RemoteMessage(data: data.map((k, v) => MapEntry('$k', v))),
-        );
+        _deliverTap(RemoteMessage(data: data.map((k, v) => MapEntry('$k', v))));
       }
     } catch (e) {
       debugPrint('[FCM] local tap payload error: $e');

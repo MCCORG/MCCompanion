@@ -390,6 +390,14 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   void _handleNotificationTap(RemoteMessage message) {
     _openedFromNotification = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      _routeNotification(message);
+    });
+  }
+
+  void _routeNotification(RemoteMessage message) {
     final type = message.data['type'] as String? ?? 'unknown';
     final targetId = message.data['targetId'] ?? message.data['id'];
     switch (type) {
@@ -693,6 +701,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     RelayService.selection.removeListener(_onRelayServiceChanged);
     SocialBadge.pendingRequests.removeListener(_onCustomizationChanged);
     PushNotificationService.onForegroundMessage = null;
+    PushNotificationService.detachTapHandler(_handleNotificationTap);
     _authSub?.cancel();
     _linkSub?.cancel();
     PresenceService.disconnect();
