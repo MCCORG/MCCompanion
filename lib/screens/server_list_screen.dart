@@ -33,10 +33,10 @@ class ServerListScreen extends StatefulWidget {
 
 class _ServerListScreenState extends State<ServerListScreen> {
   List<(String, String)> _sorts(AppLocalizations l) => [
+    ('votes', l.serverListSortVotes),
     ('players', l.serverListSortPlayers),
     ('peak', l.serverListSortPeak),
     ('newest', l.serverListSortNewest),
-    ('votes', l.serverListSortVotes),
     ('name', l.serverListSortName),
   ];
 
@@ -72,7 +72,7 @@ class _ServerListScreenState extends State<ServerListScreen> {
   String _query = '';
   String? _tag;
   String _edition = '';
-  String _sort = 'players';
+  String _sort = 'votes';
   (int?, int?) _players = (null, null);
 
   int _page = 0;
