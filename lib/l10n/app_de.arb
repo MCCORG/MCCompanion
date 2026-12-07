@@ -1269,5 +1269,9 @@
   "commentsVerifyEmail": "Bestätige deine E-Mail, um zu kommentieren.",
   "commentsRestricted": "Du kannst gerade nicht kommentieren.",
   "commentsFailed": "Das hat nicht geklappt. Versuch es noch einmal.",
-  "rpRegisterFirst": "Richte zuerst dein Konto fertig ein und lade dann dein Pack hoch."
+  "rpRegisterFirst": "Richte zuerst dein Konto fertig ein und lade dann dein Pack hoch.",
+  "friendInviteDialogTitle": "Freundschaftseinladung",
+  "friendInviteDialogBody": "@{username} hat dich als Freund eingeladen. Einladung annehmen und jetzt Freunde werden?",
+  "friendInviteAccept": "Annehmen",
+  "rpPackTooLarge": "Dieses Pack ist zu groß. Ressourcenpakete dürfen höchstens 256 MB groß sein (entpackt 1 GB)."
 }

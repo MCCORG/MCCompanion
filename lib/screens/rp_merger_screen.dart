@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:archive/archive_io.dart';
 import 'package:crypto/crypto.dart';
 import 'package:desktop_drop/desktop_drop.dart';
@@ -8,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../constants/app_constants.dart';
 import '../l10n/app_localizations.dart';
 import '../services/auth_service.dart';
@@ -24,13 +26,21 @@ class _PackEntry {
   final String name;
   final int? size;
   final bool hasBehaviorContent;
+
+  final bool isTempCopy;
   _PackEntry({
     required this.id,
     required this.path,
     required this.name,
     required this.size,
     this.hasBehaviorContent = false,
+    this.isTempCopy = false,
   });
+
+  void deleteTempCopy() {
+    if (!isTempCopy) return;
+    File(path).delete().then((_) {}, onError: (_) {});
+  }
 }
 
 class _SavedMerge {
@@ -117,6 +127,14 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
     _restoreState();
   }
 
+  @override
+  void dispose() {
+    for (final pack in _packs) {
+      pack.deleteTempCopy();
+    }
+    super.dispose();
+  }
+
   Future<void> _restoreState() async {
     final prefs = await SharedPreferences.getInstance();
     final rawSaved = prefs.getString(_kSavedKey);
@@ -159,9 +177,12 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
   bool _validatePack(PackInspection inspection) {
     if (!mounted) return false;
     if (inspection.format != PackFormat.bedrock) {
+      final l = AppLocalizations.of(context)!;
       AppToast.show(
         context,
-        message: AppLocalizations.of(context)!.rpInvalidPackFormat,
+        message: inspection.format == PackFormat.tooLarge
+            ? l.rpPackTooLarge
+            : l.rpInvalidPackFormat,
         icon: Icons.error_outline_rounded,
         color: AppTheme.error,
       );
@@ -174,7 +195,12 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
     if (_packs.length >= 4) return;
     List<int> bytes;
     try {
-      bytes = await File(path).readAsBytes();
+      final file = File(path);
+      if (await file.length() > maxPackFileBytes) {
+        _validatePack(const PackInspection(format: PackFormat.tooLarge));
+        return;
+      }
+      bytes = await file.readAsBytes();
     } catch (_) {
       return;
     }
@@ -225,6 +251,7 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
           name: displayName,
           size: size,
           hasBehaviorContent: inspection.hasBehaviorContent,
+          isTempCopy: true,
         ),
       ),
     );
@@ -246,16 +273,24 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
       if (f.path != null) {
         await _addPackFromPath(f.path!, size: size);
       } else {
-        await _addPackFromBytes(
-          await f.readAsBytes(),
-          name: f.name,
-          size: size,
-        );
+        final (:bytes, :tooLarge) = await readPackBytesBounded(f);
+        if (!mounted) break;
+        if (tooLarge) {
+          _validatePack(const PackInspection(format: PackFormat.tooLarge));
+          continue;
+        }
+        if (bytes != null) {
+          await _addPackFromBytes(bytes, name: f.name, size: bytes.length);
+        }
       }
     }
   }
 
   void _remove(String id) {
+    if (_merging) return;
+    for (final pack in _packs.where((p) => p.id == id)) {
+      pack.deleteTempCopy();
+    }
     setState(() {
       _packs.removeWhere((p) => p.id == id);
       _error = null;
@@ -263,7 +298,7 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
   }
 
   void _moveUp(int i) {
-    if (i == 0) return;
+    if (_merging || i == 0) return;
     setState(() {
       final t = _packs[i];
       _packs[i] = _packs[i - 1];
@@ -272,7 +307,7 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
   }
 
   void _moveDown(int i) {
-    if (i == _packs.length - 1) return;
+    if (_merging || i == _packs.length - 1) return;
     setState(() {
       final t = _packs[i];
       _packs[i] = _packs[i + 1];
@@ -281,23 +316,52 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
   }
 
   Future<void> _merge() async {
-    if (_packs.length < 2) return;
+    if (_merging || _packs.length < 2) return;
     setState(() {
       _merging = true;
       _error = null;
     });
 
     try {
+      final inputs = List<_PackEntry>.from(_packs);
       final merged = <String, List<int>>{};
-      for (int i = _packs.length - 1; i >= 0; i--) {
-        final bytes = await File(_packs[i].path).readAsBytes();
+      var totalMergedBytes = 0;
+      for (int i = inputs.length - 1; i >= 0; i--) {
+        final file = File(inputs[i].path);
+        if (await file.length() > maxPackFileBytes) {
+          throw const FormatException('pack too large');
+        }
+        final bytes = await file.readAsBytes();
+        if (bytes.length > maxPackFileBytes) {
+          throw const FormatException('pack too large');
+        }
         final archive = ZipDecoder().decodeBytes(bytes);
+        if (packArchiveTooLarge(archive)) {
+          throw const FormatException('pack too large');
+        }
         final prefix = packRootPrefix(archive);
         for (final entry in archive) {
           if (!entry.isFile || isJunkPackEntry(entry.name)) continue;
           if (prefix.isNotEmpty && !entry.name.startsWith(prefix)) continue;
           final rel = entry.name.substring(prefix.length);
-          if (rel.isNotEmpty) merged[rel] = entry.content as List<int>;
+          if (rel.isEmpty) continue;
+          final existing = merged[rel];
+          if (existing == null && merged.length >= maxPackEntries) {
+            throw const FormatException('pack too large');
+          }
+          final declaredTotal =
+              totalMergedBytes - (existing?.length ?? 0) + entry.size;
+          if (declaredTotal > maxPackUncompressedBytes) {
+            throw const FormatException('pack too large');
+          }
+          final content = entry.content as List<int>;
+          final actualTotal =
+              totalMergedBytes - (existing?.length ?? 0) + content.length;
+          if (actualTotal > maxPackUncompressedBytes) {
+            throw const FormatException('pack too large');
+          }
+          merged[rel] = content;
+          totalMergedBytes = actualTotal;
         }
       }
 

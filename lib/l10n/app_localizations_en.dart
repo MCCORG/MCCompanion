@@ -1965,4 +1965,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rpRegisterFirst =>
       'Finish setting up your account first, then upload your pack.';
+
+  @override
+  String get friendInviteDialogTitle => 'Friend invite';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username invited you to be friends. Accept the invite and become friends now?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Accept';
+
+  @override
+  String get rpPackTooLarge =>
+      'This pack is too large. Resource packs can be at most 256 MB (1 GB unpacked).';
 }

@@ -19,6 +19,7 @@ import '../mobile/navigation/app_sidebar.dart';
 import '../widgets/featured_server_hero.dart';
 import '../util/logger.dart';
 import '../util/partners_servers.dart';
+import '../util/deep_link.dart';
 import '../services/partners_servers_service.dart';
 import '../l10n/app_localizations.dart';
 import '../services/user_service.dart';
@@ -246,7 +247,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       username = uri.queryParameters['name'];
     }
     if (username != null && username.isNotEmpty) {
-      _openPublicProfile(username, invite: invite);
+      if (isValidDeepLinkUsername(username)) {
+        _openPublicProfile(username, invite: invite);
+      }
       return;
     }
 

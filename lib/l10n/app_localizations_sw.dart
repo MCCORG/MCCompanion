@@ -1993,4 +1993,19 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get rpRegisterFirst =>
       'Kamilisha kwanza kuweka akaunti yako, kisha pakia pakiti yako.';
+
+  @override
+  String get friendInviteDialogTitle => 'Mwaliko wa urafiki';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username amekualika muwe marafiki. Ukubali mwaliko na muwe marafiki sasa?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Kubali';
+
+  @override
+  String get rpPackTooLarge =>
+      'Kifurushi hiki ni kikubwa mno. Vifurushi vya rasilimali vinaweza kuwa hadi MB 256 (GB 1 vikifunguliwa).';
 }

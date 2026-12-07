@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../util/safe_url.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
@@ -102,10 +102,7 @@ class _JavaLinkScreenState extends State<JavaLinkScreen> {
 
   Future<void> _openLink() async {
     if (_verificationUri == null) return;
-    final uri = Uri.parse(_verificationUri!);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
+    await openSafeWebUrl(_verificationUri, allowHttp: false);
   }
 
   void _copyCode() {

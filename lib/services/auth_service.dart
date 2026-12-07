@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
+
 import 'package:crypto/crypto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -11,6 +12,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../constants/app_constants.dart';
 import 'user_service.dart';
+
 import 'package:sign_in_with_apple/sign_in_with_apple.dart'
     show SignInWithApple, AppleIDAuthorizationScopes;
 
@@ -18,13 +20,23 @@ class AuthUser {
   final String uid;
   final String? email;
   final User? _sdkUser;
+  final bool _restEmailVerified;
 
-  const AuthUser._({required this.uid, this.email, this._sdkUser});
+  const AuthUser._({
+    required this.uid,
+    this.email,
+    this._sdkUser,
+    this._restEmailVerified = true,
+  });
 
-  bool get emailVerified => _sdkUser?.emailVerified ?? true;
+  bool get emailVerified => _sdkUser?.emailVerified ?? _restEmailVerified;
 
   Future<void> reload() async {
-    await _sdkUser?.reload();
+    if (_sdkUser != null) {
+      await _sdkUser.reload();
+      return;
+    }
+    await AuthService._desktopReloadProfile();
   }
 
   Future<void> delete() async {
@@ -58,13 +70,26 @@ class AuthService {
   static String? _desktopIdToken;
   static String? _desktopRefreshToken;
   static DateTime? _desktopTokenExpiry;
+  static int _desktopSessionGen = 0;
+  static Future<void>? _desktopRefreshInFlight;
+  static int? _desktopRefreshGen;
+
+  static int _beginDesktopSessionTransition() {
+    final gen = ++_desktopSessionGen;
+    _desktopUser = null;
+    _desktopIdToken = null;
+    _desktopRefreshToken = null;
+    _desktopTokenExpiry = null;
+    _desktopRefreshInFlight = null;
+    _desktopRefreshGen = null;
+    return gen;
+  }
 
   static bool get _usesDesktopAuth => Platform.isWindows || Platform.isLinux;
 
   static const _kDesktopRefresh = 'desktop_auth_refresh_token';
   static const _kDesktopUid = 'desktop_auth_uid';
   static const _kDesktopEmail = 'desktop_auth_email';
-  static Future<void>? _desktopRefreshing;
 
   static void _emitDesktopUser() {
     _desktopUserCtrl.add(_desktopUser);
@@ -129,11 +154,9 @@ class AuthService {
     }
   }
 
-  static Future<void> _clearDesktopSession() async {
-    _desktopUser = null;
-    _desktopIdToken = null;
-    _desktopRefreshToken = null;
-    _desktopTokenExpiry = null;
+  static void _clearDesktopSession([int? gen]) {
+    if (gen != null && gen != _desktopSessionGen) return;
+    _beginDesktopSessionTransition();
     UserService.invalidateMe();
     _emitDesktopUser();
   }
@@ -176,15 +199,25 @@ class AuthService {
   static Future<String?> getIdToken() async {
     if (_usesDesktopAuth) {
       if (_desktopUser == null) return null;
+      final gen = _desktopSessionGen;
       final expiry = _desktopTokenExpiry;
       if (_desktopIdToken == null ||
           expiry == null ||
           DateTime.now().isAfter(expiry.subtract(const Duration(minutes: 5)))) {
-        await (_desktopRefreshing ??= _desktopRefreshIdToken().whenComplete(
-          () => _desktopRefreshing = null,
-        ));
+        if (_desktopRefreshInFlight == null || _desktopRefreshGen != gen) {
+          _desktopRefreshGen = gen;
+          late final Future<void> created;
+          created = _desktopRefreshIdToken(gen).whenComplete(() {
+            if (identical(_desktopRefreshInFlight, created)) {
+              _desktopRefreshInFlight = null;
+              _desktopRefreshGen = null;
+            }
+          });
+          _desktopRefreshInFlight = created;
+        }
+        await _desktopRefreshInFlight;
       }
-      return _desktopIdToken;
+      return _desktopSessionGen == gen ? _desktopIdToken : null;
     }
     try {
       return await _auth.currentUser?.getIdToken();
@@ -222,7 +255,10 @@ class AuthService {
       final result = await _auth.signInWithProvider(provider);
       final user = result.user;
       if (user == null) return;
-      _desktopIdToken = await user.getIdToken();
+      final gen = _beginDesktopSessionTransition();
+      final token = await user.getIdToken();
+      if (gen != _desktopSessionGen) return;
+      _desktopIdToken = token;
       _desktopRefreshToken = null;
       _desktopTokenExpiry = DateTime.now().add(const Duration(hours: 1));
       _desktopUser = AuthUser._(
@@ -261,6 +297,7 @@ class AuthService {
     }
 
     final verifier = _randomVerifier();
+    final state = _randomVerifier();
     final challenge = base64Url
         .encode(sha256.convert(ascii.encode(verifier)).bytes)
         .replaceAll('=', '');
@@ -274,6 +311,7 @@ class AuthService {
       'code_challenge': challenge,
       'code_challenge_method': 'S256',
       'prompt': 'select_account',
+      'state': state,
     });
 
     final result = await FlutterWebAuth2.authenticate(
@@ -288,6 +326,7 @@ class AuthService {
       if (params['error'] != null) throw Exception('google-signin-cancelled');
       return;
     }
+    if (params['state'] != state) throw Exception('google-signin-failed');
 
     final res = await http
         .post(
@@ -302,17 +341,9 @@ class AuthService {
         .timeout(const Duration(seconds: 20));
 
     if (res.statusCode != 200) throw Exception('google-signin-failed');
-    final body = jsonDecode(res.body) as Map<String, dynamic>;
-
-    _desktopIdToken = body['idToken'] as String?;
-    _desktopRefreshToken = body['refreshToken'] as String?;
-    final expiresIn = int.tryParse(body['expiresIn']?.toString() ?? '') ?? 3600;
-    _desktopTokenExpiry = DateTime.now().add(Duration(seconds: expiresIn));
-    _desktopUser = AuthUser._(
-      uid: body['localId'] as String,
-      email: body['email'] as String?,
-    );
-    _emitDesktopUser();
+    final body = _jsonObject(res.body);
+    if (body == null) throw Exception('google-signin-failed');
+    await _applyDesktopSession(body);
   }
 
   static Future<void> signInWithApple() async {
@@ -323,7 +354,10 @@ class AuthService {
       final result = await _auth.signInWithProvider(provider);
       final user = result.user;
       if (user == null) return;
-      _desktopIdToken = await user.getIdToken();
+      final gen = _beginDesktopSessionTransition();
+      final token = await user.getIdToken();
+      if (gen != _desktopSessionGen) return;
+      _desktopIdToken = token;
       _desktopRefreshToken = null;
       _desktopTokenExpiry = DateTime.now().add(const Duration(hours: 1));
       _desktopUser = AuthUser._(
@@ -387,7 +421,7 @@ class AuthService {
   static Future<void> signOut() async {
     UserService.invalidateMe();
     if (_usesDesktopAuth) {
-      await _clearDesktopSession();
+      _clearDesktopSession();
       return;
     }
     try {
@@ -420,31 +454,104 @@ class AuthService {
         )
         .timeout(const Duration(seconds: 15));
 
-    final body = jsonDecode(res.body) as Map<String, dynamic>;
+    final body = _jsonObject(res.body);
+    if (body == null) {
+      throw FirebaseAuthException(code: 'network-request-failed');
+    }
 
     if (res.statusCode != 200) {
-      final message =
-          ((body['error'] as Map<String, dynamic>?)?['message'] as String?) ??
-          '';
+      final error = body['error'];
+      final message = error is Map ? '${error['message'] ?? ''}' : '';
       throw _mapRestError(message, signUp: signUp);
     }
 
-    _desktopIdToken = body['idToken'] as String?;
-    _desktopRefreshToken = body['refreshToken'] as String?;
+    await _applyDesktopSession(body, fallbackEmail: email);
+  }
+
+  static Map<String, dynamic>? _jsonObject(String text) {
+    try {
+      final decoded = jsonDecode(text);
+      return decoded is Map<String, dynamic> ? decoded : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> _applyDesktopSession(
+    Map<String, dynamic> body, {
+    String? fallbackEmail,
+  }) async {
+    final uid = body['localId'];
+    final idToken = body['idToken'];
+    if (uid is! String || uid.isEmpty || idToken is! String) {
+      throw FirebaseAuthException(code: 'unknown');
+    }
+    final gen = _beginDesktopSessionTransition();
+    final refreshToken = body['refreshToken'] as String?;
     final expiresIn = int.tryParse(body['expiresIn']?.toString() ?? '') ?? 3600;
-    _desktopTokenExpiry = DateTime.now().add(Duration(seconds: expiresIn));
+    final expiry = DateTime.now().add(Duration(seconds: expiresIn));
+    final verified = await _lookupEmailVerified(idToken) ?? true;
+    if (gen != _desktopSessionGen) return;
+    _desktopIdToken = idToken;
+    _desktopRefreshToken = refreshToken;
+    _desktopTokenExpiry = expiry;
     _desktopUser = AuthUser._(
-      uid: body['localId'] as String,
-      email: (body['email'] as String?) ?? email,
+      uid: uid,
+      email: (body['email'] as String?) ?? fallbackEmail,
+      restEmailVerified: verified,
     );
     _emitDesktopUser();
   }
 
-  static Future<void> _desktopRefreshIdToken() async {
+  static Future<bool?> _lookupEmailVerified(String idToken) async {
+    try {
+      final res = await http
+          .post(
+            Uri.parse(
+              'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=$_desktopApiKey',
+            ),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'idToken': idToken}),
+          )
+          .timeout(const Duration(seconds: 10));
+      if (res.statusCode != 200) return null;
+      final users = _jsonObject(res.body)?['users'];
+      if (users is! List || users.isEmpty || users.first is! Map) return null;
+      final verified = (users.first as Map)['emailVerified'];
+      return verified is bool ? verified : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> _desktopReloadProfile() async {
+    final gen = _desktopSessionGen;
+    final user = _desktopUser;
+    final token = await getIdToken();
+    if (gen != _desktopSessionGen ||
+        user == null ||
+        token == null ||
+        user._sdkUser != null) {
+      return;
+    }
+    final verified = await _lookupEmailVerified(token);
+    if (verified == null || gen != _desktopSessionGen || _desktopUser != user) {
+      return;
+    }
+    _desktopUser = AuthUser._(
+      uid: user.uid,
+      email: user.email,
+      restEmailVerified: verified,
+    );
+  }
+
+  static Future<void> _desktopRefreshIdToken(int gen) async {
     final sdkUser = _desktopUser?._sdkUser;
     if (sdkUser != null) {
       try {
-        _desktopIdToken = await sdkUser.getIdToken(true);
+        final token = await sdkUser.getIdToken(true);
+        if (gen != _desktopSessionGen) return;
+        _desktopIdToken = token;
         _desktopTokenExpiry = DateTime.now().add(const Duration(hours: 1));
       } on FirebaseAuthException catch (e) {
         debugPrint('[Auth] token refresh failed: ${e.code}');
@@ -454,7 +561,7 @@ class AuthService {
           'user-not-found',
           'invalid-user-token',
         }.contains(e.code)) {
-          await _clearDesktopSession();
+          _clearDesktopSession(gen);
         }
       } catch (e) {
         debugPrint('[Auth] token refresh failed: $e');
@@ -475,17 +582,19 @@ class AuthService {
                 'grant_type=refresh_token&refresh_token=${Uri.encodeComponent(refreshToken)}',
           )
           .timeout(const Duration(seconds: 15));
-      if (res.statusCode == 200) {
-        final body = jsonDecode(res.body) as Map<String, dynamic>;
-        _desktopIdToken = body['id_token'] as String?;
-        _desktopRefreshToken = body['refresh_token'] as String?;
+      if (gen != _desktopSessionGen) return;
+      final body = _jsonObject(res.body);
+      if (res.statusCode == 200 && body != null && body['id_token'] is String) {
+        _desktopIdToken = body['id_token'] as String;
+        _desktopRefreshToken =
+            body['refresh_token'] as String? ?? _desktopRefreshToken;
         final expiresIn =
             int.tryParse(body['expires_in']?.toString() ?? '') ?? 3600;
         _desktopTokenExpiry = DateTime.now().add(Duration(seconds: expiresIn));
         unawaited(_persistDesktopSession());
-      } else if (res.statusCode == 400) {
-        debugPrint('[Auth] refresh token rejected: ${res.body}');
-        await _clearDesktopSession();
+      } else if (res.statusCode == 400 || res.statusCode == 401) {
+        debugPrint('[Auth] refresh token rejected: ${res.statusCode}');
+        _clearDesktopSession(gen);
       } else {
         debugPrint('[Auth] token refresh failed: ${res.statusCode}');
       }
@@ -495,10 +604,12 @@ class AuthService {
   }
 
   static Future<void> _desktopDeleteAccount() async {
+    final gen = _desktopSessionGen;
     final token = _desktopIdToken;
     if (token == null) return;
+    Object? failure;
     try {
-      await http
+      final res = await http
           .post(
             Uri.parse(
               'https://identitytoolkit.googleapis.com/v1/accounts:delete?key=$_desktopApiKey',
@@ -507,8 +618,14 @@ class AuthService {
             body: jsonEncode({'idToken': token}),
           )
           .timeout(const Duration(seconds: 15));
-    } catch (_) {}
-    await _clearDesktopSession();
+      if (res.statusCode != 200) {
+        failure = FirebaseAuthException(code: 'account-delete-failed');
+      }
+    } catch (e) {
+      failure = e;
+    }
+    _clearDesktopSession(gen);
+    if (failure != null) throw failure;
   }
 
   static FirebaseAuthException _mapRestError(

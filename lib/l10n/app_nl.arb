@@ -857,5 +857,9 @@
   "commentsVerifyEmail": "Bevestig je e-mail om te reageren.",
   "commentsRestricted": "Je kunt nu niet reageren.",
   "commentsFailed": "Dat lukte niet. Probeer het opnieuw.",
-  "rpRegisterFirst": "Rond eerst je account af, upload daarna je pack."
+  "rpRegisterFirst": "Rond eerst je account af, upload daarna je pack.",
+  "friendInviteDialogTitle": "Vriendschapsuitnodiging",
+  "friendInviteDialogBody": "@{username} heeft je uitgenodigd om vrienden te worden. Uitnodiging accepteren en nu vrienden worden?",
+  "friendInviteAccept": "Accepteren",
+  "rpPackTooLarge": "Dit pakket is te groot. Resourcepakketten mogen maximaal 256 MB zijn (uitgepakt 1 GB)."
 }

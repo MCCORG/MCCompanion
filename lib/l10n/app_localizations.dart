@@ -3680,6 +3680,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish setting up your account first, then upload your pack.'**
   String get rpRegisterFirst;
+
+  /// Title of the dialog shown before an invite link adds a friend
+  ///
+  /// In en, this message translates to:
+  /// **'Friend invite'**
+  String get friendInviteDialogTitle;
+
+  /// Body of the dialog shown before an invite link adds a friend
+  ///
+  /// In en, this message translates to:
+  /// **'@{username} invited you to be friends. Accept the invite and become friends now?'**
+  String friendInviteDialogBody(Object username);
+
+  /// Button that accepts a friend invite link
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get friendInviteAccept;
+
+  /// Shown when a picked resource pack exceeds the size limits
+  ///
+  /// In en, this message translates to:
+  /// **'This pack is too large. Resource packs can be at most 256 MB (1 GB unpacked).'**
+  String get rpPackTooLarge;
 }
 
 class _AppLocalizationsDelegate
