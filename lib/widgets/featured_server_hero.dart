@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import '../screens/server_detail_screen.dart';
 import '../util/partners_servers.dart';
@@ -158,6 +158,9 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
                       height: _height - 30,
                       child: Image.network(
                         iconUrl,
+                        cacheHeight:
+                            (_height * MediaQuery.devicePixelRatioOf(context))
+                                .round(),
                         fit: BoxFit.contain,
                         errorBuilder: (_, _, _) => const SizedBox.shrink(),
                       ),

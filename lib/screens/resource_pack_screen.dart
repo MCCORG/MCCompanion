@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:desktop_drop/desktop_drop.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import '../constants/app_constants.dart';
 import 'rp_merger_screen.dart';
@@ -105,14 +105,8 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
         return;
       }
       final file = files.first;
-      final bytes =
-          file.bytes ??
-          (file.path != null ? await File(file.path!).readAsBytes() : null);
+      final bytes = await file.readAsBytes();
       if (!mounted) return;
-      if (bytes == null) {
-        setState(() => _uploading = false);
-        return;
-      }
       final inspection = inspectPackBytes(bytes);
       if (!mounted) return;
       if (inspection.format != PackFormat.bedrock) {

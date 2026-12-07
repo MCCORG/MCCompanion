@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -511,6 +511,8 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
           ? Icon(Icons.dns_rounded, size: size * 0.5, color: DsColor.textFaint)
           : Image.network(
               url,
+              cacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
+                  .round(),
               fit: BoxFit.cover,
               errorBuilder: (_, _, _) => Icon(
                 Icons.dns_rounded,
@@ -538,11 +540,15 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
         if (server.bannerUrl != null && server.bannerUrl!.isNotEmpty)
           ClipRRect(
             borderRadius: DsRadius.cardR,
-            child: Image.network(
-              server.bannerUrl!,
-              width: double.infinity,
-              fit: BoxFit.fitWidth,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            child: AspectRatio(
+              aspectRatio: 468 / 60,
+              child: Image.network(
+                server.bannerUrl!,
+                cacheWidth: 1200,
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.none,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
             ),
           ),
         const SizedBox(height: DsSpace.lg),

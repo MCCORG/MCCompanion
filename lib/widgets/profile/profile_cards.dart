@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import '../../design/design.dart';
 import '../../models/user_model.dart';
@@ -280,7 +280,7 @@ class ProfileLinkedAccountsCardState extends State<ProfileLinkedAccountsCard> {
         children: [
           if (!hasAny)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
               child: Text(
                 AppLocalizations.of(context)!.linkAccountsHint,
                 style: TextStyle(
@@ -291,7 +291,6 @@ class ProfileLinkedAccountsCardState extends State<ProfileLinkedAccountsCard> {
               ),
             ),
           if (hasAny) ...[
-            Divider(height: 1, color: DsColor.line),
             ...bedrock.map(
               (acc) => ProfileAccountRow(
                 icon: Icons.sports_esports_rounded,

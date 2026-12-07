@@ -1,7 +1,7 @@
 import '../util/share_text.dart';
 import 'dart:async';
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
@@ -767,6 +767,8 @@ class _Avatar extends StatelessWidget {
         child: hasImage
             ? Image.network(
                 avatarUrl!,
+                cacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
+                    .round(),
                 width: size,
                 height: size,
                 fit: BoxFit.cover,

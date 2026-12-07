@@ -12,5 +12,7 @@ Future<void> shareText(BuildContext context, String text) {
   if (box is RenderBox && box.hasSize && !box.size.isEmpty) {
     origin = box.localToGlobal(Offset.zero) & box.size;
   }
-  return Share.share(text, sharePositionOrigin: origin);
+  return SharePlus.instance
+      .share(ShareParams(text: text, sharePositionOrigin: origin))
+      .then((_) {});
 }
