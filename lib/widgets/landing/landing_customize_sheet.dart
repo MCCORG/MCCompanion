@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import '../../l10n/app_localizations.dart';
-import '../../theme/app_theme.dart';
-import '../../theme/app_tokens.dart';
 import '../../services/home_customization_service.dart';
 import '../../services/theme_service.dart';
 import '../../design/design.dart';
@@ -21,11 +19,88 @@ class LandingColorSwatch {
   });
 }
 
+class _SwatchDot extends StatelessWidget {
+  final Color? color;
+  final Gradient? gradient;
+  final bool selected;
+  final VoidCallback onTap;
+  final Widget? child;
+  final String? tooltip;
+
+  const _SwatchDot({
+    this.color,
+    this.gradient,
+    required this.selected,
+    required this.onTap,
+    this.child,
+    this.tooltip,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dot = GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: AnimatedContainer(
+        duration: DsDuration.normal,
+        width: 40,
+        height: 40,
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: selected ? DsColor.text : Colors.transparent,
+            width: 2,
+          ),
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: gradient == null ? color : null,
+            gradient: gradient,
+            border: Border.all(color: DsColor.lineStrong),
+          ),
+          child: Center(
+            child:
+                child ??
+                AnimatedScale(
+                  scale: selected ? 1 : 0,
+                  duration: DsDuration.normal,
+                  child: Icon(
+                    Icons.check_rounded,
+                    size: 16,
+                    color: _onColor(color ?? DsColor.surface),
+                  ),
+                ),
+          ),
+        ),
+      ),
+    );
+    return tooltip == null ? dot : Tooltip(message: tooltip!, child: dot);
+  }
+}
+
+Color _onColor(Color c) =>
+    c.computeLuminance() > 0.5 ? Colors.black87 : Colors.white;
+
+const _rainbow = SweepGradient(
+  colors: [
+    Color(0xFFFF5252),
+    Color(0xFFFFD740),
+    Color(0xFF69F0AE),
+    Color(0xFF40C4FF),
+    Color(0xFFE040FB),
+    Color(0xFFFF5252),
+  ],
+);
+
 class LandingColorPickerSection extends StatelessWidget {
   final String label;
   final Color currentColor;
   final List<LandingColorSwatch> presets;
   final VoidCallback onPickCustom;
+  final bool customActive;
+  final Widget? footer;
 
   const LandingColorPickerSection({
     super.key,
@@ -33,103 +108,212 @@ class LandingColorPickerSection extends StatelessWidget {
     required this.currentColor,
     required this.presets,
     required this.onPickCustom,
+    this.customActive = false,
+    this.footer,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Flexible(
-              child: Text(
-                label,
-                style: TextStyle(
-                  color: AppTheme.textMuted,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1.2,
+    final l = AppLocalizations.of(context)!;
+    return _Section(
+      title: label,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: DsSpace.xs,
+            runSpacing: DsSpace.xs,
+            children: [
+              ...presets.map(
+                (s) => _SwatchDot(
+                  color: s.color,
+                  gradient: s.gradient,
+                  selected: s.isSelected,
+                  onTap: s.onTap,
                 ),
               ),
-            ),
-            const Spacer(),
-            GestureDetector(
-              onTap: onPickCustom,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
+              _SwatchDot(
+                gradient: customActive ? null : _rainbow,
+                color: customActive ? currentColor : null,
+                selected: customActive,
+                onTap: onPickCustom,
+                tooltip: l.colorSwatchCustom,
+                child: Icon(
+                  Icons.colorize_rounded,
+                  size: 16,
+                  color: customActive ? _onColor(currentColor) : Colors.white,
                 ),
-                decoration: BoxDecoration(
-                  color: AppTheme.surface,
-                  borderRadius: AppRadius.small,
-                  border: Border.all(color: AppTheme.borderGray),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+              ),
+            ],
+          ),
+          if (footer != null) ...[const SizedBox(height: DsSpace.md), footer!],
+        ],
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+  final Widget child;
+
+  const _Section({
+    required this.title,
+    this.subtitle,
+    this.trailing,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return DsCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: 14,
-                      height: 14,
-                      decoration: BoxDecoration(
-                        color: currentColor,
-                        border: Border.all(
-                          color: AppTheme.borderLight,
-                          width: 1,
-                        ),
+                    Text(
+                      title.toUpperCase(),
+                      style: DsType.caption.copyWith(
+                        color: DsColor.textSoft,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.8,
                       ),
                     ),
-                    const SizedBox(width: 6),
-                    Text(
-                      AppLocalizations.of(context)!.colorSwatchCustom,
-                      style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
-                    ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: DsSpace.xxs),
+                      Text(subtitle!, style: DsType.caption),
+                    ],
                   ],
                 ),
+              ),
+              ?trailing,
+            ],
+          ),
+          const SizedBox(height: DsSpace.md),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class _OpacitySlider extends StatelessWidget {
+  final String label;
+  final double value;
+  final double min;
+  final int divisions;
+  final Color color;
+  final ValueChanged<double> onChanged;
+
+  const _OpacitySlider({
+    required this.label,
+    required this.value,
+    required this.min,
+    required this.divisions,
+    required this.color,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final solid = color.withValues(alpha: 1);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(
+        DsSpace.md,
+        DsSpace.sm,
+        DsSpace.md,
+        DsSpace.xs,
+      ),
+      decoration: BoxDecoration(
+        color: DsColor.inset,
+        borderRadius: DsRadius.controlR,
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(label, style: DsType.label)),
+              Text('${(value * 100).round()}%', style: DsType.mono),
+            ],
+          ),
+          SliderTheme(
+            data: SliderThemeData(
+              trackHeight: 6,
+              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 9),
+              overlayShape: const RoundSliderOverlayShape(overlayRadius: 18),
+              activeTrackColor: solid.withValues(alpha: value),
+              inactiveTrackColor: DsColor.line,
+              thumbColor: solid,
+              overlayColor: solid.withValues(alpha: 0.15),
+            ),
+            child: Slider(
+              value: value,
+              min: min,
+              max: 1.0,
+              divisions: divisions,
+              onChanged: onChanged,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Pill extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final Color color;
+  final VoidCallback onTap;
+
+  const _Pill({
+    required this.label,
+    required this.selected,
+    required this.color,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: DsDuration.fast,
+        padding: const EdgeInsets.symmetric(
+          horizontal: DsSpace.md,
+          vertical: DsSpace.sm,
+        ),
+        decoration: BoxDecoration(
+          color: selected ? color.withValues(alpha: 0.16) : DsColor.inset,
+          borderRadius: DsRadius.pillR,
+          border: Border.all(
+            color: selected ? color.withValues(alpha: 0.7) : DsColor.line,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (selected) ...[
+              Icon(Icons.check_rounded, size: 14, color: color),
+              const SizedBox(width: DsSpace.xs),
+            ],
+            Text(
+              label,
+              style: DsType.label.copyWith(
+                color: selected ? color : DsColor.textSoft,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
               ),
             ),
           ],
         ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: presets.map((s) {
-            return GestureDetector(
-              onTap: s.onTap,
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
-                width: 30,
-                height: 30,
-                decoration: BoxDecoration(
-                  color: s.gradient == null ? s.color : null,
-                  gradient: s.gradient,
-                  border: Border.all(
-                    color: s.isSelected ? Colors.white : AppTheme.borderGray,
-                    width: s.isSelected ? 2.5 : 1.5,
-                  ),
-                  boxShadow: s.isSelected
-                      ? [
-                          BoxShadow(
-                            color: s.color.withValues(alpha: 0.5),
-                            blurRadius: 8,
-                          ),
-                        ]
-                      : null,
-                ),
-                child: s.isSelected
-                    ? const Icon(
-                        Icons.check_rounded,
-                        color: Colors.white,
-                        size: 14,
-                      )
-                    : null,
-              ),
-            );
-          }).toList(),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -153,95 +337,166 @@ class LandingNavEditor extends StatelessWidget {
         .where((f) => !HomeCustomizationService.navSlotBlacklist.contains(f))
         .toList();
 
-    return Container(
-      padding: const EdgeInsets.all(14),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(label, style: DsType.label),
+        const SizedBox(height: DsSpace.sm),
+        DsHScroll(
+          child: Row(
+            children: [
+              _Pill(
+                label: l.none,
+                selected: selected == null,
+                color: DsColor.textSoft,
+                onTap: () => onChanged(null),
+              ),
+              for (final f in options) ...[
+                const SizedBox(width: DsSpace.sm),
+                _Pill(
+                  label: f.label(l),
+                  selected: f == selected,
+                  color: Color(f.colorValue),
+                  onTap: () => onChanged(f),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LivePreview extends StatelessWidget {
+  final Color accent;
+  final Gradient background;
+  final Color card;
+  final Color text;
+
+  const _LivePreview({
+    required this.accent,
+    required this.background,
+    required this.card,
+    required this.text,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final soft = Color.lerp(text, Colors.black, 0.12)!;
+    final muted = Color.lerp(text, Colors.black, 0.30)!;
+    return AnimatedContainer(
+      duration: DsDuration.normal,
+      height: 148,
+      padding: const EdgeInsets.all(DsSpace.lg),
       decoration: BoxDecoration(
-        color: AppTheme.surfaceRaised,
-        borderRadius: AppRadius.medium,
-        border: Border.all(color: AppTheme.borderGray),
+        gradient: background,
+        borderRadius: DsRadius.cardR,
+        border: Border.all(color: DsColor.line),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              color: AppTheme.textMuted,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
+          Expanded(
+            child: AnimatedContainer(
+              duration: DsDuration.normal,
+              padding: const EdgeInsets.all(DsSpace.md),
+              decoration: BoxDecoration(
+                color: card,
+                borderRadius: DsRadius.controlR,
+                border: Border.all(color: text.withValues(alpha: 0.08)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: 0.18),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Icon(
+                          Icons.dns_rounded,
+                          size: 16,
+                          color: accent,
+                        ),
+                      ),
+                      const SizedBox(width: DsSpace.sm),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l.textColorPreviewPrimary,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: text,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Text(
+                              l.textColorPreviewSecondary,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: soft, fontSize: 11),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l.textColorPreviewMuted,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: muted, fontSize: 11),
+                        ),
+                      ),
+                      AnimatedContainer(
+                        duration: DsDuration.normal,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: DsSpace.md,
+                          vertical: DsSpace.xs + 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: accent,
+                          borderRadius: DsRadius.pillR,
+                        ),
+                        child: Icon(
+                          Icons.play_arrow_rounded,
+                          size: 14,
+                          color: _onColor(accent.withValues(alpha: 1)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+          const SizedBox(width: DsSpace.md),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              GestureDetector(
-                onTap: () => onChanged(null),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 150),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 7,
-                  ),
+              for (var i = 0; i < 3; i++)
+                AnimatedContainer(
+                  duration: DsDuration.normal,
+                  width: 36,
+                  height: 32,
                   decoration: BoxDecoration(
-                    color: selected == null
-                        ? AppTheme.textMuted.withValues(alpha: 0.12)
-                        : AppTheme.surfaceLight,
-                    borderRadius: AppRadius.small,
-                    border: Border.all(
-                      color: selected == null
-                          ? AppTheme.textMuted
-                          : AppTheme.borderGray,
-                    ),
-                  ),
-                  child: Text(
-                    AppLocalizations.of(context)!.none,
-                    style: TextStyle(
-                      color: selected == null
-                          ? AppTheme.textPrimary
-                          : AppTheme.textMuted,
-                      fontWeight: selected == null
-                          ? FontWeight.w600
-                          : FontWeight.w400,
-                      fontSize: 13,
-                    ),
+                    color: i == 0 ? accent.withValues(alpha: 0.9) : card,
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
-              ),
-              ...options.map((f) {
-                final isSelected = f == selected;
-                final color = Color(f.colorValue);
-                return GestureDetector(
-                  onTap: () => onChanged(f),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 150),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 7,
-                    ),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? color.withValues(alpha: 0.15)
-                          : AppTheme.surfaceLight,
-                      borderRadius: AppRadius.small,
-                      border: Border.all(
-                        color: isSelected ? color : AppTheme.borderGray,
-                      ),
-                    ),
-                    child: Text(
-                      f.label(l),
-                      style: TextStyle(
-                        color: isSelected ? color : AppTheme.textMuted,
-                        fontWeight: isSelected
-                            ? FontWeight.w600
-                            : FontWeight.w400,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ),
-                );
-              }),
             ],
           ),
         ],
@@ -279,6 +534,7 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
   Color? _customBg;
   Color? _customCard;
   Color? _customText;
+  bool _saving = false;
 
   Color get _effectiveAccent => _customAccent ?? _accent.color;
   Color get _effectiveBg => _customBg ?? _bg.base;
@@ -287,21 +543,29 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
   @override
   void initState() {
     super.initState();
+    _load();
+  }
+
+  void _load() {
     final svc = HomeCustomizationService.instance;
+    final theme = ThemeService.instance;
     _navOuter = svc.navOuter;
     _navFar = svc.navFar;
     _navLeft = svc.navLeft;
     _navRight = svc.navRight;
-    _accent = ThemeService.instance.accent;
-    _bg = ThemeService.instance.bg;
-    _opacity = ThemeService.instance.opacity;
-    _card = ThemeService.instance.card;
-    _cardOpacity = ThemeService.instance.cardOpacity;
-    _customAccent = ThemeService.instance.customAccent;
-    _customBg = ThemeService.instance.customBg;
-    _customCard = ThemeService.instance.customCard;
-    _customText = ThemeService.instance.customText;
+    _accent = theme.accent;
+    _bg = theme.bg;
+    _opacity = theme.opacity;
+    _card = theme.card;
+    _cardOpacity = theme.cardOpacity;
+    _customAccent = theme.customAccent;
+    _customBg = theme.customBg;
+    _customCard = theme.customCard;
+    _customText = theme.customText;
   }
+
+  String _hex(Color c) =>
+      '#${c.toARGB32().toRadixString(16).padLeft(8, '0').substring(2).toUpperCase()}';
 
   void _openColorPicker({
     required Color current,
@@ -309,194 +573,116 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
     required void Function(Color) onPick,
   }) {
     final l = AppLocalizations.of(context)!;
-    Color tmp = current;
-    final hexController = TextEditingController(
-      text: '#${tmp.toARGB32().toRadixString(16).substring(2).toUpperCase()}',
-    );
+    Color tmp = current.withValues(alpha: 1);
+    final hexController = TextEditingController(text: _hex(tmp));
     showDialog(
       context: context,
       barrierColor: Colors.black54,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDlg) {
-          void syncHex(Color c) {
-            hexController.text =
-                '#${c.toARGB32().toRadixString(16).substring(2).toUpperCase()}';
+          void applyHex(String v) {
+            final hex = v.replaceAll('#', '').trim();
+            final parsed = hex.length == 6
+                ? int.tryParse('FF$hex', radix: 16)
+                : null;
+            if (parsed != null) setDlg(() => tmp = Color(parsed));
           }
 
           return Dialog(
             backgroundColor: Colors.transparent,
-            child: Container(
-              width: 340,
-              decoration: BoxDecoration(
-                color: AppTheme.surfaceRaised,
-                borderRadius: AppRadius.large,
-                border: Border.all(color: AppTheme.borderGray),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 18, 16, 0),
-                    child: Row(
+            insetPadding: const EdgeInsets.all(DsSpace.gutter),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 360),
+              child: Container(
+                padding: const EdgeInsets.all(DsSpace.gutter),
+                decoration: BoxDecoration(
+                  color: DsColor.surface,
+                  borderRadius: DsRadius.cardR,
+                  border: Border.all(color: DsColor.line),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
                       children: [
-                        Flexible(
-                          child: Text(
-                            title,
-                            style: TextStyle(
-                              color: AppTheme.textPrimary,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        const Spacer(),
-                        IconButton(
-                          icon: Icon(
-                            Icons.close_rounded,
-                            size: 18,
-                            color: AppTheme.textMuted,
-                          ),
+                        Expanded(child: Text(title, style: DsType.heading)),
+                        DsIconButton(
+                          icon: Icons.close_rounded,
+                          size: 32,
+                          tooltip: l.cancel,
                           onPressed: () => Navigator.of(ctx).pop(),
-                          padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(),
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: SlidePicker(
+                    const SizedBox(height: DsSpace.lg),
+                    AnimatedContainer(
+                      duration: DsDuration.fast,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        color: tmp,
+                        borderRadius: DsRadius.controlR,
+                        border: Border.all(color: DsColor.lineStrong),
+                      ),
+                    ),
+                    const SizedBox(height: DsSpace.md),
+                    SlidePicker(
                       pickerColor: tmp,
                       onColorChanged: (c) {
-                        tmp = c;
-                        syncHex(c);
-                        setDlg(() {});
+                        hexController.text = _hex(c);
+                        setDlg(() => tmp = c);
                       },
                       colorModel: ColorModel.hsv,
                       enableAlpha: false,
                       showParams: false,
-                      showIndicator: true,
-                      indicatorBorderRadius: const BorderRadius.all(
-                        Radius.circular(10),
-                      ),
-                      sliderSize: const Size(double.infinity, 24),
+                      showIndicator: false,
+                      sliderSize: const Size(double.infinity, 28),
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 36,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            color: tmp,
-                            borderRadius: AppRadius.small,
-                            border: Border.all(color: AppTheme.borderLight),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TextField(
-                            controller: hexController,
-                            style: TextStyle(
-                              color: AppTheme.textPrimary,
-                              fontSize: 13,
-                              fontFamily: 'monospace',
-                            ),
-                            decoration: InputDecoration(
-                              labelText: l.colorPickerHex,
-                              labelStyle: TextStyle(
-                                color: AppTheme.textMuted,
-                                fontSize: 11,
-                              ),
-                              filled: true,
-                              fillColor: AppTheme.overlay,
-                              isDense: true,
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 10,
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: AppRadius.small,
-                                borderSide: BorderSide.none,
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: AppRadius.small,
-                                borderSide: BorderSide(
-                                  color: AppTheme.borderGray,
-                                ),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: AppRadius.small,
-                                borderSide: BorderSide(
-                                  color: AppTheme.accent,
-                                  width: 1.5,
-                                ),
-                              ),
-                            ),
-                            onSubmitted: (v) {
-                              final hex = v.replaceAll('#', '').trim();
-                              if (hex.length == 6) {
-                                final parsed = Color(
-                                  int.parse('FF$hex', radix: 16),
-                                );
-                                tmp = parsed;
-                                syncHex(parsed);
-                                setDlg(() {});
-                              }
-                            },
-                          ),
-                        ),
-                      ],
+                    const SizedBox(height: DsSpace.sm),
+                    DsField(
+                      controller: hexController,
+                      label: l.colorPickerHex,
+                      icon: Icons.tag_rounded,
+                      textInputAction: TextInputAction.done,
+                      onChanged: applyHex,
+                      onSubmitted: applyHex,
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 18),
-                    child: Row(
+                    const SizedBox(height: DsSpace.lg),
+                    Row(
                       children: [
                         Expanded(
-                          child: OutlinedButton(
+                          child: DsButton(
+                            label: l.cancel,
+                            tone: DsButtonTone.neutral,
+                            expand: true,
                             onPressed: () => Navigator.of(ctx).pop(),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: AppTheme.textMuted,
-                              side: BorderSide(color: AppTheme.borderGray),
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                            ),
-                            child: Text(l.cancel),
                           ),
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: DsSpace.sm),
                         Expanded(
-                          child: ElevatedButton(
+                          child: DsButton(
+                            label: l.colorPickerApply,
+                            expand: true,
                             onPressed: () {
                               Navigator.of(ctx).pop();
                               onPick(tmp);
                             },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppTheme.accent,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                            ),
-                            child: Text(l.colorPickerApply),
                           ),
                         ),
                       ],
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           );
         },
       ),
-    );
+    ).whenComplete(hexController.dispose);
   }
 
   Future<void> _save() async {
+    setState(() => _saving = true);
     final svc = HomeCustomizationService.instance;
     await Future.wait([
       svc.saveNavOuter(_navOuter),
@@ -506,18 +692,228 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
       svc.completeOnboarding(),
       ThemeService.instance.saveAll(),
     ]);
-    if (mounted) widget.onClose();
+    if (!mounted) return;
+    setState(() => _saving = false);
+    widget.onClose();
   }
 
   Future<void> _reset() async {
     await HomeCustomizationService.instance.reset();
     await ThemeService.instance.reset();
-    if (mounted) setState(() {});
+    if (mounted) setState(_load);
+  }
+
+  Widget _navSection(AppLocalizations l) {
+    final slots = [
+      (l.outerSlot, _navOuter, (AppFeature? f) => _navOuter = f),
+      (l.leftSlot, _navLeft, (AppFeature? f) => _navLeft = f),
+      (l.rightSlot, _navRight, (AppFeature? f) => _navRight = f),
+      (l.farSlot, _navFar, (AppFeature? f) => _navFar = f),
+    ];
+    return _Section(
+      title: l.navigationSection,
+      subtitle: l.navFixed,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < slots.length; i++) ...[
+            if (i > 0)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: DsSpace.md),
+                child: DsDivider(),
+              ),
+            LandingNavEditor(
+              label: slots[i].$1,
+              selected: slots[i].$2,
+              onChanged: (f) => setState(() => slots[i].$3(f)),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _textSection(AppLocalizations l) {
+    final color = _customText ?? DsColor.text;
+    return _Section(
+      title: l.textColorSection,
+      subtitle: l.textColorHint,
+      trailing: _customText == null
+          ? null
+          : DsButton(
+              label: l.resetLabel,
+              tone: DsButtonTone.quiet,
+              size: DsButtonSize.small,
+              onPressed: () {
+                setState(() => _customText = null);
+                ThemeService.instance.setTextColorLive(null);
+              },
+            ),
+      child: Row(
+        children: [
+          _SwatchDot(
+            color: color,
+            selected: _customText != null,
+            tooltip: l.textColorPickerTitle,
+            onTap: () => _openColorPicker(
+              current: color,
+              title: l.textColorPickerTitle,
+              onPick: (c) {
+                setState(() => _customText = c);
+                ThemeService.instance.setTextColorLive(c);
+              },
+            ),
+            child: Icon(
+              Icons.colorize_rounded,
+              size: 16,
+              color: _onColor(color),
+            ),
+          ),
+          const SizedBox(width: DsSpace.md),
+          Expanded(
+            child: Text(
+              _hex(color),
+              style: DsType.mono.copyWith(color: DsColor.textFaint),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final bgGradient = _customBg != null
+        ? LinearGradient(colors: [_customBg!, _customBg!])
+        : LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [_bg.tint.withValues(alpha: 0.85), _bg.base],
+          );
+
+    final sections = <Widget>[
+      _LivePreview(
+        accent: _effectiveAccent.withValues(alpha: _opacity),
+        background: bgGradient,
+        card: _effectiveCard.withValues(alpha: _cardOpacity),
+        text: _customText ?? DsColor.text,
+      ),
+      if (!widget.desktop) _navSection(l),
+      LandingColorPickerSection(
+        label: l.accentColorSection,
+        currentColor: _effectiveAccent,
+        customActive: _customAccent != null,
+        presets: accentPresets
+            .map(
+              (p) => LandingColorSwatch(
+                color: p.color,
+                isSelected: _customAccent == null && p.id == _accent.id,
+                onTap: () {
+                  setState(() {
+                    _accent = p;
+                    _customAccent = null;
+                  });
+                  ThemeService.instance.setAccentLive(p);
+                },
+              ),
+            )
+            .toList(),
+        onPickCustom: () => _openColorPicker(
+          current: _effectiveAccent,
+          title: l.accentColorSection,
+          onPick: (c) {
+            setState(() => _customAccent = c);
+            ThemeService.instance.setCustomAccentLive(c);
+          },
+        ),
+        footer: _OpacitySlider(
+          label: l.opacityLabel,
+          value: _opacity,
+          min: 0.3,
+          divisions: 14,
+          color: _effectiveAccent,
+          onChanged: (v) {
+            setState(() => _opacity = v);
+            ThemeService.instance.setOpacityLive(v);
+          },
+        ),
+      ),
+      LandingColorPickerSection(
+        label: l.backgroundSection,
+        currentColor: _effectiveBg,
+        customActive: _customBg != null,
+        presets: bgPresets
+            .map(
+              (p) => LandingColorSwatch(
+                color: p.tint,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [p.tint.withValues(alpha: 0.85), p.base],
+                ),
+                isSelected: _customBg == null && p.id == _bg.id,
+                onTap: () {
+                  setState(() {
+                    _bg = p;
+                    _customBg = null;
+                  });
+                  ThemeService.instance.setBgLive(p);
+                },
+              ),
+            )
+            .toList(),
+        onPickCustom: () => _openColorPicker(
+          current: _effectiveBg,
+          title: l.backgroundSection,
+          onPick: (c) {
+            setState(() => _customBg = c);
+            ThemeService.instance.setCustomBgLive(c);
+          },
+        ),
+      ),
+      LandingColorPickerSection(
+        label: l.cardsSection,
+        currentColor: _effectiveCard,
+        customActive: _customCard != null,
+        presets: cardPresets
+            .map(
+              (p) => LandingColorSwatch(
+                color: p.color,
+                isSelected: _customCard == null && p.id == _card.id,
+                onTap: () {
+                  setState(() {
+                    _card = p;
+                    _customCard = null;
+                  });
+                  ThemeService.instance.setCardLive(p);
+                },
+              ),
+            )
+            .toList(),
+        onPickCustom: () => _openColorPicker(
+          current: _effectiveCard,
+          title: l.cardsSection,
+          onPick: (c) {
+            setState(() => _customCard = c);
+            ThemeService.instance.setCustomCardLive(c);
+          },
+        ),
+        footer: _OpacitySlider(
+          label: l.opacityLabel,
+          value: _cardOpacity,
+          min: 0.1,
+          divisions: 18,
+          color: _effectiveAccent,
+          onChanged: (v) {
+            setState(() => _cardOpacity = v);
+            ThemeService.instance.setCardOpacityLive(v);
+          },
+        ),
+      ),
+      _textSection(l),
+    ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -529,6 +925,7 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
               : DsIconButton(
                   icon: Icons.arrow_back_rounded,
                   size: 36,
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: widget.onClose,
                 ),
           actions: [
@@ -536,9 +933,14 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
               label: l.resetLabel,
               tone: DsButtonTone.quiet,
               size: DsButtonSize.small,
-              onPressed: _reset,
+              onPressed: _saving ? null : _reset,
             ),
-            DsButton(label: l.save, size: DsButtonSize.small, onPressed: _save),
+            DsButton(
+              label: l.save,
+              size: DsButtonSize.small,
+              busy: _saving,
+              onPressed: _save,
+            ),
           ],
         ),
         Expanded(
@@ -556,368 +958,12 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
                   maxWidth: widget.desktop ? 720 : double.infinity,
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    if (!widget.desktop) ...[
-                      Text(
-                        l.navigationSection,
-                        style: TextStyle(
-                          color: AppTheme.textMuted,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 1.2,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l.navFixed,
-                        style: const TextStyle(
-                          color: AppTheme.textDisabled,
-                          fontSize: 12,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      LandingNavEditor(
-                        label: l.outerSlot,
-                        selected: _navOuter,
-                        onChanged: (f) => setState(() => _navOuter = f),
-                      ),
-                      const SizedBox(height: 10),
-                      LandingNavEditor(
-                        label: l.leftSlot,
-                        selected: _navLeft,
-                        onChanged: (f) => setState(() => _navLeft = f),
-                      ),
-                      const SizedBox(height: 10),
-                      LandingNavEditor(
-                        label: l.rightSlot,
-                        selected: _navRight,
-                        onChanged: (f) => setState(() => _navRight = f),
-                      ),
-                      const SizedBox(height: 10),
-                      LandingNavEditor(
-                        label: l.farSlot,
-                        selected: _navFar,
-                        onChanged: (f) => setState(() => _navFar = f),
-                      ),
-
-                      const SizedBox(height: 20),
+                    for (var i = 0; i < sections.length; i++) ...[
+                      if (i > 0) const SizedBox(height: DsSpace.md),
+                      sections[i],
                     ],
-                    LandingColorPickerSection(
-                      label: l.accentColorSection,
-                      currentColor: _effectiveAccent.withValues(
-                        alpha: _opacity,
-                      ),
-                      presets: accentPresets
-                          .map(
-                            (p) => LandingColorSwatch(
-                              color: p.color.withValues(alpha: _opacity),
-                              isSelected:
-                                  _customAccent == null && p.id == _accent.id,
-                              onTap: () {
-                                setState(() {
-                                  _accent = p;
-                                  _customAccent = null;
-                                });
-                                ThemeService.instance.setAccentLive(p);
-                              },
-                            ),
-                          )
-                          .toList(),
-                      onPickCustom: () => _openColorPicker(
-                        current: _effectiveAccent,
-                        title: l.accentColorSection,
-                        onPick: (c) {
-                          setState(() => _customAccent = c);
-                          ThemeService.instance.setCustomAccentLive(c);
-                        },
-                      ),
-                    ),
-
-                    const SizedBox(height: 14),
-
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            l.opacityLabel,
-                            style: TextStyle(
-                              color: AppTheme.textMuted,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          '${(_opacity * 100).round()}%',
-                          style: TextStyle(
-                            color: _accent.color.withValues(alpha: _opacity),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    SliderTheme(
-                      data: SliderThemeData(
-                        trackHeight: 4,
-                        thumbShape: const RoundSliderThumbShape(
-                          enabledThumbRadius: 8,
-                        ),
-                        overlayShape: const RoundSliderOverlayShape(
-                          overlayRadius: 16,
-                        ),
-                        activeTrackColor: _accent.color.withValues(
-                          alpha: _opacity,
-                        ),
-                        inactiveTrackColor: AppTheme.borderGray,
-                        thumbColor: _accent.color.withValues(alpha: _opacity),
-                        overlayColor: _accent.color.withValues(alpha: 0.15),
-                      ),
-                      child: Slider(
-                        value: _opacity,
-                        min: 0.3,
-                        max: 1.0,
-                        divisions: 14,
-                        onChanged: (v) {
-                          setState(() => _opacity = v);
-                          ThemeService.instance.setOpacityLive(v);
-                        },
-                      ),
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    LandingColorPickerSection(
-                      label: l.backgroundSection,
-                      currentColor: _effectiveBg,
-                      presets: bgPresets
-                          .map(
-                            (p) => LandingColorSwatch(
-                              color: p.tint,
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [p.tint.withValues(alpha: 0.8), p.base],
-                              ),
-                              isSelected: _customBg == null && p.id == _bg.id,
-                              onTap: () {
-                                setState(() {
-                                  _bg = p;
-                                  _customBg = null;
-                                });
-                                ThemeService.instance.setBgLive(p);
-                              },
-                            ),
-                          )
-                          .toList(),
-                      onPickCustom: () => _openColorPicker(
-                        current: _effectiveBg,
-                        title: l.backgroundSection,
-                        onPick: (c) {
-                          setState(() => _customBg = c);
-                          ThemeService.instance.setCustomBgLive(c);
-                        },
-                      ),
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    LandingColorPickerSection(
-                      label: l.cardsSection,
-                      currentColor: _effectiveCard.withValues(
-                        alpha: _cardOpacity,
-                      ),
-                      presets: cardPresets
-                          .map(
-                            (p) => LandingColorSwatch(
-                              color: p.color.withValues(alpha: _cardOpacity),
-                              isSelected:
-                                  _customCard == null && p.id == _card.id,
-                              onTap: () {
-                                setState(() {
-                                  _card = p;
-                                  _customCard = null;
-                                });
-                                ThemeService.instance.setCardLive(p);
-                              },
-                            ),
-                          )
-                          .toList(),
-                      onPickCustom: () => _openColorPicker(
-                        current: _effectiveCard,
-                        title: l.cardsSection,
-                        onPick: (c) {
-                          setState(() => _customCard = c);
-                          ThemeService.instance.setCustomCardLive(c);
-                        },
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            l.opacityLabel,
-                            style: TextStyle(
-                              color: AppTheme.textMuted,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                        const Spacer(),
-                        Text(
-                          '${(_cardOpacity * 100).round()}%',
-                          style: TextStyle(
-                            color: _card.color,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    SliderTheme(
-                      data: SliderThemeData(
-                        trackHeight: 4,
-                        thumbShape: const RoundSliderThumbShape(
-                          enabledThumbRadius: 8,
-                        ),
-                        overlayShape: const RoundSliderOverlayShape(
-                          overlayRadius: 16,
-                        ),
-                        activeTrackColor: _card.color.withValues(alpha: 0.7),
-                        inactiveTrackColor: AppTheme.borderGray,
-                        thumbColor: _card.color,
-                        overlayColor: _card.color.withValues(alpha: 0.15),
-                      ),
-                      child: Slider(
-                        value: _cardOpacity,
-                        min: 0.1,
-                        max: 1.0,
-                        divisions: 18,
-                        onChanged: (v) {
-                          setState(() => _cardOpacity = v);
-                          ThemeService.instance.setCardOpacityLive(v);
-                        },
-                      ),
-                    ),
-
-                    const SizedBox(height: 24),
-
-                    Row(
-                      children: [
-                        Text(
-                          l.textColorSection,
-                          style: TextStyle(
-                            color: AppTheme.textMuted,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 1.2,
-                          ),
-                        ),
-                        const Spacer(),
-                        if (_customText != null)
-                          GestureDetector(
-                            onTap: () {
-                              setState(() => _customText = null);
-                              ThemeService.instance.setTextColorLive(null);
-                            },
-                            child: Text(
-                              l.resetLabel,
-                              style: TextStyle(
-                                color: AppTheme.accent,
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        GestureDetector(
-                          onTap: () => _openColorPicker(
-                            current: _customText ?? const Color(0xFFFFFFFF),
-                            title: l.textColorPickerTitle,
-                            onPick: (c) {
-                              setState(() => _customText = c);
-                              ThemeService.instance.setTextColorLive(c);
-                            },
-                          ),
-                          child: Container(
-                            width: 44,
-                            height: 44,
-                            decoration: BoxDecoration(
-                              color: _customText ?? const Color(0xFFFFFFFF),
-                              border: Border.all(
-                                color: AppTheme.borderLight,
-                                width: 1.5,
-                              ),
-                            ),
-                            child: const Icon(
-                              Icons.colorize_rounded,
-                              color: Colors.black45,
-                              size: 18,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                l.textColorHint,
-                                style: TextStyle(
-                                  color: AppTheme.textMuted,
-                                  fontSize: 12,
-                                ),
-                              ),
-                              if (_customText != null) ...[
-                                const SizedBox(height: 4),
-                                Row(
-                                  children: [
-                                    Text(
-                                      '${l.textColorPreviewPrimary}  ',
-                                      style: TextStyle(
-                                        color: _customText,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                    ),
-                                    Text(
-                                      '${l.textColorPreviewSecondary}  ',
-                                      style: TextStyle(
-                                        color: Color.lerp(
-                                          _customText!,
-                                          Colors.black,
-                                          0.12,
-                                        )!,
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                    Text(
-                                      l.textColorPreviewMuted,
-                                      style: TextStyle(
-                                        color: Color.lerp(
-                                          _customText!,
-                                          Colors.black,
-                                          0.30,
-                                        )!,
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
                   ],
                 ),
               ),
