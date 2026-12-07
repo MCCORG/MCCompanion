@@ -283,14 +283,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cocoapods-
 
-      - name: Prepare macOS dependency overrides
-        run: |
-          cat > pubspec_overrides.yaml <<'EOF'
-          dependency_overrides:
-            connectivity_plus: 6.1.4
-          EOF
-          flutter pub get
-
       - name: Build macOS
         run: |
           flutter build macos --release \
