@@ -36,15 +36,6 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
-	<key>com.apple.security.network.client</key>
-	<true/>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>
-	<key>com.apple.security.network.server</key>
-	<true/>
 	<key>GIDClientID</key>
 	<string>670852401318-ijnjdpd3cpucr2qg9ei582iig1ao57vq.apps.googleusercontent.com</string>
 	<key>CFBundleURLTypes</key>

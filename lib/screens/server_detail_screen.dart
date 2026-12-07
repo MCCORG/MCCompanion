@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/auth_service.dart';
@@ -9,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../design/design.dart';
 import '../theme/app_tokens.dart';
 import '../util/directory_server.dart';
+import '../util/safe_url.dart';
 import '../widgets/components/app_toast.dart';
 import '../layout/bar_inset.dart';
 import '../widgets/server_comments.dart';
@@ -215,8 +215,7 @@ class _ServerDetailScreenState extends State<ServerDetailScreen> {
     );
   }
 
-  Future<void> _openUrl(String url) =>
-      launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  Future<void> _openUrl(String url) => openSafeWebUrl(url);
 
   Widget _identity(AppLocalizations l) {
     final server = _server;

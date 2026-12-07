@@ -1901,4 +1901,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rpRegisterFirst => '请先完成账户设置，然后再上传资源包。';
+
+  @override
+  String get friendInviteDialogTitle => '好友邀请';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username 邀请你成为好友。接受邀请并立即成为好友吗？';
+  }
+
+  @override
+  String get friendInviteAccept => '接受';
+
+  @override
+  String get rpPackTooLarge => '此资源包过大。资源包最大为 256 MB（解压后 1 GB）。';
 }

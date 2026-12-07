@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../design/design.dart';
 import '../l10n/app_localizations.dart';
@@ -10,6 +9,7 @@ import '../services/auth_service.dart';
 import '../services/server_directory_service.dart';
 import '../widgets/components/app_toast.dart';
 import '../util/directory_server.dart';
+import '../util/safe_url.dart';
 
 class DesktopServerListScreen extends StatefulWidget {
   final void Function(DirectoryServer server) onPlay;
@@ -648,10 +648,7 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
                     icon: Icons.forum_rounded,
                     tone: DsButtonTone.quiet,
                     expand: true,
-                    onPressed: () => launchUrl(
-                      Uri.parse(server.discordUrl!),
-                      mode: LaunchMode.externalApplication,
-                    ),
+                    onPressed: () => openSafeWebUrl(server.discordUrl),
                   ),
                 ),
               if (server.discordUrl != null && server.websiteUrl != null)
@@ -663,10 +660,7 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
                     icon: Icons.language_rounded,
                     tone: DsButtonTone.quiet,
                     expand: true,
-                    onPressed: () => launchUrl(
-                      Uri.parse(server.websiteUrl!),
-                      mode: LaunchMode.externalApplication,
-                    ),
+                    onPressed: () => openSafeWebUrl(server.websiteUrl),
                   ),
                 ),
             ],

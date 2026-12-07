@@ -1973,4 +1973,19 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get rpRegisterFirst =>
       'Сначала завершите настройку аккаунта, затем загрузите пак.';
+
+  @override
+  String get friendInviteDialogTitle => 'Приглашение в друзья';
+
+  @override
+  String friendInviteDialogBody(Object username) {
+    return '@$username приглашает тебя в друзья. Принять приглашение и стать друзьями прямо сейчас?';
+  }
+
+  @override
+  String get friendInviteAccept => 'Принять';
+
+  @override
+  String get rpPackTooLarge =>
+      'Этот пакет слишком большой. Пакет ресурсов может весить не более 256 МБ (1 ГБ в распакованном виде).';
 }

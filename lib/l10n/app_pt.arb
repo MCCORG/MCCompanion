@@ -1269,5 +1269,9 @@
   "commentsVerifyEmail": "Confirma o teu e-mail para comentar.",
   "commentsRestricted": "Não podes comentar neste momento.",
   "commentsFailed": "Não foi possível publicar. Tenta novamente.",
-  "rpRegisterFirst": "Termine de configurar sua conta primeiro e depois envie seu pack."
+  "rpRegisterFirst": "Termine de configurar sua conta primeiro e depois envie seu pack.",
+  "friendInviteDialogTitle": "Convite de amizade",
+  "friendInviteDialogBody": "@{username} convidou-te para serem amigos. Aceitar o convite e tornarem-se amigos agora?",
+  "friendInviteAccept": "Aceitar",
+  "rpPackTooLarge": "Este pacote é demasiado grande. Os pacotes de recursos podem ter no máximo 256 MB (1 GB descompactados)."
 }

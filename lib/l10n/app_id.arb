@@ -1266,5 +1266,9 @@
   "commentsVerifyEmail": "Verifikasi email kamu untuk berkomentar.",
   "commentsRestricted": "Kamu tidak bisa berkomentar saat ini.",
   "commentsFailed": "Gagal mengirim. Coba lagi.",
-  "rpRegisterFirst": "Selesaikan dulu pengaturan akunmu, lalu unggah pack-mu."
+  "rpRegisterFirst": "Selesaikan dulu pengaturan akunmu, lalu unggah pack-mu.",
+  "friendInviteDialogTitle": "Undangan teman",
+  "friendInviteDialogBody": "@{username} mengundangmu untuk berteman. Terima undangan dan berteman sekarang?",
+  "friendInviteAccept": "Terima",
+  "rpPackTooLarge": "Paket ini terlalu besar. Paket sumber daya maksimal 256 MB (1 GB setelah diekstrak)."
 }

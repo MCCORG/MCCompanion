@@ -1,7 +1,10 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import '../constants/app_constants.dart';
 import '../services/api_client_base.dart';
+import '../services/user_service.dart';
 import '../models/tracked_server_model.dart';
 
 class TrackerSlots {
@@ -143,7 +146,9 @@ class TrackerApiService {
 
       final res = await http
           .patch(
-            Uri.parse('$_base/api/tracker/servers/$serverId'),
+            Uri.parse(
+              '$_base/api/tracker/servers/${UserService.encodePathSegment(serverId)}',
+            ),
             headers: await ApiClientBase.headers(),
             body: jsonEncode(body),
           )
@@ -167,7 +172,7 @@ class TrackerApiService {
       final res = await http
           .get(
             Uri.parse(
-              '$_base/api/tracker/servers/$serverId/history?days=$days',
+              '$_base/api/tracker/servers/${UserService.encodePathSegment(serverId)}/history?days=$days',
             ),
             headers: await ApiClientBase.headers(),
           )
@@ -187,7 +192,9 @@ class TrackerApiService {
     try {
       final res = await http
           .delete(
-            Uri.parse('$_base/api/tracker/servers/$serverId'),
+            Uri.parse(
+              '$_base/api/tracker/servers/${UserService.encodePathSegment(serverId)}',
+            ),
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);

@@ -52,6 +52,11 @@ class _PublicProfileScreenState extends State<PublicProfileScreen> {
     if (AuthService.currentUser == null || _user == null) return;
     if (_friendStatus == 'friends' || _friendStatus == 'self') return;
     _inviteUsed = true;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (_) => _FriendInviteDialog(username: widget.username),
+    );
+    if (confirmed != true || !mounted) return;
     final error = await UserService.sendFriendRequest(
       widget.username,
       invite: invite,
@@ -420,6 +425,83 @@ class _RemoveFriendDialog extends StatelessWidget {
                     child: DsButton(
                       label: l.remove,
                       tone: DsButtonTone.danger,
+                      expand: true,
+                      onPressed: () => Navigator.of(context).pop(true),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FriendInviteDialog extends StatelessWidget {
+  final String username;
+  const _FriendInviteDialog({required this.username});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: DsSpace.xxl),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 420),
+        child: Container(
+          padding: const EdgeInsets.all(DsSpace.xl),
+          decoration: BoxDecoration(
+            color: DsColor.surface,
+            borderRadius: DsRadius.cardR,
+            border: Border.all(color: DsColor.line),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: DsColor.tint(DsColor.accent, 0.12),
+                  borderRadius: DsRadius.controlR,
+                ),
+                child: Icon(
+                  Icons.person_add_rounded,
+                  color: DsColor.accent,
+                  size: 24,
+                ),
+              ),
+              const SizedBox(height: DsSpace.lg),
+              Text(
+                l.friendInviteDialogTitle,
+                style: DsType.heading,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: DsSpace.sm),
+              Text(
+                l.friendInviteDialogBody(username),
+                style: DsType.label,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: DsSpace.xl),
+              Row(
+                children: [
+                  Expanded(
+                    child: DsButton(
+                      label: l.cancel,
+                      tone: DsButtonTone.neutral,
+                      expand: true,
+                      onPressed: () => Navigator.of(context).pop(false),
+                    ),
+                  ),
+                  const SizedBox(width: DsSpace.sm),
+                  Expanded(
+                    child: DsButton(
+                      label: l.friendInviteAccept,
                       expand: true,
                       onPressed: () => Navigator.of(context).pop(true),
                     ),

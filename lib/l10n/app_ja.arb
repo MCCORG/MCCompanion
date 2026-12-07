@@ -1269,5 +1269,9 @@
   "commentsVerifyEmail": "コメントするにはメールを確認してください。",
   "commentsRestricted": "現在コメントできません。",
   "commentsFailed": "投稿できませんでした。もう一度お試しください。",
-  "rpRegisterFirst": "先にアカウントの設定を完了してから、パックをアップロードしてください。"
+  "rpRegisterFirst": "先にアカウントの設定を完了してから、パックをアップロードしてください。",
+  "friendInviteDialogTitle": "フレンド招待",
+  "friendInviteDialogBody": "@{username} さんからフレンド招待が届いています。招待を承認して今すぐフレンドになりますか？",
+  "friendInviteAccept": "承認する",
+  "rpPackTooLarge": "このパックは大きすぎます。リソースパックは最大 256 MB（展開後 1 GB）までです。"
 }

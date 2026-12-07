@@ -6,6 +6,9 @@ on:
     tags: [ "**" ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # =====================================================================
   # PART 1: MIRROR TO GITLAB

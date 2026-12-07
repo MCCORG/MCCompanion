@@ -1269,5 +1269,9 @@
   "commentsVerifyEmail": "أكّد بريدك الإلكتروني للتعليق.",
   "commentsRestricted": "لا يمكنك التعليق الآن.",
   "commentsFailed": "تعذّر النشر. حاول مرة أخرى.",
-  "rpRegisterFirst": "أكمل إعداد حسابك أولاً، ثم ارفع الحزمة."
+  "rpRegisterFirst": "أكمل إعداد حسابك أولاً، ثم ارفع الحزمة.",
+  "friendInviteDialogTitle": "دعوة صداقة",
+  "friendInviteDialogBody": "دعاك @{username} لتصبحا صديقين. هل تقبل الدعوة وتصبحان صديقين الآن؟",
+  "friendInviteAccept": "قبول",
+  "rpPackTooLarge": "هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط)."
 }

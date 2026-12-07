@@ -1269,5 +1269,9 @@
   "commentsVerifyEmail": "验证邮箱后即可评论。",
   "commentsRestricted": "你暂时无法评论。",
   "commentsFailed": "发布失败，请重试。",
-  "rpRegisterFirst": "请先完成账户设置，然后再上传资源包。"
+  "rpRegisterFirst": "请先完成账户设置，然后再上传资源包。",
+  "friendInviteDialogTitle": "好友邀请",
+  "friendInviteDialogBody": "@{username} 邀请你成为好友。接受邀请并立即成为好友吗？",
+  "friendInviteAccept": "接受",
+  "rpPackTooLarge": "此资源包过大。资源包最大为 256 MB（解压后 1 GB）。"
 }

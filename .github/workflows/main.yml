@@ -130,7 +130,7 @@ jobs:
           path: artifacts/
           merge-multiple: true
 
-      - uses: softprops/action-gh-release@v3
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: dev
           name: Development Build
@@ -170,7 +170,7 @@ jobs:
       # That is the whole point of the ordering: the build has already passed,
       # so a tag can never point at a version nobody managed to build.
       - name: Publish
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: v${{ needs.decide.outputs.build-name }}
           target_commitish: ${{ github.sha }}

@@ -532,6 +532,14 @@ class ProfileScreenState extends State<ProfileScreen>
     try {
       await AuthService.currentUser?.delete();
     } catch (_) {
+      if (mounted) {
+        AppToast.show(
+          context,
+          message: l.couldNotDeleteAccount,
+          icon: Icons.error_outline_rounded,
+          color: AppTheme.error,
+        );
+      }
       await AuthService.signOut();
     }
   }

@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
+
 import '../constants/app_constants.dart';
 import 'rp_merger_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -105,32 +107,51 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
         return;
       }
       final file = files.first;
-      final bytes = await file.readAsBytes();
+      final (:bytes, :tooLarge) = await readPackBytesBounded(file);
       if (!mounted) return;
-      final inspection = inspectPackBytes(bytes);
-      if (!mounted) return;
-      if (inspection.format != PackFormat.bedrock) {
-        setState(() => _uploading = false);
-        AppToast.show(
-          context,
-          message: AppLocalizations.of(context)!.rpInvalidPackFormat,
-          icon: Icons.error_outline_rounded,
-          color: AppTheme.error,
-        );
+      if (tooLarge) {
+        _rejectPack(PackFormat.tooLarge);
         return;
       }
-      if (inspection.hasBehaviorContent) {
-        AppToast.show(
-          context,
-          message: AppLocalizations.of(context)!.rpBehaviorContentWarning,
-          icon: Icons.warning_amber_rounded,
-          color: AppTheme.warning,
-        );
+      if (bytes == null) {
+        setState(() => _uploading = false);
+        return;
       }
-      await _uploadBytes(bytes, file.name);
+      await _validateAndUpload(bytes, file.name);
     } catch (e) {
       if (mounted) setState(() => _uploading = false);
     }
+  }
+
+  void _rejectPack(PackFormat format) {
+    setState(() => _uploading = false);
+    final l = AppLocalizations.of(context)!;
+    AppToast.show(
+      context,
+      message: format == PackFormat.tooLarge
+          ? l.rpPackTooLarge
+          : l.rpInvalidPackFormat,
+      icon: Icons.error_outline_rounded,
+      color: AppTheme.error,
+    );
+  }
+
+  Future<void> _validateAndUpload(Uint8List bytes, String name) async {
+    final inspection = inspectPackBytes(bytes);
+    if (!mounted) return;
+    if (inspection.format != PackFormat.bedrock) {
+      _rejectPack(inspection.format);
+      return;
+    }
+    if (inspection.hasBehaviorContent) {
+      AppToast.show(
+        context,
+        message: AppLocalizations.of(context)!.rpBehaviorContentWarning,
+        icon: Icons.warning_amber_rounded,
+        color: AppTheme.warning,
+      );
+    }
+    await _uploadBytes(bytes, name);
   }
 
   Future<void> _uploadBytes(Uint8List bytes, String name) async {
@@ -253,8 +274,16 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
   Future<void> _uploadFromPath(String path, String name) async {
     if (_uploading) return;
     setState(() => _uploading = true);
-    final bytes = await File(path).readAsBytes();
-    await _uploadBytes(bytes, name);
+    try {
+      final file = File(path);
+      if (await file.length() > maxPackFileBytes) {
+        if (mounted) _rejectPack(PackFormat.tooLarge);
+        return;
+      }
+      await _validateAndUpload(await file.readAsBytes(), name);
+    } catch (_) {
+      if (mounted) setState(() => _uploading = false);
+    }
   }
 
   void _showDialog(
