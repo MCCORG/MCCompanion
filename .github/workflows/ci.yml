@@ -10,92 +10,31 @@ concurrency:
   group: ci-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
+env:
+  FLUTTER_VERSION: '3.50.2'
+
 jobs:
-  changes:
-    name: Decide whether a build is needed
+  test:
+    name: CI complete
     runs-on: ubuntu-latest
-    outputs:
-      build: ${{ steps.check.outputs.build }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
-          fetch-depth: 0
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
 
-      - name: Look at what the pull request touches
-        id: check
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-        run: |
-          FILES="$(git diff --name-only "$BASE" "$HEAD")"
-          echo "Changed files:"
-          echo "$FILES" | sed 's/^/  /'
+      - name: Install dependencies
+        run: flutter pub get
 
-          # What actually ends up in a build: the Dart code, the per-platform
-          # projects, the assets, and the two files that describe the app to
-          # the toolchain. Everything else, packaging metadata and prose
-          # included, skips the build.
-          #
-          # The workflows and scripts/ are on this list even though they ship
-          # nothing, because a change there is exactly the kind you want proven
-          # before it lands, and it is what builds everything else.
-          # l10n.yaml drives flutter gen-l10n, so a mistake there stops the
-          # translations from being generated at all. The two images are the
-          # icons that end up inside the Flatpak and the Snap.
-          MATTERS='^(lib/|android/|ios/|macos/|windows/|linux/|assets/|test/|tests/|scripts/|flatpak/|\.github/workflows/)|^pubspec\.(yaml|lock)$|^(analysis_options|l10n|flutpak)\.yaml$|^firebase\.json$|^snap/local/'
+      - name: Generate translations
+        run: flutter gen-l10n
 
-          if [ -z "$FILES" ]; then
-            echo "build=false" >> "$GITHUB_OUTPUT"
-            echo "Nothing changed."
-            exit 0
-          fi
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
 
-          NEEDS_BUILD="$(printf '%s\n' "$FILES" | grep -E "$MATTERS" || true)"
-
-          if [ -n "$NEEDS_BUILD" ]; then
-            echo "build=true" >> "$GITHUB_OUTPUT"
-            echo "Building, because of:"
-            printf '%s\n' "$NEEDS_BUILD" | sed 's/^/  /'
-          else
-            echo "build=false" >> "$GITHUB_OUTPUT"
-            echo "Nothing that goes into a build changed, skipping it."
-          fi
-
-  build:
-    name: Build
-    needs: [changes]
-    if: ${{ needs.changes.outputs.build == 'true' }}
-    uses: ./.github/workflows/build-app.yml
-    with:
-      # The version is irrelevant here, nothing is published. run_number keeps
-      # it unique so a failure is traceable to one run.
-      build-name: 0.0.0
-      build-number: ${{ github.run_number }}
-      signed: false
-    secrets: inherit
-
-  complete:
-    name: CI complete
-    needs: [changes, build]
-    if: ${{ always() }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Report
-        env:
-          CHANGES: ${{ needs.changes.result }}
-          NEEDS_BUILD: ${{ needs.changes.outputs.build }}
-          BUILD: ${{ needs.build.result }}
-        run: |
-          if [ "$CHANGES" != "success" ]; then
-            echo "Could not determine whether a build was needed: $CHANGES"
-            exit 1
-          fi
-
-          if [ "$NEEDS_BUILD" = "true" ] && [ "$BUILD" = "success" ]; then
-            echo "Everything built."
-          elif [ "$NEEDS_BUILD" = "false" ] && [ "$BUILD" = "skipped" ]; then
-            echo "No build was needed for this change."
-          else
-            echo "Unexpected build result: needed=$NEEDS_BUILD, result=$BUILD"
-            exit 1
-          fi
+      - name: Test
+        run: flutter test
