@@ -50,6 +50,9 @@ class NetherNetDiscovery {
   int _ignoredLogged = 0;
   static const int _maxIgnoredLogs = 20;
 
+  static const int _maxSeenEnvelopes = 64;
+  final Set<String> _seenEnvelopes = <String>{};
+
   static void _putBounded<K, V>(Map<K, V> map, K key, V value, int max) {
     map.remove(key);
     while (map.length >= max) {
@@ -158,6 +161,7 @@ class NetherNetDiscovery {
     _requestCounts.clear();
     _lastResponseAt.clear();
     _ignoredLogged = 0;
+    _seenEnvelopes.clear();
     _broadcastTargetsAt = DateTime.fromMillisecondsSinceEpoch(0);
     logger.info('NetherNet discovery stopped');
   }
@@ -202,6 +206,9 @@ class NetherNetDiscovery {
       case NetherNetProtocol.idDiscoveryMessage:
         _handleMessage(body, senderId, datagram.address);
         break;
+      case NetherNetProtocol.idDiscoveryEnvelope:
+        _handleEnvelope(body, senderId, datagram.address, datagram.port);
+        break;
       default:
         if (_ignoredLogged < _maxIgnoredLogs) {
           _ignoredLogged++;
@@ -211,6 +218,32 @@ class NetherNetDiscovery {
           );
         }
         break;
+    }
+  }
+
+  void _handleEnvelope(
+    Uint8List body,
+    int senderId,
+    InternetAddress address,
+    int port,
+  ) {
+    final envelope = NetherNetProtocol.parseEnvelope(body);
+    if (envelope == null) return;
+    if (envelope.recipientId != networkId && envelope.recipientId != 0) return;
+    for (final ack in NetherNetProtocol.buildEnvelopeAcks(
+      networkId: networkId,
+      senderId: senderId,
+      envelope: envelope,
+    )) {
+      _send(ack, address, port);
+    }
+    final id = '$senderId:${base64.encode(envelope.inner)}';
+    if (!_seenEnvelopes.add(id)) return;
+    if (_seenEnvelopes.length > _maxSeenEnvelopes) {
+      _seenEnvelopes.remove(_seenEnvelopes.first);
+    }
+    if (envelope.innerId == NetherNetProtocol.idDiscoveryMessage) {
+      _handleMessage(envelope.inner, senderId, address);
     }
   }
 
@@ -248,7 +281,13 @@ class NetherNetDiscovery {
     }
 
     final message = utf8.decode(
-      Uint8List.sublistView(body, 30, 30 + declared),
+      Uint8List.sublistView(
+        body,
+        30,
+        declared < NetherNetProtocol.maxDeclaredSignal
+            ? 30 + declared
+            : body.length,
+      ),
       allowMalformed: true,
     );
     if (message == 'Ping') return;
