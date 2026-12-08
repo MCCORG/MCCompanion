@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
@@ -24,12 +25,21 @@ void main() async {
     await AuthService.restoreDesktopSession();
   }
 
+  // A failing or hanging startup task must never keep the UI from appearing.
+  Future<void> guarded(Future<void> Function() task) async {
+    try {
+      await task().timeout(const Duration(seconds: 10));
+    } catch (e) {
+      debugPrint('[Startup] task failed: $e');
+    }
+  }
+
   await Future.wait([
-    startFirebase(),
-    DistributionService.init(),
-    loadSavedLocale(),
-    HomeCustomizationService.instance.load(),
-    ThemeService.instance.load(),
+    guarded(startFirebase),
+    guarded(DistributionService.init),
+    guarded(loadSavedLocale),
+    guarded(HomeCustomizationService.instance.load),
+    guarded(ThemeService.instance.load),
   ]);
 
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
