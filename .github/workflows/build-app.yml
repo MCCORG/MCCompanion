@@ -272,17 +272,6 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pub-
 
-      - name: Cache CocoaPods
-        uses: actions/cache@v5
-        with:
-          path: |
-            ~/.cocoapods/repos
-            ~/Library/Caches/CocoaPods
-            macos/Pods
-          key: ${{ runner.os }}-cocoapods-${{ hashFiles('macos/Podfile.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-cocoapods-
-
       - name: Build macOS
         run: |
           flutter build macos --release \
