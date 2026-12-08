@@ -14,6 +14,9 @@ class NetherNetProtocol {
   static const int idDiscoveryRequest = 0x00;
   static const int idDiscoveryResponse = 0x01;
   static const int idDiscoveryMessage = 0x02;
+  static const int idDiscoveryEnvelope = 0x03;
+  static const int idDiscoveryEnvelopeAck = 0x04;
+  static const int maxDeclaredSignal = 1140;
 
   static const String signalConnectRequest = 'CONNECTREQUEST';
   static const String signalConnectResponse = 'CONNECTRESPONSE';
@@ -98,6 +101,48 @@ class NetherNetProtocol {
     return body;
   }
 
+  static NetherNetEnvelope? parseEnvelope(Uint8List body) {
+    if (body.length < 46) return null;
+    final view = ByteData.view(body.buffer, body.offsetInBytes, body.length);
+    final innerLength = view.getUint16(42, Endian.little);
+    final end = 42 + innerLength;
+    if (innerLength < 4 || end > body.length) return null;
+    return NetherNetEnvelope(
+      recipientId: view.getUint64(18, Endian.little),
+      key: view.getUint64(26, Endian.little),
+      sequence: view.getUint64(34, Endian.little),
+      innerId: view.getUint16(44, Endian.little),
+      inner: Uint8List.sublistView(body, 44, end),
+    );
+  }
+
+  static List<Uint8List> buildEnvelopeAcks({
+    required int networkId,
+    required int senderId,
+    required NetherNetEnvelope envelope,
+  }) {
+    final reference = Uint8List(24);
+    final view = ByteData.view(reference.buffer);
+    view.setUint64(0, senderId, Endian.little);
+    view.setUint64(8, envelope.key, Endian.little);
+    view.setUint64(16, envelope.sequence, Endian.little);
+    final echo = Uint8List(26)..setRange(0, 24, reference);
+    return [
+      buildDiscoveryPacket(
+        packetId: idDiscoveryEnvelope,
+        networkId: networkId,
+        recipientId: 1,
+        tail: echo,
+      ),
+      buildDiscoveryPacket(
+        packetId: idDiscoveryEnvelopeAck,
+        networkId: networkId,
+        recipientId: 1,
+        tail: reference,
+      ),
+    ];
+  }
+
   static Uint8List buildMessageTail({
     required int recipientId,
     required String message,
@@ -106,7 +151,11 @@ class NetherNetProtocol {
     final tail = Uint8List(12 + data.length);
     final view = ByteData.view(tail.buffer);
     view.setUint64(0, recipientId, Endian.little);
-    view.setUint32(8, data.length, Endian.little);
+    view.setUint32(
+      8,
+      data.length < maxDeclaredSignal ? data.length : maxDeclaredSignal,
+      Endian.little,
+    );
     tail.setRange(12, tail.length, data);
     return tail;
   }
@@ -208,4 +257,20 @@ class NetherNetProtocol {
     builder.addByte(length);
     builder.add(bytes);
   }
+}
+
+class NetherNetEnvelope {
+  final int recipientId;
+  final int key;
+  final int sequence;
+  final int innerId;
+  final Uint8List inner;
+
+  const NetherNetEnvelope({
+    required this.recipientId,
+    required this.key,
+    required this.sequence,
+    required this.innerId,
+    required this.inner,
+  });
 }

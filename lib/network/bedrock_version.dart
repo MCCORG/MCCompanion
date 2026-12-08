@@ -1,8 +1,8 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-const int bedrockProtocolVersion = 2193;
+const int bedrockProtocolVersion = 2259;
 
-const String bedrockGameVersion = '1.26.50';
+const String bedrockGameVersion = '1.26.70';
 
 class BedrockVersion {
   BedrockVersion._();
