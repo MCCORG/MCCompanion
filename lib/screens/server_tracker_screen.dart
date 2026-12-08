@@ -102,7 +102,7 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
       if (mounted && service.userId == userId) {
         setState(() {
           _servers = servers;
-          _loading = false;
+          _loading = service.slots == null;
         });
       }
     });
@@ -112,7 +112,7 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
     if (service.userId == userId) {
       _servers = service.servers;
       _slots = service.slots;
-      _loading = false;
+      _loading = _slots == null;
     } else {
       _servers = [];
       _slots = null;
