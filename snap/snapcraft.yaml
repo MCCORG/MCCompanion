@@ -27,10 +27,6 @@ apps:
   mccompanion:
     command: bin/MCCompanion
     extensions: [gnome]
-    environment:
-      # Impeller's OpenGLES backend renders a blank window under snap confinement
-      FLUTTER_ENGINE_SWITCHES: '1'
-      FLUTTER_ENGINE_SWITCH_1: 'enable-impeller=false'
     plugs:
       - network
       - network-manager
