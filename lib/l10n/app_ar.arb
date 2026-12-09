@@ -222,6 +222,7 @@
   "editServerTitle": "تعديل الخادم",
   "serverNameHint": "اسم الخادم",
   "failedSave": "فشل في الحفظ. حاول مرة أخرى.",
+  "serverSaveFailed": "تعذر حفظ الخادم. تحقق من أذونات الملف أو المجلد وحاول مرة أخرى.",
   "serverRenamed": "تمت إعادة تسمية الخادم",
   "customizeLabel": "تخصيص",
   "customizeSubtitle": "شريط التنقل والألوان",

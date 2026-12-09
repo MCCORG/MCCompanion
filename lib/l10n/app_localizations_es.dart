@@ -371,6 +371,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get failedSave => 'Error al guardar. Inténtalo de nuevo.';
 
   @override
+  String get serverSaveFailed =>
+      'No se pudo guardar el servidor. Comprueba los permisos del archivo o la carpeta e inténtalo de nuevo.';
+
+  @override
   String get serverRenamed => 'Servidor renombrado';
 
   @override

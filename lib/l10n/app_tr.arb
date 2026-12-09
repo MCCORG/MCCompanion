@@ -222,6 +222,7 @@
   "editServerTitle": "Sunucuyu düzenle",
   "serverNameHint": "Sunucu adı",
   "failedSave": "Kaydedilemedi. Tekrar deneyin.",
+  "serverSaveFailed": "Sunucu kaydedilemedi. Dosya veya klasör izinlerini kontrol edip tekrar deneyin.",
   "serverRenamed": "Sunucu yeniden adlandırıldı",
   "customizeLabel": "Özelleştir",
   "customizeSubtitle": "Gezinme cubugu ve renkler",

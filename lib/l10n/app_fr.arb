@@ -222,6 +222,7 @@
   "editServerTitle": "Modifier le serveur",
   "serverNameHint": "Nom du serveur",
   "failedSave": "Échec de l'enregistrement. Réessayez.",
+  "serverSaveFailed": "Impossible d’enregistrer le serveur. Vérifiez les autorisations du fichier ou du dossier, puis réessayez.",
   "serverRenamed": "Serveur renommé",
   "customizeLabel": "Personnaliser",
   "customizeSubtitle": "Barre de navigation et couleurs",

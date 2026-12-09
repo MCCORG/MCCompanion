@@ -222,6 +222,7 @@
   "editServerTitle": "Edit Server",
   "serverNameHint": "Nama server",
   "failedSave": "Gagal menyimpan. Coba lagi.",
+  "serverSaveFailed": "Server tidak dapat disimpan. Periksa izin file atau folder, lalu coba lagi.",
   "serverRenamed": "Server diubah namanya",
   "customizeLabel": "Sesuaikan",
   "customizeSubtitle": "Bilah navigasi dan warna",

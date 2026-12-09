@@ -789,6 +789,8 @@ abstract class AppLocalizations {
   /// **'Failed to save. Try again.'**
   String get failedSave;
 
+  String get serverSaveFailed;
+
   /// Success message when server is renamed
   ///
   /// In en, this message translates to:

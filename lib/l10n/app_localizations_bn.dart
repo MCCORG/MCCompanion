@@ -364,6 +364,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get failedSave => 'সংরক্ষণ করতে ব্যর্থ হয়েছে। আবার চেষ্টা করুন।';
 
   @override
+  String get serverSaveFailed =>
+      'সার্ভার সংরক্ষণ করা যায়নি। ফাইল বা ফোল্ডারের অনুমতি পরীক্ষা করে আবার চেষ্টা করুন।';
+
+  @override
   String get serverRenamed => 'সার্ভারের নাম পরিবর্তন করা হয়েছে';
 
   @override
