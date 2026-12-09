@@ -3,11 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../util/logger.dart';
-import '../bedrock_version.dart';
-import 'nethernet_discovery.dart';
+import 'lan_pipe.dart';
 import 'nethernet_phase.dart';
-import 'nethernet_protocol.dart';
-import 'nethernet_relay_client.dart';
 
 class NetherNetModeResult {
   final bool started;
@@ -18,9 +15,7 @@ class NetherNetModeResult {
 
 class NetherNetMode {
   final Logger logger;
-  NetherNetDiscovery? _discovery;
-  NetherNetRelayClient? _relay;
-  Timer? _scanTimer;
+  LanPipe? _pipe;
 
   final List<String> events = [];
   void Function()? onUpdate;
@@ -33,192 +28,86 @@ class NetherNetMode {
 
   NetherNetMode({required this.logger});
 
-  bool get running => _discovery?.running ?? false;
+  bool get running => _pipe?.running ?? false;
 
-  Future<NetherNetModeResult> start({
+  Future<NetherNetModeResult?> start({
     required String serverName,
     required String remoteHost,
     required int remotePort,
-    String? relayHost,
+    required String relayHost,
     int relayPort = 8787,
     int playerCount = 0,
     int maxPlayerCount = 20,
+    String? resourcePackUrl,
   }) async {
     await stop();
     clientSeen.value = false;
     phase.value = NetherNetPhase.waiting;
 
-    _relay = relayHost == null
-        ? null
-        : NetherNetRelayClient(host: relayHost, port: relayPort);
+    final pipe = LanPipe(
+      logger: logger,
+      relayHost: relayHost,
+      relayPort: relayPort,
+    );
+    pipe.onLocalNetworkBlocked = () => onLocalNetworkBlocked?.call();
+    pipe.onPhase = _onPhase;
+    pipe.onClosed = () {
+      _pipe = null;
+      phase.value = NetherNetPhase.failed;
+      _log('Relay closed this session');
+    };
 
-    await BedrockVersion.loadCached();
-    final info = await _relay?.fetchInfo();
-    if (info != null) {
-      await BedrockVersion.update(
-        protocol: info.protocol,
-        gameVersion: info.version,
-      );
-      _log('Relay speaks protocol ${info.protocol} (${info.version})');
-    }
-
-    final discovery = NetherNetDiscovery(logger: logger);
-    discovery.setAdvertisement(
+    final outcome = await pipe.start(
+      host: remoteHost,
+      port: remotePort,
       serverName: serverName,
-      levelName: 'MCCompanion: $remoteHost',
-      nonce: NetherNetProtocol.routeNonce(host: remoteHost, port: remotePort),
-      playerCount: playerCount,
-      maxPlayerCount: maxPlayerCount,
+      players: playerCount,
+      maxPlayers: maxPlayerCount,
+      resourcePackUrl: resourcePackUrl,
     );
 
-    discovery.onLocalNetworkBlocked = () => onLocalNetworkBlocked?.call();
-
-    discovery.onDiscoveryRequest = (address, port, count) {
-      clientSeen.value = true;
-      if (phase.value == NetherNetPhase.waiting) {
-        phase.value = NetherNetPhase.consoleFound;
-      }
-      if (count == 1) _log('Client found at ${address.address}');
-    };
-
-    discovery.onSignal = (signal) {
-      switch (signal.type) {
-        case NetherNetProtocol.signalConnectRequest:
-          unawaited(_forwardOffer(discovery, signal));
-        case NetherNetProtocol.signalCandidateAdd:
-          unawaited(_forwardCandidate(signal));
-        case NetherNetProtocol.signalConnectError:
-          _log('Client reported a connect error');
-      }
-    };
-
-    final ok = await discovery.start();
-    if (!ok) {
-      return const NetherNetModeResult(
-        false,
-        'Could not bind port 7551. Is something already using it?',
-      );
-    }
-
-    _discovery = discovery;
-    await discovery.primeLocalNetwork();
-    _scanTimer = Timer.periodic(
-      const Duration(seconds: 2),
-      (_) => discovery.broadcastAdvertisement(),
-    );
-    _log('Broadcasting as "$serverName"');
-    return const NetherNetModeResult(true);
-  }
-
-  Future<void> _forwardOffer(
-    NetherNetDiscovery discovery,
-    NetherNetSignal signal,
-  ) async {
-    final relay = _relay;
-    if (relay == null) {
-      _log('No relay configured, cannot forward the offer');
-      _setPhase(discovery, NetherNetPhase.failed);
-      return;
-    }
-
-    _setPhase(discovery, NetherNetPhase.connecting);
-
-    final result = await relay.sendOffer(
-      connectionId: signal.connectionId,
-      networkId: signal.senderId,
-      sdp: signal.payload,
-      nonce: discovery.nonce,
-    );
-
-    if (result == null) {
-      _log('Relay returned no answer');
-      _setPhase(discovery, NetherNetPhase.failed);
-      return;
-    }
-
-    final answerSent = discovery.sendSignal(
-      recipientId: signal.senderId,
-      type: NetherNetProtocol.signalConnectResponse,
-      connectionId: signal.connectionId,
-      payload: result.answer,
-    );
-
-    if (!answerSent) {
-      _log('Could not send the relay answer to the client');
-      _setPhase(discovery, NetherNetPhase.failed);
-      return;
-    }
-
-    final candidatesSent = _sendCandidates(
-      discovery,
-      signal,
-      result.candidates,
-    );
-    unawaited(_repeatCandidates(discovery, signal, result.candidates));
-
-    _log(
-      'Client handed over to the relay (answer ${result.answer.length} bytes, '
-      '$candidatesSent/${result.candidates.length} candidates sent)',
-    );
-    _setPhase(discovery, NetherNetPhase.connected);
-  }
-
-  void _setPhase(NetherNetDiscovery discovery, NetherNetPhase next) {
-    if (_discovery == discovery) phase.value = next;
-  }
-
-  static const List<Duration> _candidateRepeats = [
-    Duration(milliseconds: 300),
-    Duration(milliseconds: 900),
-  ];
-
-  int _sendCandidates(
-    NetherNetDiscovery discovery,
-    NetherNetSignal signal,
-    List<String> candidates,
-  ) {
-    var sent = 0;
-    for (final candidate in candidates) {
-      final ok = discovery.sendSignal(
-        recipientId: signal.senderId,
-        type: NetherNetProtocol.signalCandidateAdd,
-        connectionId: signal.connectionId,
-        payload: candidate,
-      );
-      if (ok) sent++;
-    }
-    return sent;
-  }
-
-  Future<void> _repeatCandidates(
-    NetherNetDiscovery discovery,
-    NetherNetSignal signal,
-    List<String> candidates,
-  ) async {
-    for (final delay in _candidateRepeats) {
-      await Future<void>.delayed(delay);
-      if (_discovery != discovery) return;
-      _sendCandidates(discovery, signal, candidates);
+    switch (outcome) {
+      case LanPipeStart.started:
+        _pipe = pipe;
+        _log('Broadcasting as "$serverName"');
+        return const NetherNetModeResult(true);
+      case LanPipeStart.refused:
+        _log('Relay refused this session');
+        return null;
+      case LanPipeStart.portBusy:
+        return const NetherNetModeResult(
+          false,
+          'Could not bind port 7551. Is something already using it?',
+        );
+      case LanPipeStart.unsupported:
+      case LanPipeStart.relayUnreachable:
+        _log('Relay could not be reached');
+        return null;
     }
   }
 
-  Future<void> _forwardCandidate(NetherNetSignal signal) async {
-    final relay = _relay;
-    if (relay == null) return;
-    final ok = await relay.sendCandidate(
-      connectionId: signal.connectionId,
-      candidate: signal.payload,
-    );
-    if (!ok) _log('Relay did not accept a client candidate');
+  void _onPhase(int value) {
+    switch (value) {
+      case 1:
+        clientSeen.value = true;
+        if (phase.value == NetherNetPhase.waiting) {
+          phase.value = NetherNetPhase.consoleFound;
+        }
+        _log('Client found');
+      case 2:
+        phase.value = NetherNetPhase.connecting;
+      case 3:
+        phase.value = NetherNetPhase.connected;
+        _log('Client handed over to the relay');
+      case 4:
+        phase.value = NetherNetPhase.failed;
+        _log('Relay could not connect the client');
+    }
   }
 
   Future<void> stop() async {
-    _relay?.close();
-    _relay = null;
-    _scanTimer?.cancel();
-    _scanTimer = null;
-    await _discovery?.stop();
-    _discovery = null;
+    await _pipe?.stop();
+    _pipe = null;
     clientSeen.value = false;
     phase.value = NetherNetPhase.waiting;
   }

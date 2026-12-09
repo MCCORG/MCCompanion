@@ -89,6 +89,22 @@ class UserService {
     return null;
   }
 
+  static Future<void> reportPlaying(String host, int port) async {
+    try {
+      final headers = await ApiClientBase.headers();
+      if (!headers.containsKey('Authorization')) return;
+      await http
+          .post(
+            Uri.parse('$_base/api/users/me/playing'),
+            headers: headers,
+            body: jsonEncode({'remoteIP': host, 'remotePort': port}),
+          )
+          .timeout(_timeout);
+    } catch (e) {
+      debugPrint('[UserService.reportPlaying] $e');
+    }
+  }
+
   static void invalidateMe() {
     _epoch++;
     _meInFlight = null;
