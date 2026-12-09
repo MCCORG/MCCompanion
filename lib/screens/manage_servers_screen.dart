@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
@@ -247,7 +246,7 @@ class _AddEditServerScreenState extends State<AddEditServerScreen> {
       } else {
         await UserServersStorage.updateServer(widget.editingIndex!, server);
       }
-    } on Exception catch (error) {
+    } catch (error) {
       debugPrint('Failed to save server: $error');
       if (mounted) {
         AppToast.show(

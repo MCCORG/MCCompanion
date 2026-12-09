@@ -789,6 +789,10 @@ abstract class AppLocalizations {
   /// **'Failed to save. Try again.'**
   String get failedSave;
 
+  /// Error message when a server cannot be saved due to a storage or permissions problem
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the server. Check file or folder permissions and try again.'**
   String get serverSaveFailed;
 
   /// Success message when server is renamed
