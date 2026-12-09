@@ -1,5 +1,24 @@
 name: Main
 
+# One workflow for everything that lands on main, so there is a single path
+# from commit to store and no way to end up half released.
+#
+# Your commit message decides what happens. Put [patch], [minor] or [major]
+# anywhere in the first line and that commit is released. Leave it out and it
+# refreshes the rolling dev build instead.
+#
+#     Fix the crash when a server times out [patch]     4.1.9 -> 4.1.10
+#     Warn standalone builds about updates [minor]      4.1.9 -> 4.2.0
+#     Drop support for the old relay [major]            4.1.9 -> 5.0.0
+#
+# On a squash merge the first line is the pull request title, so that is where
+# you write it.
+#
+# The version is worked out from the newest tag, never from a file, so nothing
+# has to be committed back to main and branch protection can be as strict as
+# you like. The tag is created after the build succeeds, never before, so a tag
+# without artifacts behind it cannot exist.
+
 on:
   push:
     branches:
@@ -9,6 +28,8 @@ on:
 permissions:
   contents: read
 
+# Releases are never cancelled halfway. Two pushes in a row cost two builds,
+# which is the right trade when the alternative is a torn release.
 concurrency:
   group: main
   cancel-in-progress: false
@@ -24,11 +45,16 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          # The whole history: the build number is the number of commits, and
+          # the version comes from the tags.
           fetch-depth: 0
 
       - name: Read the commit message and the newest tag
         id: check
         env:
+          # Through the environment rather than straight into the script. A
+          # commit message is text somebody else wrote, and it should never be
+          # able to become part of a command.
           MESSAGE: ${{ github.event.head_commit.message }}
           EVENT: ${{ github.event_name }}
         run: |
@@ -37,6 +63,9 @@ jobs:
             | grep -oiE '\[(major|minor|patch)\]' \
             | head -n1 | tr -d '[]' | tr 'A-Z' 'a-z' || true)"
 
+          # Every commit is one higher than the last, it never resets, and a
+          # force push to main is blocked, so this only ever goes up. The
+          # stores refuse anything they have seen before.
           NUMBER="$(git rev-list --count HEAD)"
 
           LATEST="$(git tag -l 'v*' \
@@ -81,7 +110,6 @@ jobs:
   build:
     name: Build
     needs: [decide]
-    if: ${{ needs.decide.outputs.release == 'true' || github.event_name == 'workflow_dispatch' }}
     uses: ./.github/workflows/build-app.yml
     with:
       build-name: ${{ needs.decide.outputs.build-name }}
@@ -138,6 +166,9 @@ jobs:
           path: artifacts/
           merge-multiple: true
 
+      # The tag is created here, by this action, on the commit that was built.
+      # That is the whole point of the ordering: the build has already passed,
+      # so a tag can never point at a version nobody managed to build.
       - name: Publish
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
@@ -168,6 +199,13 @@ jobs:
           name: linux-snap
           path: artifacts/
 
+      # The only store that is genuinely easier to push to from here than by
+      # hand: snapcraft does not run properly on macOS, so uploading from a Mac
+      # means fighting a container. The others are a web form and stay manual.
+      #
+      # The channel defaults to edge, which is where the snap has always gone.
+      # Set a repository variable SNAP_CHANNEL to stable when you want releases
+      # to reach people who install it by searching the store.
       - name: Upload
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
@@ -186,7 +224,7 @@ jobs:
 
   notify:
     name: Notify Discord
-    if: ${{ always() && needs.build.result != 'skipped' }}
+    if: ${{ always() }}
     needs: [decide, build, dev, release]
     runs-on: ubuntu-latest
     permissions: {}
