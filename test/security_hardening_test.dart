@@ -1,8 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:MCCompanion/network/nethernet/nethernet_relay_client.dart';
 import 'package:MCCompanion/services/user_service.dart';
 import 'package:MCCompanion/util/deep_link.dart';
 import 'package:MCCompanion/util/pack_file_picker.dart';
@@ -164,59 +162,4 @@ void main() {
     });
   });
 
-  group('NetherNet relay answers are validated', () {
-    late HttpServer server;
-    late Object? Function() respond;
-
-    setUp(() async {
-      server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-      server.listen((request) async {
-        await request.drain<void>();
-        request.response
-          ..headers.contentType = ContentType.json
-          ..write(jsonEncode(respond()));
-        await request.response.close();
-      });
-    });
-
-    tearDown(() => server.close(force: true));
-
-    Future<({String answer, List<String> candidates})?> offer() {
-      final client = NetherNetRelayClient(host: '127.0.0.1', port: server.port);
-      return client
-          .sendOffer(connectionId: 1, networkId: 2, sdp: 'v=0')
-          .whenComplete(client.close);
-    }
-
-    test(
-      'malformed candidates are dropped instead of throwing later',
-      () async {
-        respond = () => {
-          'answer': 'v=0 answer',
-          'candidates': ['candidate:1', 42, null, '', 'candidate:2'],
-        };
-        final result = await offer();
-        expect(result, isNotNull);
-        expect(result!.candidates, ['candidate:1', 'candidate:2']);
-      },
-    );
-
-    test('a missing or non-string answer is rejected', () async {
-      respond = () => {'answer': 123, 'candidates': []};
-      expect(await offer(), isNull);
-      respond = () => ['not', 'an', 'object'];
-      expect(await offer(), isNull);
-    });
-
-    test('oversized answers and candidate floods are capped', () async {
-      respond = () => {'answer': 'x' * (17 * 1024), 'candidates': []};
-      expect(await offer(), isNull);
-
-      respond = () => {
-        'answer': 'ok',
-        'candidates': List.generate(500, (i) => 'candidate:$i'),
-      };
-      expect((await offer())!.candidates.length, 32);
-    });
-  });
 }

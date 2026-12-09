@@ -22,7 +22,6 @@ import '../network/broadcast_mode.dart';
 import '../services/navigation_controller.dart';
 import '../services/review_service.dart';
 import '../services/user_service.dart';
-import '../services/auth_service.dart';
 import '../services/relay_service.dart';
 import '../services/server_status_service.dart';
 import '../models/user_model.dart';
@@ -288,11 +287,6 @@ class HomeScreenState extends State<HomeScreen> {
     unawaited(BedrockAccountPrefs.setSelectedXuid(xuid));
   }
 
-  BroadcastMode _broadcastModeFor(PanelMode mode) => switch (mode) {
-    PanelMode.lan => BroadcastMode.lan,
-    PanelMode.friends => BroadcastMode.friends,
-  };
-
   Future<void> _handleFriendBotMode(
     PanelMode mode,
     String host,
@@ -306,7 +300,7 @@ class HomeScreenState extends State<HomeScreen> {
       port,
       relayIp: widget.selectedRelay.ip,
       relayBase: widget.selectedRelay.base,
-      mode: _broadcastModeFor(mode),
+      mode: BroadcastMode.friends,
       bedrockGamertag: gamertag,
       resourcePackUrl: resourcePackUrl,
     );
@@ -323,25 +317,14 @@ class HomeScreenState extends State<HomeScreen> {
   }
 
   Future<NetherNetModeResult?> _startNetherNet(String host, int port) async {
-    final registered = await _broadcastManager.sendRelayConfigOnly(
-      host,
-      port,
-      relayIp: widget.selectedRelay.ip,
-      relayBase: widget.selectedRelay.base,
-      mode: BroadcastMode.lan,
-      bedrockGamertag: _getBedrockGamertag(),
-      authToken: await AuthService.getIdToken(),
-      resourcePackUrl: await ResourcePackPrefs.getActiveUrl(),
-    );
-    if (!registered) return null;
-
+    final resourcePackUrl = await ResourcePackPrefs.getActiveUrl();
     final status = await ServerStatusService.getStatus(host, port).timeout(
       const Duration(seconds: 3),
       onTimeout: () => ServerStatus.offline,
     );
     final name = status.name;
 
-    return _netherNet.start(
+    final result = await _netherNet.start(
       serverName: name == null
           ? 'MCCompanion'
           : (name.length > 40 ? name.substring(0, 40) : name),
@@ -350,7 +333,12 @@ class HomeScreenState extends State<HomeScreen> {
       relayHost: RelayService.active.ip,
       playerCount: status.players ?? 0,
       maxPlayerCount: status.maxPlayers ?? 20,
+      resourcePackUrl: resourcePackUrl,
     );
+    if (result?.started == true) {
+      unawaited(UserService.reportPlaying(host, port));
+    }
+    return result;
   }
 
   Future<void> _handleBroadcastMode(String host, int port) async {

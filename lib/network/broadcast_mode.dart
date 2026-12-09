@@ -1,9 +1,7 @@
-enum BroadcastMode { lan, friends }
+enum BroadcastMode { friends }
 
 String broadcastModeToString(BroadcastMode mode) {
   switch (mode) {
-    case BroadcastMode.lan:
-      return "LAN";
     case BroadcastMode.friends:
       return "FRIENDS";
   }
