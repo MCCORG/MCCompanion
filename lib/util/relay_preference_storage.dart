@@ -1,6 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
-import 'package:path_provider/path_provider.dart';
+import 'app_files.dart';
 
 class RelayPreferenceStorage {
   static const String _fileName = 'selected_relay.json';
@@ -9,18 +8,13 @@ class RelayPreferenceStorage {
 
   static Map<String, dynamic>? _memo;
 
-  static Future<File> _getFile() async {
-    final directory = await getApplicationDocumentsDirectory();
-    return File('${directory.path}/$_fileName');
-  }
-
   static Future<Map<String, dynamic>> _read() async {
     final memo = _memo;
     if (memo != null) return memo;
     try {
-      final file = await _getFile();
-      if (!await file.exists()) return _memo = <String, dynamic>{};
-      final decoded = json.decode(await file.readAsString());
+      final contents = await AppFiles.read(_fileName);
+      if (contents == null) return _memo = <String, dynamic>{};
+      final decoded = json.decode(contents);
       if (decoded is! Map) return _memo = <String, dynamic>{};
       return _memo = decoded.cast<String, dynamic>();
     } catch (_) {
@@ -31,8 +25,7 @@ class RelayPreferenceStorage {
   static Future<void> _write(Map<String, dynamic> data) async {
     _memo = data;
     try {
-      final file = await _getFile();
-      await file.writeAsString(json.encode(data));
+      await AppFiles.write(_fileName, json.encode(data));
     } catch (_) {}
   }
 

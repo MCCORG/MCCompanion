@@ -224,6 +224,7 @@
   "serverNameHint": "Servernaam",
   "failedSave": "Opslaan mislukt. Probeer opnieuw.",
   "serverSaveFailed": "De server kon niet worden opgeslagen. Controleer de bestands- of mapmachtigingen en probeer het opnieuw.",
+  "serverListSaveFailed": "Je serverlijst kon niet worden bijgewerkt. Controleer de bestands- of mapmachtigingen en probeer het opnieuw.",
   "serverRenamed": "Server hernoemd",
   "customizeLabel": "Aanpassen",
   "customizeSubtitle": "Navigatiebalk en kleuren",

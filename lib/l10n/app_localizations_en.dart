@@ -368,6 +368,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save the server. Check file or folder permissions and try again.';
 
   @override
+  String get serverListSaveFailed =>
+      'Could not update your server list. Check file or folder permissions and try again.';
+
+  @override
   String get serverRenamed => 'Server renamed';
 
   @override

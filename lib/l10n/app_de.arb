@@ -223,6 +223,7 @@
   "serverNameHint": "Servername",
   "failedSave": "Speichern fehlgeschlagen. Erneut versuchen.",
   "serverSaveFailed": "Server konnte nicht gespeichert werden. Prüfen Sie die Datei- oder Ordnerberechtigungen und versuchen Sie es erneut.",
+  "serverListSaveFailed": "Deine Serverliste konnte nicht aktualisiert werden. Prüfe die Datei- oder Ordnerberechtigungen und versuche es erneut.",
   "serverRenamed": "Server umbenannt",
   "customizeLabel": "Anpassen",
   "customizeSubtitle": "Navigationsleiste und Farben",

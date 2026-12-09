@@ -360,6 +360,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverSaveFailed => '无法保存服务器。请检查文件或文件夹权限，然后重试。';
 
   @override
+  String get serverListSaveFailed => '无法更新服务器列表。请检查文件或文件夹权限，然后重试。';
+
+  @override
   String get serverRenamed => '服务器已重命名';
 
   @override

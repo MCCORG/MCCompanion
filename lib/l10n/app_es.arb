@@ -223,6 +223,7 @@
   "serverNameHint": "Nombre del servidor",
   "failedSave": "Error al guardar. Inténtalo de nuevo.",
   "serverSaveFailed": "No se pudo guardar el servidor. Comprueba los permisos del archivo o la carpeta e inténtalo de nuevo.",
+  "serverListSaveFailed": "No se pudo actualizar tu lista de servidores. Revisa los permisos del archivo o la carpeta e inténtalo de nuevo.",
   "serverRenamed": "Servidor renombrado",
   "customizeLabel": "Personalizar",
   "customizeSubtitle": "Barra de navegacion y colores",

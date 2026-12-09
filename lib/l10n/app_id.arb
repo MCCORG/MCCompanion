@@ -223,6 +223,7 @@
   "serverNameHint": "Nama server",
   "failedSave": "Gagal menyimpan. Coba lagi.",
   "serverSaveFailed": "Server tidak dapat disimpan. Periksa izin file atau folder, lalu coba lagi.",
+  "serverListSaveFailed": "Daftar server kamu tidak dapat diperbarui. Periksa izin file atau folder lalu coba lagi.",
   "serverRenamed": "Server diubah namanya",
   "customizeLabel": "Sesuaikan",
   "customizeSubtitle": "Bilah navigasi dan warna",

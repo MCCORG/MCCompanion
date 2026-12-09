@@ -370,6 +370,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'سرور محفوظ نہیں ہو سکا۔ فائل یا فولڈر کی اجازتیں چیک کریں اور دوبارہ کوشش کریں۔';
 
   @override
+  String get serverListSaveFailed =>
+      'آپ کی سرور فہرست اپ ڈیٹ نہیں ہو سکی۔ فائل یا فولڈر کی اجازتیں چیک کریں اور دوبارہ کوشش کریں۔';
+
+  @override
   String get serverRenamed => 'سرور کا نام بدل دیا گیا';
 
   @override

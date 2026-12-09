@@ -369,6 +369,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Server tidak dapat disimpan. Periksa izin file atau folder, lalu coba lagi.';
 
   @override
+  String get serverListSaveFailed =>
+      'Daftar server kamu tidak dapat diperbarui. Periksa izin file atau folder lalu coba lagi.';
+
+  @override
   String get serverRenamed => 'Server diubah namanya';
 
   @override

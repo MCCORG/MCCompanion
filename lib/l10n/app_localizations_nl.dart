@@ -372,6 +372,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'De server kon niet worden opgeslagen. Controleer de bestands- of mapmachtigingen en probeer het opnieuw.';
 
   @override
+  String get serverListSaveFailed =>
+      'Je serverlijst kon niet worden bijgewerkt. Controleer de bestands- of mapmachtigingen en probeer het opnieuw.';
+
+  @override
   String get serverRenamed => 'Server hernoemd';
 
   @override

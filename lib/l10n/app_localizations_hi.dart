@@ -367,6 +367,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'सर्वर सहेजा नहीं जा सका। फ़ाइल या फ़ोल्डर की अनुमतियाँ जाँचें और फिर कोशिश करें।';
 
   @override
+  String get serverListSaveFailed =>
+      'आपकी सर्वर सूची अपडेट नहीं हो सकी। फ़ाइल या फ़ोल्डर की अनुमतियाँ जाँचें और फिर से कोशिश करें।';
+
+  @override
   String get serverRenamed => 'सर्वर का नाम बदला गया';
 
   @override

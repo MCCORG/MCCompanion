@@ -369,6 +369,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Sunucu kaydedilemedi. Dosya veya klasör izinlerini kontrol edip tekrar deneyin.';
 
   @override
+  String get serverListSaveFailed =>
+      'Sunucu listen güncellenemedi. Dosya veya klasör izinlerini kontrol edip tekrar dene.';
+
+  @override
   String get serverRenamed => 'Sunucu yeniden adlandırıldı';
 
   @override

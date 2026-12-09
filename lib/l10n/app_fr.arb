@@ -223,6 +223,7 @@
   "serverNameHint": "Nom du serveur",
   "failedSave": "Échec de l'enregistrement. Réessayez.",
   "serverSaveFailed": "Impossible d’enregistrer le serveur. Vérifiez les autorisations du fichier ou du dossier, puis réessayez.",
+  "serverListSaveFailed": "Impossible de mettre à jour ta liste de serveurs. Vérifie les autorisations du fichier ou du dossier et réessaie.",
   "serverRenamed": "Serveur renommé",
   "customizeLabel": "Personnaliser",
   "customizeSubtitle": "Barre de navigation et couleurs",

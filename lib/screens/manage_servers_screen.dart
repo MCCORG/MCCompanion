@@ -53,8 +53,24 @@ class ManageServersScreenState extends State<ManageServersScreen> {
       final moved = _servers.removeAt(oldIndex);
       _servers.insert(newIndex, moved);
     });
-    await UserServersStorage.saveServers(_servers);
+    try {
+      await UserServersStorage.saveServers(_servers);
+    } catch (_) {
+      _showListSaveFailed();
+      await reload();
+      return;
+    }
     widget.onListChanged?.call();
+  }
+
+  void _showListSaveFailed() {
+    if (!mounted) return;
+    AppToast.show(
+      context,
+      message: AppLocalizations.of(context)!.serverListSaveFailed,
+      icon: Icons.error_outline_rounded,
+      color: AppTheme.error,
+    );
   }
 
   Future<void> _deleteServer(int index) async {
@@ -66,7 +82,12 @@ class ManageServersScreenState extends State<ManageServersScreen> {
           _ConfirmDeleteDialog(serverName: _servers[index].name, loc: loc),
     );
     if (confirmed == true) {
-      await UserServersStorage.removeServer(index);
+      try {
+        await UserServersStorage.removeServer(index);
+      } catch (_) {
+        _showListSaveFailed();
+        return;
+      }
       await reload();
       widget.onListChanged?.call();
     }

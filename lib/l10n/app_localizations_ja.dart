@@ -361,6 +361,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'サーバーを保存できませんでした。ファイルまたはフォルダーのアクセス許可を確認して、もう一度お試しください。';
 
   @override
+  String get serverListSaveFailed =>
+      'サーバーリストを更新できませんでした。ファイルまたはフォルダーのアクセス許可を確認して、もう一度お試しください。';
+
+  @override
   String get serverRenamed => 'サーバー名を変更しました';
 
   @override

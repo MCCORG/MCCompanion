@@ -374,6 +374,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Não foi possível salvar o servidor. Verifique as permissões do arquivo ou da pasta e tente novamente.';
 
   @override
+  String get serverListSaveFailed =>
+      'Não foi possível atualizar sua lista de servidores. Verifique as permissões do arquivo ou da pasta e tente novamente.';
+
+  @override
   String get serverRenamed => 'Servidor renomeado';
 
   @override

@@ -795,6 +795,12 @@ abstract class AppLocalizations {
   /// **'Could not save the server. Check file or folder permissions and try again.'**
   String get serverSaveFailed;
 
+  /// Error message when the server list cannot be changed due to a storage or permissions problem
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update your server list. Check file or folder permissions and try again.'**
+  String get serverListSaveFailed;
+
   /// Success message when server is renamed
   ///
   /// In en, this message translates to:

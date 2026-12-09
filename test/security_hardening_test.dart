@@ -161,5 +161,4 @@ void main() {
       expect(chunksEmitted, 3);
     });
   });
-
 }

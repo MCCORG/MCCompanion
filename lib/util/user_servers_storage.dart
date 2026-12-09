@@ -1,101 +1,129 @@
 import 'dart:convert';
-import 'dart:io';
-import 'package:path_provider/path_provider.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'app_files.dart';
 import 'user_servers.dart';
+
+class _ServerList {
+  _ServerList(this.servers, this.defaultKey);
+
+  final List<UserServer> servers;
+  String? defaultKey;
+}
 
 class UserServersStorage {
   static const String _fileName = 'user_servers.json';
-
-  static const String _defaultKeyPref = 'connector_default_server';
+  static const String _legacyDefaultPref = 'connector_default_server';
 
   static String _keyOf(UserServer s) => '${s.address}:${s.port}';
 
-  static Future<UserServer?> loadDefaultServer([
-    List<UserServer>? servers,
-  ]) async {
-    final prefs = await SharedPreferences.getInstance();
-    final key = prefs.getString(_defaultKeyPref);
-    if (key == null) return null;
-
-    final list = servers ?? await loadServers();
-    for (final s in list) {
-      if (_keyOf(s) == key) return s;
-    }
-    return null;
-  }
-
-  static Future<void> setDefaultServer(UserServer? server) async {
-    final prefs = await SharedPreferences.getInstance();
-    if (server == null) {
-      await prefs.remove(_defaultKeyPref);
-    } else {
-      await prefs.setString(_defaultKeyPref, _keyOf(server));
-    }
-  }
-
-  static Future<bool> isDefaultServer(UserServer server) async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_defaultKeyPref) == _keyOf(server);
-  }
-
-  static Future<File> _getFile() async {
-    final directory = await getApplicationDocumentsDirectory();
-    return File('${directory.path}/$_fileName');
-  }
-
   static Future<List<UserServer>> loadServers() async {
     try {
-      final file = await _getFile();
-      if (!await file.exists()) return [];
-
-      final String contents = await file.readAsString();
-      final List<dynamic> decoded = jsonDecode(contents);
-      return decoded.map((json) => UserServer.fromJson(json)).toList();
-    } catch (e) {
+      return (await _load()).servers;
+    } catch (_) {
       return [];
     }
   }
 
-  static Future<List<UserServer>> _loadForWrite() async {
-    final file = await _getFile();
-    if (!await file.exists()) return [];
-    final List<dynamic> decoded = jsonDecode(await file.readAsString());
-    return decoded.map((json) => UserServer.fromJson(json)).toList();
+  static Future<UserServer?> loadDefaultServer([
+    List<UserServer>? servers,
+  ]) async {
+    final _ServerList list;
+    try {
+      list = await _load();
+    } catch (_) {
+      return null;
+    }
+    final key = list.defaultKey;
+    if (key == null) return null;
+    for (final server in servers ?? list.servers) {
+      if (_keyOf(server) == key) return server;
+    }
+    return null;
   }
 
-  static Future<void> saveServers(List<UserServer> servers) async {
-    final file = await _getFile();
-    final List<Map<String, dynamic>> jsonList = servers
-        .map((s) => s.toJson())
-        .toList();
-    await file.writeAsString(jsonEncode(jsonList));
-  }
-
-  static Future<void> addServer(UserServer server) async {
-    final servers = await _loadForWrite();
-    servers.add(server);
-    await saveServers(servers);
-  }
-
-  static Future<void> removeServer(int index) async {
-    final servers = await _loadForWrite();
-    if (index >= 0 && index < servers.length) {
-      final removed = servers.removeAt(index);
-      if (await isDefaultServer(removed)) await setDefaultServer(null);
-      await saveServers(servers);
+  static Future<bool> isDefaultServer(UserServer server) async {
+    try {
+      return (await _load()).defaultKey == _keyOf(server);
+    } catch (_) {
+      return false;
     }
   }
 
-  static Future<void> updateServer(int index, UserServer server) async {
-    final servers = await _loadForWrite();
-    if (index >= 0 && index < servers.length) {
-      // The preference is keyed on address:port, so editing either of those
-      // would leave it pointing at a server that no longer exists. Move it
-      // along rather than letting the star quietly go out.
-      if (await isDefaultServer(servers[index])) await setDefaultServer(server);
-      servers[index] = server;
-      await saveServers(servers);
+  static Future<void> setDefaultServer(UserServer? server) => _change((list) {
+    list.defaultKey = server == null ? null : _keyOf(server);
+    return true;
+  });
+
+  static Future<void> saveServers(List<UserServer> servers) => _change((list) {
+    list.servers
+      ..clear()
+      ..addAll(servers);
+    return true;
+  });
+
+  static Future<void> addServer(UserServer server) => _change((list) {
+    list.servers.add(server);
+    return true;
+  });
+
+  static Future<void> removeServer(int index) => _change((list) {
+    if (index < 0 || index >= list.servers.length) return false;
+    final removed = list.servers.removeAt(index);
+    if (list.defaultKey == _keyOf(removed)) list.defaultKey = null;
+    return true;
+  });
+
+  static Future<void> updateServer(int index, UserServer server) =>
+      _change((list) {
+        if (index < 0 || index >= list.servers.length) return false;
+        if (list.defaultKey == _keyOf(list.servers[index])) {
+          list.defaultKey = _keyOf(server);
+        }
+        list.servers[index] = server;
+        return true;
+      });
+
+  static Future<_ServerList> _load() async =>
+      _decode(await AppFiles.read(_fileName));
+
+  static Future<void> _change(bool Function(_ServerList list) change) =>
+      AppFiles.exclusive(_fileName, () async {
+        final list = await _decode(await AppFiles.readNow(_fileName));
+        if (!change(list)) return;
+        await AppFiles.writeNow(_fileName, _encode(list));
+      });
+
+  static Future<_ServerList> _decode(String? contents) async {
+    if (contents == null || contents.trim().isEmpty) {
+      return _ServerList([], await _legacyDefault());
     }
+    final decoded = jsonDecode(contents);
+    if (decoded is List) {
+      return _ServerList(_servers(decoded), await _legacyDefault());
+    }
+    if (decoded is Map<String, dynamic>) {
+      final servers = decoded['servers'];
+      final defaultKey = decoded['default'];
+      return _ServerList(
+        servers is List ? _servers(servers) : [],
+        defaultKey is String ? defaultKey : null,
+      );
+    }
+    throw const FormatException('Unexpected server list format');
   }
+
+  static List<UserServer> _servers(List<dynamic> raw) =>
+      raw.map((json) => UserServer.fromJson(json)).toList();
+
+  static Future<String?> _legacyDefault() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_legacyDefaultPref);
+  }
+
+  static String _encode(_ServerList list) => jsonEncode({
+    'servers': list.servers.map((s) => s.toJson()).toList(),
+    'default': ?list.defaultKey,
+  });
 }

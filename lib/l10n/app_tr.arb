@@ -223,6 +223,7 @@
   "serverNameHint": "Sunucu adı",
   "failedSave": "Kaydedilemedi. Tekrar deneyin.",
   "serverSaveFailed": "Sunucu kaydedilemedi. Dosya veya klasör izinlerini kontrol edip tekrar deneyin.",
+  "serverListSaveFailed": "Sunucu listen güncellenemedi. Dosya veya klasör izinlerini kontrol edip tekrar dene.",
   "serverRenamed": "Sunucu yeniden adlandırıldı",
   "customizeLabel": "Özelleştir",
   "customizeSubtitle": "Gezinme cubugu ve renkler",

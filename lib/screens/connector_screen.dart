@@ -493,7 +493,20 @@ class HomeScreenState extends State<HomeScreen> {
                       selectedBedrockXuid: _selectedBedrockXuid,
                       onBedrockAccountChanged: _onBedrockAccountChanged,
                       onDeleteServer: (index) async {
-                        await UserServersStorage.removeServer(index);
+                        try {
+                          await UserServersStorage.removeServer(index);
+                        } catch (_) {
+                          if (!context.mounted) return;
+                          AppToast.show(
+                            context,
+                            message: AppLocalizations.of(
+                              context,
+                            )!.serverListSaveFailed,
+                            icon: Icons.error_outline_rounded,
+                            color: AppTheme.error,
+                          );
+                          return;
+                        }
                         await loadUserServers();
                         widget.onServerDeleted?.call();
                       },

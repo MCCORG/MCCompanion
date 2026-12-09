@@ -371,6 +371,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось сохранить сервер. Проверьте разрешения файла или папки и попробуйте снова.';
 
   @override
+  String get serverListSaveFailed =>
+      'Не удалось обновить список серверов. Проверьте права доступа к файлу или папке и повторите попытку.';
+
+  @override
   String get serverRenamed => 'Сервер переименован';
 
   @override
