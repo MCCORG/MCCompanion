@@ -57,6 +57,13 @@ class UserServersStorage {
     }
   }
 
+  static Future<List<UserServer>> _loadForWrite() async {
+    final file = await _getFile();
+    if (!await file.exists()) return [];
+    final List<dynamic> decoded = jsonDecode(await file.readAsString());
+    return decoded.map((json) => UserServer.fromJson(json)).toList();
+  }
+
   static Future<void> saveServers(List<UserServer> servers) async {
     final file = await _getFile();
     final List<Map<String, dynamic>> jsonList = servers
@@ -66,13 +73,13 @@ class UserServersStorage {
   }
 
   static Future<void> addServer(UserServer server) async {
-    final servers = await loadServers();
+    final servers = await _loadForWrite();
     servers.add(server);
     await saveServers(servers);
   }
 
   static Future<void> removeServer(int index) async {
-    final servers = await loadServers();
+    final servers = await _loadForWrite();
     if (index >= 0 && index < servers.length) {
       final removed = servers.removeAt(index);
       if (await isDefaultServer(removed)) await setDefaultServer(null);
@@ -81,7 +88,7 @@ class UserServersStorage {
   }
 
   static Future<void> updateServer(int index, UserServer server) async {
-    final servers = await loadServers();
+    final servers = await _loadForWrite();
     if (index >= 0 && index < servers.length) {
       // The preference is keyed on address:port, so editing either of those
       // would leave it pointing at a server that no longer exists. Move it

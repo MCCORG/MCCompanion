@@ -370,6 +370,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get failedSave => 'Falha ao salvar. Tente novamente.';
 
   @override
+  String get serverSaveFailed =>
+      'Não foi possível salvar o servidor. Verifique as permissões do arquivo ou da pasta e tente novamente.';
+
+  @override
   String get serverRenamed => 'Servidor renomeado';
 
   @override

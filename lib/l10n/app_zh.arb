@@ -222,6 +222,7 @@
   "editServerTitle": "编辑服务器",
   "serverNameHint": "服务器名称",
   "failedSave": "保存失败。请重试。",
+  "serverSaveFailed": "无法保存服务器。请检查文件或文件夹权限，然后重试。",
   "serverRenamed": "服务器已重命名",
   "customizeLabel": "自定义",
   "customizeSubtitle": "导航栏与颜色",

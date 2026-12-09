@@ -357,6 +357,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get failedSave => '保存失败。请重试。';
 
   @override
+  String get serverSaveFailed => '无法保存服务器。请检查文件或文件夹权限，然后重试。';
+
+  @override
   String get serverRenamed => '服务器已重命名';
 
   @override

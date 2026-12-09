@@ -368,6 +368,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get failedSave => 'Opslaan mislukt. Probeer opnieuw.';
 
   @override
+  String get serverSaveFailed =>
+      'De server kon niet worden opgeslagen. Controleer de bestands- of mapmachtigingen en probeer het opnieuw.';
+
+  @override
   String get serverRenamed => 'Server hernoemd';
 
   @override

@@ -222,6 +222,7 @@
   "editServerTitle": "Server bearbeiten",
   "serverNameHint": "Servername",
   "failedSave": "Speichern fehlgeschlagen. Erneut versuchen.",
+  "serverSaveFailed": "Server konnte nicht gespeichert werden. Prüfen Sie die Datei- oder Ordnerberechtigungen und versuchen Sie es erneut.",
   "serverRenamed": "Server umbenannt",
   "customizeLabel": "Anpassen",
   "customizeSubtitle": "Navigationsleiste und Farben",

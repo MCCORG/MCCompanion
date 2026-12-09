@@ -363,6 +363,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get failedSave => 'सहेजने में विफल। पुनः प्रयास करें।';
 
   @override
+  String get serverSaveFailed =>
+      'सर्वर सहेजा नहीं जा सका। फ़ाइल या फ़ोल्डर की अनुमतियाँ जाँचें और फिर कोशिश करें।';
+
+  @override
   String get serverRenamed => 'सर्वर का नाम बदला गया';
 
   @override

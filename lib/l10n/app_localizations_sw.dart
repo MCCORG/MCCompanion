@@ -366,6 +366,10 @@ class AppLocalizationsSw extends AppLocalizations {
   String get failedSave => 'Imeshindwa kuhifadhi. Jaribu tena.';
 
   @override
+  String get serverSaveFailed =>
+      'Imeshindwa kuhifadhi seva. Angalia ruhusa za faili au folda kisha ujaribu tena.';
+
+  @override
   String get serverRenamed => 'Seva imebadilishwa jina';
 
   @override

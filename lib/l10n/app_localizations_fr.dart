@@ -368,6 +368,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get failedSave => 'Échec de l\'enregistrement. Réessayez.';
 
   @override
+  String get serverSaveFailed =>
+      'Impossible d’enregistrer le serveur. Vérifiez les autorisations du fichier ou du dossier, puis réessayez.';
+
+  @override
   String get serverRenamed => 'Serveur renommé';
 
   @override

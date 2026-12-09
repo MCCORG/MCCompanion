@@ -222,6 +222,7 @@
   "editServerTitle": "Hariri seva",
   "serverNameHint": "Jina la seva",
   "failedSave": "Imeshindwa kuhifadhi. Jaribu tena.",
+  "serverSaveFailed": "Imeshindwa kuhifadhi seva. Angalia ruhusa za faili au folda kisha ujaribu tena.",
   "serverRenamed": "Seva imebadilishwa jina",
   "customizeLabel": "Binafsisha",
   "customizeSubtitle": "Upau wa urambazaji na rangi",

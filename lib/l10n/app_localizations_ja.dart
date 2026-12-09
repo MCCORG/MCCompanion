@@ -357,6 +357,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get failedSave => '保存に失敗しました。もう一度試してください。';
 
   @override
+  String get serverSaveFailed =>
+      'サーバーを保存できませんでした。ファイルまたはフォルダーのアクセス許可を確認して、もう一度お試しください。';
+
+  @override
   String get serverRenamed => 'サーバー名を変更しました';
 
   @override

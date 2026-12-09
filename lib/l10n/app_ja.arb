@@ -222,6 +222,7 @@
   "editServerTitle": "サーバーを編集",
   "serverNameHint": "サーバー名",
   "failedSave": "保存に失敗しました。もう一度試してください。",
+  "serverSaveFailed": "サーバーを保存できませんでした。ファイルまたはフォルダーのアクセス許可を確認して、もう一度お試しください。",
   "serverRenamed": "サーバー名を変更しました",
   "customizeLabel": "カスタマイズ",
   "customizeSubtitle": "ナビゲーションバーと色",
