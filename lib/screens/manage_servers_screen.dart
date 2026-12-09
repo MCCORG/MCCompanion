@@ -236,13 +236,26 @@ class _AddEditServerScreenState extends State<AddEditServerScreen> {
       description: _descCtrl.text.trim().isEmpty ? null : _descCtrl.text.trim(),
     );
 
-    if (widget.editingIndex == null) {
-      await UserServersStorage.addServer(server);
-    } else {
-      await UserServersStorage.updateServer(widget.editingIndex!, server);
+    try {
+      if (widget.editingIndex == null) {
+        await UserServersStorage.addServer(server);
+      } else {
+        await UserServersStorage.updateServer(widget.editingIndex!, server);
+      }
+    } catch (e) {
+      if (!mounted) return;
+      AppToast.show(
+        context,
+        message:
+            '${loc.failedSave} Check file and folder permissions, including Windows Controlled folder access.',
+        icon: Icons.error_outline_rounded,
+        color: AppTheme.error,
+        duration: const Duration(seconds: 8),
+      );
+      return;
     }
 
-    widget.onSaved();
+    if (mounted) widget.onSaved();
   }
 
   @override
