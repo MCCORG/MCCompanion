@@ -46,15 +46,19 @@ class UserServersStorage {
 
   static Future<List<UserServer>> loadServers() async {
     try {
-      final file = await _getFile();
-      if (!await file.exists()) return [];
-
-      final String contents = await file.readAsString();
-      final List<dynamic> decoded = jsonDecode(contents);
-      return decoded.map((json) => UserServer.fromJson(json)).toList();
+      return await _readServers();
     } catch (e) {
       return [];
     }
+  }
+
+  static Future<List<UserServer>> _readServers() async {
+    final file = await _getFile();
+    if (!await file.exists()) return [];
+
+    final String contents = await file.readAsString();
+    final List<dynamic> decoded = jsonDecode(contents);
+    return decoded.map((json) => UserServer.fromJson(json)).toList();
   }
 
   static Future<void> saveServers(List<UserServer> servers) async {
@@ -66,7 +70,7 @@ class UserServersStorage {
   }
 
   static Future<void> addServer(UserServer server) async {
-    final servers = await loadServers();
+    final servers = await _readServers();
     servers.add(server);
     await saveServers(servers);
   }
@@ -81,14 +85,15 @@ class UserServersStorage {
   }
 
   static Future<void> updateServer(int index, UserServer server) async {
-    final servers = await loadServers();
-    if (index >= 0 && index < servers.length) {
-      // The preference is keyed on address:port, so editing either of those
-      // would leave it pointing at a server that no longer exists. Move it
-      // along rather than letting the star quietly go out.
-      if (await isDefaultServer(servers[index])) await setDefaultServer(server);
-      servers[index] = server;
-      await saveServers(servers);
+    final servers = await _readServers();
+    if (index < 0 || index >= servers.length) {
+      throw StateError('Server no longer exists');
     }
+    // The preference is keyed on address:port, so editing either of those
+    // would leave it pointing at a server that no longer exists. Move it
+    // along rather than letting the star quietly go out.
+    if (await isDefaultServer(servers[index])) await setDefaultServer(server);
+    servers[index] = server;
+    await saveServers(servers);
   }
 }

@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:MCCompanion/l10n/app_localizations.dart';
 import 'package:MCCompanion/screens/manage_servers_screen.dart';
+import 'package:MCCompanion/util/user_servers.dart';
+import 'package:MCCompanion/util/user_servers_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -53,6 +55,26 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  test('add and edit do not overwrite unreadable server data', () async {
+    final file = File('${directory.path}/user_servers.json');
+    await file.writeAsString('invalid json');
+    final server = UserServer(
+      name: 'Test',
+      address: 'example.com',
+      port: 19132,
+    );
+
+    await expectLater(
+      UserServersStorage.addServer(server),
+      throwsFormatException,
+    );
+    await expectLater(
+      UserServersStorage.updateServer(0, server),
+      throwsFormatException,
+    );
+    expect(await file.readAsString(), 'invalid json');
+  });
 
   testWidgets('failed add preserves details and can be retried', (tester) async {
     var saved = 0;
