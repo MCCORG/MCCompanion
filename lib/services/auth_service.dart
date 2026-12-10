@@ -88,6 +88,9 @@ class AuthService {
   debugWebAuthHandler;
 
   @visibleForTesting
+  static Future<String?> Function()? debugReadSessionFile;
+
+  @visibleForTesting
   static Future<void> Function(String contents)? debugWriteSessionFile;
 
   @visibleForTesting
@@ -122,6 +125,12 @@ class AuthService {
 
   static void _observePersistTimestamp(int ts) {
     if (ts > _lastPersistTimestamp) _lastPersistTimestamp = ts;
+  }
+
+  static Future<String?> _readSessionFile() {
+    final override = debugReadSessionFile;
+    if (override != null) return override();
+    return AppFiles.read(_desktopSessionFile);
   }
 
   static Future<void> _writeSessionFileNow(String contents) {
@@ -175,7 +184,10 @@ class AuthService {
       return;
     }
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_kDesktopSessionPref, contents);
+    final ok = await prefs.setString(_kDesktopSessionPref, contents);
+    if (!ok) {
+      throw StateError('Could not persist desktop session preference');
+    }
   }
 
   static Future<bool> _clearDesktopPrefs() async {
@@ -186,10 +198,15 @@ class AuthService {
         return true;
       }
       final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(_kDesktopRefresh);
-      await prefs.remove(_kDesktopUid);
-      await prefs.remove(_kDesktopEmail);
-      await prefs.remove(_kDesktopSessionPref);
+      for (final key in const [
+        _kDesktopRefresh,
+        _kDesktopUid,
+        _kDesktopEmail,
+        _kDesktopSessionPref,
+      ]) {
+        if (!prefs.containsKey(key)) continue;
+        if (!await prefs.remove(key)) return false;
+      }
       return true;
     } catch (e) {
       debugPrint('[Auth] could not clear desktop session prefs: $e');
@@ -338,14 +355,14 @@ class AuthService {
     })?
     fileSession;
     var fileClearedAt = 0;
+    var fileReadFailed = false;
 
     try {
-      final parsed = _parsePersistedRecord(
-        await AppFiles.read(_desktopSessionFile),
-      );
+      final parsed = _parsePersistedRecord(await _readSessionFile());
       fileSession = parsed.session;
       fileClearedAt = parsed.clearedAt;
     } catch (e) {
+      fileReadFailed = true;
       debugPrint('[Auth] could not read session file: $e');
     }
 
@@ -401,6 +418,7 @@ class AuthService {
     }
 
     final hadFileSession = fileSession != null;
+    final fileMayHoldStaleSession = hadFileSession || fileReadFailed;
     final clearedAt = fileClearedAt >= prefClearedAt
         ? fileClearedAt
         : prefClearedAt;
@@ -421,14 +439,14 @@ class AuthService {
         try {
           await AppFiles.exclusive(_desktopSessionFile, () async {
             if (gen != _desktopSessionGen) return;
-            if (hadFileSession) {
-              // File still holds stale credentials; remove it before clearing
-              // the durable logout marker in preferences.
+            if (fileMayHoldStaleSession) {
+              // File holds (or could not be read and may still hold) stale
+              // credentials; delete it before clearing the prefs logout marker.
               await _deleteSessionFileNow();
               await _clearDesktopPrefs();
             } else {
-              // File is absent or holds the logout marker; clear any stale
-              // preferences before removing the marker file.
+              // File is absent or already holds the logout marker; clear any
+              // stale preferences before removing the marker file.
               final prefsCleared = await _clearDesktopPrefs();
               if (prefsCleared) {
                 await _deleteSessionFileNow();

@@ -41,6 +41,7 @@ void main() {
     AuthService.debugUseDesktopAuthOverride = true;
     AuthService.debugHttpClient = null;
     AuthService.debugWebAuthHandler = null;
+    AuthService.debugReadSessionFile = null;
     AuthService.debugWriteSessionFile = null;
     AuthService.debugDeleteSessionFile = null;
     AuthService.debugWriteSessionPref = null;
@@ -54,6 +55,7 @@ void main() {
   tearDown(() async {
     AuthService.debugHttpClient = null;
     AuthService.debugWebAuthHandler = null;
+    AuthService.debugReadSessionFile = null;
     AuthService.debugWriteSessionFile = null;
     AuthService.debugDeleteSessionFile = null;
     AuthService.debugWriteSessionPref = null;
@@ -569,5 +571,45 @@ void main() {
         throw const FileSystemException('prefs write locked');
 
     await expectLater(AuthService.signOut(), throwsA(isA<StateError>()));
+  });
+
+  test('unreadable locked session file preserves preferences logout marker until deleted', () async {
+    await AppFiles.write(
+      'desktop_auth_session.json',
+      jsonEncode({
+        'uid': 'uid-unreadable-1',
+        'refreshToken': 'refresh-unreadable-1',
+        'email': 'locked@example.com',
+        'emailVerified': true,
+        'updatedAt': 1000,
+      }),
+    );
+    SharedPreferences.setMockInitialValues({
+      'desktop_auth_session_v1': jsonEncode({
+        'cleared': true,
+        'updatedAt': 2000,
+      }),
+    });
+
+    // Simulate Windows locking the stale file so both read and delete fail.
+    AuthService.debugReadSessionFile = () async =>
+        throw const FileSystemException('file locked for read');
+    AuthService.debugDeleteSessionFile = () async =>
+        throw const FileSystemException('file locked for delete');
+
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+    // Logout marker in preferences MUST remain intact while file is locked.
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('desktop_auth_session_v1'), isNotNull);
+
+    // Once the file unlocks on a later launch, it must stay signed out and clean up both.
+    AuthService.debugReadSessionFile = null;
+    AuthService.debugDeleteSessionFile = null;
+    AuthService.resetDesktopStateForTesting();
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+    expect(await AppFiles.read('desktop_auth_session.json'), isNull);
+    expect(prefs.getString('desktop_auth_session_v1'), isNull);
   });
 }
