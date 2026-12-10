@@ -26,6 +26,9 @@ static void my_application_activate(GApplication* application) {
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(
       project, self->dart_entrypoint_arguments);
+  // Work around Impeller OpenGL ES rendering/black-screen issues on Linux
+  // (e.g. Mesa SVGA3D: flutter/flutter#192915, mesa#16775).
+  fl_dart_project_set_enable_impeller(project, FALSE);
 
   FlView* view = fl_view_new(project);
   GdkRGBA background_color;

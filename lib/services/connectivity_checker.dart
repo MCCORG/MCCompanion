@@ -10,7 +10,12 @@ class ConnectivityCheckResult {
 
 class ConnectivityChecker {
   static Future<ConnectivityCheckResult> check() async {
-    final results = await Connectivity().checkConnectivity();
+    final List<ConnectivityResult> results;
+    try {
+      results = await Connectivity().checkConnectivity();
+    } catch (_) {
+      return const ConnectivityCheckResult(warning: ConnectivityWarning.none);
+    }
 
     if (results.contains(ConnectivityResult.vpn)) {
       return const ConnectivityCheckResult(
