@@ -263,6 +263,7 @@ class AuthService {
   static Future<void> _persistDesktopSession(
     int gen, {
     bool throwOnClearFailure = false,
+    bool requireLogoutMarker = false,
   }) async {
     final user = _desktopUser;
     final refresh = _desktopRefreshToken;
@@ -280,7 +281,7 @@ class AuthService {
         }
 
         final prefsCleared = await _clearDesktopPrefs();
-        if (fileMarked && prefsCleared) {
+        if (fileMarked && prefsCleared && !requireLogoutMarker) {
           try {
             await _deleteSessionFileNow();
           } catch (e) {
@@ -291,7 +292,7 @@ class AuthService {
 
         if (fileMarked) {
           // Retain the durable logout marker in the session file until
-          // preference cleanup succeeds on a subsequent launch.
+          // preference and Windows SDK cleanup succeed on a subsequent launch.
           return;
         }
 
@@ -302,7 +303,7 @@ class AuthService {
         } catch (e) {
           debugPrint('[Auth] could not delete session file: $e');
         }
-        if (fileDeleted && prefsCleared) return;
+        if (fileDeleted && prefsCleared && !requireLogoutMarker) return;
 
         var prefsMarked = false;
         try {
@@ -342,7 +343,7 @@ class AuthService {
     ({
       ({String uid, String refreshToken, String? email, bool emailVerified})?
       session,
-      bool cleared,
+      bool skipSdkFallback,
     })
   >
   _readPersistedDesktopSession(int gen) async {
@@ -384,6 +385,7 @@ class AuthService {
     })?
     legacySession;
     var hasAnyPrefKey = false;
+    var prefsReadFailed = false;
 
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -414,11 +416,18 @@ class AuthService {
         );
       }
     } catch (e) {
+      prefsReadFailed = true;
       debugPrint('[Auth] could not read session prefs: $e');
     }
 
+    // If either store could not be read, we cannot determine which store has
+    // the newest session or logout marker. Defer restoration, migration, and
+    // SDK fallback, preserving both stores untouched for a later retry.
+    if (fileReadFailed || prefsReadFailed) {
+      return (session: null, skipSdkFallback: true);
+    }
+
     final hadFileSession = fileSession != null;
-    final fileMayHoldStaleSession = hadFileSession || fileReadFailed;
     final clearedAt = fileClearedAt >= prefClearedAt
         ? fileClearedAt
         : prefClearedAt;
@@ -436,26 +445,29 @@ class AuthService {
 
     if (fileSession == null && prefSession == null && legacySession == null) {
       if (clearedAt > 0) {
-        try {
-          await AppFiles.exclusive(_desktopSessionFile, () async {
-            if (gen != _desktopSessionGen) return;
-            if (fileMayHoldStaleSession) {
-              // File holds (or could not be read and may still hold) stale
-              // credentials; delete it before clearing the prefs logout marker.
-              await _deleteSessionFileNow();
-              await _clearDesktopPrefs();
-            } else {
-              // File is absent or already holds the logout marker; clear any
-              // stale preferences before removing the marker file.
-              final prefsCleared = await _clearDesktopPrefs();
-              if (prefsCleared) {
+        final sdkCleared = await _signOutWindowsSdkQuietly();
+        if (sdkCleared) {
+          try {
+            await AppFiles.exclusive(_desktopSessionFile, () async {
+              if (gen != _desktopSessionGen) return;
+              if (hadFileSession) {
+                // File still holds stale credentials; delete it before clearing
+                // the preferences logout marker.
                 await _deleteSessionFileNow();
+                await _clearDesktopPrefs();
+              } else {
+                // File is absent or holds the logout marker; clear any stale
+                // preferences before removing the marker file.
+                final prefsCleared = await _clearDesktopPrefs();
+                if (prefsCleared) {
+                  await _deleteSessionFileNow();
+                }
               }
-            }
-          });
-        } catch (_) {}
+            });
+          } catch (_) {}
+        }
       }
-      return (session: null, cleared: clearedAt > 0);
+      return (session: null, skipSdkFallback: clearedAt > 0);
     }
 
     // Pick the newest candidate; ties favor file > serialized pref > legacy prefs.
@@ -505,27 +517,30 @@ class AuthService {
         email: chosen.email,
         emailVerified: chosen.emailVerified,
       ),
-      cleared: false,
+      skipSdkFallback: false,
     );
   }
 
-  static Future<void> _signOutWindowsSdkQuietly() async {
+  static Future<bool> _signOutWindowsSdkQuietly() async {
     final override = debugSignOutWindowsSdk;
     if (override != null) {
       try {
         await override();
+        return true;
       } catch (e) {
         debugPrint('[Auth] Firebase sign-out failed: $e');
+        return false;
       }
-      return;
     }
-    if (!Platform.isWindows || debugUseDesktopAuthOverride != null) return;
+    if (!Platform.isWindows || debugUseDesktopAuthOverride != null) return true;
     try {
       if (_auth.currentUser != null) {
         await _auth.signOut();
       }
+      return true;
     } catch (e) {
       debugPrint('[Auth] Firebase sign-out failed: $e');
+      return false;
     }
   }
 
@@ -547,8 +562,7 @@ class AuthService {
       await _signOutWindowsSdkQuietly();
       return;
     }
-    if (persisted.cleared) {
-      await _signOutWindowsSdkQuietly();
+    if (persisted.skipSdkFallback) {
       return;
     }
 
@@ -579,7 +593,12 @@ class AuthService {
     final nextGen = _beginDesktopSessionTransition();
     UserService.invalidateMe();
     _desktopUserCtrl.add(null);
-    await _persistDesktopSession(nextGen, throwOnClearFailure: throwOnFailure);
+    final sdkCleared = await _signOutWindowsSdkQuietly();
+    await _persistDesktopSession(
+      nextGen,
+      throwOnClearFailure: throwOnFailure,
+      requireLogoutMarker: !sdkCleared,
+    );
   }
 
   static const _desktopGoogleClientId = String.fromEnvironment(
@@ -831,7 +850,6 @@ class AuthService {
   static Future<void> signOut() async {
     UserService.invalidateMe();
     if (_usesDesktopAuth) {
-      await _signOutWindowsSdkQuietly();
       await _clearDesktopSession(null, true);
       return;
     }
@@ -997,7 +1015,6 @@ class AuthService {
           'invalid-user-token',
         }.contains(e.code)) {
           await _clearDesktopSession(gen);
-          await _signOutWindowsSdkQuietly();
         }
       } catch (e) {
         debugPrint('[Auth] token refresh failed: $e');
@@ -1029,7 +1046,6 @@ class AuthService {
       } else if (_isPermanentRefreshRejection(res.statusCode, body)) {
         debugPrint('[Auth] refresh token rejected: ${res.statusCode}');
         await _clearDesktopSession(gen);
-        await _signOutWindowsSdkQuietly();
       } else {
         debugPrint('[Auth] token refresh failed: ${res.statusCode}');
       }
@@ -1058,7 +1074,6 @@ class AuthService {
       failure = e;
     }
     await _clearDesktopSession(gen);
-    await _signOutWindowsSdkQuietly();
     if (failure != null) throw failure;
   }
 

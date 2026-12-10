@@ -612,4 +612,92 @@ void main() {
     expect(await AppFiles.read('desktop_auth_session.json'), isNull);
     expect(prefs.getString('desktop_auth_session_v1'), isNull);
   });
+
+  test('unreadable session file defers restore and migration so stale prefs cannot override a file logout marker', () async {
+    await AppFiles.write(
+      'desktop_auth_session.json',
+      jsonEncode({'cleared': true, 'updatedAt': 2000}),
+    );
+    SharedPreferences.setMockInitialValues({
+      'desktop_auth_session_v1': jsonEncode({
+        'uid': 'uid-stale-pref-1',
+        'refreshToken': 'refresh-stale-pref-1',
+        'email': 'stale@example.com',
+        'emailVerified': true,
+        'updatedAt': 1000,
+      }),
+    });
+
+    var writeCalled = false;
+    AuthService.debugReadSessionFile = () async =>
+        throw const FileSystemException('file temporarily unreadable');
+    AuthService.debugWriteSessionFile = (_) async {
+      writeCalled = true;
+    };
+
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+    expect(writeCalled, isFalse);
+    // Both stores are preserved untouched until both can be read.
+    expect(
+      await AppFiles.read('desktop_auth_session.json'),
+      contains('"cleared":true'),
+    );
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('desktop_auth_session_v1'), isNotNull);
+
+    // Once file becomes readable, logout marker wins and cleans up both stores.
+    AuthService.debugReadSessionFile = null;
+    AuthService.debugWriteSessionFile = null;
+    AuthService.resetDesktopStateForTesting();
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+    expect(await AppFiles.read('desktop_auth_session.json'), isNull);
+    expect(prefs.getString('desktop_auth_session_v1'), isNull);
+  });
+
+  test('failed Windows SDK sign-out retains durable logout marker until SDK cleanup succeeds', () async {
+    await AppFiles.write(
+      'desktop_auth_session.json',
+      jsonEncode({
+        'uid': 'uid-sdk-1',
+        'refreshToken': 'refresh-sdk-1',
+        'email': 'sdk@example.com',
+        'emailVerified': true,
+        'updatedAt': 1000,
+      }),
+    );
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser?.uid, 'uid-sdk-1');
+
+    // Windows SDK sign-out throws during signOut().
+    AuthService.debugSignOutWindowsSdk = () async =>
+        throw Exception('sdk sign-out failed');
+
+    await AuthService.signOut();
+    expect(AuthService.currentUser, isNull);
+    final marker = await AppFiles.read('desktop_auth_session.json');
+    expect(marker, isNotNull);
+    expect(marker, contains('"cleared":true'));
+
+    // Next restart while SDK sign-out still fails keeps the marker intact.
+    AuthService.resetDesktopStateForTesting();
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+    expect(
+      await AppFiles.read('desktop_auth_session.json'),
+      contains('"cleared":true'),
+    );
+
+    // Once SDK sign-out succeeds on a later restart, marker is cleaned up.
+    var sdkCleared = false;
+    AuthService.debugSignOutWindowsSdk = () async {
+      sdkCleared = true;
+    };
+    AuthService.resetDesktopStateForTesting();
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+    expect(sdkCleared, isTrue);
+    expect(await AppFiles.read('desktop_auth_session.json'), isNull);
+  });
 }
