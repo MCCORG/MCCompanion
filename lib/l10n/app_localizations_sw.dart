@@ -2016,4 +2016,13 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get rpPackTooLarge =>
       'Kifurushi hiki ni kikubwa mno. Vifurushi vya rasilimali vinaweza kuwa hadi MB 256 (GB 1 vikifunguliwa).';
+
+  @override
+  String get serverBadgePremium => 'Premium';
+
+  @override
+  String get serverListSponsored => 'Imedhaminiwa';
+
+  @override
+  String get serverListTop => 'Seva bora';
 }

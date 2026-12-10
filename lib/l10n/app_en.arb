@@ -1933,5 +1933,17 @@
   "rpPackTooLarge": "This pack is too large. Resource packs can be at most 256 MB (1 GB unpacked).",
   "@rpPackTooLarge": {
     "description": "Shown when a picked resource pack exceeds the size limits"
+  },
+  "serverBadgePremium": "Premium",
+  "serverListSponsored": "Sponsored",
+  "serverListTop": "Top servers",
+  "@serverBadgePremium": {
+    "description": "Badge on a server that pays for the Premium placement"
+  },
+  "@serverListSponsored": {
+    "description": "Heading above the paid servers at the top of the server list"
+  },
+  "@serverListTop": {
+    "description": "Heading above the ranked servers, below the sponsored ones"
   }
 }

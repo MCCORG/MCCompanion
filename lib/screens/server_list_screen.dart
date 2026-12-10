@@ -138,7 +138,7 @@ class _ServerListScreenState extends State<ServerListScreen> {
     setState(() {
       _servers
         ..clear()
-        ..addAll(page.servers);
+        ..addAll(_rotateSponsored(page.servers));
       _total = page.total;
       _loading = false;
       _failed =
@@ -147,6 +147,22 @@ class _ServerListScreenState extends State<ServerListScreen> {
           _tag == null &&
           _players == (null, null);
     });
+  }
+
+  int get _sponsoredCount {
+    var count = 0;
+    for (final server in _servers) {
+      if (!server.featured) break;
+      count++;
+    }
+    return count;
+  }
+
+  List<DirectoryServer> _rotateSponsored(List<DirectoryServer> servers) {
+    final premium = servers.where((s) => s.premium).toList()..shuffle();
+    final standard = servers.where((s) => s.featured && !s.premium).toList()
+      ..shuffle();
+    return [...premium, ...standard, ...servers.where((s) => !s.featured)];
   }
 
   Future<void> _loadMore() async {
@@ -205,6 +221,7 @@ class _ServerListScreenState extends State<ServerListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
     return SwipeBack(
       onBack: widget.onBack,
       child: Center(
@@ -273,11 +290,44 @@ class _ServerListScreenState extends State<ServerListScreen> {
                           );
                         }
                         final server = _servers[i];
-                        return ServerListCard(
+                        final card = ServerListCard(
                           server: server,
-                          rank: i + 1,
+                          rank: server.featured
+                              ? null
+                              : i + 1 - _sponsoredCount,
                           onPlay: () => _play(server),
                           onOpenDetails: () => _openDetails(server),
+                        );
+                        final firstSponsored = i == 0 && server.featured;
+                        final firstRanked =
+                            !server.featured &&
+                            _sponsoredCount > 0 &&
+                            i == _sponsoredCount;
+                        if (!firstSponsored && !firstRanked) return card;
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Padding(
+                              padding: EdgeInsets.only(
+                                top: firstRanked ? DsSpace.md : 0,
+                                bottom: DsSpace.sm,
+                                left: DsSpace.xxs,
+                              ),
+                              child: Text(
+                                firstSponsored
+                                    ? l.serverListSponsored
+                                    : l.serverListTop,
+                                style: DsType.caption.copyWith(
+                                  color: firstSponsored
+                                      ? DsColor.gold
+                                      : DsColor.textSoft,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 0.8,
+                                ),
+                              ),
+                            ),
+                            card,
+                          ],
                         );
                       },
                     ),

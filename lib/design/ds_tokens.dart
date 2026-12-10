@@ -63,6 +63,7 @@ class DsColor {
 
   static const Color success = Color(0xFF3FBF6F);
   static const Color warning = Color(0xFFE0A320);
+  static const Color gold = Color(0xFFF2C14E);
   static const Color danger = Color(0xFFE05252);
   static const Color info = Color(0xFF4C8DFF);
 

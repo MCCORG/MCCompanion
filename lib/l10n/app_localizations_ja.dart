@@ -1936,4 +1936,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rpPackTooLarge => 'このパックは大きすぎます。リソースパックは最大 256 MB（展開後 1 GB）までです。';
+
+  @override
+  String get serverBadgePremium => 'プレミアム';
+
+  @override
+  String get serverListSponsored => 'スポンサー';
+
+  @override
+  String get serverListTop => 'トップサーバー';
 }

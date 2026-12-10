@@ -1275,5 +1275,8 @@
   "friendInviteDialogTitle": "دعوة صداقة",
   "friendInviteDialogBody": "دعاك @{username} لتصبحا صديقين. هل تقبل الدعوة وتصبحان صديقين الآن؟",
   "friendInviteAccept": "قبول",
-  "rpPackTooLarge": "هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط)."
+  "rpPackTooLarge": "هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط).",
+  "serverBadgePremium": "مميز",
+  "serverListSponsored": "برعاية",
+  "serverListTop": "أفضل الخوادم"
 }

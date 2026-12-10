@@ -1996,4 +1996,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get rpPackTooLarge =>
       'Этот пакет слишком большой. Пакет ресурсов может весить не более 256 МБ (1 ГБ в распакованном виде).';
+
+  @override
+  String get serverBadgePremium => 'Премиум';
+
+  @override
+  String get serverListSponsored => 'Спонсоры';
+
+  @override
+  String get serverListTop => 'Лучшие серверы';
 }
