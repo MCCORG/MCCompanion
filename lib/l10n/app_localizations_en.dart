@@ -1990,9 +1990,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This pack is too large. Resource packs can be at most 256 MB (1 GB unpacked).';
 
   @override
-  String get serverBadgePremium => 'Premium';
-
-  @override
   String get serverListSponsored => 'Sponsored';
 
   @override

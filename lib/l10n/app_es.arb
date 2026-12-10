@@ -1276,7 +1276,6 @@
   "friendInviteDialogBody": "@{username} te ha invitado a ser amigos. ¿Aceptar la invitación y ser amigos ahora?",
   "friendInviteAccept": "Aceptar",
   "rpPackTooLarge": "Este paquete es demasiado grande. Los paquetes de recursos pueden ocupar como máximo 256 MB (1 GB descomprimidos).",
-  "serverBadgePremium": "Premium",
   "serverListSponsored": "Patrocinado",
   "serverListTop": "Mejores servidores"
 }

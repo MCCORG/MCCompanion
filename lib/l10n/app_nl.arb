@@ -864,7 +864,6 @@
   "friendInviteDialogBody": "@{username} heeft je uitgenodigd om vrienden te worden. Uitnodiging accepteren en nu vrienden worden?",
   "friendInviteAccept": "Accepteren",
   "rpPackTooLarge": "Dit pakket is te groot. Resourcepakketten mogen maximaal 256 MB zijn (uitgepakt 1 GB).",
-  "serverBadgePremium": "Premium",
   "serverListSponsored": "Gesponsord",
   "serverListTop": "Topservers"
 }

@@ -1273,7 +1273,6 @@
   "friendInviteDialogBody": "@{username} amekualika muwe marafiki. Ukubali mwaliko na muwe marafiki sasa?",
   "friendInviteAccept": "Kubali",
   "rpPackTooLarge": "Kifurushi hiki ni kikubwa mno. Vifurushi vya rasilimali vinaweza kuwa hadi MB 256 (GB 1 vikifunguliwa).",
-  "serverBadgePremium": "Premium",
   "serverListSponsored": "Imedhaminiwa",
   "serverListTop": "Seva bora"
 }

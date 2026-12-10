@@ -99,12 +99,7 @@ class ServerListCard extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (server.featured)
-                DsBadge(
-                  label: server.premium
-                      ? l.serverBadgePremium
-                      : l.serverBadgeFeatured,
-                  color: planColor,
-                ),
+                DsBadge(label: l.serverBadgeFeatured, color: planColor),
               DsBadge(
                 label: switch (edition) {
                   ServerEdition.java => l.serverEditionJava,

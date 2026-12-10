@@ -2001,9 +2001,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Este pacote é demasiado grande. Os pacotes de recursos podem ter no máximo 256 MB (1 GB descompactados).';
 
   @override
-  String get serverBadgePremium => 'Premium';
-
-  @override
   String get serverListSponsored => 'Patrocinado';
 
   @override

@@ -2002,9 +2002,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Paket ini terlalu besar. Paket sumber daya maksimal 256 MB (1 GB setelah diekstrak).';
 
   @override
-  String get serverBadgePremium => 'Premium';
-
-  @override
   String get serverListSponsored => 'Bersponsor';
 
   @override

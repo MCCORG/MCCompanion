@@ -2006,9 +2006,6 @@ class AppLocalizationsUr extends AppLocalizations {
       'یہ پیک بہت بڑا ہے۔ ریسورس پیک زیادہ سے زیادہ 256 MB (ان پیک کرنے پر 1 GB) کا ہو سکتا ہے۔';
 
   @override
-  String get serverBadgePremium => 'پریمیم';
-
-  @override
   String get serverListSponsored => 'سپانسر شدہ';
 
   @override

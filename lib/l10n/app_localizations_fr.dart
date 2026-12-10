@@ -2006,9 +2006,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce pack est trop volumineux. Les packs de ressources peuvent faire au maximum 256 Mo (1 Go décompressés).';
 
   @override
-  String get serverBadgePremium => 'Premium';
-
-  @override
   String get serverListSponsored => 'Sponsorisé';
 
   @override

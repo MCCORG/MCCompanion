@@ -1994,9 +1994,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu paket çok büyük. Kaynak paketleri en fazla 256 MB (açıldığında 1 GB) olabilir.';
 
   @override
-  String get serverBadgePremium => 'Premium';
-
-  @override
   String get serverListSponsored => 'Sponsorlu';
 
   @override

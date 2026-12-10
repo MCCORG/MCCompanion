@@ -1987,9 +1987,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط).';
 
   @override
-  String get serverBadgePremium => 'مميز';
-
-  @override
   String get serverListSponsored => 'برعاية';
 
   @override

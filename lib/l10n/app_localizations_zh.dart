@@ -1923,9 +1923,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rpPackTooLarge => '此资源包过大。资源包最大为 256 MB（解压后 1 GB）。';
 
   @override
-  String get serverBadgePremium => '高级';
-
-  @override
   String get serverListSponsored => '赞助';
 
   @override

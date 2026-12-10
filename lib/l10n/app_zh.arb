@@ -1276,7 +1276,6 @@
   "friendInviteDialogBody": "@{username} 邀请你成为好友。接受邀请并立即成为好友吗？",
   "friendInviteAccept": "接受",
   "rpPackTooLarge": "此资源包过大。资源包最大为 256 MB（解压后 1 GB）。",
-  "serverBadgePremium": "高级",
   "serverListSponsored": "赞助",
   "serverListTop": "热门服务器"
 }

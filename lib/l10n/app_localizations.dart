@@ -3717,12 +3717,6 @@ abstract class AppLocalizations {
   /// **'This pack is too large. Resource packs can be at most 256 MB (1 GB unpacked).'**
   String get rpPackTooLarge;
 
-  /// Badge on a server that pays for the Premium placement
-  ///
-  /// In en, this message translates to:
-  /// **'Premium'**
-  String get serverBadgePremium;
-
   /// Heading above the paid servers at the top of the server list
   ///
   /// In en, this message translates to:
