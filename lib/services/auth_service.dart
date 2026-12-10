@@ -5,12 +5,15 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show PlatformException;
+import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../constants/app_constants.dart';
+import '../util/app_files.dart';
 import 'user_service.dart';
 
 import 'package:sign_in_with_apple/sign_in_with_apple.dart'
@@ -57,8 +60,7 @@ class AuthService {
   static Future<void> _ensureGoogleSignIn() => _googleInit ??= GoogleSignIn
       .instance
       .initialize(
-        serverClientId:
-            '670852401318-1g70oikt58ouipfc09re6ik60odu5vhs.apps.googleusercontent.com',
+        serverClientId: '670852401318-1g70oikt58ouipfc09re6ik60odu5vhs.apps.googleusercontent.com',
       )
       .catchError((Object e) {
         _googleInit = null;
@@ -74,6 +76,39 @@ class AuthService {
   static Future<void>? _desktopRefreshInFlight;
   static int? _desktopRefreshGen;
 
+  @visibleForTesting
+  static bool? debugUseDesktopAuthOverride;
+
+  @visibleForTesting
+  static http.Client? debugHttpClient;
+
+  @visibleForTesting
+  static Future<String> Function(String url, String callbackUrlScheme)?
+  debugWebAuthHandler;
+
+  @visibleForTesting
+  static void resetDesktopStateForTesting() {
+    _desktopSessionGen++;
+    _desktopUser = null;
+    _desktopIdToken = null;
+    _desktopRefreshToken = null;
+    _desktopTokenExpiry = null;
+    _desktopRefreshInFlight = null;
+    _desktopRefreshGen = null;
+  }
+
+  static Future<http.Response> _httpPost(
+    Uri url, {
+    Map<String, String>? headers,
+    Object? body,
+  }) {
+    final client = debugHttpClient;
+    if (client != null) {
+      return client.post(url, headers: headers, body: body);
+    }
+    return http.post(url, headers: headers, body: body);
+  }
+
   static int _beginDesktopSessionTransition() {
     final gen = ++_desktopSessionGen;
     _desktopUser = null;
@@ -85,90 +120,207 @@ class AuthService {
     return gen;
   }
 
-  static bool get _usesDesktopAuth => Platform.isWindows || Platform.isLinux;
+  static bool get _usesDesktopAuth =>
+      debugUseDesktopAuthOverride ?? (Platform.isWindows || Platform.isLinux);
 
+  static const _desktopSessionFile = 'desktop_auth_session.json';
   static const _kDesktopRefresh = 'desktop_auth_refresh_token';
   static const _kDesktopUid = 'desktop_auth_uid';
   static const _kDesktopEmail = 'desktop_auth_email';
 
-  static void _emitDesktopUser() {
-    _desktopUserCtrl.add(_desktopUser);
-    unawaited(_persistDesktopSession());
+  static Future<void> _writeLegacyDesktopPrefs({
+    required String uid,
+    required String refreshToken,
+    String? email,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kDesktopRefresh, refreshToken);
+    await prefs.setString(_kDesktopUid, uid);
+    if (email != null) {
+      await prefs.setString(_kDesktopEmail, email);
+    } else {
+      await prefs.remove(_kDesktopEmail);
+    }
   }
 
-  static Future<void> _persistDesktopSession() async {
+  static Future<void> _clearLegacyDesktopPrefs() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final user = _desktopUser;
-      final refresh = _desktopRefreshToken;
+      await prefs.remove(_kDesktopRefresh);
+      await prefs.remove(_kDesktopUid);
+      await prefs.remove(_kDesktopEmail);
+    } catch (e) {
+      debugPrint('[Auth] could not clear legacy session prefs: $e');
+    }
+  }
+
+  static Future<void> _persistDesktopSession(int gen) async {
+    final user = _desktopUser;
+    final refresh = _desktopRefreshToken;
+    await AppFiles.exclusive(_desktopSessionFile, () async {
+      if (gen != _desktopSessionGen) return;
       if (user == null || refresh == null) {
-        await prefs.remove(_kDesktopRefresh);
-        await prefs.remove(_kDesktopUid);
-        await prefs.remove(_kDesktopEmail);
+        try {
+          await AppFiles.deleteNow(_desktopSessionFile);
+        } catch (e) {
+          debugPrint('[Auth] could not delete session file: $e');
+        }
+        await _clearLegacyDesktopPrefs();
         return;
       }
-      await prefs.setString(_kDesktopRefresh, refresh);
-      await prefs.setString(_kDesktopUid, user.uid);
-      final email = user.email;
-      if (email != null) {
-        await prefs.setString(_kDesktopEmail, email);
-      } else {
-        await prefs.remove(_kDesktopEmail);
+      final payload = jsonEncode({
+        'uid': user.uid,
+        'refreshToken': refresh,
+        'email': ?user.email,
+        'emailVerified': user.emailVerified,
+      });
+      try {
+        await AppFiles.writeNow(_desktopSessionFile, payload);
+        await _clearLegacyDesktopPrefs();
+      } catch (e) {
+        debugPrint('[Auth] could not save session file, falling back: $e');
+        try {
+          await _writeLegacyDesktopPrefs(
+            uid: user.uid,
+            refreshToken: refresh,
+            email: user.email,
+          );
+        } catch (prefError) {
+          debugPrint('[Auth] could not save session: $prefError');
+        }
+      }
+    });
+  }
+
+  static Future<
+    ({String uid, String refreshToken, String? email, bool emailVerified})?
+  >
+  _readPersistedDesktopSession(int gen) async {
+    try {
+      final raw = await AppFiles.read(_desktopSessionFile);
+      if (raw != null && raw.trim().isNotEmpty) {
+        final decoded = _jsonObject(raw);
+        final uid = decoded?['uid'];
+        final refresh = decoded?['refreshToken'];
+        if (uid is String &&
+            uid.isNotEmpty &&
+            refresh is String &&
+            refresh.isNotEmpty) {
+          final email = decoded?['email'];
+          final verified = decoded?['emailVerified'];
+          return (
+            uid: uid,
+            refreshToken: refresh,
+            email: email is String && email.isNotEmpty ? email : null,
+            emailVerified: verified is bool ? verified : true,
+          );
+        }
       }
     } catch (e) {
-      debugPrint('[Auth] could not save session: $e');
+      debugPrint('[Auth] could not read session file: $e');
+    }
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final refresh = prefs.getString(_kDesktopRefresh);
+      final uid = prefs.getString(_kDesktopUid);
+      if (refresh == null || refresh.isEmpty || uid == null || uid.isEmpty) {
+        return null;
+      }
+      final email = prefs.getString(_kDesktopEmail);
+      final migrated = (
+        uid: uid,
+        refreshToken: refresh,
+        email: email,
+        emailVerified: true,
+      );
+      try {
+        await AppFiles.exclusive(_desktopSessionFile, () async {
+          if (gen != _desktopSessionGen) return;
+          await AppFiles.writeNow(
+            _desktopSessionFile,
+            jsonEncode({
+              'uid': uid,
+              'refreshToken': refresh,
+              'email': ?email,
+              'emailVerified': true,
+            }),
+          );
+          await _clearLegacyDesktopPrefs();
+        });
+      } catch (e) {
+        debugPrint('[Auth] could not migrate legacy session: $e');
+      }
+      return migrated;
+    } catch (e) {
+      debugPrint('[Auth] could not restore session: $e');
+      return null;
+    }
+  }
+
+  static Future<void> _signOutWindowsSdkQuietly() async {
+    if (!Platform.isWindows || debugUseDesktopAuthOverride != null) return;
+    try {
+      if (_auth.currentUser != null) {
+        await _auth.signOut();
+      }
+    } catch (e) {
+      debugPrint('[Auth] Firebase sign-out failed: $e');
     }
   }
 
   static Future<void> restoreDesktopSession() async {
     if (!_usesDesktopAuth || _desktopUser != null) return;
-    if (Platform.isWindows) {
+    final gen = _desktopSessionGen;
+
+    final saved = await _readPersistedDesktopSession(gen);
+    if (gen != _desktopSessionGen || _desktopUser != null) return;
+    if (saved != null) {
+      _desktopRefreshToken = saved.refreshToken;
+      _desktopUser = AuthUser._(
+        uid: saved.uid,
+        email: saved.email,
+        restEmailVerified: saved.emailVerified,
+      );
+      _desktopUserCtrl.add(_desktopUser);
+      return;
+    }
+
+    if (Platform.isWindows && debugUseDesktopAuthOverride == null) {
       try {
         final sdkUser = _auth.currentUser;
-        if (sdkUser != null) {
+        if (sdkUser != null &&
+            gen == _desktopSessionGen &&
+            _desktopUser == null) {
           _desktopUser = AuthUser._(
             uid: sdkUser.uid,
             email: sdkUser.email,
             sdkUser: sdkUser,
           );
-          _emitDesktopUser();
-          return;
+          _desktopUserCtrl.add(_desktopUser);
         }
       } catch (e) {
         debugPrint('[Auth] could not read Firebase user: $e');
       }
     }
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final refresh = prefs.getString(_kDesktopRefresh);
-      final uid = prefs.getString(_kDesktopUid);
-      if (refresh == null || uid == null) return;
-      _desktopRefreshToken = refresh;
-      _desktopUser = AuthUser._(
-        uid: uid,
-        email: prefs.getString(_kDesktopEmail),
-      );
-      _emitDesktopUser();
-    } catch (e) {
-      debugPrint('[Auth] could not restore session: $e');
-    }
   }
 
-  static void _clearDesktopSession([int? gen]) {
+  static Future<void> _clearDesktopSession([int? gen]) async {
     if (gen != null && gen != _desktopSessionGen) return;
-    _beginDesktopSessionTransition();
+    final nextGen = _beginDesktopSessionTransition();
     UserService.invalidateMe();
-    _emitDesktopUser();
+    _desktopUserCtrl.add(null);
+    await _persistDesktopSession(nextGen);
   }
 
-  static const _linuxGoogleClientId = String.fromEnvironment(
+  static const _desktopGoogleClientId = String.fromEnvironment(
     'GOOGLE_DESKTOP_CLIENT_ID',
-    defaultValue:
-        '670852401318-8hcni7869tgj4fhl2oolbqnrqqhc6qop.apps.googleusercontent.com',
+    defaultValue: '670852401318-8hcni7869tgj4fhl2oolbqnrqqhc6qop.apps.googleusercontent.com',
   );
-  static const _linuxCallbackPort = 8123;
+  static const _desktopCallbackPort = 8123;
 
-  static bool get linuxGoogleAvailable => _linuxGoogleClientId.isNotEmpty;
+  static bool get desktopGoogleAvailable => _desktopGoogleClientId.isNotEmpty;
+  static bool get linuxGoogleAvailable => desktopGoogleAvailable;
 
   static Stream<AuthUser?> get userStream {
     if (_usesDesktopAuth) {
@@ -249,26 +401,7 @@ class AuthService {
   }
 
   static Future<void> signInWithGoogle() async {
-    if (Platform.isLinux) return _linuxGoogleSignIn();
-    if (_usesDesktopAuth) {
-      final provider = GoogleAuthProvider();
-      final result = await _auth.signInWithProvider(provider);
-      final user = result.user;
-      if (user == null) return;
-      final gen = _beginDesktopSessionTransition();
-      final token = await user.getIdToken();
-      if (gen != _desktopSessionGen) return;
-      _desktopIdToken = token;
-      _desktopRefreshToken = null;
-      _desktopTokenExpiry = DateTime.now().add(const Duration(hours: 1));
-      _desktopUser = AuthUser._(
-        uid: user.uid,
-        email: user.email,
-        sdkUser: user,
-      );
-      _emitDesktopUser();
-      return;
-    }
+    if (_usesDesktopAuth) return _desktopGoogleSignIn();
     await _ensureGoogleSignIn();
     final GoogleSignInAccount googleUser;
     try {
@@ -291,8 +424,8 @@ class AuthService {
     return List.generate(64, (_) => chars[rnd.nextInt(chars.length)]).join();
   }
 
-  static Future<void> _linuxGoogleSignIn() async {
-    if (_linuxGoogleClientId.isEmpty) {
+  static Future<void> _desktopGoogleSignIn() async {
+    if (_desktopGoogleClientId.isEmpty) {
       throw Exception('google-signin-unavailable');
     }
 
@@ -301,10 +434,10 @@ class AuthService {
     final challenge = base64Url
         .encode(sha256.convert(ascii.encode(verifier)).bytes)
         .replaceAll('=', '');
-    final redirectUri = 'http://localhost:$_linuxCallbackPort';
+    final redirectUri = 'http://localhost:$_desktopCallbackPort';
 
     final authUrl = Uri.https('accounts.google.com', '/o/oauth2/v2/auth', {
-      'client_id': _linuxGoogleClientId,
+      'client_id': _desktopGoogleClientId,
       'redirect_uri': redirectUri,
       'response_type': 'code',
       'scope': 'openid email profile',
@@ -314,11 +447,20 @@ class AuthService {
       'state': state,
     });
 
-    final result = await FlutterWebAuth2.authenticate(
-      url: authUrl.toString(),
-      callbackUrlScheme: redirectUri,
-      options: const FlutterWebAuth2Options(useWebview: false),
-    );
+    final String result;
+    try {
+      final handler = debugWebAuthHandler;
+      result = handler != null
+          ? await handler(authUrl.toString(), redirectUri)
+          : await FlutterWebAuth2.authenticate(
+              url: authUrl.toString(),
+              callbackUrlScheme: redirectUri,
+              options: const FlutterWebAuth2Options(useWebview: false),
+            );
+    } on PlatformException catch (e) {
+      if (e.code == 'CANCELED') return;
+      rethrow;
+    }
 
     final params = Uri.parse(result).queryParameters;
     final code = params['code'];
@@ -328,17 +470,15 @@ class AuthService {
     }
     if (params['state'] != state) throw Exception('google-signin-failed');
 
-    final res = await http
-        .post(
-          Uri.parse('${AppConstants.apiBase}/api/auth/desktop/google'),
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            'code': code,
-            'codeVerifier': verifier,
-            'redirectUri': redirectUri,
-          }),
-        )
-        .timeout(const Duration(seconds: 20));
+    final res = await _httpPost(
+      Uri.parse('${AppConstants.apiBase}/api/auth/desktop/google'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'code': code,
+        'codeVerifier': verifier,
+        'redirectUri': redirectUri,
+      }),
+    ).timeout(const Duration(seconds: 20));
 
     if (res.statusCode != 200) throw Exception('google-signin-failed');
     final body = _jsonObject(res.body);
@@ -365,7 +505,8 @@ class AuthService {
         email: user.email,
         sdkUser: user,
       );
-      _emitDesktopUser();
+      _desktopUserCtrl.add(_desktopUser);
+      await _persistDesktopSession(gen);
       return;
     }
     final rawNonce = _generateNonce();
@@ -421,7 +562,8 @@ class AuthService {
   static Future<void> signOut() async {
     UserService.invalidateMe();
     if (_usesDesktopAuth) {
-      _clearDesktopSession();
+      await _clearDesktopSession();
+      await _signOutWindowsSdkQuietly();
       return;
     }
     try {
@@ -440,19 +582,17 @@ class AuthService {
   }) async {
     final endpoint = signUp ? 'accounts:signUp' : 'accounts:signInWithPassword';
 
-    final res = await http
-        .post(
-          Uri.parse(
-            'https://identitytoolkit.googleapis.com/v1/$endpoint?key=$_desktopApiKey',
-          ),
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            'email': email,
-            'password': password,
-            'returnSecureToken': true,
-          }),
-        )
-        .timeout(const Duration(seconds: 15));
+    final res = await _httpPost(
+      Uri.parse(
+        'https://identitytoolkit.googleapis.com/v1/$endpoint?key=$_desktopApiKey',
+      ),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'email': email,
+        'password': password,
+        'returnSecureToken': true,
+      }),
+    ).timeout(const Duration(seconds: 15));
 
     final body = _jsonObject(res.body);
     if (body == null) {
@@ -500,20 +640,20 @@ class AuthService {
       email: (body['email'] as String?) ?? fallbackEmail,
       restEmailVerified: verified,
     );
-    _emitDesktopUser();
+    _desktopUserCtrl.add(_desktopUser);
+    await _persistDesktopSession(gen);
+    await _signOutWindowsSdkQuietly();
   }
 
   static Future<bool?> _lookupEmailVerified(String idToken) async {
     try {
-      final res = await http
-          .post(
-            Uri.parse(
-              'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=$_desktopApiKey',
-            ),
-            headers: {'Content-Type': 'application/json'},
-            body: jsonEncode({'idToken': idToken}),
-          )
-          .timeout(const Duration(seconds: 10));
+      final res = await _httpPost(
+        Uri.parse(
+          'https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=$_desktopApiKey',
+        ),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'idToken': idToken}),
+      ).timeout(const Duration(seconds: 10));
       if (res.statusCode != 200) return null;
       final users = _jsonObject(res.body)?['users'];
       if (users is! List || users.isEmpty || users.first is! Map) return null;
@@ -538,11 +678,37 @@ class AuthService {
     if (verified == null || gen != _desktopSessionGen || _desktopUser != user) {
       return;
     }
+    final changed = verified != user.emailVerified;
     _desktopUser = AuthUser._(
       uid: user.uid,
       email: user.email,
       restEmailVerified: verified,
     );
+    if (changed) {
+      await _persistDesktopSession(gen);
+    }
+  }
+
+  static bool _isPermanentRefreshRejection(
+    int statusCode,
+    Map<String, dynamic>? body,
+  ) {
+    if (statusCode != 400 && statusCode != 401) return false;
+    final error = body?['error'];
+    final message = switch (error) {
+      Map m => '${m['message'] ?? ''}',
+      String s => s,
+      _ => '',
+    }.toUpperCase();
+    return const {
+      'TOKEN_EXPIRED',
+      'INVALID_REFRESH_TOKEN',
+      'USER_DISABLED',
+      'USER_NOT_FOUND',
+      'USER_TOKEN_EXPIRED',
+      'INVALID_GRANT',
+      'MISSING_REFRESH_TOKEN',
+    }.contains(message);
   }
 
   static Future<void> _desktopRefreshIdToken(int gen) async {
@@ -561,7 +727,8 @@ class AuthService {
           'user-not-found',
           'invalid-user-token',
         }.contains(e.code)) {
-          _clearDesktopSession(gen);
+          await _clearDesktopSession(gen);
+          await _signOutWindowsSdkQuietly();
         }
       } catch (e) {
         debugPrint('[Auth] token refresh failed: $e');
@@ -572,16 +739,14 @@ class AuthService {
     final refreshToken = _desktopRefreshToken;
     if (refreshToken == null) return;
     try {
-      final res = await http
-          .post(
-            Uri.parse(
-              'https://securetoken.googleapis.com/v1/token?key=$_desktopApiKey',
-            ),
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body:
-                'grant_type=refresh_token&refresh_token=${Uri.encodeComponent(refreshToken)}',
-          )
-          .timeout(const Duration(seconds: 15));
+      final res = await _httpPost(
+        Uri.parse(
+          'https://securetoken.googleapis.com/v1/token?key=$_desktopApiKey',
+        ),
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body:
+            'grant_type=refresh_token&refresh_token=${Uri.encodeComponent(refreshToken)}',
+      ).timeout(const Duration(seconds: 15));
       if (gen != _desktopSessionGen) return;
       final body = _jsonObject(res.body);
       if (res.statusCode == 200 && body != null && body['id_token'] is String) {
@@ -591,10 +756,10 @@ class AuthService {
         final expiresIn =
             int.tryParse(body['expires_in']?.toString() ?? '') ?? 3600;
         _desktopTokenExpiry = DateTime.now().add(Duration(seconds: expiresIn));
-        unawaited(_persistDesktopSession());
-      } else if (res.statusCode == 400 || res.statusCode == 401) {
+        await _persistDesktopSession(gen);
+      } else if (_isPermanentRefreshRejection(res.statusCode, body)) {
         debugPrint('[Auth] refresh token rejected: ${res.statusCode}');
-        _clearDesktopSession(gen);
+        await _clearDesktopSession(gen);
       } else {
         debugPrint('[Auth] token refresh failed: ${res.statusCode}');
       }
@@ -609,22 +774,21 @@ class AuthService {
     if (token == null) return;
     Object? failure;
     try {
-      final res = await http
-          .post(
-            Uri.parse(
-              'https://identitytoolkit.googleapis.com/v1/accounts:delete?key=$_desktopApiKey',
-            ),
-            headers: {'Content-Type': 'application/json'},
-            body: jsonEncode({'idToken': token}),
-          )
-          .timeout(const Duration(seconds: 15));
+      final res = await _httpPost(
+        Uri.parse(
+          'https://identitytoolkit.googleapis.com/v1/accounts:delete?key=$_desktopApiKey',
+        ),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'idToken': token}),
+      ).timeout(const Duration(seconds: 15));
       if (res.statusCode != 200) {
         failure = FirebaseAuthException(code: 'account-delete-failed');
       }
     } catch (e) {
       failure = e;
     }
-    _clearDesktopSession(gen);
+    await _clearDesktopSession(gen);
+    await _signOutWindowsSdkQuietly();
     if (failure != null) throw failure;
   }
 

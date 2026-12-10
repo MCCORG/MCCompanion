@@ -51,6 +51,9 @@ class AppFiles {
   static Future<void> write(String name, String contents) =>
       exclusive(name, () => writeNow(name, contents));
 
+  static Future<void> delete(String name) =>
+      exclusive(name, () => deleteNow(name));
+
   static Future<String?> readNow(String name) async {
     final target = await file(name);
     if (!await target.exists()) return null;
@@ -59,6 +62,11 @@ class AppFiles {
 
   static Future<void> writeNow(String name, String contents) =>
       _writeAtomically(name, contents);
+
+  static Future<void> deleteNow(String name) async {
+    final target = await file(name);
+    if (await target.exists()) await target.delete();
+  }
 
   static Future<void> _settled(String name) =>
       (_writes[name] ?? Future<void>.value()).catchError((Object _) {});
