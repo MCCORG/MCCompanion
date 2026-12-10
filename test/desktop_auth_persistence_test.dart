@@ -43,6 +43,8 @@ void main() {
     AuthService.debugWebAuthHandler = null;
     AuthService.debugWriteSessionFile = null;
     AuthService.debugDeleteSessionFile = null;
+    AuthService.debugWriteSessionPref = null;
+    AuthService.debugClearDesktopPrefs = null;
     AuthService.debugSignOutWindowsSdk = null;
     AuthService.resetDesktopStateForTesting();
     SharedPreferences.setMockInitialValues({});
@@ -54,6 +56,8 @@ void main() {
     AuthService.debugWebAuthHandler = null;
     AuthService.debugWriteSessionFile = null;
     AuthService.debugDeleteSessionFile = null;
+    AuthService.debugWriteSessionPref = null;
+    AuthService.debugClearDesktopPrefs = null;
     AuthService.debugSignOutWindowsSdk = null;
     AuthService.debugUseDesktopAuthOverride = null;
     AuthService.resetDesktopStateForTesting();
@@ -445,12 +449,18 @@ void main() {
 
     await AuthService.signInWithEmail('new@example.com', 'secret123');
 
-    // Prior durable file is retained (not deleted), while fallback prefs hold newer uid-new-2.
+    // Prior durable file is retained (not deleted), while single serialized fallback pref holds newer uid-new-2.
     expect(deleteCalled, isFalse);
     expect(
       await AppFiles.read('desktop_auth_session.json'),
       contains('uid-old-1'),
     );
+    final prefs = await SharedPreferences.getInstance();
+    final serializedFallback = prefs.getString('desktop_auth_session_v1');
+    expect(serializedFallback, isNotNull);
+    expect(serializedFallback, contains('uid-new-2'));
+    expect(prefs.getString('desktop_auth_uid'), isNull);
+    expect(prefs.getString('desktop_auth_refresh_token'), isNull);
 
     // Simulate cold restart with file writes working again: newer fallback wins & heals file.
     AuthService.debugWriteSessionFile = null;
@@ -498,5 +508,66 @@ void main() {
     expect(await AuthService.getIdToken(), isNull);
     expect(AuthService.currentUser, isNull);
     expect(sdkSignOuts, 2);
+  });
+
+  test('signOut retains durable file logout marker when preference cleanup fails and surfaces total failure', () async {
+    SharedPreferences.setMockInitialValues({
+      'desktop_auth_session_v1': jsonEncode({
+        'uid': 'uid-pref-1',
+        'refreshToken': 'refresh-pref-1',
+        'email': 'pref@example.com',
+        'emailVerified': true,
+        'updatedAt': 1000,
+      }),
+    });
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser?.uid, 'uid-pref-1');
+
+    // Re-seed stale fallback pref and make preference cleanup fail during signOut.
+    SharedPreferences.setMockInitialValues({
+      'desktop_auth_session_v1': jsonEncode({
+        'uid': 'uid-pref-1',
+        'refreshToken': 'refresh-pref-1',
+        'email': 'pref@example.com',
+        'emailVerified': true,
+        'updatedAt': 1000,
+      }),
+    });
+    AuthService.debugClearDesktopPrefs = () async =>
+        throw const FileSystemException('prefs locked');
+
+    await AuthService.signOut();
+    expect(AuthService.currentUser, isNull);
+    // Logout marker must be retained in the session file because prefs cleanup failed.
+    final marker = await AppFiles.read('desktop_auth_session.json');
+    expect(marker, isNotNull);
+    expect(marker, contains('"cleared":true'));
+
+    // Next launch honors the file logout marker and stays signed out despite stale prefs.
+    AuthService.resetDesktopStateForTesting();
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+    // Marker still retained while prefs remain locked.
+    expect(await AppFiles.read('desktop_auth_session.json'), isNotNull);
+
+    // Once prefs unlock, next restore clears both stale prefs and the marker file.
+    AuthService.debugClearDesktopPrefs = null;
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+    expect(await AppFiles.read('desktop_auth_session.json'), isNull);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('desktop_auth_session_v1'), isNull);
+
+    // If BOTH file and preferences fail during signOut, signOut surfaces the error.
+    AuthService.debugWriteSessionFile = (_) async =>
+        throw const FileSystemException('file write locked');
+    AuthService.debugDeleteSessionFile = () async =>
+        throw const FileSystemException('file delete locked');
+    AuthService.debugClearDesktopPrefs = () async =>
+        throw const FileSystemException('prefs clear locked');
+    AuthService.debugWriteSessionPref = (_) async =>
+        throw const FileSystemException('prefs write locked');
+
+    await expectLater(AuthService.signOut(), throwsA(isA<StateError>()));
   });
 }
