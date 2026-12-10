@@ -28,7 +28,8 @@ class ProfileNotLoggedInViewState extends State<ProfileNotLoggedInView> {
   bool _isRegisterMode = false;
 
   bool get _supportsGoogle =>
-      !Platform.isLinux || AuthService.linuxGoogleAvailable;
+      !(Platform.isWindows || Platform.isLinux) ||
+      AuthService.desktopGoogleAvailable;
   bool get _supportsApple => Platform.isIOS || Platform.isMacOS;
 
   @override

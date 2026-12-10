@@ -8,6 +8,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../constants/app_constants.dart';
@@ -177,14 +178,14 @@ class AuthService {
     _emitDesktopUser();
   }
 
-  static const _linuxGoogleClientId = String.fromEnvironment(
+  static const _desktopGoogleClientId = String.fromEnvironment(
     'GOOGLE_DESKTOP_CLIENT_ID',
     defaultValue:
         '670852401318-8hcni7869tgj4fhl2oolbqnrqqhc6qop.apps.googleusercontent.com',
   );
-  static const _linuxCallbackPort = 8123;
+  static const _desktopCallbackPort = 8123;
 
-  static bool get linuxGoogleAvailable => _linuxGoogleClientId.isNotEmpty;
+  static bool get desktopGoogleAvailable => _desktopGoogleClientId.isNotEmpty;
 
   static Stream<AuthUser?> get userStream {
     if (_usesDesktopAuth) {
@@ -265,26 +266,7 @@ class AuthService {
   }
 
   static Future<void> signInWithGoogle() async {
-    if (Platform.isLinux) return _linuxGoogleSignIn();
-    if (_usesDesktopAuth) {
-      final provider = GoogleAuthProvider();
-      final result = await _auth.signInWithProvider(provider);
-      final user = result.user;
-      if (user == null) return;
-      final gen = _beginDesktopSessionTransition();
-      final token = await user.getIdToken();
-      if (gen != _desktopSessionGen) return;
-      _desktopIdToken = token;
-      _desktopRefreshToken = null;
-      _desktopTokenExpiry = DateTime.now().add(const Duration(hours: 1));
-      _desktopUser = AuthUser._(
-        uid: user.uid,
-        email: user.email,
-        sdkUser: user,
-      );
-      _emitDesktopUser();
-      return;
-    }
+    if (_usesDesktopAuth) return _desktopGoogleSignIn();
     await _ensureGoogleSignIn();
     final GoogleSignInAccount googleUser;
     try {
@@ -307,8 +289,8 @@ class AuthService {
     return List.generate(64, (_) => chars[rnd.nextInt(chars.length)]).join();
   }
 
-  static Future<void> _linuxGoogleSignIn() async {
-    if (_linuxGoogleClientId.isEmpty) {
+  static Future<void> _desktopGoogleSignIn() async {
+    if (_desktopGoogleClientId.isEmpty) {
       throw Exception('google-signin-unavailable');
     }
 
@@ -317,10 +299,10 @@ class AuthService {
     final challenge = base64Url
         .encode(sha256.convert(ascii.encode(verifier)).bytes)
         .replaceAll('=', '');
-    final redirectUri = 'http://localhost:$_linuxCallbackPort';
+    final redirectUri = 'http://localhost:$_desktopCallbackPort';
 
     final authUrl = Uri.https('accounts.google.com', '/o/oauth2/v2/auth', {
-      'client_id': _linuxGoogleClientId,
+      'client_id': _desktopGoogleClientId,
       'redirect_uri': redirectUri,
       'response_type': 'code',
       'scope': 'openid email profile',
@@ -330,11 +312,17 @@ class AuthService {
       'state': state,
     });
 
-    final result = await FlutterWebAuth2.authenticate(
-      url: authUrl.toString(),
-      callbackUrlScheme: redirectUri,
-      options: const FlutterWebAuth2Options(useWebview: false),
-    );
+    final String result;
+    try {
+      result = await FlutterWebAuth2.authenticate(
+        url: authUrl.toString(),
+        callbackUrlScheme: redirectUri,
+        options: const FlutterWebAuth2Options(useWebview: false),
+      );
+    } on PlatformException catch (e) {
+      if (e.code == 'CANCELED') return;
+      rethrow;
+    }
 
     final params = Uri.parse(result).queryParameters;
     final code = params['code'];
@@ -524,6 +512,13 @@ class AuthService {
       restEmailVerified: verified,
     );
     _emitDesktopUser();
+    if (Platform.isWindows) {
+      try {
+        if (_auth.currentUser != null) await _auth.signOut();
+      } catch (e) {
+        debugPrint('[Auth] Firebase sign-out failed: $e');
+      }
+    }
   }
 
   static Future<bool?> _lookupEmailVerified(String idToken) async {
