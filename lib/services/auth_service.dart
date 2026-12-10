@@ -126,14 +126,20 @@ class AuthService {
       try {
         final sdkUser = _auth.currentUser;
         if (sdkUser != null) {
-          _desktopUser = AuthUser._(
-            uid: sdkUser.uid,
-            email: sdkUser.email,
-            sdkUser: sdkUser,
-          );
-          _emitDesktopUser();
+          _adoptWindowsSdkUser(sdkUser, _desktopSessionGen);
           return;
         }
+        final gen = _desktopSessionGen;
+        unawaited(
+          _auth
+              .authStateChanges()
+              .firstWhere((user) => user != null)
+              .timeout(const Duration(seconds: 15))
+              .then((user) {
+                if (user != null) _adoptWindowsSdkUser(user, gen);
+              })
+              .catchError((Object _) {}),
+        );
       } catch (e) {
         debugPrint('[Auth] could not read Firebase user: $e');
       }
@@ -152,6 +158,16 @@ class AuthService {
     } catch (e) {
       debugPrint('[Auth] could not restore session: $e');
     }
+  }
+
+  static void _adoptWindowsSdkUser(User sdkUser, int gen) {
+    if (gen != _desktopSessionGen || _desktopUser != null) return;
+    _desktopUser = AuthUser._(
+      uid: sdkUser.uid,
+      email: sdkUser.email,
+      sdkUser: sdkUser,
+    );
+    _emitDesktopUser();
   }
 
   static void _clearDesktopSession([int? gen]) {
@@ -422,6 +438,13 @@ class AuthService {
     UserService.invalidateMe();
     if (_usesDesktopAuth) {
       _clearDesktopSession();
+      if (Platform.isWindows) {
+        try {
+          await _auth.signOut();
+        } catch (e) {
+          debugPrint('[Auth] Firebase sign-out failed: $e');
+        }
+      }
       return;
     }
     try {
