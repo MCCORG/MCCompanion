@@ -178,6 +178,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Ensure unzip is available
+        shell: bash
+        run: command -v unzip >/dev/null 2>&1 || choco install unzip -y --no-progress
+
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
