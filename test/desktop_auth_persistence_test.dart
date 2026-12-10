@@ -41,6 +41,9 @@ void main() {
     AuthService.debugUseDesktopAuthOverride = true;
     AuthService.debugHttpClient = null;
     AuthService.debugWebAuthHandler = null;
+    AuthService.debugWriteSessionFile = null;
+    AuthService.debugDeleteSessionFile = null;
+    AuthService.debugSignOutWindowsSdk = null;
     AuthService.resetDesktopStateForTesting();
     SharedPreferences.setMockInitialValues({});
     await AppFiles.delete('desktop_auth_session.json');
@@ -49,6 +52,9 @@ void main() {
   tearDown(() async {
     AuthService.debugHttpClient = null;
     AuthService.debugWebAuthHandler = null;
+    AuthService.debugWriteSessionFile = null;
+    AuthService.debugDeleteSessionFile = null;
+    AuthService.debugSignOutWindowsSdk = null;
     AuthService.debugUseDesktopAuthOverride = null;
     AuthService.resetDesktopStateForTesting();
   });
@@ -340,5 +346,153 @@ void main() {
     AuthService.resetDesktopStateForTesting();
     await AuthService.restoreDesktopSession();
     expect(AuthService.currentUser?.emailVerified, isTrue);
+  });
+
+  test('failed session-file deletion on signOut keeps user signed out across restarts', () async {
+    await AppFiles.write(
+      'desktop_auth_session.json',
+      jsonEncode({
+        'uid': 'uid-locked-1',
+        'refreshToken': 'refresh-locked-1',
+        'email': 'locked@example.com',
+        'emailVerified': true,
+        'updatedAt': 1000,
+      }),
+    );
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser?.uid, 'uid-locked-1');
+
+    // Simulate locked session file: both delete and overwrite fail during signOut.
+    AuthService.debugDeleteSessionFile = () async =>
+        throw const FileSystemException('file locked');
+    AuthService.debugWriteSessionFile = (_) async =>
+        throw const FileSystemException('file locked');
+
+    await AuthService.signOut();
+    expect(AuthService.currentUser, isNull);
+    // Stale file is still on disk.
+    expect(await AppFiles.read('desktop_auth_session.json'), isNotNull);
+
+    // On next restart, logout marker overrides stale file and keeps user signed out.
+    AuthService.resetDesktopStateForTesting();
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+
+    // Once file unlocks, a subsequent restart cleans up the stale file.
+    AuthService.debugDeleteSessionFile = null;
+    AuthService.debugWriteSessionFile = null;
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser, isNull);
+    expect(await AppFiles.read('desktop_auth_session.json'), isNull);
+  });
+
+  test('newer preferences fallback overrides stale session file after write failure', () async {
+    await AppFiles.write(
+      'desktop_auth_session.json',
+      jsonEncode({
+        'uid': 'uid-old-1',
+        'refreshToken': 'refresh-old-1',
+        'email': 'old@example.com',
+        'emailVerified': true,
+        'updatedAt': 1000,
+      }),
+    );
+
+    // Simulate file write & delete both failing when signing into a newer account.
+    AuthService.debugWriteSessionFile = (_) async =>
+        throw const FileSystemException('disk write blocked');
+    AuthService.debugDeleteSessionFile = () async =>
+        throw const FileSystemException('disk delete blocked');
+    AuthService.debugHttpClient = MockClient((req) async {
+      if (req.url.path.endsWith('accounts:signInWithPassword')) {
+        return http.Response(
+          jsonEncode({
+            'localId': 'uid-new-2',
+            'email': 'new@example.com',
+            'idToken': 'id-new-2',
+            'refreshToken': 'refresh-new-2',
+            'expiresIn': '3600',
+          }),
+          200,
+        );
+      }
+      if (req.url.path.endsWith('accounts:lookup')) {
+        return http.Response(
+          jsonEncode({
+            'users': [
+              {'emailVerified': true},
+            ],
+          }),
+          200,
+        );
+      }
+      if (req.url.host == 'securetoken.googleapis.com') {
+        expect(req.body, contains('refresh_token=refresh-new-2'));
+        return http.Response(
+          jsonEncode({
+            'id_token': 'id-new-3',
+            'refresh_token': 'refresh-new-3',
+            'expires_in': '3600',
+          }),
+          200,
+        );
+      }
+      return http.Response('unexpected ${req.url}', 500);
+    });
+
+    await AuthService.signInWithEmail('new@example.com', 'secret123');
+
+    // Stale file still holds uid-old-1, while fallback prefs hold newer uid-new-2.
+    expect(
+      await AppFiles.read('desktop_auth_session.json'),
+      contains('uid-old-1'),
+    );
+
+    // Simulate cold restart with file writes working again: newer fallback wins & heals file.
+    AuthService.debugWriteSessionFile = null;
+    AuthService.debugDeleteSessionFile = null;
+    AuthService.resetDesktopStateForTesting();
+    await AuthService.restoreDesktopSession();
+
+    expect(AuthService.currentUser?.uid, 'uid-new-2');
+    expect(AuthService.currentUser?.email, 'new@example.com');
+    expect(
+      await AppFiles.read('desktop_auth_session.json'),
+      contains('uid-new-2'),
+    );
+    expect(await AuthService.getIdToken(), 'id-new-3');
+  });
+
+  test('restoring a persisted REST session and permanent refresh rejection clear legacy Windows SDK user', () async {
+    var sdkSignOuts = 0;
+    AuthService.debugSignOutWindowsSdk = () async {
+      sdkSignOuts++;
+    };
+
+    await AppFiles.write(
+      'desktop_auth_session.json',
+      jsonEncode({
+        'uid': 'uid-rest-1',
+        'refreshToken': 'refresh-rest-1',
+        'email': 'rest@example.com',
+        'emailVerified': true,
+      }),
+    );
+
+    await AuthService.restoreDesktopSession();
+    expect(AuthService.currentUser?.uid, 'uid-rest-1');
+    expect(sdkSignOuts, 1);
+
+    AuthService.debugHttpClient = MockClient(
+      (_) async => http.Response(
+        jsonEncode({
+          'error': {'code': 400, 'message': 'TOKEN_EXPIRED'},
+        }),
+        400,
+      ),
+    );
+    expect(await AuthService.getIdToken(), isNull);
+    expect(AuthService.currentUser, isNull);
+    expect(sdkSignOuts, 2);
   });
 }

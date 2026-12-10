@@ -73,6 +73,7 @@ class AuthService {
   static String? _desktopRefreshToken;
   static DateTime? _desktopTokenExpiry;
   static int _desktopSessionGen = 0;
+  static int _lastPersistTimestamp = 0;
   static Future<void>? _desktopRefreshInFlight;
   static int? _desktopRefreshGen;
 
@@ -87,6 +88,15 @@ class AuthService {
   debugWebAuthHandler;
 
   @visibleForTesting
+  static Future<void> Function(String contents)? debugWriteSessionFile;
+
+  @visibleForTesting
+  static Future<void> Function()? debugDeleteSessionFile;
+
+  @visibleForTesting
+  static Future<void> Function()? debugSignOutWindowsSdk;
+
+  @visibleForTesting
   static void resetDesktopStateForTesting() {
     _desktopSessionGen++;
     _desktopUser = null;
@@ -95,6 +105,29 @@ class AuthService {
     _desktopTokenExpiry = null;
     _desktopRefreshInFlight = null;
     _desktopRefreshGen = null;
+  }
+
+  static int _nextPersistTimestamp() {
+    final now = DateTime.now().microsecondsSinceEpoch;
+    final next = now > _lastPersistTimestamp ? now : _lastPersistTimestamp + 1;
+    _lastPersistTimestamp = next;
+    return next;
+  }
+
+  static void _observePersistTimestamp(int ts) {
+    if (ts > _lastPersistTimestamp) _lastPersistTimestamp = ts;
+  }
+
+  static Future<void> _writeSessionFileNow(String contents) {
+    final override = debugWriteSessionFile;
+    if (override != null) return override(contents);
+    return AppFiles.writeNow(_desktopSessionFile, contents);
+  }
+
+  static Future<void> _deleteSessionFileNow() {
+    final override = debugDeleteSessionFile;
+    if (override != null) return override();
+    return AppFiles.deleteNow(_desktopSessionFile);
   }
 
   static Future<http.Response> _httpPost(
@@ -127,15 +160,23 @@ class AuthService {
   static const _kDesktopRefresh = 'desktop_auth_refresh_token';
   static const _kDesktopUid = 'desktop_auth_uid';
   static const _kDesktopEmail = 'desktop_auth_email';
+  static const _kDesktopEmailVerified = 'desktop_auth_email_verified';
+  static const _kDesktopUpdatedAt = 'desktop_auth_updated_at';
+  static const _kDesktopClearedAt = 'desktop_auth_cleared_at';
 
-  static Future<void> _writeLegacyDesktopPrefs({
+  static Future<void> _writeFallbackDesktopPrefs({
     required String uid,
     required String refreshToken,
+    required bool emailVerified,
+    required int updatedAt,
     String? email,
   }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kDesktopRefresh, refreshToken);
     await prefs.setString(_kDesktopUid, uid);
+    await prefs.setBool(_kDesktopEmailVerified, emailVerified);
+    await prefs.setInt(_kDesktopUpdatedAt, updatedAt);
+    await prefs.remove(_kDesktopClearedAt);
     if (email != null) {
       await prefs.setString(_kDesktopEmail, email);
     } else {
@@ -143,12 +184,19 @@ class AuthService {
     }
   }
 
-  static Future<void> _clearLegacyDesktopPrefs() async {
+  static Future<void> _clearDesktopPrefs({int? clearedAt}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove(_kDesktopRefresh);
       await prefs.remove(_kDesktopUid);
       await prefs.remove(_kDesktopEmail);
+      await prefs.remove(_kDesktopEmailVerified);
+      await prefs.remove(_kDesktopUpdatedAt);
+      if (clearedAt != null) {
+        await prefs.setInt(_kDesktopClearedAt, clearedAt);
+      } else {
+        await prefs.remove(_kDesktopClearedAt);
+      }
     } catch (e) {
       debugPrint('[Auth] could not clear legacy session prefs: $e');
     }
@@ -159,13 +207,27 @@ class AuthService {
     final refresh = _desktopRefreshToken;
     await AppFiles.exclusive(_desktopSessionFile, () async {
       if (gen != _desktopSessionGen) return;
+      final ts = _nextPersistTimestamp();
       if (user == null || refresh == null) {
+        var fileCleared = false;
         try {
-          await AppFiles.deleteNow(_desktopSessionFile);
+          await _deleteSessionFileNow();
+          fileCleared = true;
         } catch (e) {
           debugPrint('[Auth] could not delete session file: $e');
+          try {
+            await _writeSessionFileNow(
+              jsonEncode({'cleared': true, 'updatedAt': ts}),
+            );
+            fileCleared = true;
+          } catch (overwriteError) {
+            debugPrint(
+              '[Auth] could not overwrite session file with logout marker: '
+              '$overwriteError',
+            );
+          }
         }
-        await _clearLegacyDesktopPrefs();
+        await _clearDesktopPrefs(clearedAt: fileCleared ? null : ts);
         return;
       }
       final payload = jsonEncode({
@@ -173,17 +235,23 @@ class AuthService {
         'refreshToken': refresh,
         'email': ?user.email,
         'emailVerified': user.emailVerified,
+        'updatedAt': ts,
       });
       try {
-        await AppFiles.writeNow(_desktopSessionFile, payload);
-        await _clearLegacyDesktopPrefs();
+        await _writeSessionFileNow(payload);
+        await _clearDesktopPrefs();
       } catch (e) {
         debugPrint('[Auth] could not save session file, falling back: $e');
         try {
-          await _writeLegacyDesktopPrefs(
+          await _deleteSessionFileNow();
+        } catch (_) {}
+        try {
+          await _writeFallbackDesktopPrefs(
             uid: user.uid,
             refreshToken: refresh,
             email: user.email,
+            emailVerified: user.emailVerified,
+            updatedAt: ts,
           );
         } catch (prefError) {
           debugPrint('[Auth] could not save session: $prefError');
@@ -193,72 +261,177 @@ class AuthService {
   }
 
   static Future<
-    ({String uid, String refreshToken, String? email, bool emailVerified})?
+    ({
+      ({String uid, String refreshToken, String? email, bool emailVerified})?
+      session,
+      bool cleared,
+    })
   >
   _readPersistedDesktopSession(int gen) async {
+    ({
+      String uid,
+      String refreshToken,
+      String? email,
+      bool emailVerified,
+      int updatedAt,
+    })?
+    fileSession;
+    var fileClearedAt = 0;
+
     try {
       final raw = await AppFiles.read(_desktopSessionFile);
       if (raw != null && raw.trim().isNotEmpty) {
         final decoded = _jsonObject(raw);
-        final uid = decoded?['uid'];
-        final refresh = decoded?['refreshToken'];
-        if (uid is String &&
-            uid.isNotEmpty &&
-            refresh is String &&
-            refresh.isNotEmpty) {
-          final email = decoded?['email'];
-          final verified = decoded?['emailVerified'];
-          return (
-            uid: uid,
-            refreshToken: refresh,
-            email: email is String && email.isNotEmpty ? email : null,
-            emailVerified: verified is bool ? verified : true,
-          );
+        final updatedAt = decoded?['updatedAt'] is int
+            ? decoded!['updatedAt'] as int
+            : 0;
+        _observePersistTimestamp(updatedAt);
+        if (decoded?['cleared'] == true) {
+          fileClearedAt = updatedAt > 0 ? updatedAt : 1;
+        } else {
+          final uid = decoded?['uid'];
+          final refresh = decoded?['refreshToken'];
+          if (uid is String &&
+              uid.isNotEmpty &&
+              refresh is String &&
+              refresh.isNotEmpty) {
+            final email = decoded?['email'];
+            final verified = decoded?['emailVerified'];
+            fileSession = (
+              uid: uid,
+              refreshToken: refresh,
+              email: email is String && email.isNotEmpty ? email : null,
+              emailVerified: verified is bool ? verified : true,
+              updatedAt: updatedAt,
+            );
+          }
         }
       }
     } catch (e) {
       debugPrint('[Auth] could not read session file: $e');
     }
 
+    ({
+      String uid,
+      String refreshToken,
+      String? email,
+      bool emailVerified,
+      int updatedAt,
+    })?
+    prefsSession;
+    var prefsClearedAt = 0;
+
     try {
       final prefs = await SharedPreferences.getInstance();
+      prefsClearedAt = prefs.getInt(_kDesktopClearedAt) ?? 0;
+      _observePersistTimestamp(prefsClearedAt);
       final refresh = prefs.getString(_kDesktopRefresh);
       final uid = prefs.getString(_kDesktopUid);
-      if (refresh == null || refresh.isEmpty || uid == null || uid.isEmpty) {
-        return null;
+      if (refresh != null &&
+          refresh.isNotEmpty &&
+          uid != null &&
+          uid.isNotEmpty) {
+        final updatedAt = prefs.getInt(_kDesktopUpdatedAt) ?? 0;
+        _observePersistTimestamp(updatedAt);
+        prefsSession = (
+          uid: uid,
+          refreshToken: refresh,
+          email: prefs.getString(_kDesktopEmail),
+          emailVerified: prefs.getBool(_kDesktopEmailVerified) ?? true,
+          updatedAt: updatedAt,
+        );
       }
-      final email = prefs.getString(_kDesktopEmail);
-      final migrated = (
-        uid: uid,
-        refreshToken: refresh,
-        email: email,
-        emailVerified: true,
-      );
+    } catch (e) {
+      debugPrint('[Auth] could not read session prefs: $e');
+    }
+
+    final clearedAt = fileClearedAt >= prefsClearedAt
+        ? fileClearedAt
+        : prefsClearedAt;
+    if (clearedAt > 0) {
+      if (fileSession != null && fileSession.updatedAt <= clearedAt) {
+        fileSession = null;
+      }
+      if (prefsSession != null && prefsSession.updatedAt <= clearedAt) {
+        prefsSession = null;
+      }
+    }
+
+    if (fileSession == null && prefsSession == null) {
+      if (clearedAt > 0) {
+        try {
+          await AppFiles.exclusive(_desktopSessionFile, () async {
+            if (gen != _desktopSessionGen) return;
+            await _deleteSessionFileNow();
+            await _clearDesktopPrefs();
+          });
+        } catch (_) {}
+      }
+      return (session: null, cleared: clearedAt > 0);
+    }
+
+    final usePrefs =
+        prefsSession != null &&
+        (fileSession == null || prefsSession.updatedAt > fileSession.updatedAt);
+
+    if (usePrefs) {
+      final chosen = prefsSession;
+      final syncTs = chosen.updatedAt > 0
+          ? chosen.updatedAt
+          : _nextPersistTimestamp();
       try {
         await AppFiles.exclusive(_desktopSessionFile, () async {
           if (gen != _desktopSessionGen) return;
-          await AppFiles.writeNow(
-            _desktopSessionFile,
+          await _writeSessionFileNow(
             jsonEncode({
-              'uid': uid,
-              'refreshToken': refresh,
-              'email': ?email,
-              'emailVerified': true,
+              'uid': chosen.uid,
+              'refreshToken': chosen.refreshToken,
+              'email': ?chosen.email,
+              'emailVerified': chosen.emailVerified,
+              'updatedAt': syncTs,
             }),
           );
-          await _clearLegacyDesktopPrefs();
+          await _clearDesktopPrefs();
         });
       } catch (e) {
-        debugPrint('[Auth] could not migrate legacy session: $e');
+        debugPrint('[Auth] could not sync desktop session file: $e');
       }
-      return migrated;
-    } catch (e) {
-      debugPrint('[Auth] could not restore session: $e');
-      return null;
+      return (
+        session: (
+          uid: chosen.uid,
+          refreshToken: chosen.refreshToken,
+          email: chosen.email,
+          emailVerified: chosen.emailVerified,
+        ),
+        cleared: false,
+      );
     }
+
+    final chosen = fileSession!;
+    if (prefsSession != null || prefsClearedAt > 0) {
+      await _clearDesktopPrefs();
+    }
+    return (
+      session: (
+        uid: chosen.uid,
+        refreshToken: chosen.refreshToken,
+        email: chosen.email,
+        emailVerified: chosen.emailVerified,
+      ),
+      cleared: false,
+    );
   }
 
   static Future<void> _signOutWindowsSdkQuietly() async {
+    final override = debugSignOutWindowsSdk;
+    if (override != null) {
+      try {
+        await override();
+      } catch (e) {
+        debugPrint('[Auth] Firebase sign-out failed: $e');
+      }
+      return;
+    }
     if (!Platform.isWindows || debugUseDesktopAuthOverride != null) return;
     try {
       if (_auth.currentUser != null) {
@@ -273,8 +446,9 @@ class AuthService {
     if (!_usesDesktopAuth || _desktopUser != null) return;
     final gen = _desktopSessionGen;
 
-    final saved = await _readPersistedDesktopSession(gen);
+    final persisted = await _readPersistedDesktopSession(gen);
     if (gen != _desktopSessionGen || _desktopUser != null) return;
+    final saved = persisted.session;
     if (saved != null) {
       _desktopRefreshToken = saved.refreshToken;
       _desktopUser = AuthUser._(
@@ -283,6 +457,11 @@ class AuthService {
         restEmailVerified: saved.emailVerified,
       );
       _desktopUserCtrl.add(_desktopUser);
+      await _signOutWindowsSdkQuietly();
+      return;
+    }
+    if (persisted.cleared) {
+      await _signOutWindowsSdkQuietly();
       return;
     }
 
@@ -760,6 +939,7 @@ class AuthService {
       } else if (_isPermanentRefreshRejection(res.statusCode, body)) {
         debugPrint('[Auth] refresh token rejected: ${res.statusCode}');
         await _clearDesktopSession(gen);
+        await _signOutWindowsSdkQuietly();
       } else {
         debugPrint('[Auth] token refresh failed: ${res.statusCode}');
       }
