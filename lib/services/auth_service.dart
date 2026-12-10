@@ -175,13 +175,13 @@ class AuthService {
     await prefs.setString(_kDesktopRefresh, refreshToken);
     await prefs.setString(_kDesktopUid, uid);
     await prefs.setBool(_kDesktopEmailVerified, emailVerified);
-    await prefs.setInt(_kDesktopUpdatedAt, updatedAt);
-    await prefs.remove(_kDesktopClearedAt);
     if (email != null) {
       await prefs.setString(_kDesktopEmail, email);
     } else {
       await prefs.remove(_kDesktopEmail);
     }
+    await prefs.setInt(_kDesktopUpdatedAt, updatedAt);
+    await prefs.remove(_kDesktopClearedAt);
   }
 
   static Future<void> _clearDesktopPrefs({int? clearedAt}) async {
@@ -242,9 +242,6 @@ class AuthService {
         await _clearDesktopPrefs();
       } catch (e) {
         debugPrint('[Auth] could not save session file, falling back: $e');
-        try {
-          await _deleteSessionFileNow();
-        } catch (_) {}
         try {
           await _writeFallbackDesktopPrefs(
             uid: user.uid,

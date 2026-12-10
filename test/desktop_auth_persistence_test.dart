@@ -398,11 +398,14 @@ void main() {
       }),
     );
 
-    // Simulate file write & delete both failing when signing into a newer account.
+    // Simulate file write failing when signing into a newer account;
+    // the prior durable session file must NOT be deleted during fallback.
+    var deleteCalled = false;
     AuthService.debugWriteSessionFile = (_) async =>
         throw const FileSystemException('disk write blocked');
-    AuthService.debugDeleteSessionFile = () async =>
-        throw const FileSystemException('disk delete blocked');
+    AuthService.debugDeleteSessionFile = () async {
+      deleteCalled = true;
+    };
     AuthService.debugHttpClient = MockClient((req) async {
       if (req.url.path.endsWith('accounts:signInWithPassword')) {
         return http.Response(
@@ -442,7 +445,8 @@ void main() {
 
     await AuthService.signInWithEmail('new@example.com', 'secret123');
 
-    // Stale file still holds uid-old-1, while fallback prefs hold newer uid-new-2.
+    // Prior durable file is retained (not deleted), while fallback prefs hold newer uid-new-2.
+    expect(deleteCalled, isFalse);
     expect(
       await AppFiles.read('desktop_auth_session.json'),
       contains('uid-old-1'),
