@@ -9,6 +9,7 @@ class DirectoryServer {
     required this.tags,
     required this.claimed,
     required this.featured,
+    this.featuredPlan,
     required this.avgPlayers,
     required this.peakPlayers,
     required this.uptime,
@@ -32,6 +33,7 @@ class DirectoryServer {
   final List<String> tags;
   final bool claimed;
   final bool featured;
+  final String? featuredPlan;
   final double avgPlayers;
   final int peakPlayers;
   final int uptime;
@@ -44,6 +46,8 @@ class DirectoryServer {
   final String? bannerUrl;
   final String? websiteUrl;
   final String? discordUrl;
+
+  bool get premium => featured && featuredPlan != 'standard';
 
   String get connectAddress => port == 19132 ? host : '$host:$port';
 
@@ -76,6 +80,7 @@ class DirectoryServer {
           .toList(growable: false),
       claimed: json['claimed'] as bool? ?? false,
       featured: json['featured'] as bool? ?? false,
+      featuredPlan: json['featuredPlan'] as String?,
       avgPlayers: toDouble(json['avgPlayers']),
       peakPlayers: toInt(json['peakPlayers']),
       uptime: toInt(json['uptime']),

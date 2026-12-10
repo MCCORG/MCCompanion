@@ -8,13 +8,13 @@ class ServerListCard extends StatelessWidget {
   const ServerListCard({
     super.key,
     required this.server,
-    required this.rank,
+    this.rank,
     required this.onPlay,
     this.onOpenDetails,
   });
 
   final DirectoryServer server;
-  final int rank;
+  final int? rank;
   final VoidCallback onPlay;
   final VoidCallback? onOpenDetails;
 
@@ -24,14 +24,15 @@ class ServerListCard extends StatelessWidget {
     final edition = server.editionBadge;
     final version = server.usefulVersion;
     final meta = [?version, ...server.tags.take(2)].join('  ·  ');
-    final banner = server.bannerUrl;
+    final banner = server.featured ? server.bannerUrl : null;
+    final planColor = server.premium ? DsColor.gold : DsColor.warning;
     final faint = DsType.caption.copyWith(color: DsColor.textSoft);
 
     return DsCard(
       onTap: onOpenDetails,
       highlighted: server.featured,
-      accent: DsColor.warning,
-      padding: const EdgeInsets.all(DsSpace.md + 2),
+      accent: planColor,
+      padding: const EdgeInsets.all(DsSpace.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -50,14 +51,18 @@ class ServerListCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text(
-                          '#$rank',
-                          style: DsType.mono.copyWith(
-                            color: DsColor.textFaint,
-                            fontWeight: FontWeight.w600,
+                        if (rank != null) ...[
+                          Text(
+                            '#$rank',
+                            style: DsType.mono.copyWith(
+                              color: rank! <= 3
+                                  ? DsColor.accent
+                                  : DsColor.textFaint,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: DsSpace.xs + 2),
+                          const SizedBox(width: DsSpace.xs + 2),
+                        ],
                         Expanded(
                           child: Text(
                             server.name,
@@ -87,14 +92,19 @@ class ServerListCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: DsSpace.md),
+          const SizedBox(height: DsSpace.sm + 2),
           Wrap(
             spacing: DsSpace.sm,
             runSpacing: DsSpace.xs + 2,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (server.featured)
-                DsBadge(label: l.serverBadgeFeatured, color: DsColor.warning),
+                DsBadge(
+                  label: server.premium
+                      ? l.serverBadgePremium
+                      : l.serverBadgeFeatured,
+                  color: planColor,
+                ),
               DsBadge(
                 label: switch (edition) {
                   ServerEdition.java => l.serverEditionJava,

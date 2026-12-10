@@ -1275,5 +1275,8 @@
   "friendInviteDialogTitle": "Freundschaftseinladung",
   "friendInviteDialogBody": "@{username} hat dich als Freund eingeladen. Einladung annehmen und jetzt Freunde werden?",
   "friendInviteAccept": "Annehmen",
-  "rpPackTooLarge": "Dieses Pack ist zu groß. Ressourcenpakete dürfen höchstens 256 MB groß sein (entpackt 1 GB)."
+  "rpPackTooLarge": "Dieses Pack ist zu groß. Ressourcenpakete dürfen höchstens 256 MB groß sein (entpackt 1 GB).",
+  "serverBadgePremium": "Premium",
+  "serverListSponsored": "Gesponsert",
+  "serverListTop": "Top-Server"
 }

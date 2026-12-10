@@ -278,7 +278,7 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
                     return _row(
                       l,
                       _servers[i],
-                      i + 1,
+                      i + 1 - _servers.where((s) => s.featured).length,
                       showVersion: showVersion,
                       showUptime: showUptime,
                     );
@@ -409,7 +409,16 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
           ),
           child: Row(
             children: [
-              SizedBox(width: 30, child: Text('$rank', style: DsType.mono)),
+              SizedBox(
+                width: 30,
+                child: server.featured
+                    ? Icon(
+                        Icons.star_rounded,
+                        size: 15,
+                        color: server.premium ? DsColor.gold : DsColor.warning,
+                      )
+                    : Text('$rank', style: DsType.mono),
+              ),
               Expanded(
                 flex: 4,
                 child: Row(
@@ -420,14 +429,6 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
                       flex: 3,
                       child: Text(server.name, style: DsType.bodyStrong),
                     ),
-                    if (server.featured) ...[
-                      const SizedBox(width: DsSpace.sm - 2),
-                      Icon(
-                        Icons.star_rounded,
-                        size: 15,
-                        color: DsColor.warning,
-                      ),
-                    ],
                     const SizedBox(width: DsSpace.md),
                     Flexible(
                       flex: 2,

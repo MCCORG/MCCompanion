@@ -1275,5 +1275,8 @@
   "friendInviteDialogTitle": "मित्रता आमंत्रण",
   "friendInviteDialogBody": "@{username} ने आपको दोस्त बनने के लिए आमंत्रित किया है। आमंत्रण स्वीकार करके अभी दोस्त बनें?",
   "friendInviteAccept": "स्वीकार करें",
-  "rpPackTooLarge": "यह पैक बहुत बड़ा है। रिसोर्स पैक अधिकतम 256 MB (अनपैक करने पर 1 GB) का हो सकता है।"
+  "rpPackTooLarge": "यह पैक बहुत बड़ा है। रिसोर्स पैक अधिकतम 256 MB (अनपैक करने पर 1 GB) का हो सकता है।",
+  "serverBadgePremium": "प्रीमियम",
+  "serverListSponsored": "प्रायोजित",
+  "serverListTop": "शीर्ष सर्वर"
 }

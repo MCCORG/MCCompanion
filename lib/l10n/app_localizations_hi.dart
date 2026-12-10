@@ -2008,4 +2008,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get rpPackTooLarge =>
       'यह पैक बहुत बड़ा है। रिसोर्स पैक अधिकतम 256 MB (अनपैक करने पर 1 GB) का हो सकता है।';
+
+  @override
+  String get serverBadgePremium => 'प्रीमियम';
+
+  @override
+  String get serverListSponsored => 'प्रायोजित';
+
+  @override
+  String get serverListTop => 'शीर्ष सर्वर';
 }

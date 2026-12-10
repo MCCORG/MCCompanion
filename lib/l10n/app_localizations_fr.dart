@@ -2004,4 +2004,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rpPackTooLarge =>
       'Ce pack est trop volumineux. Les packs de ressources peuvent faire au maximum 256 Mo (1 Go décompressés).';
+
+  @override
+  String get serverBadgePremium => 'Premium';
+
+  @override
+  String get serverListSponsored => 'Sponsorisé';
+
+  @override
+  String get serverListTop => 'Meilleurs serveurs';
 }
