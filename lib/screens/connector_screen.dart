@@ -316,7 +316,7 @@ class HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Future<NetherNetModeResult?> _startNetherNet(String host, int port) async {
+  Future<NetherNetModeResult> _startNetherNet(String host, int port) async {
     final resourcePackUrl = await ResourcePackPrefs.getActiveUrl();
     final status = await ServerStatusService.getStatus(host, port).timeout(
       const Duration(seconds: 3),
@@ -335,7 +335,7 @@ class HomeScreenState extends State<HomeScreen> {
       maxPlayerCount: status.maxPlayers ?? 20,
       resourcePackUrl: resourcePackUrl,
     );
-    if (result?.started == true) {
+    if (result.started) {
       unawaited(UserService.reportPlaying(host, port));
     }
     return result;
@@ -351,25 +351,17 @@ class HomeScreenState extends State<HomeScreen> {
     }
 
     final result = await _startNetherNet(host, port);
-    final started = result?.started ?? false;
-    _broadcastingNotifier.value = started;
+    _broadcastingNotifier.value = result.started;
 
-    if (started) {
+    if (result.started) {
       logger.info('NetherNet discovery is live on port 7551');
       unawaited(ReviewService.instance.onSuccessfulConnection());
       return;
     }
 
-    logger.error(
-      'NetherNet could not start: ${result?.error ?? 'relay registration failed'}',
-    );
-    if (result != null && mounted) {
-      _snack(
-        AppLocalizations.of(context)!.directPortBusy,
-        AppTheme.error,
-        icon: Icons.error_outline_rounded,
-      );
-    }
+    final failure = result.failure!;
+    logger.error('NetherNet could not start: ${failure.kind.name}');
+    _handleConnectionError(failure);
     try {
       await WakelockPlus.disable();
     } catch (e) {
