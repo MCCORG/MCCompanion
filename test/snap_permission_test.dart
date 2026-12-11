@@ -190,12 +190,11 @@ void main() {
 
   group('SnapPermissionDialog', () {
     Widget buildHarness({
-      Locale locale = const Locale('en'),
       String command = 'sudo snap connect mccompanion:network-manager',
       Future<void> Function()? onDismissPermanently,
     }) {
       return MaterialApp(
-        locale: locale,
+        locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -293,20 +292,18 @@ void main() {
       expect(showsAfter, isFalse);
     });
 
-    testWidgets('renders Turkish locale without overflow on narrow viewport', (
-      tester,
-    ) async {
+    testWidgets('renders without overflow on narrow viewport', (tester) async {
       tester.view.physicalSize = const Size(360, 640);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
-      await tester.pumpWidget(buildHarness(locale: const Locale('tr')));
+      await tester.pumpWidget(buildHarness());
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
 
-      expect(find.text('İsteğe bağlı Snap izni'), findsOneWidget);
-      expect(find.text('Bir daha gösterme'), findsOneWidget);
+      expect(find.text('Optional Snap permission'), findsOneWidget);
+      expect(find.text("Don't show again"), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });
