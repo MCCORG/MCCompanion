@@ -2017,4 +2017,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get serverListTop => 'Topservers';
+
+  @override
+  String get snapNetworkManagerTitle => 'Optionele Snap-machtiging';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'MCCompanion gebruikt NetworkManager om actieve VPN\'s te detecteren vóór het uitzenden. De app werkt ook zonder, of je kunt het via een terminal verbinden:';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => 'Niet meer tonen';
 }

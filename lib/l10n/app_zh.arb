@@ -1277,5 +1277,8 @@
   "friendInviteAccept": "接受",
   "rpPackTooLarge": "此资源包过大。资源包最大为 256 MB（解压后 1 GB）。",
   "serverListSponsored": "赞助",
-  "serverListTop": "热门服务器"
+  "serverListTop": "热门服务器",
+  "snapNetworkManagerTitle": "可选 Snap 权限",
+  "snapNetworkManagerBody": "MCCompanion 使用 NetworkManager 在广播前检测活动的 VPN。没有此权限应用也能正常运行，或者你可以从终端连接它：",
+  "snapNetworkManagerDontShowAgain": "不再显示"
 }

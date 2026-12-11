@@ -1277,5 +1277,8 @@
   "friendInviteAccept": "承認する",
   "rpPackTooLarge": "このパックは大きすぎます。リソースパックは最大 256 MB（展開後 1 GB）までです。",
   "serverListSponsored": "スポンサー",
-  "serverListTop": "トップサーバー"
+  "serverListTop": "トップサーバー",
+  "snapNetworkManagerTitle": "オプションの Snap 権限",
+  "snapNetworkManagerBody": "MCCompanion は配信前に有効な VPN を検出するため NetworkManager を使用します。この権限なしでも動作しますが、ターミナルから接続することもできます:",
+  "snapNetworkManagerDontShowAgain": "今後表示しない"
 }

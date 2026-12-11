@@ -1941,5 +1941,17 @@
   },
   "@serverListTop": {
     "description": "Heading above the ranked servers, below the sponsored ones"
+  },
+  "snapNetworkManagerTitle": "Optional Snap permission",
+  "@snapNetworkManagerTitle": {
+    "description": "Title of the dialog informing Snap users that the network-manager interface is not connected"
+  },
+  "snapNetworkManagerBody": "MCCompanion uses NetworkManager to detect active VPNs before broadcasting. The app works without it, or you can connect it from a terminal:",
+  "@snapNetworkManagerBody": {
+    "description": "Explanation shown when the Snap network-manager interface is not connected"
+  },
+  "snapNetworkManagerDontShowAgain": "Don't show again",
+  "@snapNetworkManagerDontShowAgain": {
+    "description": "Button to permanently dismiss the Snap network-manager prompt"
   }
 }

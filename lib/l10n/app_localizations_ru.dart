@@ -2002,4 +2002,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get serverListTop => 'Лучшие серверы';
+
+  @override
+  String get snapNetworkManagerTitle => 'Необязательное разрешение Snap';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'MCCompanion использует NetworkManager для обнаружения активного VPN перед трансляцией. Приложение работает и без него, либо вы можете подключить его в терминале:';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => 'Больше не показывать';
 }

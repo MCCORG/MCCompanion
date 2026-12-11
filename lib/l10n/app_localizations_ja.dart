@@ -1942,4 +1942,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get serverListTop => 'トップサーバー';
+
+  @override
+  String get snapNetworkManagerTitle => 'オプションの Snap 権限';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'MCCompanion は配信前に有効な VPN を検出するため NetworkManager を使用します。この権限なしでも動作しますが、ターミナルから接続することもできます:';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => '今後表示しない';
 }

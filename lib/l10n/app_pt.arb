@@ -1277,5 +1277,8 @@
   "friendInviteAccept": "Aceitar",
   "rpPackTooLarge": "Este pacote é demasiado grande. Os pacotes de recursos podem ter no máximo 256 MB (1 GB descompactados).",
   "serverListSponsored": "Patrocinado",
-  "serverListTop": "Melhores servidores"
+  "serverListTop": "Melhores servidores",
+  "snapNetworkManagerTitle": "Permissão opcional do Snap",
+  "snapNetworkManagerBody": "O MCCompanion usa o NetworkManager para detetar VPNs ativas antes de transmitir. A aplicação funciona sem ela, ou podes ligá-la a partir de um terminal:",
+  "snapNetworkManagerDontShowAgain": "Não voltar a mostrar"
 }

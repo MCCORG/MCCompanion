@@ -1991,4 +1991,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get serverListTop => 'أفضل الخوادم';
+
+  @override
+  String get snapNetworkManagerTitle => 'إذن Snap اختياري';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'يستخدم MCCompanion خدمة NetworkManager لاكتشاف شبكات VPN النشطة قبل البث. يعمل التطبيق بدون هذا الإذن، أو يمكنك ربطه من الطرفية:';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => 'عدم الإظهار مرة أخرى';
 }

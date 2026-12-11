@@ -1277,5 +1277,8 @@
   "friendInviteAccept": "स्वीकार करें",
   "rpPackTooLarge": "यह पैक बहुत बड़ा है। रिसोर्स पैक अधिकतम 256 MB (अनपैक करने पर 1 GB) का हो सकता है।",
   "serverListSponsored": "प्रायोजित",
-  "serverListTop": "शीर्ष सर्वर"
+  "serverListTop": "शीर्ष सर्वर",
+  "snapNetworkManagerTitle": "वैकल्पिक Snap अनुमति",
+  "snapNetworkManagerBody": "MCCompanion ब्रॉडकास्ट से पहले सक्रिय VPN का पता लगाने के लिए NetworkManager का उपयोग करता है। ऐप इसके बिना भी काम करता है, या आप इसे टर्मिनल से कनेक्ट कर सकते हैं:",
+  "snapNetworkManagerDontShowAgain": "दोबारा न दिखाएं"
 }

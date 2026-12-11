@@ -2006,4 +2006,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get serverListTop => 'সেরা সার্ভার';
+
+  @override
+  String get snapNetworkManagerTitle => 'ঐচ্ছিক Snap অনুমতি';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'ব্রডকাস্ট করার আগে সক্রিয় VPN শনাক্ত করতে MCCompanion NetworkManager ব্যবহার করে। এটি ছাড়াও অ্যাপ কাজ করে, অথবা আপনি টার্মিনাল থেকে এটি সংযুক্ত করতে পারেন:';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => 'আর দেখাবেন না';
 }

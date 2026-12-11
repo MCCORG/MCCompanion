@@ -1998,4 +1998,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get serverListTop => 'En iyi sunucular';
+
+  @override
+  String get snapNetworkManagerTitle => 'İsteğe bağlı Snap izni';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'MCCompanion, yayın öncesi aktif VPN\'leri algılamak için NetworkManager\'ı kullanır. Uygulama bu izin olmadan da çalışır; isterseniz terminalden bağlayabilirsiniz:';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => 'Bir daha gösterme';
 }

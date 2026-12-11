@@ -865,5 +865,8 @@
   "friendInviteAccept": "Accepteren",
   "rpPackTooLarge": "Dit pakket is te groot. Resourcepakketten mogen maximaal 256 MB zijn (uitgepakt 1 GB).",
   "serverListSponsored": "Gesponsord",
-  "serverListTop": "Topservers"
+  "serverListTop": "Topservers",
+  "snapNetworkManagerTitle": "Optionele Snap-machtiging",
+  "snapNetworkManagerBody": "MCCompanion gebruikt NetworkManager om actieve VPN's te detecteren vóór het uitzenden. De app werkt ook zonder, of je kunt het via een terminal verbinden:",
+  "snapNetworkManagerDontShowAgain": "Niet meer tonen"
 }
