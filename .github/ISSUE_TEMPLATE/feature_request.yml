@@ -32,5 +32,6 @@ body:
         - iOS
         - Windows
         - macOS
+        - Linux
     validations:
       required: true
