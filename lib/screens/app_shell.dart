@@ -605,6 +605,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       onTap: () => _goTo(_pageFeedback),
     ),
     ClientSection(
+      id: 'info',
+      icon: Icons.info_outline_rounded,
+      label: loc.info,
+      onTap: _showInfoSheet,
+    ),
+    ClientSection(
       id: 'profile',
       icon: Icons.person_rounded,
       label: loc.navProfile,
