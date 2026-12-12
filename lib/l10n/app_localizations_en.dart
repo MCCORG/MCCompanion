@@ -1987,4 +1987,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serverListTop => 'Top servers';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
 }

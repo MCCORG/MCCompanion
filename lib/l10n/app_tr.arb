@@ -1275,5 +1275,6 @@
   "friendInviteAccept": "Kabul et",
   "rpPackTooLarge": "Bu paket çok büyük. Kaynak paketleri en fazla 256 MB (açıldığında 1 GB) olabilir.",
   "serverListSponsored": "Sponsorlu",
-  "serverListTop": "En iyi sunucular"
+  "serverListTop": "En iyi sunucular",
+  "appVersion": "Sürüm {version}"
 }

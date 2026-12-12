@@ -1935,4 +1935,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get serverListTop => 'トップサーバー';
+
+  @override
+  String appVersion(String version) {
+    return 'バージョン $version';
+  }
 }

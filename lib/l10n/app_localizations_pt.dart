@@ -1998,4 +1998,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get serverListTop => 'Melhores servidores';
+
+  @override
+  String appVersion(String version) {
+    return 'Versão $version';
+  }
 }

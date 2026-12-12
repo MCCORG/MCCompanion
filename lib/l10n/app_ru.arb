@@ -1275,5 +1275,6 @@
   "friendInviteAccept": "Принять",
   "rpPackTooLarge": "Этот пакет слишком большой. Пакет ресурсов может весить не более 256 МБ (1 ГБ в распакованном виде).",
   "serverListSponsored": "Спонсоры",
-  "serverListTop": "Лучшие серверы"
+  "serverListTop": "Лучшие серверы",
+  "appVersion": "Версия {version}"
 }

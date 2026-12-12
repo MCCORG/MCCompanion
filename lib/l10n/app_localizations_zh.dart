@@ -1920,4 +1920,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get serverListTop => '热门服务器';
+
+  @override
+  String appVersion(String version) {
+    return '版本 $version';
+  }
 }

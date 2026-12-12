@@ -2015,4 +2015,9 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get serverListTop => 'Seva bora';
+
+  @override
+  String appVersion(String version) {
+    return 'Toleo $version';
+  }
 }

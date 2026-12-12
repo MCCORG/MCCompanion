@@ -1275,5 +1275,6 @@
   "friendInviteAccept": "গ্রহণ করুন",
   "rpPackTooLarge": "এই প্যাকটি খুব বড়। রিসোর্স প্যাক সর্বোচ্চ 256 MB হতে পারে (আনপ্যাক করার পর 1 GB)।",
   "serverListSponsored": "স্পনসর করা",
-  "serverListTop": "সেরা সার্ভার"
+  "serverListTop": "সেরা সার্ভার",
+  "appVersion": "সংস্করণ {version}"
 }

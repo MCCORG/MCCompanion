@@ -1275,5 +1275,6 @@
   "friendInviteAccept": "承認する",
   "rpPackTooLarge": "このパックは大きすぎます。リソースパックは最大 256 MB（展開後 1 GB）までです。",
   "serverListSponsored": "スポンサー",
-  "serverListTop": "トップサーバー"
+  "serverListTop": "トップサーバー",
+  "appVersion": "バージョン {version}"
 }

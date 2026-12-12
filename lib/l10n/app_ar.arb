@@ -1275,5 +1275,6 @@
   "friendInviteAccept": "قبول",
   "rpPackTooLarge": "هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط).",
   "serverListSponsored": "برعاية",
-  "serverListTop": "أفضل الخوادم"
+  "serverListTop": "أفضل الخوادم",
+  "appVersion": "الإصدار {version}"
 }

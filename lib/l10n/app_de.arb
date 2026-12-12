@@ -1275,5 +1275,6 @@
   "friendInviteAccept": "Annehmen",
   "rpPackTooLarge": "Dieses Pack ist zu groß. Ressourcenpakete dürfen höchstens 256 MB groß sein (entpackt 1 GB).",
   "serverListSponsored": "Gesponsert",
-  "serverListTop": "Top-Server"
+  "serverListTop": "Top-Server",
+  "appVersion": "Version {version}"
 }

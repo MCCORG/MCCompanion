@@ -3,6 +3,7 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
+import '../../services/distribution_service.dart';
 import '../../widgets/components/app_sheet.dart';
 import '../../theme/app_tokens.dart';
 
@@ -170,6 +171,19 @@ class InfoSheetContent extends StatelessWidget {
                       ],
                     ),
                   ),
+                  if (DistributionService.version.isNotEmpty) ...[
+                    const SizedBox(height: 18),
+                    Center(
+                      child: SelectableText(
+                        l.appVersion(DistributionService.version),
+                        style: TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 12,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

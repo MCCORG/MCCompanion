@@ -1272,5 +1272,6 @@
   "friendInviteAccept": "Terima",
   "rpPackTooLarge": "Paket ini terlalu besar. Paket sumber daya maksimal 256 MB (1 GB setelah diekstrak).",
   "serverListSponsored": "Bersponsor",
-  "serverListTop": "Server teratas"
+  "serverListTop": "Server teratas",
+  "appVersion": "Versi {version}"
 }

@@ -2010,4 +2010,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get serverListTop => 'Topservers';
+
+  @override
+  String appVersion(String version) {
+    return 'Versie $version';
+  }
 }

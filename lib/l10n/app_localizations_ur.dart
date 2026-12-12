@@ -2003,4 +2003,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get serverListTop => 'بہترین سرورز';
+
+  @override
+  String appVersion(String version) {
+    return 'ورژن $version';
+  }
 }

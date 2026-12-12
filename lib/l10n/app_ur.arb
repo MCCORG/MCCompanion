@@ -1272,5 +1272,6 @@
   "friendInviteAccept": "قبول کریں",
   "rpPackTooLarge": "یہ پیک بہت بڑا ہے۔ ریسورس پیک زیادہ سے زیادہ 256 MB (ان پیک کرنے پر 1 GB) کا ہو سکتا ہے۔",
   "serverListSponsored": "سپانسر شدہ",
-  "serverListTop": "بہترین سرورز"
+  "serverListTop": "بہترین سرورز",
+  "appVersion": "ورژن {version}"
 }

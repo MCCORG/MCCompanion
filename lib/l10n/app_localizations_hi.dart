@@ -2007,4 +2007,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get serverListTop => 'शीर्ष सर्वर';
+
+  @override
+  String appVersion(String version) {
+    return 'संस्करण $version';
+  }
 }

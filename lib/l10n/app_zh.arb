@@ -1275,5 +1275,6 @@
   "friendInviteAccept": "接受",
   "rpPackTooLarge": "此资源包过大。资源包最大为 256 MB（解压后 1 GB）。",
   "serverListSponsored": "赞助",
-  "serverListTop": "热门服务器"
+  "serverListTop": "热门服务器",
+  "appVersion": "版本 {version}"
 }

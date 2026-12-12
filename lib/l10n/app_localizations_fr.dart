@@ -2003,4 +2003,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get serverListTop => 'Meilleurs serveurs';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
 }

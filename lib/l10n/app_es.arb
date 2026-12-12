@@ -1275,5 +1275,6 @@
   "friendInviteAccept": "Aceptar",
   "rpPackTooLarge": "Este paquete es demasiado grande. Los paquetes de recursos pueden ocupar como máximo 256 MB (1 GB descomprimidos).",
   "serverListSponsored": "Patrocinado",
-  "serverListTop": "Mejores servidores"
+  "serverListTop": "Mejores servidores",
+  "appVersion": "Versión {version}"
 }

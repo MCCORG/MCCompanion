@@ -1272,5 +1272,6 @@
   "friendInviteAccept": "Kubali",
   "rpPackTooLarge": "Kifurushi hiki ni kikubwa mno. Vifurushi vya rasilimali vinaweza kuwa hadi MB 256 (GB 1 vikifunguliwa).",
   "serverListSponsored": "Imedhaminiwa",
-  "serverListTop": "Seva bora"
+  "serverListTop": "Seva bora",
+  "appVersion": "Toleo {version}"
 }

@@ -863,5 +863,6 @@
   "friendInviteAccept": "Accepteren",
   "rpPackTooLarge": "Dit pakket is te groot. Resourcepakketten mogen maximaal 256 MB zijn (uitgepakt 1 GB).",
   "serverListSponsored": "Gesponsord",
-  "serverListTop": "Topservers"
+  "serverListTop": "Topservers",
+  "appVersion": "Versie {version}"
 }

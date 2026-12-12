@@ -3716,6 +3716,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Top servers'**
   String get serverListTop;
+
+  /// App version shown at the bottom of the Info sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String appVersion(String version);
 }
 
 class _AppLocalizationsDelegate

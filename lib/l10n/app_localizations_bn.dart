@@ -1999,4 +1999,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get serverListTop => 'সেরা সার্ভার';
+
+  @override
+  String appVersion(String version) {
+    return 'সংস্করণ $version';
+  }
 }

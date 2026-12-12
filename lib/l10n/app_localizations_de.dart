@@ -2006,4 +2006,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get serverListTop => 'Top-Server';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
 }

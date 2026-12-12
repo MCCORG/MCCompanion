@@ -1275,5 +1275,6 @@
   "friendInviteAccept": "स्वीकार करें",
   "rpPackTooLarge": "यह पैक बहुत बड़ा है। रिसोर्स पैक अधिकतम 256 MB (अनपैक करने पर 1 GB) का हो सकता है।",
   "serverListSponsored": "प्रायोजित",
-  "serverListTop": "शीर्ष सर्वर"
+  "serverListTop": "शीर्ष सर्वर",
+  "appVersion": "संस्करण {version}"
 }

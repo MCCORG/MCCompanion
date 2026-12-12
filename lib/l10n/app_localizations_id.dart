@@ -1999,4 +1999,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get serverListTop => 'Server teratas';
+
+  @override
+  String appVersion(String version) {
+    return 'Versi $version';
+  }
 }

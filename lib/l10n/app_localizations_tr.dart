@@ -1991,4 +1991,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get serverListTop => 'En iyi sunucular';
+
+  @override
+  String appVersion(String version) {
+    return 'Sürüm $version';
+  }
 }

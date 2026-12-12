@@ -1995,4 +1995,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get serverListTop => 'Лучшие серверы';
+
+  @override
+  String appVersion(String version) {
+    return 'Версия $version';
+  }
 }

@@ -1984,4 +1984,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get serverListTop => 'أفضل الخوادم';
+
+  @override
+  String appVersion(String version) {
+    return 'الإصدار $version';
+  }
 }
