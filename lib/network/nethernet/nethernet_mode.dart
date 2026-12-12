@@ -3,14 +3,17 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../util/logger.dart';
+import '../broadcast_manager.dart';
 import 'lan_pipe.dart';
 import 'nethernet_phase.dart';
 
 class NetherNetModeResult {
   final bool started;
-  final String? error;
+  final ConnectionError? failure;
 
-  const NetherNetModeResult(this.started, [this.error]);
+  const NetherNetModeResult.started() : started = true, failure = null;
+  const NetherNetModeResult.failed(ConnectionError this.failure)
+    : started = false;
 }
 
 class NetherNetMode {
@@ -30,7 +33,7 @@ class NetherNetMode {
 
   bool get running => _pipe?.running ?? false;
 
-  Future<NetherNetModeResult?> start({
+  Future<NetherNetModeResult> start({
     required String serverName,
     required String remoteHost,
     required int remotePort,
@@ -70,19 +73,19 @@ class NetherNetMode {
       case LanPipeStart.started:
         _pipe = pipe;
         _log('Broadcasting as "$serverName"');
-        return const NetherNetModeResult(true);
+        return const NetherNetModeResult.started();
       case LanPipeStart.refused:
         _log('Relay refused this session');
-        return null;
-      case LanPipeStart.portBusy:
-        return const NetherNetModeResult(
-          false,
-          'Could not bind port 7551. Is something already using it?',
+        return NetherNetModeResult.failed(
+          ConnectionError.blocked(reason: pipe.refusedReason),
         );
+      case LanPipeStart.portBusy:
+        _log('Could not bind port 7551. Is something already using it?');
+        return NetherNetModeResult.failed(ConnectionError.localPortBusy());
       case LanPipeStart.unsupported:
       case LanPipeStart.relayUnreachable:
         _log('Relay could not be reached');
-        return null;
+        return NetherNetModeResult.failed(ConnectionError.unreachable());
     }
   }
 
