@@ -15,6 +15,7 @@ class ManageServersScreen extends StatefulWidget {
   final VoidCallback onAddServer;
   final void Function(int index) onEditServer;
   final VoidCallback? onListChanged;
+  final int? selectedIndex;
 
   const ManageServersScreen({
     super.key,
@@ -22,6 +23,7 @@ class ManageServersScreen extends StatefulWidget {
     required this.onAddServer,
     required this.onEditServer,
     this.onListChanged,
+    this.selectedIndex,
   });
 
   @override
@@ -100,16 +102,26 @@ class ManageServersScreenState extends State<ManageServersScreen> {
     return SwipeBack(
       onBack: widget.onBack,
       child: Align(
-        alignment: Alignment.topLeft,
+        alignment: useClientLayout(context)
+            ? Alignment.topCenter
+            : Alignment.topLeft,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: useClientLayout(context) ? kDesktopListWidth : 760,
+            maxWidth: useClientLayout(context) ? 1000 : 760,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               DsHeader(
                 title: loc.manageServers,
+                leading: useClientLayout(context)
+                    ? DsIconButton(
+                        icon: Icons.arrow_back_rounded,
+                        size: 32,
+                        tooltip: loc.featureLabelConnector,
+                        onPressed: widget.onBack,
+                      )
+                    : null,
                 actions: [
                   DsButton(
                     label: loc.addServer,
@@ -136,9 +148,13 @@ class ManageServersScreenState extends State<ManageServersScreen> {
                     ? _EmptyState(loc: loc, onAdd: widget.onAddServer)
                     : ReorderableListView.builder(
                         padding: EdgeInsets.fromLTRB(
-                          DsSpace.gutter,
+                          useClientLayout(context)
+                              ? DsSpace.xl
+                              : DsSpace.gutter,
                           0,
-                          DsSpace.gutter,
+                          useClientLayout(context)
+                              ? DsSpace.xl
+                              : DsSpace.gutter,
                           DsSpace.xxxl + BarInset.of(context),
                         ),
                         itemCount: _servers.length,
@@ -150,10 +166,15 @@ class ManageServersScreenState extends State<ManageServersScreen> {
                           key: ValueKey(
                             '${_servers[i].address}:${_servers[i].port}:$i',
                           ),
-                          padding: const EdgeInsets.only(bottom: DsSpace.sm),
+                          padding: EdgeInsets.only(
+                            bottom: useClientLayout(context)
+                                ? DsSpace.xxs
+                                : DsSpace.sm,
+                          ),
                           child: _ServerCard(
                             server: _servers[i],
                             index: i,
+                            selected: widget.selectedIndex == i,
                             onEdit: () => widget.onEditServer(i),
                             onDelete: () => _deleteServer(i),
                           ),
@@ -294,7 +315,7 @@ class _AddEditServerScreenState extends State<AddEditServerScreen> {
       children: [
         DsHeader(
           title: isEditing ? loc.editServer : loc.addServer,
-          leading: widget.showClose
+          leading: widget.showClose && !useClientLayout(context)
               ? DsIconButton(
                   icon: Icons.close_rounded,
                   size: 36,
@@ -317,9 +338,9 @@ class _AddEditServerScreenState extends State<AddEditServerScreen> {
                 )
               : SingleChildScrollView(
                   padding: EdgeInsets.fromLTRB(
-                    DsSpace.gutter,
+                    useClientLayout(context) ? DsSpace.xl : DsSpace.gutter,
                     DsSpace.sm,
-                    DsSpace.gutter,
+                    useClientLayout(context) ? DsSpace.xl : DsSpace.gutter,
                     DsSpace.xxxl + BarInset.of(context),
                   ),
                   keyboardDismissBehavior:
@@ -359,12 +380,40 @@ class _AddEditServerScreenState extends State<AddEditServerScreen> {
                             maxLines: 3,
                           ),
                           const SizedBox(height: DsSpace.xl),
-                          DsButton(
-                            label: loc.save,
-                            size: DsButtonSize.large,
-                            expand: true,
-                            onPressed: _saving ? null : _save,
-                          ),
+                          if (useClientLayout(context))
+                            Row(
+                              children: [
+                                if (widget.showClose) ...[
+                                  Expanded(
+                                    child: DsButton(
+                                      label: loc.cancel,
+                                      tone: DsButtonTone.quiet,
+                                      expand: true,
+                                      onPressed: widget.onCancel,
+                                    ),
+                                  ),
+                                  const SizedBox(width: DsSpace.sm),
+                                ],
+                                Expanded(
+                                  child: DsButton(
+                                    label: isEditing ? loc.save : loc.addServer,
+                                    icon: isEditing
+                                        ? Icons.check_rounded
+                                        : Icons.add_rounded,
+                                    expand: true,
+                                    busy: _saving,
+                                    onPressed: _saving ? null : _save,
+                                  ),
+                                ),
+                              ],
+                            )
+                          else
+                            DsButton(
+                              label: loc.save,
+                              size: DsButtonSize.large,
+                              expand: true,
+                              onPressed: _saving ? null : _save,
+                            ),
                         ],
                       ),
                     ),
@@ -403,23 +452,36 @@ class _EmptyState extends StatelessWidget {
 class _ServerCard extends StatelessWidget {
   final UserServer server;
   final int index;
+  final bool selected;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
 
   const _ServerCard({
     required this.server,
     required this.index,
+    this.selected = false,
     required this.onEdit,
     required this.onDelete,
   });
 
   @override
   Widget build(BuildContext context) {
+    if (useClientLayout(context)) {
+      return _DesktopServerRow(
+        server: server,
+        index: index,
+        selected: selected,
+        onEdit: onEdit,
+        onDelete: onDelete,
+      );
+    }
     return Container(
       decoration: BoxDecoration(
-        color: DsColor.surface,
+        color: selected
+            ? DsColor.accent.withValues(alpha: 0.08)
+            : DsColor.surface,
         borderRadius: DsRadius.cardR,
-        border: Border.all(color: DsColor.line),
+        border: Border.all(color: selected ? DsColor.accent : DsColor.line),
       ),
       padding: const EdgeInsets.fromLTRB(
         DsSpace.sm,
@@ -610,6 +672,134 @@ class _Field extends StatelessWidget {
       keyboardType: keyboardType,
       maxLines: maxLines,
       autofocus: autofocus,
+    );
+  }
+}
+
+class _DesktopServerRow extends StatefulWidget {
+  final UserServer server;
+  final int index;
+  final bool selected;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+
+  const _DesktopServerRow({
+    required this.server,
+    required this.index,
+    required this.selected,
+    required this.onEdit,
+    required this.onDelete,
+  });
+
+  @override
+  State<_DesktopServerRow> createState() => _DesktopServerRowState();
+}
+
+class _DesktopServerRowState extends State<_DesktopServerRow> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final server = widget.server;
+    final selected = widget.selected;
+    final loc = AppLocalizations.of(context)!;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.onEdit,
+        child: AnimatedContainer(
+          duration: DsDuration.fast,
+          padding: const EdgeInsets.symmetric(
+            horizontal: DsSpace.sm,
+            vertical: DsSpace.sm + 2,
+          ),
+          decoration: BoxDecoration(
+            color: selected
+                ? DsColor.accent.withValues(alpha: 0.12)
+                : _hover
+                ? DsColor.text.withValues(alpha: 0.04)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Row(
+            children: [
+              ReorderableDragStartListener(
+                index: widget.index,
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.grab,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: DsSpace.xs),
+                    child: Icon(
+                      Icons.drag_indicator_rounded,
+                      size: 18,
+                      color: _hover ? DsColor.textSoft : DsColor.textFaint,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: DsSpace.sm),
+              Icon(
+                Icons.dns_rounded,
+                size: 18,
+                color: selected ? DsColor.accent : DsColor.textFaint,
+              ),
+              const SizedBox(width: DsSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      server.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: DsType.bodyStrong,
+                    ),
+                    Text(
+                      server.description != null &&
+                              server.description!.isNotEmpty
+                          ? '${server.address}:${server.port}  ·  ${server.description}'
+                          : '${server.address}:${server.port}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: DsType.caption,
+                    ),
+                  ],
+                ),
+              ),
+              AnimatedOpacity(
+                duration: DsDuration.fast,
+                opacity: _hover || selected ? 1 : 0,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      tooltip: loc.editServer,
+                      onPressed: widget.onEdit,
+                      icon: Icon(
+                        Icons.edit_outlined,
+                        size: 18,
+                        color: DsColor.textSoft,
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: loc.remove,
+                      onPressed: widget.onDelete,
+                      icon: Icon(
+                        Icons.delete_outline_rounded,
+                        size: 18,
+                        color: DsColor.danger,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

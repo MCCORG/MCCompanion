@@ -144,7 +144,7 @@ class _DesktopGuideScreenState extends State<DesktopGuideScreen> {
               DsSpace.xxxl + BarInset.of(context),
             ),
             child: Align(
-              alignment: Alignment.topLeft,
+              alignment: Alignment.topCenter,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
                   maxWidth: DesktopGuideScreen.articleWidth,

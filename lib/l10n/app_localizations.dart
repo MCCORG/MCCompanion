@@ -3716,6 +3716,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version} is available. Please update to keep everything working.'**
   String updateOutdatedBody(String version);
+
+  /// Desktop sidebar group with the connector, saved servers and resource packs
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get navGroupPlay;
+
+  /// Desktop sidebar group with the server list, tracker and lookup
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get navGroupDiscover;
+
+  /// Desktop status bar text when nothing is broadcasting
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get statusReady;
+
+  /// Desktop status bar text while broadcasting
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcasting {server}'**
+  String statusBroadcastingTo(String server);
+
+  /// Subtitle of the customize page on desktop
+  ///
+  /// In en, this message translates to:
+  /// **'Colors and appearance'**
+  String get customizeSubtitleDesktop;
 }
 
 class _AppLocalizationsDelegate

@@ -1265,5 +1265,10 @@
   "serverListTop": "शीर्ष सर्वर",
   "appVersion": "संस्करण {version}",
   "updateOutdatedTitle": "आपका ऐप पुराना है",
-  "updateOutdatedBody": "संस्करण {version} उपलब्ध है। सब कुछ ठीक से चलाने के लिए कृपया अपडेट करें।"
+  "updateOutdatedBody": "संस्करण {version} उपलब्ध है। सब कुछ ठीक से चलाने के लिए कृपया अपडेट करें।",
+  "navGroupPlay": "खेलें",
+  "navGroupDiscover": "खोजें",
+  "statusReady": "तैयार",
+  "statusBroadcastingTo": "{server} प्रसारित हो रहा है",
+  "customizeSubtitleDesktop": "रंग और रूप"
 }

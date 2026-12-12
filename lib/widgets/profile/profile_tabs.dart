@@ -120,27 +120,23 @@ class ProfileTabState extends State<ProfileTab> {
             DsSpace.gutter,
             DsSpace.xxxl + BarInset.of(context),
           );
-          if (box.maxWidth < 1000) {
-            return ListView(
-              padding: padding,
-              children: [
-                ...left,
-                const SizedBox(height: DsSpace.section),
-                ...right,
-              ],
-            );
-          }
-          return SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
+          return ListView(
             padding: padding,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(child: Column(children: left)),
-                const SizedBox(width: DsSpace.xl),
-                Expanded(child: Column(children: right)),
-              ],
-            ),
+            children: [
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 760),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ...left,
+                      const SizedBox(height: DsSpace.section),
+                      ...right,
+                    ],
+                  ),
+                ),
+              ),
+            ],
           );
         },
       ),

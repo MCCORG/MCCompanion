@@ -1262,5 +1262,10 @@
   "serverListTop": "Server teratas",
   "appVersion": "Versi {version}",
   "updateOutdatedTitle": "Aplikasi Anda sudah usang",
-  "updateOutdatedBody": "Versi {version} tersedia. Silakan perbarui agar semuanya tetap berfungsi."
+  "updateOutdatedBody": "Versi {version} tersedia. Silakan perbarui agar semuanya tetap berfungsi.",
+  "navGroupPlay": "Main",
+  "navGroupDiscover": "Jelajahi",
+  "statusReady": "Siap",
+  "statusBroadcastingTo": "Menyiarkan {server}",
+  "customizeSubtitleDesktop": "Warna dan tampilan"
 }

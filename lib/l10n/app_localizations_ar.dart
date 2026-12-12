@@ -1984,4 +1984,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'الإصدار $version متاح. يرجى التحديث ليعمل كل شيء بشكل صحيح.';
   }
+
+  @override
+  String get navGroupPlay => 'اللعب';
+
+  @override
+  String get navGroupDiscover => 'استكشاف';
+
+  @override
+  String get statusReady => 'جاهز';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'جارٍ بث $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'الألوان والمظهر';
 }

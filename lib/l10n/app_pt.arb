@@ -1265,5 +1265,10 @@
   "serverListTop": "Melhores servidores",
   "appVersion": "Versão {version}",
   "updateOutdatedTitle": "Seu app está desatualizado",
-  "updateOutdatedBody": "A versão {version} está disponível. Atualize para que tudo continue funcionando."
+  "updateOutdatedBody": "A versão {version} está disponível. Atualize para que tudo continue funcionando.",
+  "navGroupPlay": "Jogar",
+  "navGroupDiscover": "Descobrir",
+  "statusReady": "Pronto",
+  "statusBroadcastingTo": "Transmitindo {server}",
+  "customizeSubtitleDesktop": "Cores e aparência"
 }

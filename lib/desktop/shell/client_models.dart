@@ -1,31 +1,52 @@
 import 'package:material_ui/material_ui.dart';
 
-class ClientSectionItem {
-  final String id;
-  final String label;
-  final VoidCallback onTap;
-
-  const ClientSectionItem({
-    required this.id,
-    required this.label,
-    required this.onTap,
-  });
-}
-
-class ClientSection {
+class ClientNavItem {
   final String id;
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final List<ClientSectionItem> items;
   final int badge;
 
-  const ClientSection({
+  const ClientNavItem({
     required this.id,
     required this.icon,
     required this.label,
     required this.onTap,
-    this.items = const [],
     this.badge = 0,
+  });
+}
+
+class ClientNavGroup {
+  final String label;
+  final List<ClientNavItem> items;
+
+  const ClientNavGroup({required this.label, required this.items});
+}
+
+class ClientMenuEntry {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final String? hint;
+
+  const ClientMenuEntry({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.hint,
+  });
+}
+
+class ClientMenu {
+  final String id;
+  final IconData icon;
+  final String label;
+  final List<ClientMenuEntry> entries;
+
+  const ClientMenu({
+    required this.id,
+    required this.icon,
+    required this.label,
+    required this.entries,
   });
 }

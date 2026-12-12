@@ -1265,5 +1265,10 @@
   "serverListTop": "সেরা সার্ভার",
   "appVersion": "সংস্করণ {version}",
   "updateOutdatedTitle": "আপনার অ্যাপটি পুরনো",
-  "updateOutdatedBody": "সংস্করণ {version} উপলব্ধ। সবকিছু ঠিকমতো চালাতে অনুগ্রহ করে আপডেট করুন।"
+  "updateOutdatedBody": "সংস্করণ {version} উপলব্ধ। সবকিছু ঠিকমতো চালাতে অনুগ্রহ করে আপডেট করুন।",
+  "navGroupPlay": "খেলুন",
+  "navGroupDiscover": "আবিষ্কার",
+  "statusReady": "প্রস্তুত",
+  "statusBroadcastingTo": "{server} সম্প্রচার হচ্ছে",
+  "customizeSubtitleDesktop": "রং ও চেহারা"
 }

@@ -36,47 +36,49 @@ class ProfileDesktopSidebar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(height: 2, color: AppTheme.accent.withValues(alpha: 0.60)),
-          const SizedBox(height: 24),
-          ProfileAvatar(
-            initials: me?.initials ?? '?',
-            size: 90,
-            avatarUrl: me?.avatarUrl,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            me?.displayLabel ?? '—',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppTheme.textPrimary,
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          if (me?.username != null) ...[
-            const SizedBox(height: 4),
-            Text(
-              '@${me!.username}',
-              style: TextStyle(color: AppTheme.textMuted, fontSize: 13),
-            ),
-          ],
-          if (me?.bio?.isNotEmpty == true) ...[
-            const SizedBox(height: 10),
-            Text(
-              me!.bio!,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppTheme.textSecondary,
-                fontSize: 12,
-                height: 1.5,
+          Row(
+            children: [
+              ProfileAvatar(
+                initials: me?.initials ?? '?',
+                size: 40,
+                avatarUrl: me?.avatarUrl,
               ),
-            ),
-          ],
-          const SizedBox(height: 20),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      me?.displayLabel ?? '—',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: AppTheme.textPrimary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    if (me?.username != null)
+                      Text(
+                        '@${me!.username}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppTheme.textMuted,
+                          fontSize: 12,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          const SizedBox(height: 12),
           Divider(color: AppTheme.borderGray),
           const SizedBox(height: 12),
           SizedBox(

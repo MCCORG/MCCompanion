@@ -2007,4 +2007,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'संस्करण $version उपलब्ध है। सब कुछ ठीक से चलाने के लिए कृपया अपडेट करें।';
   }
+
+  @override
+  String get navGroupPlay => 'खेलें';
+
+  @override
+  String get navGroupDiscover => 'खोजें';
+
+  @override
+  String get statusReady => 'तैयार';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '$server प्रसारित हो रहा है';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'रंग और रूप';
 }

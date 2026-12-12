@@ -2006,4 +2006,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'Version $version ist verfügbar. Bitte aktualisiere, damit alles funktioniert.';
   }
+
+  @override
+  String get navGroupPlay => 'Spielen';
+
+  @override
+  String get navGroupDiscover => 'Entdecken';
+
+  @override
+  String get statusReady => 'Bereit';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Sendet $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Farben und Aussehen';
 }

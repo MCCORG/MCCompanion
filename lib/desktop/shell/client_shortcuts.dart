@@ -26,24 +26,25 @@ class ClientShortcuts {
 
   static String _hint(String key) => _mac ? '⌘$key' : 'Ctrl+$key';
 
-  static String? sectionHint(int index) =>
+  static String? itemHint(int index) =>
       index < _digits.length ? _hint('${index + 1}') : null;
 
   static String get settingsHint => _hint(',');
 
+  static String get consoleHint => _hint('L');
+
   static Map<ShortcutActivator, VoidCallback> bindings({
-    required List<ClientSection> sections,
-    required List<ClientSection> footer,
+    required List<ClientNavItem> items,
+    VoidCallback? onSettings,
     VoidCallback? onToggleConsole,
     VoidCallback? onDismiss,
   }) {
     final bindings = <ShortcutActivator, VoidCallback>{};
-    for (var i = 0; i < sections.length && i < _digits.length; i++) {
-      bindings[_command(_digits[i])] = sections[i].onTap;
+    for (var i = 0; i < items.length && i < _digits.length; i++) {
+      bindings[_command(_digits[i])] = items[i].onTap;
     }
-    final settings = footer.where((section) => section.id == 'customize');
-    if (settings.isNotEmpty) {
-      bindings[_command(LogicalKeyboardKey.comma)] = settings.first.onTap;
+    if (onSettings != null) {
+      bindings[_command(LogicalKeyboardKey.comma)] = onSettings;
     }
     if (onToggleConsole != null) {
       bindings[_command(LogicalKeyboardKey.keyL)] = onToggleConsole;

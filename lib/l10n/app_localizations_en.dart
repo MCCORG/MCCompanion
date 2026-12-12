@@ -1987,4 +1987,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'Version $version is available. Please update to keep everything working.';
   }
+
+  @override
+  String get navGroupPlay => 'Play';
+
+  @override
+  String get navGroupDiscover => 'Discover';
+
+  @override
+  String get statusReady => 'Ready';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Broadcasting $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Colors and appearance';
 }

@@ -379,7 +379,10 @@ class _LivePreview extends StatelessWidget {
     required this.background,
     required this.card,
     required this.text,
+    this.desktop = false,
   });
+
+  final bool desktop;
 
   @override
   Widget build(BuildContext context) {
@@ -396,110 +399,215 @@ class _LivePreview extends StatelessWidget {
         border: Border.all(color: DsColor.line),
       ),
       child: Row(
-        children: [
-          Expanded(
-            child: AnimatedContainer(
-              duration: DsDuration.normal,
-              padding: const EdgeInsets.all(DsSpace.md),
-              decoration: BoxDecoration(
-                color: card,
-                borderRadius: DsRadius.controlR,
-                border: Border.all(color: text.withValues(alpha: 0.08)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 28,
-                        height: 28,
+        children: desktop
+            ? [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    for (var i = 0; i < 3; i++)
+                      AnimatedContainer(
+                        duration: DsDuration.normal,
+                        width: 36,
+                        height: 32,
                         decoration: BoxDecoration(
-                          color: accent.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Icon(
-                          Icons.dns_rounded,
-                          size: 16,
-                          color: accent,
+                          color: i == 0 ? accent.withValues(alpha: 0.9) : card,
+                          borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      const SizedBox(width: DsSpace.sm),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                  ],
+                ),
+                const SizedBox(width: DsSpace.md),
+                Expanded(
+                  child: AnimatedContainer(
+                    duration: DsDuration.normal,
+                    padding: const EdgeInsets.all(DsSpace.md),
+                    decoration: BoxDecoration(
+                      color: card,
+                      borderRadius: DsRadius.controlR,
+                      border: Border.all(color: text.withValues(alpha: 0.08)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
                           children: [
-                            Text(
-                              l.textColorPreviewPrimary,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: text,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
+                            Container(
+                              width: 28,
+                              height: 28,
+                              decoration: BoxDecoration(
+                                color: accent.withValues(alpha: 0.18),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Icon(
+                                Icons.dns_rounded,
+                                size: 16,
+                                color: accent,
                               ),
                             ),
-                            Text(
-                              l.textColorPreviewSecondary,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(color: soft, fontSize: 11),
+                            const SizedBox(width: DsSpace.sm),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l.textColorPreviewPrimary,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: text,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    l.textColorPreviewSecondary,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(color: soft, fontSize: 11),
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l.textColorPreviewMuted,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: muted, fontSize: 11),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                l.textColorPreviewMuted,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(color: muted, fontSize: 11),
+                              ),
+                            ),
+                            AnimatedContainer(
+                              duration: DsDuration.normal,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: DsSpace.md,
+                                vertical: DsSpace.xs + 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: accent,
+                                borderRadius: DsRadius.pillR,
+                              ),
+                              child: Icon(
+                                Icons.play_arrow_rounded,
+                                size: 14,
+                                color: _onColor(accent.withValues(alpha: 1)),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      AnimatedContainer(
-                        duration: DsDuration.normal,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: DsSpace.md,
-                          vertical: DsSpace.xs + 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: accent,
-                          borderRadius: DsRadius.pillR,
-                        ),
-                        child: Icon(
-                          Icons.play_arrow_rounded,
-                          size: 14,
-                          color: _onColor(accent.withValues(alpha: 1)),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(width: DsSpace.md),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              for (var i = 0; i < 3; i++)
-                AnimatedContainer(
-                  duration: DsDuration.normal,
-                  width: 36,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: i == 0 ? accent.withValues(alpha: 0.9) : card,
-                    borderRadius: BorderRadius.circular(10),
+                      ],
+                    ),
                   ),
                 ),
-            ],
-          ),
-        ],
+              ]
+            : [
+                Expanded(
+                  child: AnimatedContainer(
+                    duration: DsDuration.normal,
+                    padding: const EdgeInsets.all(DsSpace.md),
+                    decoration: BoxDecoration(
+                      color: card,
+                      borderRadius: DsRadius.controlR,
+                      border: Border.all(color: text.withValues(alpha: 0.08)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 28,
+                              height: 28,
+                              decoration: BoxDecoration(
+                                color: accent.withValues(alpha: 0.18),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Icon(
+                                Icons.dns_rounded,
+                                size: 16,
+                                color: accent,
+                              ),
+                            ),
+                            const SizedBox(width: DsSpace.sm),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l.textColorPreviewPrimary,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: text,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    l.textColorPreviewSecondary,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(color: soft, fontSize: 11),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                l.textColorPreviewMuted,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(color: muted, fontSize: 11),
+                              ),
+                            ),
+                            AnimatedContainer(
+                              duration: DsDuration.normal,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: DsSpace.md,
+                                vertical: DsSpace.xs + 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: accent,
+                                borderRadius: DsRadius.pillR,
+                              ),
+                              child: Icon(
+                                Icons.play_arrow_rounded,
+                                size: 14,
+                                color: _onColor(accent.withValues(alpha: 1)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: DsSpace.md),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    for (var i = 0; i < 3; i++)
+                      AnimatedContainer(
+                        duration: DsDuration.normal,
+                        width: 36,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: i == 0 ? accent.withValues(alpha: 0.9) : card,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
       ),
     );
   }
@@ -794,6 +902,7 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
 
     final sections = <Widget>[
       _LivePreview(
+        desktop: widget.desktop,
         accent: _effectiveAccent.withValues(alpha: _opacity),
         background: bgGradient,
         card: _effectiveCard.withValues(alpha: _cardOpacity),
@@ -919,7 +1028,9 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
       children: [
         DsHeader(
           title: l.customizeLabel,
-          subtitle: l.customizeSubtitle,
+          subtitle: widget.desktop
+              ? l.customizeSubtitleDesktop
+              : l.customizeSubtitle,
           leading: widget.desktop
               ? null
               : DsIconButton(
@@ -943,34 +1054,112 @@ class LandingCustomizeSheetState extends State<LandingCustomizeSheet> {
             ),
           ],
         ),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(
-              DsSpace.gutter,
-              0,
-              DsSpace.gutter,
-              DsSpace.xxxl + BarInset.of(context),
-            ),
-            child: Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: widget.desktop ? 720 : double.infinity,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var i = 0; i < sections.length; i++) ...[
-                      if (i > 0) const SizedBox(height: DsSpace.md),
-                      sections[i],
+        if (widget.desktop)
+          Expanded(child: _desktopBody(sections))
+        else
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                DsSpace.gutter,
+                0,
+                DsSpace.gutter,
+                DsSpace.xxxl + BarInset.of(context),
+              ),
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: double.infinity),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = 0; i < sections.length; i++) ...[
+                        if (i > 0) const SizedBox(height: DsSpace.md),
+                        sections[i],
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
       ],
+    );
+  }
+
+  Widget _desktopBody(List<Widget> sections) {
+    final preview = sections.first;
+    final rest = sections.skip(1).toList();
+    return LayoutBuilder(
+      builder: (context, box) {
+        final split = box.maxWidth >= 900;
+        final grid = LayoutBuilder(
+          builder: (context, inner) {
+            final columns = inner.maxWidth >= 640 ? 2 : 1;
+            final itemWidth =
+                (inner.maxWidth - DsSpace.lg * (columns - 1)) / columns;
+            return Wrap(
+              spacing: DsSpace.lg,
+              runSpacing: DsSpace.lg,
+              children: [
+                for (final section in rest)
+                  SizedBox(width: itemWidth, child: section),
+              ],
+            );
+          },
+        );
+        if (!split) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              DsSpace.xl,
+              0,
+              DsSpace.xl,
+              DsSpace.xxxl,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                preview,
+                const SizedBox(height: DsSpace.lg),
+                grid,
+              ],
+            ),
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 340,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  DsSpace.xl,
+                  0,
+                  DsSpace.lg,
+                  DsSpace.xl,
+                ),
+                child: preview,
+              ),
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  DsSpace.sm,
+                  0,
+                  DsSpace.xl,
+                  DsSpace.xxxl,
+                ),
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1100),
+                    child: grid,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

@@ -2003,4 +2003,21 @@ class AppLocalizationsUr extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'ورژن $version دستیاب ہے۔ سب کچھ ٹھیک چلانے کے لیے براہ کرم اپ ڈیٹ کریں۔';
   }
+
+  @override
+  String get navGroupPlay => 'کھیلیں';
+
+  @override
+  String get navGroupDiscover => 'دریافت کریں';
+
+  @override
+  String get statusReady => 'تیار';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '$server نشر ہو رہا ہے';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'رنگ اور ظاہری شکل';
 }

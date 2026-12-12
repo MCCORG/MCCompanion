@@ -1935,4 +1935,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'バージョン $version が利用可能です。正しく動作させるためにアップデートしてください。';
   }
+
+  @override
+  String get navGroupPlay => 'プレイ';
+
+  @override
+  String get navGroupDiscover => '見つける';
+
+  @override
+  String get statusReady => '準備完了';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '$server を配信中';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'カラーと外観';
 }

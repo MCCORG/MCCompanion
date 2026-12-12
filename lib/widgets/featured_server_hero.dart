@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' show ImageFilter;
 import 'package:material_ui/material_ui.dart';
+import '../design/design.dart';
+import '../layout/platform.dart';
 import '../theme/app_theme.dart';
 import '../screens/server_detail_screen.dart';
 import '../util/partners_servers.dart';
@@ -73,6 +75,30 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
     });
   }
 
+  void _step(int delta) {
+    final count = _featuredServers.length;
+    if (count < 2) return;
+    _startHeroTimer();
+    _heroBgController.animateToPage(
+      (_heroBgPage + delta + count) % count,
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  Widget _arrow(IconData icon, int delta) => Material(
+    color: DsColor.bg.withValues(alpha: 0.55),
+    shape: const CircleBorder(),
+    child: InkWell(
+      customBorder: const CircleBorder(),
+      onTap: () => _step(delta),
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: Icon(icon, size: 18, color: DsColor.textSoft),
+      ),
+    ),
+  );
+
   Future<ServerStatus> _getHeroStatus(FeaturedServer server) {
     final key = '${server.address}:${server.port}';
     return _statusCache.putIfAbsent(
@@ -102,7 +128,8 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    return SizedBox(
+    final desktop = useClientLayout(context);
+    final hero = SizedBox(
       height: _height,
       child: Stack(
         fit: StackFit.expand,
@@ -126,11 +153,33 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
                   label: l.featuredServerLabel,
                 ),
                 const Spacer(),
-                if (_featuredServers.length > 1) _indicator(),
+                if (_featuredServers.length > 1) ...[
+                  if (desktop) ...[
+                    _arrow(Icons.chevron_left_rounded, -1),
+                    const SizedBox(width: 6),
+                  ],
+                  _indicator(),
+                  if (desktop) ...[
+                    const SizedBox(width: 6),
+                    _arrow(Icons.chevron_right_rounded, 1),
+                  ],
+                ],
               ],
             ),
           ),
         ],
+      ),
+    );
+    if (!desktop) return hero;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          borderRadius: DsRadius.cardR,
+          border: Border.all(color: DsColor.line),
+        ),
+        child: hero,
       ),
     );
   }

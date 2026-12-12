@@ -1920,4 +1920,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return '版本 $version 已发布。请更新以确保一切正常运行。';
   }
+
+  @override
+  String get navGroupPlay => '游玩';
+
+  @override
+  String get navGroupDiscover => '发现';
+
+  @override
+  String get statusReady => '就绪';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '正在广播 $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => '颜色和外观';
 }

@@ -1262,5 +1262,10 @@
   "serverListTop": "بہترین سرورز",
   "appVersion": "ورژن {version}",
   "updateOutdatedTitle": "آپ کی ایپ پرانی ہے",
-  "updateOutdatedBody": "ورژن {version} دستیاب ہے۔ سب کچھ ٹھیک چلانے کے لیے براہ کرم اپ ڈیٹ کریں۔"
+  "updateOutdatedBody": "ورژن {version} دستیاب ہے۔ سب کچھ ٹھیک چلانے کے لیے براہ کرم اپ ڈیٹ کریں۔",
+  "navGroupPlay": "کھیلیں",
+  "navGroupDiscover": "دریافت کریں",
+  "statusReady": "تیار",
+  "statusBroadcastingTo": "{server} نشر ہو رہا ہے",
+  "customizeSubtitleDesktop": "رنگ اور ظاہری شکل"
 }

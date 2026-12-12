@@ -437,7 +437,9 @@ class HomeScreenState extends State<HomeScreen> {
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            maxWidth: constraints.maxWidth > 700 ? 1180 : double.infinity,
+            maxWidth: constraints.maxWidth >= 900 || constraints.maxWidth <= 700
+                ? double.infinity
+                : 1180,
           ),
           child: Padding(
             padding: EdgeInsets.zero,

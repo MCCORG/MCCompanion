@@ -2010,4 +2010,21 @@ class AppLocalizationsNl extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'Versie $version is beschikbaar. Update om alles goed te laten werken.';
   }
+
+  @override
+  String get navGroupPlay => 'Spelen';
+
+  @override
+  String get navGroupDiscover => 'Ontdekken';
+
+  @override
+  String get statusReady => 'Klaar';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Bezig met $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Kleuren en uiterlijk';
 }

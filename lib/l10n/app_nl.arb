@@ -853,5 +853,10 @@
   "serverListTop": "Topservers",
   "appVersion": "Versie {version}",
   "updateOutdatedTitle": "Je app is verouderd",
-  "updateOutdatedBody": "Versie {version} is beschikbaar. Update om alles goed te laten werken."
+  "updateOutdatedBody": "Versie {version} is beschikbaar. Update om alles goed te laten werken.",
+  "navGroupPlay": "Spelen",
+  "navGroupDiscover": "Ontdekken",
+  "statusReady": "Klaar",
+  "statusBroadcastingTo": "Bezig met {server}",
+  "customizeSubtitleDesktop": "Kleuren en uiterlijk"
 }

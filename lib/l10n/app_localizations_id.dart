@@ -1999,4 +1999,21 @@ class AppLocalizationsId extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'Versi $version tersedia. Silakan perbarui agar semuanya tetap berfungsi.';
   }
+
+  @override
+  String get navGroupPlay => 'Main';
+
+  @override
+  String get navGroupDiscover => 'Jelajahi';
+
+  @override
+  String get statusReady => 'Siap';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Menyiarkan $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Warna dan tampilan';
 }

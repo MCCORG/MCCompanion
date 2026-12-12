@@ -1,47 +1,40 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../design/design.dart';
-import 'client_context_panel.dart';
 import 'client_models.dart';
-import 'client_rail.dart';
 import 'client_shortcuts.dart';
+import 'client_sidebar.dart';
 
 class ClientShell extends StatelessWidget {
-  static const double narrowWidth = 900;
+  static const double narrowWidth = 960;
 
-  final List<ClientSection> sections;
-  final List<ClientSection> footer;
-  final String? activeSectionId;
-  final String? activeItemId;
+  final List<ClientNavGroup> groups;
+  final List<ClientMenu> menus;
+  final ClientNavItem profile;
+  final String? activeId;
   final Widget content;
   final Widget rightDock;
   final Widget statusBar;
+  final VoidCallback? onSettings;
   final VoidCallback? onToggleConsole;
   final VoidCallback? onDismiss;
 
   const ClientShell({
     super.key,
-    required this.sections,
-    required this.footer,
-    required this.activeSectionId,
-    required this.activeItemId,
+    required this.groups,
+    required this.menus,
+    required this.profile,
+    required this.activeId,
     required this.content,
     required this.rightDock,
     required this.statusBar,
+    this.onSettings,
     this.onToggleConsole,
     this.onDismiss,
   });
 
-  ClientSection? get _active {
-    for (final section in [...sections, ...footer]) {
-      if (section.id == activeSectionId) return section;
-    }
-    return null;
-  }
-
   @override
   Widget build(BuildContext context) {
-    final active = _active;
     final shell = ColoredBox(
       color: DsColor.bg,
       child: SafeArea(
@@ -49,38 +42,19 @@ class ClientShell extends StatelessWidget {
           children: [
             Expanded(
               child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final hasItems = active != null && active.items.isNotEmpty;
-                  final narrow = constraints.maxWidth < narrowWidth;
-                  return Row(
-                    children: [
-                      ClientRail(
-                        sections: sections,
-                        footer: footer,
-                        activeSectionId: activeSectionId,
-                      ),
-                      if (hasItems && !narrow)
-                        ClientContextPanel(
-                          section: active,
-                          activeItemId: activeItemId,
-                        ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (hasItems && narrow)
-                              ClientItemStrip(
-                                section: active,
-                                activeItemId: activeItemId,
-                              ),
-                            Expanded(child: content),
-                          ],
-                        ),
-                      ),
-                      rightDock,
-                    ],
-                  );
-                },
+                builder: (context, constraints) => Row(
+                  children: [
+                    ClientSidebar(
+                      groups: groups,
+                      menus: menus,
+                      profile: profile,
+                      activeId: activeId,
+                      compact: constraints.maxWidth < narrowWidth,
+                    ),
+                    Expanded(child: content),
+                    rightDock,
+                  ],
+                ),
               ),
             ),
             statusBar,
@@ -91,8 +65,8 @@ class ClientShell extends StatelessWidget {
 
     return CallbackShortcuts(
       bindings: ClientShortcuts.bindings(
-        sections: sections,
-        footer: footer,
+        items: [for (final group in groups) ...group.items],
+        onSettings: onSettings,
         onToggleConsole: onToggleConsole,
         onDismiss: onDismiss,
       ),
