@@ -3,20 +3,18 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'auth_service.dart';
-import '../constants/app_constants.dart';
 import 'relay_service.dart';
 
 class PresenceService {
   static int _failCount = 0;
 
-  static String get _wsBase {
-    final preferred = RelayService.wsBase;
-    if ((_failCount ~/ 2) % 2 == 0) return preferred;
-    final alt = AppConstants.relayServers.firstWhere(
-      (r) => r['base'] != preferred,
-      orElse: () => AppConstants.relayServers.first,
-    );
-    return alt['base']!;
+  static String get _wsBase => wsBaseAfterFailures(_failCount);
+
+  @visibleForTesting
+  static String wsBaseAfterFailures(int failCount) {
+    final preferred = RelayService.active;
+    if ((failCount ~/ 2) % 2 == 0) return RelayService.wsBaseOf(preferred);
+    return RelayService.wsBaseOf(preferred.alternate ?? preferred);
   }
 
   static WebSocketChannel? _channel;
