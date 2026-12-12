@@ -1,6 +1,6 @@
 name: mccompanion
 title: MCCompanion
-version: '4.1.7'
+version: '5.2.3'
 summary: A Minecraft companion app
 description: |
   MCCompanion is a feature-rich Minecraft companion application.
@@ -29,6 +29,7 @@ apps:
     extensions: [gnome]
     plugs:
       - network
+      - network-bind
       - network-manager
       - desktop
       - desktop-legacy
