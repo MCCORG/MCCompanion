@@ -86,15 +86,20 @@ class _FeaturedServerHeroState extends State<FeaturedServerHero> {
     );
   }
 
-  Widget _arrow(IconData icon, int delta) => Material(
-    color: DsColor.bg.withValues(alpha: 0.55),
-    shape: const CircleBorder(),
-    child: InkWell(
-      customBorder: const CircleBorder(),
-      onTap: () => _step(delta),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: Icon(icon, size: 18, color: DsColor.textSoft),
+  Widget _arrow(IconData icon, int delta) => Tooltip(
+    message: delta < 0
+        ? MaterialLocalizations.of(context).previousPageTooltip
+        : MaterialLocalizations.of(context).nextPageTooltip,
+    child: Material(
+      color: DsColor.bg.withValues(alpha: 0.55),
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: () => _step(delta),
+        child: Padding(
+          padding: const EdgeInsets.all(4),
+          child: Icon(icon, size: 18, color: DsColor.textSoft),
+        ),
       ),
     ),
   );

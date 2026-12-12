@@ -195,8 +195,7 @@ class _NavRowState extends State<_NavRow> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: DsTapArea(
         onTap: widget.onTap,
         child: AnimatedContainer(
           duration: DsDuration.fast,

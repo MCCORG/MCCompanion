@@ -697,6 +697,7 @@ class _DesktopServerRow extends StatefulWidget {
 
 class _DesktopServerRowState extends State<_DesktopServerRow> {
   bool _hover = false;
+  bool _focus = false;
 
   @override
   Widget build(BuildContext context) {
@@ -707,9 +708,9 @@ class _DesktopServerRowState extends State<_DesktopServerRow> {
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hover = true),
       onExit: (_) => setState(() => _hover = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: DsTapArea(
         onTap: widget.onEdit,
+        onFocusChange: (focused) => setState(() => _focus = focused),
         child: AnimatedContainer(
           duration: DsDuration.fast,
           padding: const EdgeInsets.symmetric(
@@ -771,7 +772,7 @@ class _DesktopServerRowState extends State<_DesktopServerRow> {
               ),
               AnimatedOpacity(
                 duration: DsDuration.fast,
-                opacity: _hover || selected ? 1 : 0,
+                opacity: _hover || _focus || selected ? 1 : 0.45,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
