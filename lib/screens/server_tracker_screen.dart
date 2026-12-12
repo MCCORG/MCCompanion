@@ -138,7 +138,7 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       barrierColor: Colors.black.withValues(alpha: 0.65),
-      builder: (_) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         backgroundColor: AppTheme.surfaceRaised,
         title: Text(
           AppLocalizations.of(context)!.removeServerTitle,
@@ -154,14 +154,14 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
             child: Text(
               AppLocalizations.of(context)!.cancel,
               style: TextStyle(color: AppTheme.textMuted),
             ),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               AppLocalizations.of(context)!.delete,
               style: const TextStyle(
