@@ -2022,4 +2022,14 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get serverListTop => 'Seva bora';
+
+  @override
+  String get snapNetworkManagerTitle => 'Ruhusa ya hiari ya Snap';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'MCCompanion hutumia NetworkManager kugundua VPN inayofanya kazi kabla ya kutangaza. Programu inafanya kazi bila ruhusa hii, au unaweza kuiunganisha kupitia terminal:';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => 'Usionyeshe tena';
 }

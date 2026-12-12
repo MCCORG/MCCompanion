@@ -1277,5 +1277,8 @@
   "friendInviteAccept": "قبول",
   "rpPackTooLarge": "هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط).",
   "serverListSponsored": "برعاية",
-  "serverListTop": "أفضل الخوادم"
+  "serverListTop": "أفضل الخوادم",
+  "snapNetworkManagerTitle": "إذن Snap اختياري",
+  "snapNetworkManagerBody": "يستخدم MCCompanion خدمة NetworkManager لاكتشاف شبكات VPN النشطة قبل البث. يعمل التطبيق بدون هذا الإذن، أو يمكنك ربطه من الطرفية:",
+  "snapNetworkManagerDontShowAgain": "عدم الإظهار مرة أخرى"
 }

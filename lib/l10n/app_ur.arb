@@ -1274,5 +1274,8 @@
   "friendInviteAccept": "قبول کریں",
   "rpPackTooLarge": "یہ پیک بہت بڑا ہے۔ ریسورس پیک زیادہ سے زیادہ 256 MB (ان پیک کرنے پر 1 GB) کا ہو سکتا ہے۔",
   "serverListSponsored": "سپانسر شدہ",
-  "serverListTop": "بہترین سرورز"
+  "serverListTop": "بہترین سرورز",
+  "snapNetworkManagerTitle": "اختیاری Snap اجازت",
+  "snapNetworkManagerBody": "MCCompanion براڈکاسٹ کرنے سے پہلے فعال VPN کا پتہ لگانے کے لیے NetworkManager استعمال کرتا ہے۔ ایپ اس کے بغیر بھی کام کرتی ہے، یا آپ اسے ٹرمینل سے منسلک کر سکتے ہیں:",
+  "snapNetworkManagerDontShowAgain": "دوبارہ نہ دکھائیں"
 }

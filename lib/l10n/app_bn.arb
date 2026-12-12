@@ -1277,5 +1277,8 @@
   "friendInviteAccept": "গ্রহণ করুন",
   "rpPackTooLarge": "এই প্যাকটি খুব বড়। রিসোর্স প্যাক সর্বোচ্চ 256 MB হতে পারে (আনপ্যাক করার পর 1 GB)।",
   "serverListSponsored": "স্পনসর করা",
-  "serverListTop": "সেরা সার্ভার"
+  "serverListTop": "সেরা সার্ভার",
+  "snapNetworkManagerTitle": "ঐচ্ছিক Snap অনুমতি",
+  "snapNetworkManagerBody": "ব্রডকাস্ট করার আগে সক্রিয় VPN শনাক্ত করতে MCCompanion NetworkManager ব্যবহার করে। এটি ছাড়াও অ্যাপ কাজ করে, অথবা আপনি টার্মিনাল থেকে এটি সংযুক্ত করতে পারেন:",
+  "snapNetworkManagerDontShowAgain": "আর দেখাবেন না"
 }

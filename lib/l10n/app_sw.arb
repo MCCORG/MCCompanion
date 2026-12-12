@@ -1274,5 +1274,8 @@
   "friendInviteAccept": "Kubali",
   "rpPackTooLarge": "Kifurushi hiki ni kikubwa mno. Vifurushi vya rasilimali vinaweza kuwa hadi MB 256 (GB 1 vikifunguliwa).",
   "serverListSponsored": "Imedhaminiwa",
-  "serverListTop": "Seva bora"
+  "serverListTop": "Seva bora",
+  "snapNetworkManagerTitle": "Ruhusa ya hiari ya Snap",
+  "snapNetworkManagerBody": "MCCompanion hutumia NetworkManager kugundua VPN inayofanya kazi kabla ya kutangaza. Programu inafanya kazi bila ruhusa hii, au unaweza kuiunganisha kupitia terminal:",
+  "snapNetworkManagerDontShowAgain": "Usionyeshe tena"
 }

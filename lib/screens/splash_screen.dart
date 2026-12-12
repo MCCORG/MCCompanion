@@ -1,11 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+
 import '../design/design.dart';
 import '../services/region_detector.dart';
 import '../services/relay_service.dart';
 import '../services/connectivity_checker.dart';
+import '../services/snap_permission_service.dart';
 import '../widgets/dialogs/connectivity_warning_dialog.dart';
+import '../widgets/dialogs/snap_permission_dialog.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/components/animated_wordmark.dart';
 import 'app_shell.dart';
@@ -24,6 +27,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   RelaySelection? _detectedRelay;
   ConnectivityCheckResult? _connectivityResult;
+  bool _showSnapPermissionPrompt = false;
 
   @override
   void initState() {
@@ -57,10 +61,20 @@ class _SplashScreenState extends State<SplashScreen>
       ConnectivityChecker.check().then((result) {
         _connectivityResult = result;
       }),
+      SnapPermissionService.shouldShowNetworkManagerPrompt()
+          .then((show) {
+            _showSnapPermissionPrompt = show;
+          })
+          .catchError((_) {}),
       Future.delayed(const Duration(milliseconds: 2000)),
     ]);
 
     if (!mounted) return;
+
+    if (_showSnapPermissionPrompt) {
+      await SnapPermissionDialog.show(context);
+      if (!mounted) return;
+    }
 
     if (_connectivityResult != null) {
       await ConnectivityWarningDialog.showIfNeeded(

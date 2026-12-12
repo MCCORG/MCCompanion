@@ -1274,5 +1274,8 @@
   "friendInviteAccept": "Terima",
   "rpPackTooLarge": "Paket ini terlalu besar. Paket sumber daya maksimal 256 MB (1 GB setelah diekstrak).",
   "serverListSponsored": "Bersponsor",
-  "serverListTop": "Server teratas"
+  "serverListTop": "Server teratas",
+  "snapNetworkManagerTitle": "Izin Snap opsional",
+  "snapNetworkManagerBody": "MCCompanion menggunakan NetworkManager untuk mendeteksi VPN aktif sebelum menyiarkan. Aplikasi tetap berfungsi tanpanya, atau Anda dapat menghubungkannya dari terminal:",
+  "snapNetworkManagerDontShowAgain": "Jangan tampilkan lagi"
 }

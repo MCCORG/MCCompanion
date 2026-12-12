@@ -2006,4 +2006,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get serverListTop => 'Server teratas';
+
+  @override
+  String get snapNetworkManagerTitle => 'Izin Snap opsional';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'MCCompanion menggunakan NetworkManager untuk mendeteksi VPN aktif sebelum menyiarkan. Aplikasi tetap berfungsi tanpanya, atau Anda dapat menghubungkannya dari terminal:';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => 'Jangan tampilkan lagi';
 }

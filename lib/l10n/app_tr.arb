@@ -1277,5 +1277,8 @@
   "friendInviteAccept": "Kabul et",
   "rpPackTooLarge": "Bu paket çok büyük. Kaynak paketleri en fazla 256 MB (açıldığında 1 GB) olabilir.",
   "serverListSponsored": "Sponsorlu",
-  "serverListTop": "En iyi sunucular"
+  "serverListTop": "En iyi sunucular",
+  "snapNetworkManagerTitle": "İsteğe bağlı Snap izni",
+  "snapNetworkManagerBody": "MCCompanion, yayın öncesi aktif VPN'leri algılamak için NetworkManager'ı kullanır. Uygulama bu izin olmadan da çalışır; isterseniz terminalden bağlayabilirsiniz:",
+  "snapNetworkManagerDontShowAgain": "Bir daha gösterme"
 }

@@ -1927,4 +1927,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get serverListTop => '热门服务器';
+
+  @override
+  String get snapNetworkManagerTitle => '可选 Snap 权限';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'MCCompanion 使用 NetworkManager 在广播前检测活动的 VPN。没有此权限应用也能正常运行，或者你可以从终端连接它：';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => '不再显示';
 }

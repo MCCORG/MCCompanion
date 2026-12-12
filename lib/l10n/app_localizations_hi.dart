@@ -2014,4 +2014,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get serverListTop => 'शीर्ष सर्वर';
+
+  @override
+  String get snapNetworkManagerTitle => 'वैकल्पिक Snap अनुमति';
+
+  @override
+  String get snapNetworkManagerBody =>
+      'MCCompanion ब्रॉडकास्ट से पहले सक्रिय VPN का पता लगाने के लिए NetworkManager का उपयोग करता है। ऐप इसके बिना भी काम करता है, या आप इसे टर्मिनल से कनेक्ट कर सकते हैं:';
+
+  @override
+  String get snapNetworkManagerDontShowAgain => 'दोबारा न दिखाएं';
 }

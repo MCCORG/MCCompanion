@@ -3728,6 +3728,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Top servers'**
   String get serverListTop;
+
+  /// Title of the dialog informing Snap users that the network-manager interface is not connected
+  ///
+  /// In en, this message translates to:
+  /// **'Optional Snap permission'**
+  String get snapNetworkManagerTitle;
+
+  /// Explanation shown when the Snap network-manager interface is not connected
+  ///
+  /// In en, this message translates to:
+  /// **'MCCompanion uses NetworkManager to detect active VPNs before broadcasting. The app works without it, or you can connect it from a terminal:'**
+  String get snapNetworkManagerBody;
+
+  /// Button to permanently dismiss the Snap network-manager prompt
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t show again'**
+  String get snapNetworkManagerDontShowAgain;
 }
 
 class _AppLocalizationsDelegate
