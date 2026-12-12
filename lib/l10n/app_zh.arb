@@ -1186,20 +1186,7 @@
   "verifyEmailSent": "已发送，请查看收件箱。",
   "verifyEmailSending": "发送中…",
   "verifyEmailSend": "发送链接",
-  "updateAvailableTitle": "版本 {version} 已发布",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "你正在使用 {current}，此版本不会自动更新。",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "下载",
-  "updateAvailableDismiss": "以后再说",
   "serverListSearchHint": "按名称或地址搜索",
   "serverListEditionAny": "Java 和 Bedrock",
   "serverListEditionJava": "仅 Java",
@@ -1276,5 +1263,7 @@
   "rpPackTooLarge": "此资源包过大。资源包最大为 256 MB（解压后 1 GB）。",
   "serverListSponsored": "赞助",
   "serverListTop": "热门服务器",
-  "appVersion": "版本 {version}"
+  "appVersion": "版本 {version}",
+  "updateOutdatedTitle": "你的应用已过时",
+  "updateOutdatedBody": "版本 {version} 已发布。请更新以确保一切正常运行。"
 }

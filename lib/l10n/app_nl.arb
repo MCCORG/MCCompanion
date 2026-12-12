@@ -778,20 +778,7 @@
   "verifyEmailSent": "Verstuurd, kijk in je inbox.",
   "verifyEmailSending": "Versturen…",
   "verifyEmailSend": "Stuur link",
-  "updateAvailableTitle": "Versie {version} is beschikbaar",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "Je draait {current}. Deze versie werkt zichzelf niet bij.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "Downloaden",
-  "updateAvailableDismiss": "Niet nu",
   "serverListSearchHint": "Zoek op naam of adres",
   "serverListEditionAny": "Java en Bedrock",
   "serverListEditionJava": "Alleen Java",
@@ -864,5 +851,7 @@
   "rpPackTooLarge": "Dit pakket is te groot. Resourcepakketten mogen maximaal 256 MB zijn (uitgepakt 1 GB).",
   "serverListSponsored": "Gesponsord",
   "serverListTop": "Topservers",
-  "appVersion": "Versie {version}"
+  "appVersion": "Versie {version}",
+  "updateOutdatedTitle": "Je app is verouderd",
+  "updateOutdatedBody": "Versie {version} is beschikbaar. Update om alles goed te laten werken."
 }

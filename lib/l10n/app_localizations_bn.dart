@@ -1754,20 +1754,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get verifyEmailSend => 'লিংক পাঠান';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'সংস্করণ $version এসেছে';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'আপনি $current চালাচ্ছেন। এই বিল্ড নিজে থেকে আপডেট হয় না।';
-  }
-
-  @override
   String get updateAvailableAction => 'ডাউনলোড';
-
-  @override
-  String get updateAvailableDismiss => 'এখন নয়';
 
   @override
   String get serverListSearchHint => 'নাম বা ঠিকানা দিয়ে খুঁজুন';
@@ -2003,5 +1990,13 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'সংস্করণ $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'আপনার অ্যাপটি পুরনো';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'সংস্করণ $version উপলব্ধ। সবকিছু ঠিকমতো চালাতে অনুগ্রহ করে আপডেট করুন।';
   }
 }

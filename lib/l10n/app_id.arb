@@ -1183,20 +1183,7 @@
   "verifyEmailSent": "Terkirim, cek kotak masuk kamu.",
   "verifyEmailSending": "Mengirim…",
   "verifyEmailSend": "Kirim tautan",
-  "updateAvailableTitle": "Versi {version} sudah tersedia",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "Kamu memakai {current}. Versi ini tidak memperbarui dirinya sendiri.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "Unduh",
-  "updateAvailableDismiss": "Nanti saja",
   "serverListSearchHint": "Cari berdasarkan nama atau alamat",
   "serverListEditionAny": "Java dan Bedrock",
   "serverListEditionJava": "Hanya Java",
@@ -1273,5 +1260,7 @@
   "rpPackTooLarge": "Paket ini terlalu besar. Paket sumber daya maksimal 256 MB (1 GB setelah diekstrak).",
   "serverListSponsored": "Bersponsor",
   "serverListTop": "Server teratas",
-  "appVersion": "Versi {version}"
+  "appVersion": "Versi {version}",
+  "updateOutdatedTitle": "Aplikasi Anda sudah usang",
+  "updateOutdatedBody": "Versi {version} tersedia. Silakan perbarui agar semuanya tetap berfungsi."
 }

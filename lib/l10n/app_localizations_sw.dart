@@ -1767,20 +1767,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get verifyEmailSend => 'Tuma kiungo';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'Toleo $version limetoka';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'Unatumia $current. Toleo hili halijisasishi lenyewe.';
-  }
-
-  @override
   String get updateAvailableAction => 'Pakua';
-
-  @override
-  String get updateAvailableDismiss => 'Si sasa';
 
   @override
   String get serverListSearchHint => 'Tafuta kwa jina au anwani';
@@ -2019,5 +2006,13 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'Toleo $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Programu yako imepitwa na wakati';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'Toleo $version linapatikana. Tafadhali sasisha ili kila kitu kifanye kazi.';
   }
 }

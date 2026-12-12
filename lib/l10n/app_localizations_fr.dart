@@ -1752,20 +1752,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get verifyEmailSend => 'Envoyer le lien';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'La version $version est disponible';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'Vous utilisez $current. Cette version ne se met pas à jour toute seule.';
-  }
-
-  @override
   String get updateAvailableAction => 'Télécharger';
-
-  @override
-  String get updateAvailableDismiss => 'Plus tard';
 
   @override
   String get serverListSearchHint => 'Rechercher par nom ou adresse';
@@ -2007,5 +1994,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'Version $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Votre application est obsolète';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'La version $version est disponible. Mettez à jour pour que tout fonctionne.';
   }
 }

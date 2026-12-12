@@ -3261,29 +3261,11 @@ abstract class AppLocalizations {
   /// **'Send link'**
   String get verifyEmailSend;
 
-  /// No description provided for @updateAvailableTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Version {version} is available'**
-  String updateAvailableTitle(Object version);
-
-  /// No description provided for @updateAvailableBody.
-  ///
-  /// In en, this message translates to:
-  /// **'You are running {current}. This build does not update itself.'**
-  String updateAvailableBody(Object current);
-
   /// No description provided for @updateAvailableAction.
   ///
   /// In en, this message translates to:
   /// **'Download'**
   String get updateAvailableAction;
-
-  /// No description provided for @updateAvailableDismiss.
-  ///
-  /// In en, this message translates to:
-  /// **'Not now'**
-  String get updateAvailableDismiss;
 
   /// No description provided for @serverListSearchHint.
   ///
@@ -3722,6 +3704,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version}'**
   String appVersion(String version);
+
+  /// Title of the banner shown in standalone builds when a newer version exists
+  ///
+  /// In en, this message translates to:
+  /// **'Your app is out of date'**
+  String get updateOutdatedTitle;
+
+  /// Body of the outdated banner
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is available. Please update to keep everything working.'**
+  String updateOutdatedBody(String version);
 }
 
 class _AppLocalizationsDelegate

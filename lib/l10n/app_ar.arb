@@ -1186,20 +1186,7 @@
   "verifyEmailSent": "تم الإرسال، تحقّق من بريدك.",
   "verifyEmailSending": "جارٍ الإرسال…",
   "verifyEmailSend": "إرسال الرابط",
-  "updateAvailableTitle": "الإصدار {version} متاح الآن",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "أنت تستخدم {current}. هذه النسخة لا تُحدّث نفسها.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "تنزيل",
-  "updateAvailableDismiss": "ليس الآن",
   "serverListSearchHint": "ابحث بالاسم أو العنوان",
   "serverListEditionAny": "Java و Bedrock",
   "serverListEditionJava": "Java فقط",
@@ -1276,5 +1263,7 @@
   "rpPackTooLarge": "هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط).",
   "serverListSponsored": "برعاية",
   "serverListTop": "أفضل الخوادم",
-  "appVersion": "الإصدار {version}"
+  "appVersion": "الإصدار {version}",
+  "updateOutdatedTitle": "تطبيقك قديم",
+  "updateOutdatedBody": "الإصدار {version} متاح. يرجى التحديث ليعمل كل شيء بشكل صحيح."
 }

@@ -1754,20 +1754,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get verifyEmailSend => 'Kirim tautan';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'Versi $version sudah tersedia';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'Kamu memakai $current. Versi ini tidak memperbarui dirinya sendiri.';
-  }
-
-  @override
   String get updateAvailableAction => 'Unduh';
-
-  @override
-  String get updateAvailableDismiss => 'Nanti saja';
 
   @override
   String get serverListSearchHint => 'Cari berdasarkan nama atau alamat';
@@ -2003,5 +1990,13 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'Versi $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Aplikasi Anda sudah usang';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'Versi $version tersedia. Silakan perbarui agar semuanya tetap berfungsi.';
   }
 }

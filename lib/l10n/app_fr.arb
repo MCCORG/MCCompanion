@@ -1186,20 +1186,7 @@
   "verifyEmailSent": "Envoyé, vérifiez votre boîte de réception.",
   "verifyEmailSending": "Envoi…",
   "verifyEmailSend": "Envoyer le lien",
-  "updateAvailableTitle": "La version {version} est disponible",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "Vous utilisez {current}. Cette version ne se met pas à jour toute seule.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "Télécharger",
-  "updateAvailableDismiss": "Plus tard",
   "serverListSearchHint": "Rechercher par nom ou adresse",
   "serverListEditionAny": "Java et Bedrock",
   "serverListEditionJava": "Java uniquement",
@@ -1276,5 +1263,7 @@
   "rpPackTooLarge": "Ce pack est trop volumineux. Les packs de ressources peuvent faire au maximum 256 Mo (1 Go décompressés).",
   "serverListSponsored": "Sponsorisé",
   "serverListTop": "Meilleurs serveurs",
-  "appVersion": "Version {version}"
+  "appVersion": "Version {version}",
+  "updateOutdatedTitle": "Votre application est obsolète",
+  "updateOutdatedBody": "La version {version} est disponible. Mettez à jour pour que tout fonctionne."
 }

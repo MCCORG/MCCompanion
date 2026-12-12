@@ -1756,20 +1756,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get verifyEmailSend => 'لنک بھیجیں';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'ورژن $version دستیاب ہے';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'آپ $current چلا رہے ہیں۔ یہ ورژن خود کو اپ ڈیٹ نہیں کرتا۔';
-  }
-
-  @override
   String get updateAvailableAction => 'ڈاؤن لوڈ کریں';
-
-  @override
-  String get updateAvailableDismiss => 'ابھی نہیں';
 
   @override
   String get serverListSearchHint => 'نام یا پتے سے تلاش کریں';
@@ -2007,5 +1994,13 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'ورژن $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'آپ کی ایپ پرانی ہے';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'ورژن $version دستیاب ہے۔ سب کچھ ٹھیک چلانے کے لیے براہ کرم اپ ڈیٹ کریں۔';
   }
 }

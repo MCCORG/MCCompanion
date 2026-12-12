@@ -1748,20 +1748,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get verifyEmailSend => 'Отправить ссылку';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'Доступна версия $version';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'У вас $current. Эта сборка не обновляется сама.';
-  }
-
-  @override
   String get updateAvailableAction => 'Скачать';
-
-  @override
-  String get updateAvailableDismiss => 'Не сейчас';
 
   @override
   String get serverListSearchHint => 'Поиск по названию или адресу';
@@ -1999,5 +1986,13 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'Версия $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Приложение устарело';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'Доступна версия $version. Обновите приложение, чтобы всё работало.';
   }
 }

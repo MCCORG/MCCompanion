@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../services/distribution_service.dart';
 import '../../services/update_service.dart';
 import '../../design/design.dart';
 
@@ -29,13 +28,6 @@ class _UpdateBannerState extends State<UpdateBanner> {
     setState(() => _latest = latest);
   }
 
-  Future<void> _dismiss() async {
-    final latest = _latest;
-    if (latest != null) await UpdateService.dismiss(latest);
-    if (!mounted) return;
-    setState(() => _latest = null);
-  }
-
   Future<void> _open() async {
     await launchUrl(
       Uri.parse(UpdateService.downloadPage),
@@ -49,7 +41,7 @@ class _UpdateBannerState extends State<UpdateBanner> {
     if (latest == null) return const SizedBox.shrink();
 
     final l = AppLocalizations.of(context)!;
-    final tone = DsColor.info;
+    final tone = DsColor.warning;
 
     return Container(
       margin: const EdgeInsets.fromLTRB(DsSpace.lg, DsSpace.md, DsSpace.lg, 0),
@@ -76,28 +68,14 @@ class _UpdateBannerState extends State<UpdateBanner> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l.updateAvailableTitle(latest), style: DsType.bodyStrong),
+                Text(l.updateOutdatedTitle, style: DsType.bodyStrong),
                 const SizedBox(height: DsSpace.xxs),
-                Text(
-                  l.updateAvailableBody(DistributionService.version),
-                  style: DsType.caption,
-                ),
+                Text(l.updateOutdatedBody(latest), style: DsType.caption),
                 const SizedBox(height: DsSpace.md),
-                Row(
-                  children: [
-                    DsButton(
-                      label: l.updateAvailableAction,
-                      size: DsButtonSize.small,
-                      onPressed: _open,
-                    ),
-                    const SizedBox(width: DsSpace.sm),
-                    DsButton(
-                      label: l.updateAvailableDismiss,
-                      tone: DsButtonTone.quiet,
-                      size: DsButtonSize.small,
-                      onPressed: _dismiss,
-                    ),
-                  ],
+                DsButton(
+                  label: l.updateAvailableAction,
+                  size: DsButtonSize.small,
+                  onPressed: _open,
                 ),
               ],
             ),

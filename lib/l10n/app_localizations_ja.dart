@@ -1697,20 +1697,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get verifyEmailSend => 'リンクを送信';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'バージョン $version が公開されました';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return '現在は $current です。このビルドは自動更新されません。';
-  }
-
-  @override
   String get updateAvailableAction => 'ダウンロード';
-
-  @override
-  String get updateAvailableDismiss => '後で';
 
   @override
   String get serverListSearchHint => '名前またはアドレスで検索';
@@ -1939,5 +1926,13 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'バージョン $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'アプリが古くなっています';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'バージョン $version が利用可能です。正しく動作させるためにアップデートしてください。';
   }
 }

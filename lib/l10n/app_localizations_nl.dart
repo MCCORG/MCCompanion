@@ -1762,20 +1762,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get verifyEmailSend => 'Stuur link';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'Versie $version is beschikbaar';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'Je draait $current. Deze versie werkt zichzelf niet bij.';
-  }
-
-  @override
   String get updateAvailableAction => 'Downloaden';
-
-  @override
-  String get updateAvailableDismiss => 'Niet nu';
 
   @override
   String get serverListSearchHint => 'Zoek op naam of adres';
@@ -2014,5 +2001,13 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'Versie $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Je app is verouderd';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'Versie $version is beschikbaar. Update om alles goed te laten werken.';
   }
 }

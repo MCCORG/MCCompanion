@@ -1760,20 +1760,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get verifyEmailSend => 'लिंक भेजें';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'संस्करण $version उपलब्ध है';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'आप $current चला रहे हैं। यह बिल्ड खुद अपडेट नहीं होता।';
-  }
-
-  @override
   String get updateAvailableAction => 'डाउनलोड करें';
-
-  @override
-  String get updateAvailableDismiss => 'अभी नहीं';
 
   @override
   String get serverListSearchHint => 'नाम या पते से खोजें';
@@ -2011,5 +1998,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'संस्करण $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'आपका ऐप पुराना है';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'संस्करण $version उपलब्ध है। सब कुछ ठीक से चलाने के लिए कृपया अपडेट करें।';
   }
 }

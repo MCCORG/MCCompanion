@@ -1743,20 +1743,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get verifyEmailSend => 'إرسال الرابط';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'الإصدار $version متاح الآن';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'أنت تستخدم $current. هذه النسخة لا تُحدّث نفسها.';
-  }
-
-  @override
   String get updateAvailableAction => 'تنزيل';
-
-  @override
-  String get updateAvailableDismiss => 'ليس الآن';
 
   @override
   String get serverListSearchHint => 'ابحث بالاسم أو العنوان';
@@ -1988,5 +1975,13 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'الإصدار $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'تطبيقك قديم';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'الإصدار $version متاح. يرجى التحديث ليعمل كل شيء بشكل صحيح.';
   }
 }

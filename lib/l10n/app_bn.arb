@@ -1186,20 +1186,7 @@
   "verifyEmailSent": "পাঠানো হয়েছে, ইনবক্স দেখুন।",
   "verifyEmailSending": "পাঠানো হচ্ছে…",
   "verifyEmailSend": "লিংক পাঠান",
-  "updateAvailableTitle": "সংস্করণ {version} এসেছে",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "আপনি {current} চালাচ্ছেন। এই বিল্ড নিজে থেকে আপডেট হয় না।",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "ডাউনলোড",
-  "updateAvailableDismiss": "এখন নয়",
   "serverListSearchHint": "নাম বা ঠিকানা দিয়ে খুঁজুন",
   "serverListEditionAny": "Java এবং Bedrock",
   "serverListEditionJava": "শুধু Java",
@@ -1276,5 +1263,7 @@
   "rpPackTooLarge": "এই প্যাকটি খুব বড়। রিসোর্স প্যাক সর্বোচ্চ 256 MB হতে পারে (আনপ্যাক করার পর 1 GB)।",
   "serverListSponsored": "স্পনসর করা",
   "serverListTop": "সেরা সার্ভার",
-  "appVersion": "সংস্করণ {version}"
+  "appVersion": "সংস্করণ {version}",
+  "updateOutdatedTitle": "আপনার অ্যাপটি পুরনো",
+  "updateOutdatedBody": "সংস্করণ {version} উপলব্ধ। সবকিছু ঠিকমতো চালাতে অনুগ্রহ করে আপডেট করুন।"
 }

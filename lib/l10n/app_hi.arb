@@ -1186,20 +1186,7 @@
   "verifyEmailSent": "भेज दिया गया, अपना इनबॉक्स देखें।",
   "verifyEmailSending": "भेजा जा रहा है…",
   "verifyEmailSend": "लिंक भेजें",
-  "updateAvailableTitle": "संस्करण {version} उपलब्ध है",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "आप {current} चला रहे हैं। यह बिल्ड खुद अपडेट नहीं होता।",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "डाउनलोड करें",
-  "updateAvailableDismiss": "अभी नहीं",
   "serverListSearchHint": "नाम या पते से खोजें",
   "serverListEditionAny": "Java और Bedrock",
   "serverListEditionJava": "केवल Java",
@@ -1276,5 +1263,7 @@
   "rpPackTooLarge": "यह पैक बहुत बड़ा है। रिसोर्स पैक अधिकतम 256 MB (अनपैक करने पर 1 GB) का हो सकता है।",
   "serverListSponsored": "प्रायोजित",
   "serverListTop": "शीर्ष सर्वर",
-  "appVersion": "संस्करण {version}"
+  "appVersion": "संस्करण {version}",
+  "updateOutdatedTitle": "आपका ऐप पुराना है",
+  "updateOutdatedBody": "संस्करण {version} उपलब्ध है। सब कुछ ठीक से चलाने के लिए कृपया अपडेट करें।"
 }

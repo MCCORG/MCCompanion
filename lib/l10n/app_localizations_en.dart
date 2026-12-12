@@ -1743,20 +1743,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifyEmailSend => 'Send link';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'Version $version is available';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'You are running $current. This build does not update itself.';
-  }
-
-  @override
   String get updateAvailableAction => 'Download';
-
-  @override
-  String get updateAvailableDismiss => 'Not now';
 
   @override
   String get serverListSearchHint => 'Search by name or address';
@@ -1991,5 +1978,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'Version $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Your app is out of date';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'Version $version is available. Please update to keep everything working.';
   }
 }

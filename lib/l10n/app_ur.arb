@@ -1183,20 +1183,7 @@
   "verifyEmailSent": "بھیج دیا گیا، اپنا ان باکس دیکھیں۔",
   "verifyEmailSending": "بھیجا جا رہا ہے…",
   "verifyEmailSend": "لنک بھیجیں",
-  "updateAvailableTitle": "ورژن {version} دستیاب ہے",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "آپ {current} چلا رہے ہیں۔ یہ ورژن خود کو اپ ڈیٹ نہیں کرتا۔",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "ڈاؤن لوڈ کریں",
-  "updateAvailableDismiss": "ابھی نہیں",
   "serverListSearchHint": "نام یا پتے سے تلاش کریں",
   "serverListEditionAny": "Java اور Bedrock",
   "serverListEditionJava": "صرف Java",
@@ -1273,5 +1260,7 @@
   "rpPackTooLarge": "یہ پیک بہت بڑا ہے۔ ریسورس پیک زیادہ سے زیادہ 256 MB (ان پیک کرنے پر 1 GB) کا ہو سکتا ہے۔",
   "serverListSponsored": "سپانسر شدہ",
   "serverListTop": "بہترین سرورز",
-  "appVersion": "ورژن {version}"
+  "appVersion": "ورژن {version}",
+  "updateOutdatedTitle": "آپ کی ایپ پرانی ہے",
+  "updateOutdatedBody": "ورژن {version} دستیاب ہے۔ سب کچھ ٹھیک چلانے کے لیے براہ کرم اپ ڈیٹ کریں۔"
 }

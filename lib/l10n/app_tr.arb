@@ -1186,20 +1186,7 @@
   "verifyEmailSent": "Gönderildi, gelen kutunu kontrol et.",
   "verifyEmailSending": "Gönderiliyor…",
   "verifyEmailSend": "Bağlantı gönder",
-  "updateAvailableTitle": "Sürüm {version} yayınlandı",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "Şu an {current} sürümündesiniz. Bu sürüm kendini güncellemez.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "İndir",
-  "updateAvailableDismiss": "Şimdi değil",
   "serverListSearchHint": "Ada veya adrese göre ara",
   "serverListEditionAny": "Java ve Bedrock",
   "serverListEditionJava": "Yalnızca Java",
@@ -1276,5 +1263,7 @@
   "rpPackTooLarge": "Bu paket çok büyük. Kaynak paketleri en fazla 256 MB (açıldığında 1 GB) olabilir.",
   "serverListSponsored": "Sponsorlu",
   "serverListTop": "En iyi sunucular",
-  "appVersion": "Sürüm {version}"
+  "appVersion": "Sürüm {version}",
+  "updateOutdatedTitle": "Uygulamanız güncel değil",
+  "updateOutdatedBody": "{version} sürümü mevcut. Her şeyin çalışması için lütfen güncelleyin."
 }

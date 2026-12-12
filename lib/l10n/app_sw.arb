@@ -1183,20 +1183,7 @@
   "verifyEmailSent": "Imetumwa, angalia kikasha chako.",
   "verifyEmailSending": "Inatuma…",
   "verifyEmailSend": "Tuma kiungo",
-  "updateAvailableTitle": "Toleo {version} limetoka",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "Unatumia {current}. Toleo hili halijisasishi lenyewe.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "Pakua",
-  "updateAvailableDismiss": "Si sasa",
   "serverListSearchHint": "Tafuta kwa jina au anwani",
   "serverListEditionAny": "Java na Bedrock",
   "serverListEditionJava": "Java pekee",
@@ -1273,5 +1260,7 @@
   "rpPackTooLarge": "Kifurushi hiki ni kikubwa mno. Vifurushi vya rasilimali vinaweza kuwa hadi MB 256 (GB 1 vikifunguliwa).",
   "serverListSponsored": "Imedhaminiwa",
   "serverListTop": "Seva bora",
-  "appVersion": "Toleo {version}"
+  "appVersion": "Toleo {version}",
+  "updateOutdatedTitle": "Programu yako imepitwa na wakati",
+  "updateOutdatedBody": "Toleo {version} linapatikana. Tafadhali sasisha ili kila kitu kifanye kazi."
 }

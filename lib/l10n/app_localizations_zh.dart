@@ -1683,20 +1683,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get verifyEmailSend => '发送链接';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return '版本 $version 已发布';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return '你正在使用 $current，此版本不会自动更新。';
-  }
-
-  @override
   String get updateAvailableAction => '下载';
-
-  @override
-  String get updateAvailableDismiss => '以后再说';
 
   @override
   String get serverListSearchHint => '按名称或地址搜索';
@@ -1924,5 +1911,13 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String appVersion(String version) {
     return '版本 $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => '你的应用已过时';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return '版本 $version 已发布。请更新以确保一切正常运行。';
   }
 }

@@ -1186,20 +1186,7 @@
   "verifyEmailSent": "送信しました。受信トレイをご確認ください。",
   "verifyEmailSending": "送信中…",
   "verifyEmailSend": "リンクを送信",
-  "updateAvailableTitle": "バージョン {version} が公開されました",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "現在は {current} です。このビルドは自動更新されません。",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "ダウンロード",
-  "updateAvailableDismiss": "後で",
   "serverListSearchHint": "名前またはアドレスで検索",
   "serverListEditionAny": "JavaとBedrock",
   "serverListEditionJava": "Javaのみ",
@@ -1276,5 +1263,7 @@
   "rpPackTooLarge": "このパックは大きすぎます。リソースパックは最大 256 MB（展開後 1 GB）までです。",
   "serverListSponsored": "スポンサー",
   "serverListTop": "トップサーバー",
-  "appVersion": "バージョン {version}"
+  "appVersion": "バージョン {version}",
+  "updateOutdatedTitle": "アプリが古くなっています",
+  "updateOutdatedBody": "バージョン {version} が利用可能です。正しく動作させるためにアップデートしてください。"
 }

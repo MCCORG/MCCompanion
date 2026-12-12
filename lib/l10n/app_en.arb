@@ -1795,20 +1795,7 @@
   "verifyEmailSent": "Sent, check your inbox.",
   "verifyEmailSending": "Sending…",
   "verifyEmailSend": "Send link",
-  "updateAvailableTitle": "Version {version} is available",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "You are running {current}. This build does not update itself.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "Download",
-  "updateAvailableDismiss": "Not now",
   "serverListSearchHint": "Search by name or address",
   "serverListEditionAny": "Java and Bedrock",
   "serverListEditionJava": "Java only",
@@ -1943,6 +1930,19 @@
   "appVersion": "Version {version}",
   "@appVersion": {
     "description": "App version shown at the bottom of the Info sheet",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateOutdatedTitle": "Your app is out of date",
+  "updateOutdatedBody": "Version {version} is available. Please update to keep everything working.",
+  "@updateOutdatedTitle": {
+    "description": "Title of the banner shown in standalone builds when a newer version exists"
+  },
+  "@updateOutdatedBody": {
+    "description": "Body of the outdated banner",
     "placeholders": {
       "version": {
         "type": "String"

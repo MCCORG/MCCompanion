@@ -1756,20 +1756,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get verifyEmailSend => 'Enviar enlace';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'La versión $version ya está disponible';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'Estás usando $current. Esta versión no se actualiza sola.';
-  }
-
-  @override
   String get updateAvailableAction => 'Descargar';
-
-  @override
-  String get updateAvailableDismiss => 'Ahora no';
 
   @override
   String get serverListSearchHint => 'Busca por nombre o dirección';
@@ -2008,5 +1995,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String appVersion(String version) {
     return 'Versión $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Tu app está desactualizada';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'La versión $version está disponible. Actualiza para que todo siga funcionando.';
   }
 }
