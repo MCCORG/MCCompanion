@@ -192,14 +192,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get active => 'Inatumika';
 
   @override
-  String get vpnDetected => 'VPN imegunduliwa';
-
-  @override
   String get noWifi => 'Haupo kwenye Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      'Tumegundua kuwa VPN yako imewashwa.\n\nTafadhali izime kabla ya kutumia MCCompanion, la sivyo matangazo ya LAN yanaweza yasifikie konsoli yako.';
 
   @override
   String get mobileActive =>

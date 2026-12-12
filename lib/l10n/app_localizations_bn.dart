@@ -192,14 +192,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get active => 'সক্রিয়';
 
   @override
-  String get vpnDetected => 'VPN শনাক্ত হয়েছে';
-
-  @override
   String get noWifi => 'Wi‑Fi এ নেই';
-
-  @override
-  String get vpnActive =>
-      'আমরা শনাক্ত করেছি যে আপনার VPN সক্রিয় আছে।\n\nMCCompanion ব্যবহার করার আগে অনুগ্রহ করে VPN বন্ধ করুন, নইলে LAN সম্প্রচার আপনার কনসোলে পৌঁছাতে নাও পারে।';
 
   @override
   String get mobileActive =>

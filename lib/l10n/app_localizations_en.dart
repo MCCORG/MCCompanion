@@ -192,14 +192,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get active => 'Active';
 
   @override
-  String get vpnDetected => 'VPN Detected';
-
-  @override
   String get noWifi => 'Not on Wi-Fi';
-
-  @override
-  String get vpnActive =>
-      'We detected that your VPN is active.\n\nPlease disable your VPN before using MCCompanion, otherwise the LAN broadcast may not reach your console.';
 
   @override
   String get mobileActive =>

@@ -193,14 +193,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get active => 'Aktif';
 
   @override
-  String get vpnDetected => 'VPN terdeteksi';
-
-  @override
   String get noWifi => 'Tidak di Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      'Kami mendeteksi VPN Anda aktif.\n\nMatikan VPN sebelum menggunakan MCCompanion, jika tidak siaran LAN mungkin tidak akan mencapai konsol Anda.';
 
   @override
   String get mobileActive =>

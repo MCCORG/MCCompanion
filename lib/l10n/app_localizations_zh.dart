@@ -190,14 +190,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get active => '活动中';
 
   @override
-  String get vpnDetected => '检测到 VPN';
-
-  @override
   String get noWifi => '未连接到 Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      '我们检测到您的 VPN 已开启。\n\n请先关闭 VPN 再使用 MCCompanion，否则局域网广播可能无法到达您的主机。';
 
   @override
   String get mobileActive =>

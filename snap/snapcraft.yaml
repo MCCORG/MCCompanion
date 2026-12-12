@@ -30,7 +30,6 @@ apps:
     plugs:
       - network
       - network-bind
-      - network-manager
       - desktop
       - desktop-legacy
       - wayland

@@ -191,8 +191,6 @@
   "stop": "停止",
   "continueAnyway": "このまま続行",
   "noWifi": "Wi‑Fi に接続されていません",
-  "vpnDetected": "VPN が検出されました",
-  "vpnActive": "VPN が有効になっていることを検出しました。\n\nMCCompanion を使用する前に VPN を無効にしてください。そうしないと、LAN ブロードキャストがコンソールに届かない可能性があります。",
   "mobileActive": "検出: モバイルデータ\n\nMCCompanion はコンソールと同じネットワーク上にある必要があります。続行する前に、自宅の Wi‑Fi またはホットスポットに接続してください。",
   "couldNotOpenUrl": "URL を開けませんでした",
   "@couldNotOpenUrl": {

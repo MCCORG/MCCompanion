@@ -193,14 +193,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get active => 'Aktif';
 
   @override
-  String get vpnDetected => 'VPN Tespit Edildi';
-
-  @override
   String get noWifi => 'Wi‑Fi\'a bağlı değil';
-
-  @override
-  String get vpnActive =>
-      'VPN\'inizin etkin olduğunu tespit ettik.\n\nLütfen MCCompanion\'i kullanmadan önce VPN\'inizi devre dışı bırakın, aksi halde LAN yayını konsolunuza ulaşmayabilir.';
 
   @override
   String get mobileActive =>

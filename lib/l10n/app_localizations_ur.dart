@@ -194,14 +194,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get active => 'فعال';
 
   @override
-  String get vpnDetected => 'VPN کا پتہ چل گیا';
-
-  @override
   String get noWifi => 'Wi‑Fi پر نہیں';
-
-  @override
-  String get vpnActive =>
-      'ہم نے پتہ لگایا ہے کہ آپ کا VPN فعال ہے۔\n\nMCCompanion استعمال کرنے سے پہلے براہ کرم VPN بند کریں، ورنہ LAN براڈکاسٹ آپ کے کنسول تک نہیں پہنچ پائے گی۔';
 
   @override
   String get mobileActive =>

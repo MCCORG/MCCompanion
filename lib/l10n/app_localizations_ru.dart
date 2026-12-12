@@ -194,14 +194,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get active => 'Активно';
 
   @override
-  String get vpnDetected => 'Обнаружен VPN';
-
-  @override
   String get noWifi => 'Нет подключения к Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      'Мы обнаружили, что у вас активен VPN.\n\nПожалуйста, отключите VPN перед использованием MCCompanion, иначе LAN-трансляция может не дойти до вашей консоли.';
 
   @override
   String get mobileActive =>

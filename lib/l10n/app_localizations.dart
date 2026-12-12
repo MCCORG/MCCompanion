@@ -471,23 +471,11 @@ abstract class AppLocalizations {
   /// **'Active'**
   String get active;
 
-  /// No description provided for @vpnDetected.
-  ///
-  /// In en, this message translates to:
-  /// **'VPN Detected'**
-  String get vpnDetected;
-
   /// No description provided for @noWifi.
   ///
   /// In en, this message translates to:
   /// **'Not on Wi-Fi'**
   String get noWifi;
-
-  /// No description provided for @vpnActive.
-  ///
-  /// In en, this message translates to:
-  /// **'We detected that your VPN is active.\n\nPlease disable your VPN before using MCCompanion, otherwise the LAN broadcast may not reach your console.'**
-  String get vpnActive;
 
   /// No description provided for @mobileActive.
   ///

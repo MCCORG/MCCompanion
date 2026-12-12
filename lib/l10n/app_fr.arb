@@ -191,8 +191,6 @@
   "stop": "Arrêter",
   "continueAnyway": "Continuer quand même",
   "noWifi": "Pas en Wi‑Fi",
-  "vpnDetected": "VPN détecté",
-  "vpnActive": "Nous avons détecté que votre VPN est actif.\n\nVeuillez le désactiver avant d'utiliser MCCompanion, sinon la diffusion LAN risque de ne pas atteindre votre console.",
   "mobileActive": "Détecté : données mobiles\n\nMCCompanion doit être sur le même réseau que votre console. Veuillez vous connecter à votre Wi‑Fi domestique ou à votre point d'accès avant de continuer.",
   "couldNotOpenUrl": "Impossible d'ouvrir l'URL",
   "@couldNotOpenUrl": {

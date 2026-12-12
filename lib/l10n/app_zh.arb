@@ -191,8 +191,6 @@
   "stop": "停止",
   "continueAnyway": "仍然继续",
   "noWifi": "未连接到 Wi‑Fi",
-  "vpnDetected": "检测到 VPN",
-  "vpnActive": "我们检测到您的 VPN 已开启。\n\n请先关闭 VPN 再使用 MCCompanion，否则局域网广播可能无法到达您的主机。",
   "mobileActive": "检测到：移动数据\n\nMCCompanion 必须与您的主机位于同一网络。请先连接家庭 Wi‑Fi 或热点后再继续。",
   "couldNotOpenUrl": "无法打开 URL",
   "@couldNotOpenUrl": {

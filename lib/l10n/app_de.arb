@@ -191,8 +191,6 @@
   "stop": "Stopp",
   "continueAnyway": "Trotzdem fortfahren",
   "noWifi": "Nicht im WLAN",
-  "vpnDetected": "VPN erkannt",
-  "vpnActive": "Wir haben erkannt, dass dein VPN aktiv ist.\n\nBitte deaktiviere dein VPN, bevor du MCCompanion verwendest, sonst erreicht die LAN-Übertragung deine Konsole möglicherweise nicht.",
   "mobileActive": "Erkannt: Mobile Daten\n\nMCCompanion muss sich im selben Netzwerk wie deine Konsole befinden. Bitte verbinde dich mit deinem WLAN oder Hotspot, bevor du fortfährst.",
   "couldNotOpenUrl": "URL konnte nicht geöffnet werden",
   "@couldNotOpenUrl": {

@@ -191,8 +191,6 @@
   "stop": "إيقاف",
   "continueAnyway": "المتابعة على أي حال",
   "noWifi": "لست متصلاً بشبكة Wi‑Fi",
-  "vpnDetected": "تم اكتشاف VPN",
-  "vpnActive": "اكتشفنا أن الـ VPN لديك مفعّل.\n\nيرجى تعطيل الـ VPN قبل استخدام MCCompanion، وإلا فقد لا يصل بث LAN إلى جهازك.",
   "mobileActive": "تم الاكتشاف: بيانات الجوال\n\nيجب أن يكون MCCompanion على نفس الشبكة مثل جهازك. يرجى الاتصال بشبكة Wi‑Fi المنزلية أو نقطة الاتصال قبل المتابعة.",
   "couldNotOpenUrl": "تعذر فتح الرابط",
   "@couldNotOpenUrl": {

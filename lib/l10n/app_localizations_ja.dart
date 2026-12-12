@@ -190,14 +190,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get active => 'アクティブ';
 
   @override
-  String get vpnDetected => 'VPN が検出されました';
-
-  @override
   String get noWifi => 'Wi‑Fi に接続されていません';
-
-  @override
-  String get vpnActive =>
-      'VPN が有効になっていることを検出しました。\n\nMCCompanion を使用する前に VPN を無効にしてください。そうしないと、LAN ブロードキャストがコンソールに届かない可能性があります。';
 
   @override
   String get mobileActive =>

@@ -191,8 +191,6 @@
   "stop": "Durdur",
   "continueAnyway": "Yine de Devam Et",
   "noWifi": "Wi‑Fi'a bağlı değil",
-  "vpnDetected": "VPN Tespit Edildi",
-  "vpnActive": "VPN'inizin etkin olduğunu tespit ettik.\n\nLütfen MCCompanion'i kullanmadan önce VPN'inizi devre dışı bırakın, aksi halde LAN yayını konsolunuza ulaşmayabilir.",
   "mobileActive": "Tespit edildi: Mobil Veri\n\nMCCompanion'in konsolunuzla aynı ağda olması gerekir. Devam etmeden önce ev Wi‑Fi'nize veya erişim noktanıza bağlanın.",
   "couldNotOpenUrl": "URL açılamadı",
   "@couldNotOpenUrl": {

@@ -192,8 +192,6 @@
   "stop": "Stoppen",
   "continueAnyway": "Toch doorgaan",
   "noWifi": "Niet op wifi",
-  "vpnDetected": "VPN gedetecteerd",
-  "vpnActive": "We hebben gedetecteerd dat je VPN actief is.\n\nSchakel je VPN uit voordat je MCCompanion gebruikt, anders bereikt de LAN-uitzending je console mogelijk niet.",
   "mobileActive": "Gedetecteerd: mobiele data\n\nMCCompanion moet zich op hetzelfde netwerk bevinden als je console. Verbind eerst met je wifi of hotspot voordat je doorgaat.",
   "couldNotOpenUrl": "Kon URL niet openen",
   "@couldNotOpenUrl": {

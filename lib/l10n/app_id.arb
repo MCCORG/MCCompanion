@@ -191,8 +191,6 @@
   "stop": "Berhenti",
   "continueAnyway": "Tetap lanjutkan",
   "noWifi": "Tidak di Wi‑Fi",
-  "vpnDetected": "VPN terdeteksi",
-  "vpnActive": "Kami mendeteksi VPN Anda aktif.\n\nMatikan VPN sebelum menggunakan MCCompanion, jika tidak siaran LAN mungkin tidak akan mencapai konsol Anda.",
   "mobileActive": "Terdeteksi: Data Seluler\n\nMCCompanion harus berada di jaringan yang sama dengan konsol Anda. Sambungkan ke Wi‑Fi rumah atau hotspot sebelum melanjutkan.",
   "couldNotOpenUrl": "Tidak dapat membuka URL",
   "@couldNotOpenUrl": {

@@ -191,8 +191,6 @@
   "stop": "Simamisha",
   "continueAnyway": "Endelea hata hivyo",
   "noWifi": "Haupo kwenye Wi‑Fi",
-  "vpnDetected": "VPN imegunduliwa",
-  "vpnActive": "Tumegundua kuwa VPN yako imewashwa.\n\nTafadhali izime kabla ya kutumia MCCompanion, la sivyo matangazo ya LAN yanaweza yasifikie konsoli yako.",
   "mobileActive": "Imegunduliwa: Data ya simu\n\nMCCompanion inahitaji kuwa kwenye mtandao ule ule na konsoli yako. Unganisha kwenye Wi‑Fi ya nyumbani au hotspot kabla ya kuendelea.",
   "couldNotOpenUrl": "Haikuweza kufungua URL",
   "@couldNotOpenUrl": {

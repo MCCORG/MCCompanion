@@ -191,8 +191,6 @@
   "stop": "रोकें",
   "continueAnyway": "फिर भी जारी रखें",
   "noWifi": "Wi‑Fi पर नहीं",
-  "vpnDetected": "VPN पाया गया",
-  "vpnActive": "हमें पता चला है कि आपका VPN सक्रिय है।\n\nMCCompanion का उपयोग करने से पहले कृपया अपना VPN बंद करें, नहीं तो LAN प्रसारण आपके कंसोल तक नहीं पहुंच सकता।",
   "mobileActive": "पता चला: मोबाइल डेटा\n\nMCCompanion को आपके कंसोल के उसी नेटवर्क पर होना चाहिए। आगे बढ़ने से पहले अपने घर के Wi‑Fi या हॉटस्पॉट से जुड़ें।",
   "couldNotOpenUrl": "URL खोला नहीं जा सका",
   "@couldNotOpenUrl": {
