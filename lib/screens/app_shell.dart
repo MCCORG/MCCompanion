@@ -128,6 +128,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   final GlobalKey<NavigatorState> _desktopNavKey = GlobalKey<NavigatorState>();
 
+  late final _DesktopNavGuard _desktopNavGuard = _DesktopNavGuard(
+    () => _desktopNavKey.currentState,
+  );
+
   NavigatorState get _contentNavigator =>
       _desktopNavKey.currentState ?? Navigator.of(context);
 
@@ -1199,6 +1203,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                       child: ClipRect(
                         child: Navigator(
                           key: _desktopNavKey,
+                          observers: [_desktopNavGuard],
                           onGenerateRoute: (settings) => MaterialPageRoute(
                             settings: settings,
                             builder: (_) => ValueListenableBuilder<int>(
@@ -1323,5 +1328,22 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       onCopyLogs: _copyLogs,
       onClose: navigationController.hideConsole,
     );
+  }
+}
+
+class _DesktopNavGuard extends NavigatorObserver {
+  final NavigatorState? Function() navigatorOf;
+
+  _DesktopNavGuard(this.navigatorOf);
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (previousRoute != null) return;
+    scheduleMicrotask(() {
+      final nav = navigatorOf();
+      if (nav != null && nav.mounted && !nav.canPop()) {
+        nav.pushNamed('/');
+      }
+    });
   }
 }

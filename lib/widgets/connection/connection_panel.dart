@@ -898,7 +898,7 @@ class _BedrockAccountSelector extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (_) => SafeArea(
+      builder: (sheetContext) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
           child: Column(
@@ -946,7 +946,7 @@ class _BedrockAccountSelector extends StatelessWidget {
                       : null,
                   onTap: () {
                     onChanged?.call(a.xboxXuid);
-                    Navigator.pop(context);
+                    Navigator.pop(sheetContext);
                   },
                 );
               }),

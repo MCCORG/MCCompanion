@@ -84,7 +84,7 @@ class _TrackedServerCardState extends State<TrackedServerCard> {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
-      builder: (_) => Container(
+      builder: (sheetContext) => Container(
         decoration: BoxDecoration(
           color: AppTheme.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
@@ -106,7 +106,7 @@ class _TrackedServerCardState extends State<TrackedServerCard> {
               icon: Icons.edit_rounded,
               label: l.editLabel,
               onTap: () {
-                Navigator.pop(context);
+                Navigator.pop(sheetContext);
                 _openEditSheet();
               },
             ),
@@ -116,7 +116,7 @@ class _TrackedServerCardState extends State<TrackedServerCard> {
               label: l.delete,
               color: AppTheme.error,
               onTap: () {
-                Navigator.pop(context);
+                Navigator.pop(sheetContext);
                 widget.onDelete();
               },
             ),
