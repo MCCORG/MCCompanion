@@ -138,7 +138,7 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       barrierColor: Colors.black.withValues(alpha: 0.65),
-      builder: (_) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         backgroundColor: AppTheme.surfaceRaised,
         title: Text(
           AppLocalizations.of(context)!.removeServerTitle,
@@ -154,14 +154,14 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
+            onPressed: () => Navigator.pop(dialogContext, false),
             child: Text(
               AppLocalizations.of(context)!.cancel,
               style: TextStyle(color: AppTheme.textMuted),
             ),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () => Navigator.pop(dialogContext, true),
             child: Text(
               AppLocalizations.of(context)!.delete,
               style: const TextStyle(
@@ -202,15 +202,39 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
       );
       return;
     }
+    Future<void> onSuccess() async {
+      await Future.delayed(const Duration(seconds: 2));
+      await ServerTrackerService.instance.refresh();
+    }
+
+    if (useClientLayout(context)) {
+      showDialog<void>(
+        context: context,
+        useRootNavigator: true,
+        barrierColor: Colors.black.withValues(alpha: 0.45),
+        builder: (_) => Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          insetPadding: const EdgeInsets.all(32),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 780, maxHeight: 560),
+            child: Container(
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: DsColor.line),
+              ),
+              child: PaywallScreen(onSuccess: onSuccess),
+            ),
+          ),
+        ),
+      );
+      return;
+    }
     Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute(
         fullscreenDialog: true,
-        builder: (_) => PaywallScreen(
-          onSuccess: () async {
-            await Future.delayed(const Duration(seconds: 2));
-            await ServerTrackerService.instance.refresh();
-          },
-        ),
+        builder: (_) => PaywallScreen(onSuccess: onSuccess),
       ),
     );
   }
@@ -282,11 +306,21 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
     final players = s.players != null && s.maxPlayers != null
         ? '${s.players} / ${s.maxPlayers}'
         : '-';
-    return DsCard(
+    final online = s.lastStatus == 'online';
+    return Padding(
+      padding: const EdgeInsets.all(DsSpace.xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(s.name, style: DsType.title),
+          Row(
+            children: [
+              Expanded(child: Text(s.name, style: DsType.title)),
+              DsBadge(
+                label: online ? l.statusOnline : l.statusOffline,
+                color: online ? DsColor.success : DsColor.textFaint,
+              ),
+            ],
+          ),
           const SizedBox(height: DsSpace.lg),
           _kv(l.ipAddressFieldLabel, '${s.ip}:${s.port}'),
           _kv(l.platformLabel, isJava ? l.labelJava : l.bedrockLabel),
@@ -299,12 +333,13 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
           if (s.gameMode != null) _kv(l.modeLabel, s.gameMode!),
           const SizedBox(height: DsSpace.md),
           TrackerHistoryChart(serverId: s.id),
-          const SizedBox(height: DsSpace.lg),
+          const SizedBox(height: DsSpace.xl),
           DsButton(
             label: l.remove,
             icon: Icons.delete_outline_rounded,
             tone: DsButtonTone.danger,
             size: DsButtonSize.small,
+            expand: true,
             onPressed: () => _deleteServer(s),
           ),
         ],
@@ -322,13 +357,8 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
       orElse: () => _servers.first,
     );
     final showDetail = width >= 1000;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        DsSpace.gutter,
-        DsSpace.xs,
-        DsSpace.gutter,
-        DsSpace.xl,
-      ),
+    final list = Padding(
+      padding: const EdgeInsets.fromLTRB(DsSpace.xl, 0, DsSpace.xl, 0),
       child: Column(
         children: [
           Row(
@@ -342,34 +372,38 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
           ),
           const SizedBox(height: DsSpace.lg),
           Expanded(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        for (final server in _servers)
-                          _card(
-                            server,
-                            row: true,
-                            selected: server.id == selected.id,
-                            onTap: () =>
-                                setState(() => _selectedId = server.id),
-                          ),
-                      ],
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: DsSpace.xl),
+              child: Column(
+                children: [
+                  for (final server in _servers)
+                    _card(
+                      server,
+                      row: true,
+                      selected: server.id == selected.id,
+                      onTap: () => setState(() => _selectedId = server.id),
                     ),
-                  ),
-                ),
-                if (showDetail) ...[
-                  const SizedBox(width: DsSpace.lg),
-                  SizedBox(width: 380, child: _detail(l, selected)),
                 ],
-              ],
+              ),
             ),
           ),
         ],
       ),
+    );
+    if (!showDetail) return list;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: list),
+        Container(
+          width: 380,
+          decoration: BoxDecoration(
+            color: DsColor.surfaceQuiet,
+            border: Border(left: BorderSide(color: DsColor.line)),
+          ),
+          child: SingleChildScrollView(child: _detail(l, selected)),
+        ),
+      ],
     );
   }
 
@@ -492,17 +526,11 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
               ),
             ],
           );
-          if (isWide) {
+          if (isWide && !useClientLayout(context)) {
             content = Align(
-              alignment: useClientLayout(context)
-                  ? Alignment.topLeft
-                  : Alignment.topCenter,
+              alignment: Alignment.topCenter,
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: useClientLayout(context)
-                      ? kDesktopContentWidth
-                      : 900,
-                ),
+                constraints: const BoxConstraints(maxWidth: 900),
                 child: content,
               ),
             );

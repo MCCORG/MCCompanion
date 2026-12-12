@@ -1265,5 +1265,10 @@
   "serverListTop": "En iyi sunucular",
   "appVersion": "Sürüm {version}",
   "updateOutdatedTitle": "Uygulamanız güncel değil",
-  "updateOutdatedBody": "{version} sürümü mevcut. Her şeyin çalışması için lütfen güncelleyin."
+  "updateOutdatedBody": "{version} sürümü mevcut. Her şeyin çalışması için lütfen güncelleyin.",
+  "navGroupPlay": "Oyna",
+  "navGroupDiscover": "Keşfet",
+  "statusReady": "Hazır",
+  "statusBroadcastingTo": "{server} yayınlanıyor",
+  "customizeSubtitleDesktop": "Renkler ve görünüm"
 }

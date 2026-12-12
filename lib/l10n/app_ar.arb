@@ -1265,5 +1265,10 @@
   "serverListTop": "أفضل الخوادم",
   "appVersion": "الإصدار {version}",
   "updateOutdatedTitle": "تطبيقك قديم",
-  "updateOutdatedBody": "الإصدار {version} متاح. يرجى التحديث ليعمل كل شيء بشكل صحيح."
+  "updateOutdatedBody": "الإصدار {version} متاح. يرجى التحديث ليعمل كل شيء بشكل صحيح.",
+  "navGroupPlay": "اللعب",
+  "navGroupDiscover": "استكشاف",
+  "statusReady": "جاهز",
+  "statusBroadcastingTo": "جارٍ بث {server}",
+  "customizeSubtitleDesktop": "الألوان والمظهر"
 }

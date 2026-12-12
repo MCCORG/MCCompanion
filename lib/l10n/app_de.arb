@@ -1265,5 +1265,10 @@
   "serverListTop": "Top-Server",
   "appVersion": "Version {version}",
   "updateOutdatedTitle": "Deine App ist veraltet",
-  "updateOutdatedBody": "Version {version} ist verfügbar. Bitte aktualisiere, damit alles funktioniert."
+  "updateOutdatedBody": "Version {version} ist verfügbar. Bitte aktualisiere, damit alles funktioniert.",
+  "navGroupPlay": "Spielen",
+  "navGroupDiscover": "Entdecken",
+  "statusReady": "Bereit",
+  "statusBroadcastingTo": "Sendet {server}",
+  "customizeSubtitleDesktop": "Farben und Aussehen"
 }

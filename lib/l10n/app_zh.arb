@@ -1265,5 +1265,10 @@
   "serverListTop": "热门服务器",
   "appVersion": "版本 {version}",
   "updateOutdatedTitle": "你的应用已过时",
-  "updateOutdatedBody": "版本 {version} 已发布。请更新以确保一切正常运行。"
+  "updateOutdatedBody": "版本 {version} 已发布。请更新以确保一切正常运行。",
+  "navGroupPlay": "游玩",
+  "navGroupDiscover": "发现",
+  "statusReady": "就绪",
+  "statusBroadcastingTo": "正在广播 {server}",
+  "customizeSubtitleDesktop": "颜色和外观"
 }

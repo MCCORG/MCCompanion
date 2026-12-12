@@ -1998,4 +1998,21 @@ class AppLocalizationsPt extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'A versão $version está disponível. Atualize para que tudo continue funcionando.';
   }
+
+  @override
+  String get navGroupPlay => 'Jogar';
+
+  @override
+  String get navGroupDiscover => 'Descobrir';
+
+  @override
+  String get statusReady => 'Pronto';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Transmitindo $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Cores e aparência';
 }

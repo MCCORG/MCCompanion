@@ -1265,5 +1265,10 @@
   "serverListTop": "Лучшие серверы",
   "appVersion": "Версия {version}",
   "updateOutdatedTitle": "Приложение устарело",
-  "updateOutdatedBody": "Доступна версия {version}. Обновите приложение, чтобы всё работало."
+  "updateOutdatedBody": "Доступна версия {version}. Обновите приложение, чтобы всё работало.",
+  "navGroupPlay": "Играть",
+  "navGroupDiscover": "Обзор",
+  "statusReady": "Готово",
+  "statusBroadcastingTo": "Трансляция {server}",
+  "customizeSubtitleDesktop": "Цвета и оформление"
 }

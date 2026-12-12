@@ -203,7 +203,7 @@ class _ConnectionPanelState extends State<ConnectionPanel> {
         return Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: wide ? 1180 : 720),
+            constraints: BoxConstraints(maxWidth: wide ? double.infinity : 720),
             child: wide
                 ? _buildWideLayout(broadcasting, loc)
                 : _buildNarrowLayout(broadcasting, loc),
@@ -339,86 +339,190 @@ class _ConnectionPanelState extends State<ConnectionPanel> {
   }
 
   Widget _buildWideLayout(bool broadcasting, AppLocalizations loc) {
+    final body = Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          width: 300,
+          decoration: BoxDecoration(
+            border: Border(right: BorderSide(color: DsColor.line)),
+          ),
+          child: _buildWideServerList(broadcasting, loc),
+        ),
+        Expanded(child: _buildWideDetail(broadcasting, loc)),
+      ],
+    );
+    final height = widget.availableHeight;
+    return height == null ? body : SizedBox(height: height, child: body);
+  }
+
+  Widget _buildWideDetail(bool broadcasting, AppLocalizations loc) {
     final selected = _selectedServer;
     final address = widget.ipController.text.trim();
     final hasTarget = address.isNotEmpty;
 
-    return Padding(
-      padding: const EdgeInsets.all(DsSpace.xxl),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        DsSpace.xxl,
+        DsSpace.xl,
+        DsSpace.xxl,
+        DsSpace.xxl,
+      ),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 760),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DsCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(DsSpace.xl),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 52,
+                            height: 52,
+                            decoration: BoxDecoration(
+                              color: DsColor.accent.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: DsColor.accent.withValues(alpha: 0.3),
+                              ),
+                            ),
+                            child: Icon(
+                              Icons.dns_rounded,
+                              color: DsColor.accent,
+                              size: 24,
+                            ),
+                          ),
+                          const SizedBox(width: DsSpace.lg),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  selected?.name ??
+                                      (hasTarget
+                                          ? address
+                                          : loc.chooseServerTitle),
+                                  style: DsType.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                if (hasTarget) ...[
+                                  const SizedBox(height: DsSpace.xxs),
+                                  SelectableText(
+                                    '$address:${widget.portController.text}',
+                                    style: DsType.mono.copyWith(
+                                      fontSize: 12.5,
+                                      color: DsColor.textSoft,
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: DsSpace.xl,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _detailSection(
+                            loc.modeLabel,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    for (final cfg in _modes) ...[
+                                      if (cfg != _modes.first)
+                                        const SizedBox(width: DsSpace.sm),
+                                      Expanded(
+                                        child: _modeChip(
+                                          cfg,
+                                          broadcasting,
+                                          loc,
+                                        ),
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                                if (_mode == PanelMode.lan &&
+                                    widget.bedrockAccounts.length > 1) ...[
+                                  const SizedBox(height: DsSpace.md),
+                                  _BedrockAccountSelector(
+                                    accounts: widget.bedrockAccounts,
+                                    selectedXuid: widget.selectedBedrockXuid,
+                                    onChanged: widget.onBedrockAccountChanged,
+                                    color: _modes
+                                        .firstWhere((c) => c.mode == _mode)
+                                        .color,
+                                    enabled: !broadcasting,
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
+                          _detailSection(
+                            loc.rpScreenTitle,
+                            _packRow(loc, broadcasting, caption: false),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(DsSpace.xl),
+                      decoration: BoxDecoration(
+                        color: DsColor.inset.withValues(alpha: 0.5),
+                        border: Border(top: BorderSide(color: DsColor.line)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _buildStatus(broadcasting, loc),
+                          _buildStartButton(broadcasting, loc),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: DsSpace.xxl),
+              _hero(broadcasting),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _detailSection(String label, Widget child) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: DsSpace.lg),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: DsColor.line)),
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            flex: 3,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(loc.featureLabelConnector, style: DsType.display),
-                const SizedBox(height: DsSpace.xl),
-                DsCard(
-                  padding: const EdgeInsets.all(DsSpace.xl),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(loc.serversSection, style: DsType.caption),
-                      const SizedBox(height: DsSpace.xs),
-                      Text(
-                        selected?.name ??
-                            (hasTarget ? address : loc.chooseServerTitle),
-                        style: DsType.display.copyWith(fontSize: 26),
-                      ),
-                      if (hasTarget) ...[
-                        const SizedBox(height: DsSpace.xxs),
-                        Text(
-                          '$address:${widget.portController.text}',
-                          style: DsType.label,
-                        ),
-                      ],
-                      const SizedBox(height: DsSpace.xl),
-                      Text(loc.modeLabel, style: DsType.caption),
-                      const SizedBox(height: DsSpace.sm),
-                      Row(
-                        children: [
-                          for (final cfg in _modes) ...[
-                            if (cfg != _modes.first)
-                              const SizedBox(width: DsSpace.sm),
-                            Expanded(child: _modeChip(cfg, broadcasting, loc)),
-                          ],
-                        ],
-                      ),
-                      if (_mode == PanelMode.lan &&
-                          widget.bedrockAccounts.length > 1) ...[
-                        const SizedBox(height: DsSpace.md),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: _BedrockAccountSelector(
-                            accounts: widget.bedrockAccounts,
-                            selectedXuid: widget.selectedBedrockXuid,
-                            onChanged: widget.onBedrockAccountChanged,
-                            color: _modes
-                                .firstWhere((c) => c.mode == _mode)
-                                .color,
-                            enabled: !broadcasting,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: DsSpace.xl),
-                      _packRow(loc, broadcasting),
-                      const SizedBox(height: DsSpace.xl),
-                      _buildStatus(broadcasting, loc),
-                      _buildStartButton(broadcasting, loc),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: DsSpace.lg),
-                _hero(broadcasting),
-              ],
+          SizedBox(
+            width: 130,
+            child: Padding(
+              padding: const EdgeInsets.only(top: DsSpace.md),
+              child: Text(label, style: DsType.label),
             ),
           ),
-          const SizedBox(width: DsSpace.xxl),
-          Expanded(flex: 2, child: _buildWideServerList(broadcasting, loc)),
+          Expanded(child: child),
         ],
       ),
     );
@@ -479,7 +583,11 @@ class _ConnectionPanelState extends State<ConnectionPanel> {
     );
   }
 
-  Widget _packRow(AppLocalizations loc, bool broadcasting) {
+  Widget _packRow(
+    AppLocalizations loc,
+    bool broadcasting, {
+    bool caption = true,
+  }) {
     final configured = widget.resourcePackConfigured;
     final on = configured && widget.resourcePackEnabled;
 
@@ -496,8 +604,10 @@ class _ConnectionPanelState extends State<ConnectionPanel> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(loc.rpScreenTitle, style: DsType.caption),
-              const SizedBox(height: DsSpace.xxs),
+              if (caption) ...[
+                Text(loc.rpScreenTitle, style: DsType.caption),
+                const SizedBox(height: DsSpace.xxs),
+              ],
               Text(
                 configured
                     ? (widget.resourcePackName ?? loc.rpScreenTitle)
@@ -532,61 +642,79 @@ class _ConnectionPanelState extends State<ConnectionPanel> {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          children: [
-            Expanded(child: Text(loc.serversSection, style: DsType.heading)),
-            DsButton(
-              label: loc.manageServers,
-              icon: Icons.tune_rounded,
-              tone: DsButtonTone.quiet,
-              size: DsButtonSize.small,
-              onPressed: broadcasting ? null : widget.onManageServers,
-            ),
-          ],
-        ),
-        const SizedBox(height: DsSpace.md),
-        if (servers.isEmpty)
-          DsCard(
-            padding: EdgeInsets.zero,
-            child: DsEmptyState(
-              icon: Icons.dns_rounded,
-              title: loc.chooseServerTitle,
-              action: DsButton(
-                label: loc.addServer,
+        Container(
+          constraints: const BoxConstraints(minHeight: 64),
+          margin: const EdgeInsets.only(bottom: DsSpace.sm),
+          padding: const EdgeInsets.fromLTRB(
+            DsSpace.lg,
+            DsSpace.sm,
+            DsSpace.md,
+            DsSpace.sm,
+          ),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: DsColor.line)),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  loc.serversSection,
+                  style: DsType.title.copyWith(fontSize: 18),
+                ),
+              ),
+              DsIconButton(
                 icon: Icons.add_rounded,
-                tone: DsButtonTone.neutral,
-                size: DsButtonSize.small,
+                tooltip: loc.addServer,
+                size: 32,
                 onPressed: broadcasting ? null : widget.onManageServers,
               ),
-            ),
-          )
-        else
-          for (final server in servers) ...[
-            if (server != servers.first) const SizedBox(height: DsSpace.sm),
-            DsTile(
-              title: server.name,
-              subtitle: '${server.address}:${server.port}',
-              icon: Icons.dns_rounded,
-              dense: true,
-              selected:
-                  server.address == selectedAddress &&
-                  server.port == selectedPort,
-              trailing:
-                  server.address == selectedAddress &&
-                      server.port == selectedPort
-                  ? Icon(
-                      Icons.check_circle_rounded,
-                      size: 20,
-                      color: DsColor.accent,
-                    )
-                  : null,
-              onTap: broadcasting
-                  ? null
-                  : () => widget.onServerSelected(server),
-            ),
-          ],
+            ],
+          ),
+        ),
+        Expanded(
+          child: servers.isEmpty
+              ? DsEmptyState(
+                  icon: Icons.dns_rounded,
+                  title: loc.chooseServerTitle,
+                  action: DsButton(
+                    label: loc.addServer,
+                    icon: Icons.add_rounded,
+                    tone: DsButtonTone.neutral,
+                    size: DsButtonSize.small,
+                    onPressed: broadcasting ? null : widget.onManageServers,
+                  ),
+                )
+              : ListView(
+                  padding: const EdgeInsets.symmetric(horizontal: DsSpace.sm),
+                  children: [
+                    for (final server in servers)
+                      _ServerRow(
+                        server: server,
+                        selected:
+                            server.address == selectedAddress &&
+                            server.port == selectedPort,
+                        onTap: broadcasting
+                            ? null
+                            : () => widget.onServerSelected(server),
+                      ),
+                  ],
+                ),
+        ),
+        Container(
+          padding: const EdgeInsets.all(DsSpace.sm),
+          decoration: BoxDecoration(
+            border: Border(top: BorderSide(color: DsColor.line)),
+          ),
+          child: DsButton(
+            label: loc.manageServers,
+            icon: Icons.tune_rounded,
+            tone: DsButtonTone.quiet,
+            size: DsButtonSize.small,
+            expand: true,
+            onPressed: broadcasting ? null : widget.onManageServers,
+          ),
+        ),
       ],
     );
   }
@@ -770,7 +898,7 @@ class _BedrockAccountSelector extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (_) => SafeArea(
+      builder: (sheetContext) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
           child: Column(
@@ -818,7 +946,7 @@ class _BedrockAccountSelector extends StatelessWidget {
                       : null,
                   onTap: () {
                     onChanged?.call(a.xboxXuid);
-                    Navigator.pop(context);
+                    Navigator.pop(sheetContext);
                   },
                 );
               }),
@@ -854,6 +982,92 @@ class _HoverableState extends State<_Hoverable> {
         onTap: widget.onTap,
         behavior: HitTestBehavior.opaque,
         child: widget.builder(enabled && _hovered),
+      ),
+    );
+  }
+}
+
+class _ServerRow extends StatefulWidget {
+  final UserServer server;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  const _ServerRow({
+    required this.server,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  State<_ServerRow> createState() => _ServerRowState();
+}
+
+class _ServerRowState extends State<_ServerRow> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final selected = widget.selected;
+    return MouseRegion(
+      cursor: widget.onTap == null
+          ? SystemMouseCursors.basic
+          : SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: DsTapArea(
+        onTap: widget.onTap,
+        child: AnimatedContainer(
+          duration: DsDuration.fast,
+          margin: const EdgeInsets.symmetric(vertical: 1),
+          padding: const EdgeInsets.symmetric(
+            horizontal: DsSpace.md,
+            vertical: DsSpace.sm + 1,
+          ),
+          decoration: BoxDecoration(
+            color: selected
+                ? DsColor.accent.withValues(alpha: 0.13)
+                : _hover
+                ? DsColor.text.withValues(alpha: 0.05)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.dns_rounded,
+                size: 17,
+                color: selected ? DsColor.accent : DsColor.textFaint,
+              ),
+              const SizedBox(width: DsSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.server.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: DsType.label.copyWith(
+                        color: DsColor.text,
+                        fontWeight: selected
+                            ? FontWeight.w600
+                            : FontWeight.w500,
+                      ),
+                    ),
+                    Text(
+                      '${widget.server.address}:${widget.server.port}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: DsType.caption.copyWith(fontSize: 11.5),
+                    ),
+                  ],
+                ),
+              ),
+              if (selected)
+                Icon(Icons.check_rounded, size: 16, color: DsColor.accent),
+            ],
+          ),
+        ),
       ),
     );
   }

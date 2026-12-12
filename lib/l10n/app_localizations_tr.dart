@@ -1991,4 +1991,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return '$version sürümü mevcut. Her şeyin çalışması için lütfen güncelleyin.';
   }
+
+  @override
+  String get navGroupPlay => 'Oyna';
+
+  @override
+  String get navGroupDiscover => 'Keşfet';
+
+  @override
+  String get statusReady => 'Hazır';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '$server yayınlanıyor';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Renkler ve görünüm';
 }

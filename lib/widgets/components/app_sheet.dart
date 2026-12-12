@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../layout/platform.dart';
 import '../../theme/app_theme.dart';
 
 class AppSheet extends StatelessWidget {
@@ -18,6 +19,40 @@ class AppSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final maxHeight = MediaQuery.of(context).size.height * maxHeightFactor;
+
+    if (useClientLayout(context)) {
+      return ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxHeight, maxWidth: 560),
+        child: Container(
+          decoration: BoxDecoration(
+            color: backgroundColor ?? AppTheme.background,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: AppTheme.borderGray),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(0, 8, 8, 0),
+                  child: IconButton(
+                    onPressed: onClose,
+                    icon: const Icon(Icons.close_rounded, size: 18),
+                    color: AppTheme.textMuted,
+                    tooltip: MaterialLocalizations.of(
+                      context,
+                    ).closeButtonTooltip,
+                  ),
+                ),
+              ),
+              Flexible(child: child),
+            ],
+          ),
+        ),
+      );
+    }
 
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: maxHeight),

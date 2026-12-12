@@ -1995,4 +1995,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'Доступна версия $version. Обновите приложение, чтобы всё работало.';
   }
+
+  @override
+  String get navGroupPlay => 'Играть';
+
+  @override
+  String get navGroupDiscover => 'Обзор';
+
+  @override
+  String get statusReady => 'Готово';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Трансляция $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Цвета и оформление';
 }

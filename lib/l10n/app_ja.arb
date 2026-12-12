@@ -1265,5 +1265,10 @@
   "serverListTop": "トップサーバー",
   "appVersion": "バージョン {version}",
   "updateOutdatedTitle": "アプリが古くなっています",
-  "updateOutdatedBody": "バージョン {version} が利用可能です。正しく動作させるためにアップデートしてください。"
+  "updateOutdatedBody": "バージョン {version} が利用可能です。正しく動作させるためにアップデートしてください。",
+  "navGroupPlay": "プレイ",
+  "navGroupDiscover": "見つける",
+  "statusReady": "準備完了",
+  "statusBroadcastingTo": "{server} を配信中",
+  "customizeSubtitleDesktop": "カラーと外観"
 }

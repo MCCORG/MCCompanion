@@ -1262,5 +1262,10 @@
   "serverListTop": "Seva bora",
   "appVersion": "Toleo {version}",
   "updateOutdatedTitle": "Programu yako imepitwa na wakati",
-  "updateOutdatedBody": "Toleo {version} linapatikana. Tafadhali sasisha ili kila kitu kifanye kazi."
+  "updateOutdatedBody": "Toleo {version} linapatikana. Tafadhali sasisha ili kila kitu kifanye kazi.",
+  "navGroupPlay": "Cheza",
+  "navGroupDiscover": "Gundua",
+  "statusReady": "Tayari",
+  "statusBroadcastingTo": "Inatangaza {server}",
+  "customizeSubtitleDesktop": "Rangi na mwonekano"
 }

@@ -1999,4 +1999,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'সংস্করণ $version উপলব্ধ। সবকিছু ঠিকমতো চালাতে অনুগ্রহ করে আপডেট করুন।';
   }
+
+  @override
+  String get navGroupPlay => 'খেলুন';
+
+  @override
+  String get navGroupDiscover => 'আবিষ্কার';
+
+  @override
+  String get statusReady => 'প্রস্তুত';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '$server সম্প্রচার হচ্ছে';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'রং ও চেহারা';
 }

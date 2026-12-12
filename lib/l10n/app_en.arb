@@ -1948,5 +1948,30 @@
         "type": "String"
       }
     }
+  },
+  "navGroupPlay": "Play",
+  "navGroupDiscover": "Discover",
+  "statusReady": "Ready",
+  "statusBroadcastingTo": "Broadcasting {server}",
+  "@navGroupPlay": {
+    "description": "Desktop sidebar group with the connector, saved servers and resource packs"
+  },
+  "@navGroupDiscover": {
+    "description": "Desktop sidebar group with the server list, tracker and lookup"
+  },
+  "@statusReady": {
+    "description": "Desktop status bar text when nothing is broadcasting"
+  },
+  "@statusBroadcastingTo": {
+    "description": "Desktop status bar text while broadcasting",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "customizeSubtitleDesktop": "Colors and appearance",
+  "@customizeSubtitleDesktop": {
+    "description": "Subtitle of the customize page on desktop"
   }
 }

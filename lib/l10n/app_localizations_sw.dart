@@ -2015,4 +2015,21 @@ class AppLocalizationsSw extends AppLocalizations {
   String updateOutdatedBody(String version) {
     return 'Toleo $version linapatikana. Tafadhali sasisha ili kila kitu kifanye kazi.';
   }
+
+  @override
+  String get navGroupPlay => 'Cheza';
+
+  @override
+  String get navGroupDiscover => 'Gundua';
+
+  @override
+  String get statusReady => 'Tayari';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Inatangaza $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Rangi na mwonekano';
 }
