@@ -175,16 +175,12 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
       if (streamed.statusCode == 200) {
         final data = jsonDecode(body) as Map<String, dynamic>;
         final url = data['url'] as String;
-        await ResourcePackPrefs.save(
-          url: url,
-          enabled: _enabled,
-          filename: name,
-          isUpload: true,
-        );
+        await ResourcePackPrefs.saveUploadedPack(url: url, filename: name);
         if (!mounted) return;
         setState(() {
           _uploadedUrl = url;
           _uploadedFilename = name;
+          _enabled = true;
           _hasPack = true;
           _activePackName = name;
           _uploading = false;

@@ -480,11 +480,9 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
       if (streamed.statusCode == 200) {
         final data = jsonDecode(body) as Map<String, dynamic>;
         final url = data['url'] as String;
-        await ResourcePackPrefs.save(
+        await ResourcePackPrefs.saveUploadedPack(
           url: url,
-          enabled: true,
           filename: merge.filename,
-          isUpload: true,
         );
         if (!mounted) return;
         setState(() => _activatingId = null);
