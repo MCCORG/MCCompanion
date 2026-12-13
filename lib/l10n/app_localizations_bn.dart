@@ -2025,4 +2025,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'গড় ৩০ দিন';
+
+  @override
+  String get trackerHistoryLoadFailed => 'সার্ভারের ইতিহাস লোড করা যায়নি।';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'চার্ট আঁকার জন্য এখনও যথেষ্ট ইতিহাস নেই।';
 }

@@ -1273,5 +1273,7 @@
   "customizeSubtitleDesktop": "颜色和外观",
   "trackerLast24h": "过去 24 小时",
   "trackerLast30Days": "过去 30 天",
-  "trackerAverage30d": "30 天平均"
+  "trackerAverage30d": "30 天平均",
+  "trackerHistoryLoadFailed": "无法加载服务器历史记录。",
+  "trackerHistoryNotEnoughData": "历史数据不足，暂时无法绘制图表。"
 }

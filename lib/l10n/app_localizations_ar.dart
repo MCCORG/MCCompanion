@@ -2010,4 +2010,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'متوسط 30 يومًا';
+
+  @override
+  String get trackerHistoryLoadFailed => 'تعذر تحميل سجل الخادم.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'لا توجد بيانات سجل كافية بعد لرسم مخطط.';
 }

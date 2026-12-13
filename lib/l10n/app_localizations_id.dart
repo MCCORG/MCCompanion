@@ -2025,4 +2025,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'Rata² 30 hr';
+
+  @override
+  String get trackerHistoryLoadFailed => 'Riwayat server tidak dapat dimuat.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'Riwayat belum cukup untuk membuat grafik.';
 }

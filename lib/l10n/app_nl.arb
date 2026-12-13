@@ -861,5 +861,7 @@
   "customizeSubtitleDesktop": "Kleuren en uiterlijk",
   "trackerLast24h": "Laatste 24 uur",
   "trackerLast30Days": "Laatste 30 dagen",
-  "trackerAverage30d": "Gem. 30d"
+  "trackerAverage30d": "Gem. 30d",
+  "trackerHistoryLoadFailed": "De servergeschiedenis kon niet worden geladen.",
+  "trackerHistoryNotEnoughData": "Nog niet genoeg geschiedenis voor een grafiek."
 }

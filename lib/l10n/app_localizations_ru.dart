@@ -2021,4 +2021,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'Сред. 30 дн.';
+
+  @override
+  String get trackerHistoryLoadFailed =>
+      'Не удалось загрузить историю сервера.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'Пока недостаточно данных для построения графика.';
 }

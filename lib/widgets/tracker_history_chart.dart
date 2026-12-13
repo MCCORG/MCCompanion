@@ -6,8 +6,13 @@ import '../services/tracker_api_service.dart';
 
 class TrackerHistoryChart extends StatefulWidget {
   final String serverId;
+  final Future<TrackerHistory?> Function(String serverId)? historyLoader;
 
-  const TrackerHistoryChart({super.key, required this.serverId});
+  const TrackerHistoryChart({
+    super.key,
+    required this.serverId,
+    this.historyLoader,
+  });
 
   @override
   State<TrackerHistoryChart> createState() => _TrackerHistoryChartState();
@@ -19,15 +24,24 @@ class _TrackerHistoryChartState extends State<TrackerHistoryChart> {
   @override
   void initState() {
     super.initState();
-    _future = TrackerApiService.getHistory(widget.serverId);
+    _future = _loadHistory();
   }
 
   @override
   void didUpdateWidget(TrackerHistoryChart old) {
     super.didUpdateWidget(old);
     if (old.serverId != widget.serverId) {
-      _future = TrackerApiService.getHistory(widget.serverId);
+      _future = _loadHistory();
     }
+  }
+
+  Future<TrackerHistory?> _loadHistory() =>
+      (widget.historyLoader ?? TrackerApiService.getHistory)(widget.serverId);
+
+  void _retry() {
+    setState(() {
+      _future = _loadHistory();
+    });
   }
 
   @override
@@ -49,10 +63,20 @@ class _TrackerHistoryChartState extends State<TrackerHistoryChart> {
             ),
           );
         }
-        if (history == null) return const SizedBox.shrink();
+        if (snapshot.hasError || history == null) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.trackerHistoryLoadFailed, style: DsType.caption),
+              TextButton(onPressed: _retry, child: Text(l.tryAgain)),
+            ],
+          );
+        }
         final useDaily = history.dailyPeaks.length >= 2;
         final values = useDaily ? history.dailyPeaks : history.recentPeaks;
-        if (values.length < 2) return const SizedBox.shrink();
+        if (values.length < 2) {
+          return Text(l.trackerHistoryNotEnoughData, style: DsType.caption);
+        }
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

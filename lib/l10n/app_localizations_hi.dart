@@ -2033,4 +2033,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'औसत 30 दिन';
+
+  @override
+  String get trackerHistoryLoadFailed => 'सर्वर का इतिहास लोड नहीं हो सका।';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'चार्ट बनाने के लिए अभी पर्याप्त इतिहास नहीं है।';
 }

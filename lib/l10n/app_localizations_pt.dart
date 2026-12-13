@@ -2024,4 +2024,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'Méd. 30 d';
+
+  @override
+  String get trackerHistoryLoadFailed =>
+      'Não foi possível carregar o histórico do servidor.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'Ainda não há histórico suficiente para criar um gráfico.';
 }

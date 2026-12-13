@@ -1273,5 +1273,7 @@
   "customizeSubtitleDesktop": "Farben und Aussehen",
   "trackerLast24h": "Letzte 24 Stunden",
   "trackerLast30Days": "Letzte 30 Tage",
-  "trackerAverage30d": "Ø 30 T."
+  "trackerAverage30d": "Ø 30 T.",
+  "trackerHistoryLoadFailed": "Der Serververlauf konnte nicht geladen werden.",
+  "trackerHistoryNotEnoughData": "Noch nicht genügend Verlaufsdaten für ein Diagramm."
 }
