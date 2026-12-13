@@ -471,23 +471,11 @@ abstract class AppLocalizations {
   /// **'Active'**
   String get active;
 
-  /// No description provided for @vpnDetected.
-  ///
-  /// In en, this message translates to:
-  /// **'VPN Detected'**
-  String get vpnDetected;
-
   /// No description provided for @noWifi.
   ///
   /// In en, this message translates to:
   /// **'Not on Wi-Fi'**
   String get noWifi;
-
-  /// No description provided for @vpnActive.
-  ///
-  /// In en, this message translates to:
-  /// **'We detected that your VPN is active.\n\nPlease disable your VPN before using MCCompanion, otherwise the LAN broadcast may not reach your console.'**
-  String get vpnActive;
 
   /// No description provided for @mobileActive.
   ///
@@ -3273,29 +3261,11 @@ abstract class AppLocalizations {
   /// **'Send link'**
   String get verifyEmailSend;
 
-  /// No description provided for @updateAvailableTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Version {version} is available'**
-  String updateAvailableTitle(Object version);
-
-  /// No description provided for @updateAvailableBody.
-  ///
-  /// In en, this message translates to:
-  /// **'You are running {current}. This build does not update itself.'**
-  String updateAvailableBody(Object current);
-
   /// No description provided for @updateAvailableAction.
   ///
   /// In en, this message translates to:
   /// **'Download'**
   String get updateAvailableAction;
-
-  /// No description provided for @updateAvailableDismiss.
-  ///
-  /// In en, this message translates to:
-  /// **'Not now'**
-  String get updateAvailableDismiss;
 
   /// No description provided for @serverListSearchHint.
   ///
@@ -3728,6 +3698,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Top servers'**
   String get serverListTop;
+
+  /// App version shown at the bottom of the Info sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String appVersion(String version);
+
+  /// Title of the banner shown in standalone builds when a newer version exists
+  ///
+  /// In en, this message translates to:
+  /// **'Your app is out of date'**
+  String get updateOutdatedTitle;
+
+  /// Body of the outdated banner
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is available. Please update to keep everything working.'**
+  String updateOutdatedBody(String version);
+
+  /// Desktop sidebar group with the connector, saved servers and resource packs
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get navGroupPlay;
+
+  /// Desktop sidebar group with the server list, tracker and lookup
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get navGroupDiscover;
+
+  /// Desktop status bar text when nothing is broadcasting
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get statusReady;
+
+  /// Desktop status bar text while broadcasting
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcasting {server}'**
+  String statusBroadcastingTo(String server);
+
+  /// Subtitle of the customize page on desktop
+  ///
+  /// In en, this message translates to:
+  /// **'Colors and appearance'**
+  String get customizeSubtitleDesktop;
 }
 
 class _AppLocalizationsDelegate

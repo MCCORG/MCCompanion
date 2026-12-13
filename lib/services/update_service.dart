@@ -13,7 +13,6 @@ class UpdateService {
   static const String downloadPage = 'https://mccompanion.net/download';
   static const String _cachedVersionKey = 'update:latest_version';
   static const String _checkedAtKey = 'update:checked_at';
-  static const String _dismissedKey = 'update:dismissed_version';
 
   static const Duration _checkEvery = Duration(hours: 24);
   static const Duration _timeout = Duration(seconds: 8);
@@ -47,15 +46,7 @@ class UpdateService {
 
     final running = DistributionService.version;
     if (running.isEmpty) return false;
-    if (!isNewer(latest, running)) return false;
-
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_dismissedKey) != latest;
-  }
-
-  static Future<void> dismiss(String version) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_dismissedKey, version);
+    return isNewer(latest, running);
   }
 
   static Future<String?> _fetchLatest() async {

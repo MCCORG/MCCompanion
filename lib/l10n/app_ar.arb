@@ -191,8 +191,6 @@
   "stop": "إيقاف",
   "continueAnyway": "المتابعة على أي حال",
   "noWifi": "لست متصلاً بشبكة Wi‑Fi",
-  "vpnDetected": "تم اكتشاف VPN",
-  "vpnActive": "اكتشفنا أن الـ VPN لديك مفعّل.\n\nيرجى تعطيل الـ VPN قبل استخدام MCCompanion، وإلا فقد لا يصل بث LAN إلى جهازك.",
   "mobileActive": "تم الاكتشاف: بيانات الجوال\n\nيجب أن يكون MCCompanion على نفس الشبكة مثل جهازك. يرجى الاتصال بشبكة Wi‑Fi المنزلية أو نقطة الاتصال قبل المتابعة.",
   "couldNotOpenUrl": "تعذر فتح الرابط",
   "@couldNotOpenUrl": {
@@ -1188,20 +1186,7 @@
   "verifyEmailSent": "تم الإرسال، تحقّق من بريدك.",
   "verifyEmailSending": "جارٍ الإرسال…",
   "verifyEmailSend": "إرسال الرابط",
-  "updateAvailableTitle": "الإصدار {version} متاح الآن",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "أنت تستخدم {current}. هذه النسخة لا تُحدّث نفسها.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "تنزيل",
-  "updateAvailableDismiss": "ليس الآن",
   "serverListSearchHint": "ابحث بالاسم أو العنوان",
   "serverListEditionAny": "Java و Bedrock",
   "serverListEditionJava": "Java فقط",
@@ -1277,5 +1262,13 @@
   "friendInviteAccept": "قبول",
   "rpPackTooLarge": "هذه الحزمة كبيرة جدًا. الحد الأقصى لحزم الموارد 256 ميغابايت (1 غيغابايت بعد فك الضغط).",
   "serverListSponsored": "برعاية",
-  "serverListTop": "أفضل الخوادم"
+  "serverListTop": "أفضل الخوادم",
+  "appVersion": "الإصدار {version}",
+  "updateOutdatedTitle": "تطبيقك قديم",
+  "updateOutdatedBody": "الإصدار {version} متاح. يرجى التحديث ليعمل كل شيء بشكل صحيح.",
+  "navGroupPlay": "اللعب",
+  "navGroupDiscover": "استكشاف",
+  "statusReady": "جاهز",
+  "statusBroadcastingTo": "جارٍ بث {server}",
+  "customizeSubtitleDesktop": "الألوان والمظهر"
 }

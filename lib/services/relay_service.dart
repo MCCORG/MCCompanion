@@ -24,7 +24,11 @@ class RelayService {
 
   static String get base => active.base.replaceAll(RegExp(r'/+$'), '');
 
-  static String get wsBase => base.replaceFirst('https://', 'wss://');
+  static String get wsBase => wsBaseOf(active);
+
+  static String wsBaseOf(RelaySelection relay) => relay.base
+      .replaceAll(RegExp(r'/+$'), '')
+      .replaceFirst('https://', 'wss://');
 
   static String? get forcedRegion {
     final current = selection.value;

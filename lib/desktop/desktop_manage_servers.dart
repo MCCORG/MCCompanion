@@ -49,6 +49,7 @@ class _DesktopManageServersScreenState
           onAddServer: split ? () => _resetForm() : widget.onAddServer,
           onEditServer: split ? _resetForm : widget.onEditServer,
           onListChanged: split ? () => _resetForm() : null,
+          selectedIndex: split ? _editingIndex : null,
         );
         if (!split) return list;
         return Row(

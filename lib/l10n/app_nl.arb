@@ -192,8 +192,6 @@
   "stop": "Stoppen",
   "continueAnyway": "Toch doorgaan",
   "noWifi": "Niet op wifi",
-  "vpnDetected": "VPN gedetecteerd",
-  "vpnActive": "We hebben gedetecteerd dat je VPN actief is.\n\nSchakel je VPN uit voordat je MCCompanion gebruikt, anders bereikt de LAN-uitzending je console mogelijk niet.",
   "mobileActive": "Gedetecteerd: mobiele data\n\nMCCompanion moet zich op hetzelfde netwerk bevinden als je console. Verbind eerst met je wifi of hotspot voordat je doorgaat.",
   "couldNotOpenUrl": "Kon URL niet openen",
   "@couldNotOpenUrl": {
@@ -780,20 +778,7 @@
   "verifyEmailSent": "Verstuurd, kijk in je inbox.",
   "verifyEmailSending": "Versturen…",
   "verifyEmailSend": "Stuur link",
-  "updateAvailableTitle": "Versie {version} is beschikbaar",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "Je draait {current}. Deze versie werkt zichzelf niet bij.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "Downloaden",
-  "updateAvailableDismiss": "Niet nu",
   "serverListSearchHint": "Zoek op naam of adres",
   "serverListEditionAny": "Java en Bedrock",
   "serverListEditionJava": "Alleen Java",
@@ -865,5 +850,13 @@
   "friendInviteAccept": "Accepteren",
   "rpPackTooLarge": "Dit pakket is te groot. Resourcepakketten mogen maximaal 256 MB zijn (uitgepakt 1 GB).",
   "serverListSponsored": "Gesponsord",
-  "serverListTop": "Topservers"
+  "serverListTop": "Topservers",
+  "appVersion": "Versie {version}",
+  "updateOutdatedTitle": "Je app is verouderd",
+  "updateOutdatedBody": "Versie {version} is beschikbaar. Update om alles goed te laten werken.",
+  "navGroupPlay": "Spelen",
+  "navGroupDiscover": "Ontdekken",
+  "statusReady": "Klaar",
+  "statusBroadcastingTo": "Bezig met {server}",
+  "customizeSubtitleDesktop": "Kleuren en uiterlijk"
 }

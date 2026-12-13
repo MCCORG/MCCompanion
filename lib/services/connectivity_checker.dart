@@ -1,6 +1,6 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-enum ConnectivityWarning { none, vpnActive, mobileOnly }
+enum ConnectivityWarning { none, mobileOnly }
 
 class ConnectivityCheckResult {
   final ConnectivityWarning warning;
@@ -15,12 +15,6 @@ class ConnectivityChecker {
       results = await Connectivity().checkConnectivity();
     } catch (_) {
       return const ConnectivityCheckResult(warning: ConnectivityWarning.none);
-    }
-
-    if (results.contains(ConnectivityResult.vpn)) {
-      return const ConnectivityCheckResult(
-        warning: ConnectivityWarning.vpnActive,
-      );
     }
 
     if (results.contains(ConnectivityResult.wifi)) {

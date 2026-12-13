@@ -56,6 +56,8 @@ class LanPipe {
 
   bool get running => _socket != null;
 
+  String? refusedReason;
+
   Future<LanPipeStart> start({
     required String host,
     required int port,
@@ -103,7 +105,7 @@ class LanPipe {
         return LanPipeStart.unsupported;
       }
       if (response.statusCode == 403) {
-        await response.drain<void>();
+        refusedReason = await _refusalReason(response);
         return LanPipeStart.refused;
       }
       if (response.statusCode != 200) {
@@ -128,6 +130,19 @@ class LanPipe {
       logger.error('LAN pipe could not reach the relay: $e');
       return LanPipeStart.relayUnreachable;
     }
+  }
+
+  static Future<String?> _refusalReason(HttpClientResponse response) async {
+    try {
+      final parsed = jsonDecode(
+        await utf8.decodeStream(response).timeout(_openTimeout),
+      );
+      final message = parsed is Map ? parsed['message'] : null;
+      if (message is String && message.trim().isNotEmpty) {
+        return message.trim();
+      }
+    } catch (_) {}
+    return null;
   }
 
   void _onStreamEnd(Completer<bool> ready) {

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../layout/platform.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import '../services/subscription_service.dart';
@@ -204,6 +205,38 @@ class _PaywallScreenState extends State<PaywallScreen> {
                         style: TextStyle(color: AppTheme.textMuted),
                       ),
                     )
+                  else if (useClientLayout(context))
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final t in const [
+                            ('starter', 'Starter', 3),
+                            ('pro', 'Pro', 6),
+                            ('ultra', 'Ultra', 10),
+                          ]) ...[
+                            if (t.$1 != 'starter')
+                              const SizedBox(width: DsSpace.md),
+                            Expanded(
+                              child: _TierCard(
+                                tier: t.$1,
+                                title: t.$2,
+                                slots: t.$3,
+                                package: _packageFor(t.$1, _yearly),
+                                selected: _selectedTier == t.$1,
+                                onTap: () =>
+                                    setState(() => _selectedTier = t.$1),
+                                highlighted: t.$1 == 'pro',
+                                popularLabel: AppLocalizations.of(
+                                  context,
+                                )!.paywallPopular,
+                                vertical: true,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    )
                   else ...[
                     _TierCard(
                       tier: 'starter',
@@ -351,11 +384,15 @@ class _TierCard extends StatelessWidget {
     required this.onTap,
     this.highlighted = false,
     this.popularLabel,
+    this.vertical = false,
   });
+
+  final bool vertical;
 
   @override
   Widget build(BuildContext context) {
     final price = package?.storeProduct.priceString ?? '—';
+    if (vertical) return _buildVertical(context, price);
 
     return GestureDetector(
       onTap: onTap,
@@ -455,6 +492,89 @@ class _TierCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildVertical(BuildContext context, String price) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          padding: const EdgeInsets.all(DsSpace.lg),
+          decoration: BoxDecoration(
+            color: selected
+                ? AppTheme.brand.withValues(alpha: 0.08)
+                : AppTheme.surface,
+            borderRadius: DsRadius.cardR,
+            border: Border.all(
+              color: selected ? AppTheme.brand : AppTheme.borderGray,
+              width: selected ? 1.5 : 1.0,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: TextStyle(
+                        color: AppTheme.textPrimary,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  if (highlighted && popularLabel != null)
+                    Container(
+                      margin: const EdgeInsets.only(right: DsSpace.sm),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 7,
+                        vertical: 2,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppTheme.brand.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        popularLabel!,
+                        style: TextStyle(
+                          color: AppTheme.brand,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  Icon(
+                    selected
+                        ? Icons.check_circle_rounded
+                        : Icons.radio_button_unchecked_rounded,
+                    size: 20,
+                    color: selected ? AppTheme.brand : AppTheme.borderLight,
+                  ),
+                ],
+              ),
+              const SizedBox(height: DsSpace.lg),
+              Text(
+                price,
+                style: TextStyle(
+                  color: AppTheme.textPrimary,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: DsSpace.xs),
+              Text(
+                AppLocalizations.of(context)!.paywallSlotLabel(slots),
+                style: TextStyle(color: AppTheme.textSecondary, fontSize: 12.5),
+              ),
+            ],
+          ),
         ),
       ),
     );

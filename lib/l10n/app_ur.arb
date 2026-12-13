@@ -191,8 +191,6 @@
   "stop": "روکیں",
   "continueAnyway": "پھر بھی جاری رکھیں",
   "noWifi": "Wi‑Fi پر نہیں",
-  "vpnDetected": "VPN کا پتہ چل گیا",
-  "vpnActive": "ہم نے پتہ لگایا ہے کہ آپ کا VPN فعال ہے۔\n\nMCCompanion استعمال کرنے سے پہلے براہ کرم VPN بند کریں، ورنہ LAN براڈکاسٹ آپ کے کنسول تک نہیں پہنچ پائے گی۔",
   "mobileActive": "پتہ چلا: موبائل ڈیٹا\n\nMCCompanion کو آپ کے کنسول کے اسی نیٹ ورک پر ہونا چاہیے۔ آگے بڑھنے سے پہلے اپنے ہوم Wi‑Fi یا ہاٹ اسپاٹ سے جڑیں۔",
   "couldNotOpenUrl": "URL نہیں کھولا جا سکا",
   "@couldNotOpenUrl": {
@@ -1185,20 +1183,7 @@
   "verifyEmailSent": "بھیج دیا گیا، اپنا ان باکس دیکھیں۔",
   "verifyEmailSending": "بھیجا جا رہا ہے…",
   "verifyEmailSend": "لنک بھیجیں",
-  "updateAvailableTitle": "ورژن {version} دستیاب ہے",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "آپ {current} چلا رہے ہیں۔ یہ ورژن خود کو اپ ڈیٹ نہیں کرتا۔",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "ڈاؤن لوڈ کریں",
-  "updateAvailableDismiss": "ابھی نہیں",
   "serverListSearchHint": "نام یا پتے سے تلاش کریں",
   "serverListEditionAny": "Java اور Bedrock",
   "serverListEditionJava": "صرف Java",
@@ -1274,5 +1259,13 @@
   "friendInviteAccept": "قبول کریں",
   "rpPackTooLarge": "یہ پیک بہت بڑا ہے۔ ریسورس پیک زیادہ سے زیادہ 256 MB (ان پیک کرنے پر 1 GB) کا ہو سکتا ہے۔",
   "serverListSponsored": "سپانسر شدہ",
-  "serverListTop": "بہترین سرورز"
+  "serverListTop": "بہترین سرورز",
+  "appVersion": "ورژن {version}",
+  "updateOutdatedTitle": "آپ کی ایپ پرانی ہے",
+  "updateOutdatedBody": "ورژن {version} دستیاب ہے۔ سب کچھ ٹھیک چلانے کے لیے براہ کرم اپ ڈیٹ کریں۔",
+  "navGroupPlay": "کھیلیں",
+  "navGroupDiscover": "دریافت کریں",
+  "statusReady": "تیار",
+  "statusBroadcastingTo": "{server} نشر ہو رہا ہے",
+  "customizeSubtitleDesktop": "رنگ اور ظاہری شکل"
 }

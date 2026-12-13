@@ -194,14 +194,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get active => 'Активно';
 
   @override
-  String get vpnDetected => 'Обнаружен VPN';
-
-  @override
   String get noWifi => 'Нет подключения к Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      'Мы обнаружили, что у вас активен VPN.\n\nПожалуйста, отключите VPN перед использованием MCCompanion, иначе LAN-трансляция может не дойти до вашей консоли.';
 
   @override
   String get mobileActive =>
@@ -1755,20 +1748,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get verifyEmailSend => 'Отправить ссылку';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'Доступна версия $version';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'У вас $current. Эта сборка не обновляется сама.';
-  }
-
-  @override
   String get updateAvailableAction => 'Скачать';
-
-  @override
-  String get updateAvailableDismiss => 'Не сейчас';
 
   @override
   String get serverListSearchHint => 'Поиск по названию или адресу';
@@ -2002,4 +1982,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get serverListTop => 'Лучшие серверы';
+
+  @override
+  String appVersion(String version) {
+    return 'Версия $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Приложение устарело';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'Доступна версия $version. Обновите приложение, чтобы всё работало.';
+  }
+
+  @override
+  String get navGroupPlay => 'Играть';
+
+  @override
+  String get navGroupDiscover => 'Обзор';
+
+  @override
+  String get statusReady => 'Готово';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Трансляция $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Цвета и оформление';
 }

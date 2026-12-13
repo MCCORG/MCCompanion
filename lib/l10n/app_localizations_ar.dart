@@ -190,14 +190,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get active => 'نشط';
 
   @override
-  String get vpnDetected => 'تم اكتشاف VPN';
-
-  @override
   String get noWifi => 'لست متصلاً بشبكة Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      'اكتشفنا أن الـ VPN لديك مفعّل.\n\nيرجى تعطيل الـ VPN قبل استخدام MCCompanion، وإلا فقد لا يصل بث LAN إلى جهازك.';
 
   @override
   String get mobileActive =>
@@ -1750,20 +1743,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get verifyEmailSend => 'إرسال الرابط';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'الإصدار $version متاح الآن';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'أنت تستخدم $current. هذه النسخة لا تُحدّث نفسها.';
-  }
-
-  @override
   String get updateAvailableAction => 'تنزيل';
-
-  @override
-  String get updateAvailableDismiss => 'ليس الآن';
 
   @override
   String get serverListSearchHint => 'ابحث بالاسم أو العنوان';
@@ -1991,4 +1971,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get serverListTop => 'أفضل الخوادم';
+
+  @override
+  String appVersion(String version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'تطبيقك قديم';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'الإصدار $version متاح. يرجى التحديث ليعمل كل شيء بشكل صحيح.';
+  }
+
+  @override
+  String get navGroupPlay => 'اللعب';
+
+  @override
+  String get navGroupDiscover => 'استكشاف';
+
+  @override
+  String get statusReady => 'جاهز';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'جارٍ بث $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'الألوان والمظهر';
 }

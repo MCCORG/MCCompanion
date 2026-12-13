@@ -192,14 +192,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get active => 'सक्रिय';
 
   @override
-  String get vpnDetected => 'VPN पाया गया';
-
-  @override
   String get noWifi => 'Wi‑Fi पर नहीं';
-
-  @override
-  String get vpnActive =>
-      'हमें पता चला है कि आपका VPN सक्रिय है।\n\nMCCompanion का उपयोग करने से पहले कृपया अपना VPN बंद करें, नहीं तो LAN प्रसारण आपके कंसोल तक नहीं पहुंच सकता।';
 
   @override
   String get mobileActive =>
@@ -1767,20 +1760,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get verifyEmailSend => 'लिंक भेजें';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'संस्करण $version उपलब्ध है';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'आप $current चला रहे हैं। यह बिल्ड खुद अपडेट नहीं होता।';
-  }
-
-  @override
   String get updateAvailableAction => 'डाउनलोड करें';
-
-  @override
-  String get updateAvailableDismiss => 'अभी नहीं';
 
   @override
   String get serverListSearchHint => 'नाम या पते से खोजें';
@@ -2014,4 +1994,34 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get serverListTop => 'शीर्ष सर्वर';
+
+  @override
+  String appVersion(String version) {
+    return 'संस्करण $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'आपका ऐप पुराना है';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'संस्करण $version उपलब्ध है। सब कुछ ठीक से चलाने के लिए कृपया अपडेट करें।';
+  }
+
+  @override
+  String get navGroupPlay => 'खेलें';
+
+  @override
+  String get navGroupDiscover => 'खोजें';
+
+  @override
+  String get statusReady => 'तैयार';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '$server प्रसारित हो रहा है';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'रंग और रूप';
 }

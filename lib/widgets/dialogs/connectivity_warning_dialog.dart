@@ -21,15 +21,13 @@ class ConnectivityWarningDialog extends StatelessWidget {
     );
   }
 
-  bool get _isVpn => warning == ConnectivityWarning.vpnActive;
-
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
-    final color = _isVpn ? AppTheme.warning : AppTheme.info;
-    final title = _isVpn ? loc.vpnDetected : loc.noWifi;
-    final body = _isVpn ? loc.vpnActive : loc.mobileActive;
-    final icon = _isVpn ? Icons.vpn_lock_rounded : Icons.wifi_off_rounded;
+    final color = AppTheme.info;
+    final title = loc.noWifi;
+    final body = loc.mobileActive;
+    const icon = Icons.wifi_off_rounded;
 
     return Dialog(
       backgroundColor: Colors.transparent,

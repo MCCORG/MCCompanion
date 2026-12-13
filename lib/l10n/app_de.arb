@@ -191,8 +191,6 @@
   "stop": "Stopp",
   "continueAnyway": "Trotzdem fortfahren",
   "noWifi": "Nicht im WLAN",
-  "vpnDetected": "VPN erkannt",
-  "vpnActive": "Wir haben erkannt, dass dein VPN aktiv ist.\n\nBitte deaktiviere dein VPN, bevor du MCCompanion verwendest, sonst erreicht die LAN-Übertragung deine Konsole möglicherweise nicht.",
   "mobileActive": "Erkannt: Mobile Daten\n\nMCCompanion muss sich im selben Netzwerk wie deine Konsole befinden. Bitte verbinde dich mit deinem WLAN oder Hotspot, bevor du fortfährst.",
   "couldNotOpenUrl": "URL konnte nicht geöffnet werden",
   "@couldNotOpenUrl": {
@@ -1188,20 +1186,7 @@
   "verifyEmailSent": "Gesendet, sieh in deinem Posteingang nach.",
   "verifyEmailSending": "Wird gesendet…",
   "verifyEmailSend": "Link senden",
-  "updateAvailableTitle": "Version {version} ist verfügbar",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "Du nutzt {current}. Diese Version aktualisiert sich nicht selbst.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "Herunterladen",
-  "updateAvailableDismiss": "Später",
   "serverListSearchHint": "Nach Name oder Adresse suchen",
   "serverListEditionAny": "Java und Bedrock",
   "serverListEditionJava": "Nur Java",
@@ -1277,5 +1262,13 @@
   "friendInviteAccept": "Annehmen",
   "rpPackTooLarge": "Dieses Pack ist zu groß. Ressourcenpakete dürfen höchstens 256 MB groß sein (entpackt 1 GB).",
   "serverListSponsored": "Gesponsert",
-  "serverListTop": "Top-Server"
+  "serverListTop": "Top-Server",
+  "appVersion": "Version {version}",
+  "updateOutdatedTitle": "Deine App ist veraltet",
+  "updateOutdatedBody": "Version {version} ist verfügbar. Bitte aktualisiere, damit alles funktioniert.",
+  "navGroupPlay": "Spielen",
+  "navGroupDiscover": "Entdecken",
+  "statusReady": "Bereit",
+  "statusBroadcastingTo": "Sendet {server}",
+  "customizeSubtitleDesktop": "Farben und Aussehen"
 }

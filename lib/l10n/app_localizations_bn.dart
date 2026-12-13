@@ -192,14 +192,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get active => 'সক্রিয়';
 
   @override
-  String get vpnDetected => 'VPN শনাক্ত হয়েছে';
-
-  @override
   String get noWifi => 'Wi‑Fi এ নেই';
-
-  @override
-  String get vpnActive =>
-      'আমরা শনাক্ত করেছি যে আপনার VPN সক্রিয় আছে।\n\nMCCompanion ব্যবহার করার আগে অনুগ্রহ করে VPN বন্ধ করুন, নইলে LAN সম্প্রচার আপনার কনসোলে পৌঁছাতে নাও পারে।';
 
   @override
   String get mobileActive =>
@@ -1761,20 +1754,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get verifyEmailSend => 'লিংক পাঠান';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'সংস্করণ $version এসেছে';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'আপনি $current চালাচ্ছেন। এই বিল্ড নিজে থেকে আপডেট হয় না।';
-  }
-
-  @override
   String get updateAvailableAction => 'ডাউনলোড';
-
-  @override
-  String get updateAvailableDismiss => 'এখন নয়';
 
   @override
   String get serverListSearchHint => 'নাম বা ঠিকানা দিয়ে খুঁজুন';
@@ -2006,4 +1986,34 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get serverListTop => 'সেরা সার্ভার';
+
+  @override
+  String appVersion(String version) {
+    return 'সংস্করণ $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'আপনার অ্যাপটি পুরনো';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'সংস্করণ $version উপলব্ধ। সবকিছু ঠিকমতো চালাতে অনুগ্রহ করে আপডেট করুন।';
+  }
+
+  @override
+  String get navGroupPlay => 'খেলুন';
+
+  @override
+  String get navGroupDiscover => 'আবিষ্কার';
+
+  @override
+  String get statusReady => 'প্রস্তুত';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '$server সম্প্রচার হচ্ছে';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'রং ও চেহারা';
 }

@@ -189,49 +189,36 @@ class _PlayerLookupScreenState extends State<PlayerLookupScreen>
           subtitle: loc.playerLookupSubtitle,
         ),
         Expanded(
-          child: idle
-              ? Center(
-                  child: SingleChildScrollView(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 520),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          DsEmptyState(
-                            icon: Icons.person_search_rounded,
-                            title: loc.featureLabelLookup,
-                            message: loc.playerLookupSubtitle,
-                          ),
-                          const SizedBox(height: DsSpace.lg),
-                          _searchRow(loc),
-                          _recentChips(loc),
-                        ],
-                      ),
-                    ),
-                  ),
-                )
-              : SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(
-                    DsSpace.gutter,
-                    0,
-                    DsSpace.gutter,
-                    DsSpace.xxxl + BarInset.of(context),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Align(
-                        alignment: Alignment.topLeft,
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 560),
-                          child: _searchRow(loc),
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              DsSpace.gutter,
+              0,
+              DsSpace.gutter,
+              DsSpace.xxxl + BarInset.of(context),
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 760),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _searchRow(loc),
+                    _recentChips(loc),
+                    _results(),
+                    if (idle)
+                      Padding(
+                        padding: const EdgeInsets.only(top: DsSpace.xxxl),
+                        child: DsEmptyState(
+                          icon: Icons.person_search_rounded,
+                          title: loc.featureLabelLookup,
+                          message: loc.playerLookupSubtitle,
                         ),
                       ),
-                      _results(),
-                      _recentChips(loc),
-                    ],
-                  ),
+                  ],
                 ),
+              ),
+            ),
+          ),
         ),
       ],
     );

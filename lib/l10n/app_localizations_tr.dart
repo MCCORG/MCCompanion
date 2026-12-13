@@ -193,14 +193,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get active => 'Aktif';
 
   @override
-  String get vpnDetected => 'VPN Tespit Edildi';
-
-  @override
   String get noWifi => 'Wi‑Fi\'a bağlı değil';
-
-  @override
-  String get vpnActive =>
-      'VPN\'inizin etkin olduğunu tespit ettik.\n\nLütfen MCCompanion\'i kullanmadan önce VPN\'inizi devre dışı bırakın, aksi halde LAN yayını konsolunuza ulaşmayabilir.';
 
   @override
   String get mobileActive =>
@@ -1752,20 +1745,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get verifyEmailSend => 'Bağlantı gönder';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'Sürüm $version yayınlandı';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'Şu an $current sürümündesiniz. Bu sürüm kendini güncellemez.';
-  }
-
-  @override
   String get updateAvailableAction => 'İndir';
-
-  @override
-  String get updateAvailableDismiss => 'Şimdi değil';
 
   @override
   String get serverListSearchHint => 'Ada veya adrese göre ara';
@@ -1998,4 +1978,34 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get serverListTop => 'En iyi sunucular';
+
+  @override
+  String appVersion(String version) {
+    return 'Sürüm $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Uygulamanız güncel değil';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return '$version sürümü mevcut. Her şeyin çalışması için lütfen güncelleyin.';
+  }
+
+  @override
+  String get navGroupPlay => 'Oyna';
+
+  @override
+  String get navGroupDiscover => 'Keşfet';
+
+  @override
+  String get statusReady => 'Hazır';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '$server yayınlanıyor';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Renkler ve görünüm';
 }

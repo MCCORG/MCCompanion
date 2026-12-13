@@ -193,14 +193,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get active => 'Aktif';
 
   @override
-  String get vpnDetected => 'VPN terdeteksi';
-
-  @override
   String get noWifi => 'Tidak di Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      'Kami mendeteksi VPN Anda aktif.\n\nMatikan VPN sebelum menggunakan MCCompanion, jika tidak siaran LAN mungkin tidak akan mencapai konsol Anda.';
 
   @override
   String get mobileActive =>
@@ -1761,20 +1754,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get verifyEmailSend => 'Kirim tautan';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'Versi $version sudah tersedia';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'Kamu memakai $current. Versi ini tidak memperbarui dirinya sendiri.';
-  }
-
-  @override
   String get updateAvailableAction => 'Unduh';
-
-  @override
-  String get updateAvailableDismiss => 'Nanti saja';
 
   @override
   String get serverListSearchHint => 'Cari berdasarkan nama atau alamat';
@@ -2006,4 +1986,34 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get serverListTop => 'Server teratas';
+
+  @override
+  String appVersion(String version) {
+    return 'Versi $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Aplikasi Anda sudah usang';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'Versi $version tersedia. Silakan perbarui agar semuanya tetap berfungsi.';
+  }
+
+  @override
+  String get navGroupPlay => 'Main';
+
+  @override
+  String get navGroupDiscover => 'Jelajahi';
+
+  @override
+  String get statusReady => 'Siap';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Menyiarkan $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Warna dan tampilan';
 }

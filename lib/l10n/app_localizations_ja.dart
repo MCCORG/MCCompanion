@@ -190,14 +190,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get active => 'アクティブ';
 
   @override
-  String get vpnDetected => 'VPN が検出されました';
-
-  @override
   String get noWifi => 'Wi‑Fi に接続されていません';
-
-  @override
-  String get vpnActive =>
-      'VPN が有効になっていることを検出しました。\n\nMCCompanion を使用する前に VPN を無効にしてください。そうしないと、LAN ブロードキャストがコンソールに届かない可能性があります。';
 
   @override
   String get mobileActive =>
@@ -1704,20 +1697,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get verifyEmailSend => 'リンクを送信';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'バージョン $version が公開されました';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return '現在は $current です。このビルドは自動更新されません。';
-  }
-
-  @override
   String get updateAvailableAction => 'ダウンロード';
-
-  @override
-  String get updateAvailableDismiss => '後で';
 
   @override
   String get serverListSearchHint => '名前またはアドレスで検索';
@@ -1942,4 +1922,34 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get serverListTop => 'トップサーバー';
+
+  @override
+  String appVersion(String version) {
+    return 'バージョン $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'アプリが古くなっています';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'バージョン $version が利用可能です。正しく動作させるためにアップデートしてください。';
+  }
+
+  @override
+  String get navGroupPlay => 'プレイ';
+
+  @override
+  String get navGroupDiscover => '見つける';
+
+  @override
+  String get statusReady => '準備完了';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '$server を配信中';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'カラーと外観';
 }

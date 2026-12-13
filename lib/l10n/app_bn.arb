@@ -191,8 +191,6 @@
   "stop": "বন্ধ করুন",
   "continueAnyway": "তবুও চালিয়ে যান",
   "noWifi": "Wi‑Fi এ নেই",
-  "vpnDetected": "VPN শনাক্ত হয়েছে",
-  "vpnActive": "আমরা শনাক্ত করেছি যে আপনার VPN সক্রিয় আছে।\n\nMCCompanion ব্যবহার করার আগে অনুগ্রহ করে VPN বন্ধ করুন, নইলে LAN সম্প্রচার আপনার কনসোলে পৌঁছাতে নাও পারে।",
   "mobileActive": "শনাক্ত হয়েছে: মোবাইল ডেটা\n\nMCCompanion কে আপনার কনসোলের একই নেটওয়ার্কে থাকতে হবে। চালিয়ে যাওয়ার আগে আপনার হোম Wi‑Fi বা হটস্পটে সংযুক্ত হোন।",
   "couldNotOpenUrl": "URL খোলা যায়নি",
   "@couldNotOpenUrl": {
@@ -1188,20 +1186,7 @@
   "verifyEmailSent": "পাঠানো হয়েছে, ইনবক্স দেখুন।",
   "verifyEmailSending": "পাঠানো হচ্ছে…",
   "verifyEmailSend": "লিংক পাঠান",
-  "updateAvailableTitle": "সংস্করণ {version} এসেছে",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "আপনি {current} চালাচ্ছেন। এই বিল্ড নিজে থেকে আপডেট হয় না।",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "ডাউনলোড",
-  "updateAvailableDismiss": "এখন নয়",
   "serverListSearchHint": "নাম বা ঠিকানা দিয়ে খুঁজুন",
   "serverListEditionAny": "Java এবং Bedrock",
   "serverListEditionJava": "শুধু Java",
@@ -1277,5 +1262,13 @@
   "friendInviteAccept": "গ্রহণ করুন",
   "rpPackTooLarge": "এই প্যাকটি খুব বড়। রিসোর্স প্যাক সর্বোচ্চ 256 MB হতে পারে (আনপ্যাক করার পর 1 GB)।",
   "serverListSponsored": "স্পনসর করা",
-  "serverListTop": "সেরা সার্ভার"
+  "serverListTop": "সেরা সার্ভার",
+  "appVersion": "সংস্করণ {version}",
+  "updateOutdatedTitle": "আপনার অ্যাপটি পুরনো",
+  "updateOutdatedBody": "সংস্করণ {version} উপলব্ধ। সবকিছু ঠিকমতো চালাতে অনুগ্রহ করে আপডেট করুন।",
+  "navGroupPlay": "খেলুন",
+  "navGroupDiscover": "আবিষ্কার",
+  "statusReady": "প্রস্তুত",
+  "statusBroadcastingTo": "{server} সম্প্রচার হচ্ছে",
+  "customizeSubtitleDesktop": "রং ও চেহারা"
 }

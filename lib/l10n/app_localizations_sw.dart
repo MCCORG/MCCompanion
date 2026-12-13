@@ -192,14 +192,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get active => 'Inatumika';
 
   @override
-  String get vpnDetected => 'VPN imegunduliwa';
-
-  @override
   String get noWifi => 'Haupo kwenye Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      'Tumegundua kuwa VPN yako imewashwa.\n\nTafadhali izime kabla ya kutumia MCCompanion, la sivyo matangazo ya LAN yanaweza yasifikie konsoli yako.';
 
   @override
   String get mobileActive =>
@@ -1774,20 +1767,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get verifyEmailSend => 'Tuma kiungo';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'Toleo $version limetoka';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'Unatumia $current. Toleo hili halijisasishi lenyewe.';
-  }
-
-  @override
   String get updateAvailableAction => 'Pakua';
-
-  @override
-  String get updateAvailableDismiss => 'Si sasa';
 
   @override
   String get serverListSearchHint => 'Tafuta kwa jina au anwani';
@@ -2022,4 +2002,34 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get serverListTop => 'Seva bora';
+
+  @override
+  String appVersion(String version) {
+    return 'Toleo $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Programu yako imepitwa na wakati';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'Toleo $version linapatikana. Tafadhali sasisha ili kila kitu kifanye kazi.';
+  }
+
+  @override
+  String get navGroupPlay => 'Cheza';
+
+  @override
+  String get navGroupDiscover => 'Gundua';
+
+  @override
+  String get statusReady => 'Tayari';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Inatangaza $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Rangi na mwonekano';
 }

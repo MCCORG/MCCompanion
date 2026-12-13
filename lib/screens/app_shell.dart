@@ -47,11 +47,11 @@ import '../desktop/desktop_feedback.dart';
 import '../desktop/desktop_how_to.dart';
 import '../desktop/desktop_manage_servers.dart';
 import '../desktop/desktop_support.dart';
-import '../desktop/shell/client_context_panel.dart';
 import '../layout/platform.dart';
 import '../mobile/shell/mobile_shell.dart';
 import '../desktop/shell/client_models.dart';
-import '../desktop/shell/client_rail.dart';
+import '../desktop/shell/client_shortcuts.dart';
+import '../desktop/shell/client_sidebar.dart';
 import '../desktop/shell/client_shell.dart';
 import '../desktop/shell/client_status_bar.dart';
 import '../desktop/desktop_server_list.dart';
@@ -127,6 +127,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   int? _editingServerIndex;
 
   final GlobalKey<NavigatorState> _desktopNavKey = GlobalKey<NavigatorState>();
+
+  late final _DesktopNavGuard _desktopNavGuard = _DesktopNavGuard(
+    () => _desktopNavKey.currentState,
+  );
 
   NavigatorState get _contentNavigator =>
       _desktopNavKey.currentState ?? Navigator.of(context);
@@ -337,6 +341,19 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   }
 
   Future<T?> _showSheet<T>(Widget content) {
+    if (_isDesktop) {
+      return showDialog<T>(
+        context: context,
+        useRootNavigator: true,
+        barrierColor: Colors.black.withValues(alpha: 0.45),
+        builder: (_) => Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          insetPadding: const EdgeInsets.all(32),
+          child: content,
+        ),
+      );
+    }
     return showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
@@ -506,112 +523,131 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     _goTo(_pageProfile);
   }
 
-  String? get _clientSectionId => switch (_pageIndex) {
-    _pageConnector ||
-    _pageManageServers ||
-    _pageAddEditServer ||
-    _pageResourcePack ||
-    _pageHowTo => 'connector',
-    _pagePartners => 'servers',
+  String? get _clientActiveId => switch (_pageIndex) {
+    _pageConnector || _pageManageServers || _pageAddEditServer => 'connector',
+    _pageResourcePack => 'resource_pack',
+    _pagePartners => 'server_list',
     _pageServerTracker => 'tracker',
     _pagePlayerLookup => 'lookup',
     _pageProfile => 'profile',
-    _pageCustomize => 'customize',
-    _pageSupport => 'support',
-    _pageFeedback => 'feedback',
+    _pageCustomize => 'settings',
+    _pageHowTo || _pageSupport || _pageFeedback => 'help',
     _ => null,
   };
 
-  String? get _clientItemId => switch (_pageIndex) {
-    _pageConnector => 'connector',
-    _pageManageServers || _pageAddEditServer => 'servers',
-    _pageResourcePack => 'resource_pack',
-    _pageHowTo => 'howto',
-    _ => null,
-  };
-
-  List<ClientSection> _clientSections(AppLocalizations loc) => [
-    ClientSection(
-      id: 'connector',
-      icon: Icons.play_arrow_rounded,
-      label: loc.featureLabelConnector,
-      onTap: () => _goTo(_pageConnector),
+  List<ClientNavGroup> _clientGroups(AppLocalizations loc) => [
+    ClientNavGroup(
+      label: loc.navGroupPlay,
       items: [
-        ClientSectionItem(
+        ClientNavItem(
           id: 'connector',
+          icon: Icons.play_arrow_rounded,
           label: loc.featureLabelConnector,
           onTap: () => _goTo(_pageConnector),
         ),
-        ClientSectionItem(
-          id: 'servers',
-          label: loc.manageServers,
-          onTap: _openManageServers,
-        ),
-        ClientSectionItem(
+        ClientNavItem(
           id: 'resource_pack',
+          icon: Icons.extension_outlined,
           label: loc.rpScreenTitle,
           onTap: _openResourcePack,
         ),
-        ClientSectionItem(
-          id: 'howto',
-          label: loc.howToUseMenu,
-          onTap: _showHowToSheet,
+      ],
+    ),
+    ClientNavGroup(
+      label: loc.navGroupDiscover,
+      items: [
+        ClientNavItem(
+          id: 'server_list',
+          icon: Icons.dns_outlined,
+          label: loc.featureLabelPartners,
+          onTap: () => _goTo(_pagePartners),
+        ),
+        ClientNavItem(
+          id: 'tracker',
+          icon: Icons.monitor_heart_outlined,
+          label: loc.featureLabelTracker,
+          onTap: () => _goTo(_pageServerTracker),
+        ),
+        ClientNavItem(
+          id: 'lookup',
+          icon: Icons.person_search_outlined,
+          label: loc.featureLabelLookup,
+          onTap: () => _goTo(_pagePlayerLookup),
         ),
       ],
     ),
-    ClientSection(
-      id: 'servers',
-      icon: Icons.dns_rounded,
-      label: loc.featureLabelPartners,
-      onTap: () => _goTo(_pagePartners),
+  ];
+
+  List<ClientMenu> _clientMenus(AppLocalizations loc) => [
+    ClientMenu(
+      id: 'help',
+      icon: Icons.help_outline_rounded,
+      label: loc.sectionHelp,
+      entries: [
+        ClientMenuEntry(
+          icon: Icons.lightbulb_outline_rounded,
+          label: loc.howToUseMenu,
+          onTap: _showHowToSheet,
+        ),
+        ClientMenuEntry(
+          icon: Icons.support_agent_rounded,
+          label: loc.support,
+          onTap: () => _goTo(_pageSupport),
+        ),
+        ClientMenuEntry(
+          icon: Icons.chat_bubble_outline_rounded,
+          label: loc.feedbackTileTitle,
+          onTap: () => _goTo(_pageFeedback),
+        ),
+        ClientMenuEntry(
+          icon: Icons.discord,
+          label: loc.discord,
+          onTap: () => navigationController.openDiscord(context),
+        ),
+        ClientMenuEntry(
+          icon: Icons.language_rounded,
+          label: loc.website,
+          onTap: () => navigationController.openWebsite(context),
+        ),
+        ClientMenuEntry(
+          icon: Icons.info_outline_rounded,
+          label: loc.info,
+          onTap: _showInfoSheet,
+        ),
+      ],
     ),
-    ClientSection(
-      id: 'tracker',
-      icon: Icons.monitor_heart_rounded,
-      label: loc.featureLabelTracker,
-      onTap: () => _goTo(_pageServerTracker),
-    ),
-    ClientSection(
-      id: 'lookup',
-      icon: Icons.search_rounded,
-      label: loc.featureLabelLookup,
-      onTap: () => _goTo(_pagePlayerLookup),
+    ClientMenu(
+      id: 'settings',
+      icon: Icons.settings_outlined,
+      label: loc.sectionSettings,
+      entries: [
+        ClientMenuEntry(
+          icon: Icons.tune_rounded,
+          label: loc.customizeLabel,
+          hint: ClientShortcuts.settingsHint,
+          onTap: () => _goTo(_pageCustomize),
+        ),
+        ClientMenuEntry(
+          icon: Icons.translate_rounded,
+          label: loc.changeLanguage,
+          onTap: () => navigationController.showLanguageDialog(context),
+        ),
+        ClientMenuEntry(
+          icon: Icons.settings_ethernet_rounded,
+          label: loc.relay,
+          onTap: _showMoreSheet,
+        ),
+      ],
     ),
   ];
 
-  List<ClientSection> _clientFooter(AppLocalizations loc) => [
-    ClientSection(
-      id: 'relay',
-      icon: Icons.settings_ethernet_rounded,
-      label: loc.relay,
-      onTap: _showMoreSheet,
-    ),
-    ClientSection(
-      id: 'customize',
-      icon: Icons.tune_rounded,
-      label: loc.customizeLabel,
-      onTap: () => _goTo(_pageCustomize),
-    ),
-    ClientSection(
-      id: 'support',
-      icon: Icons.help_outline_rounded,
-      label: loc.support,
-      onTap: () => _goTo(_pageSupport),
-    ),
-    ClientSection(
-      id: 'feedback',
-      icon: Icons.chat_bubble_outline_rounded,
-      label: loc.feedbackTileTitle,
-      onTap: () => _goTo(_pageFeedback),
-    ),
-    ClientSection(
-      id: 'profile',
-      icon: Icons.person_rounded,
-      label: loc.navProfile,
-      onTap: _openProfile,
-      badge: SocialBadge.pendingRequests.value,
-    ),
-  ];
+  ClientNavItem _clientProfile(AppLocalizations loc) => ClientNavItem(
+    id: 'profile',
+    icon: Icons.account_circle_outlined,
+    label: loc.navProfile,
+    onTap: _openProfile,
+    badge: SocialBadge.pendingRequests.value,
+  );
 
   VoidCallback _navCallbackFor(AppFeature feature) => switch (feature) {
     AppFeature.connector => () => _goTo(_pageConnector),
@@ -1136,8 +1172,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     );
   }
 
-  static const double _desktopNavWidth =
-      ClientRail.width + ClientContextPanel.width;
+  static const double _desktopNavWidth = ClientSidebar.width;
   static const double _desktopStatusWidth = 340;
   static const double _desktopMinContentWidth = 480;
 
@@ -1156,10 +1191,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
             Scaffold(
               backgroundColor: Colors.transparent,
               body: ClientShell(
-                sections: _clientSections(loc),
-                footer: _clientFooter(loc),
-                activeSectionId: _clientSectionId,
-                activeItemId: _clientItemId,
+                groups: _clientGroups(loc),
+                menus: _clientMenus(loc),
+                profile: _clientProfile(loc),
+                activeId: _clientActiveId,
+                onSettings: () => _goTo(_pageCustomize),
                 content: Column(
                   children: [
                     const UpdateBanner(),
@@ -1167,6 +1203,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                       child: ClipRect(
                         child: Navigator(
                           key: _desktopNavKey,
+                          observers: [_desktopNavGuard],
                           onGenerateRoute: (settings) => MaterialPageRoute(
                             settings: settings,
                             builder: (_) => ValueListenableBuilder<int>(
@@ -1291,5 +1328,22 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       onCopyLogs: _copyLogs,
       onClose: navigationController.hideConsole,
     );
+  }
+}
+
+class _DesktopNavGuard extends NavigatorObserver {
+  final NavigatorState? Function() navigatorOf;
+
+  _DesktopNavGuard(this.navigatorOf);
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    if (previousRoute != null) return;
+    scheduleMicrotask(() {
+      final nav = navigatorOf();
+      if (nav != null && nav.mounted && !nav.canPop()) {
+        nav.pushNamed('/');
+      }
+    });
   }
 }

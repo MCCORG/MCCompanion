@@ -380,6 +380,17 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
         children: [
           DsHeader(
             title: l.rpScreenTitle,
+            actions: useClientLayout(context) && _loaded
+                ? [
+                    SizedBox(
+                      width: 320,
+                      child: RpTabBar(
+                        mode: _mode,
+                        onSelect: (m) => setState(() => _mode = m),
+                      ),
+                    ),
+                  ]
+                : const [],
             leading: useClientLayout(context)
                 ? null
                 : DsIconButton(
@@ -415,9 +426,6 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
   }
 
   static const double _desktopSplitWidth = 900;
-  static const double _filterColumnWidth = 320;
-  static const double _paneContentWidth = 720;
-  static const double _mergerWidth = 900;
 
   Widget _buildSingleColumn(AppLocalizations l, bool showControls) {
     return SingleChildScrollView(
@@ -506,93 +514,55 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
   };
 
   Widget _buildDesktop(AppLocalizations l, bool showControls) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final main = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(
-          width: _filterColumnWidth,
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              DsSpace.gutter,
-              20,
-              DsSpace.lg,
-              DsSpace.xxxl,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _buildActiveBanner(),
-                const SizedBox(height: DsSpace.lg),
-                _buildDesktopTabs(l),
-                const SizedBox(height: DsSpace.sm),
-                RpTabInfoBox(text: _tabInfo(l)),
-              ],
-            ),
-          ),
-        ),
-        Container(width: 1, color: DsColor.line),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              DsSpace.lg,
-              20,
-              DsSpace.gutter,
-              32,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (_mode == RpInputMode.upload)
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: _paneContentWidth,
-                      ),
-                      child: _buildUploadSection(l, showInfo: false),
-                    ),
-                  ),
-                Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: _mergerWidth),
-                    child: _buildMerger(),
-                  ),
-                ),
-                if (showControls) ...[
-                  const SizedBox(height: 28),
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: _paneContentWidth,
-                      ),
-                      child: RpInfoSection(showDialog: _showDialog),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
+        _buildActiveBanner(),
+        const SizedBox(height: DsSpace.lg),
+        RpTabInfoBox(text: _tabInfo(l)),
+        const SizedBox(height: DsSpace.lg),
+        if (_mode == RpInputMode.upload)
+          _buildUploadSection(l, showInfo: false),
+        _buildMerger(),
       ],
     );
-  }
-
-  Widget _buildDesktopTabs(AppLocalizations l) {
-    Widget tab(RpInputMode mode, String label, IconData icon) => Padding(
-      padding: const EdgeInsets.only(bottom: DsSpace.sm),
-      child: DsButton(
-        label: label,
-        icon: icon,
-        expand: true,
-        tone: _mode == mode ? DsButtonTone.accent : DsButtonTone.quiet,
-        onPressed: () => setState(() => _mode = mode),
-      ),
-    );
-
-    return Column(
-      children: [
-        tab(RpInputMode.upload, l.rpUploadTab, Icons.upload_rounded),
-        tab(RpInputMode.merge, l.rpMergerTitle, Icons.merge_rounded),
-      ],
+    return LayoutBuilder(
+      builder: (context, box) {
+        final side = box.maxWidth >= 1040;
+        return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(
+            DsSpace.xl,
+            0,
+            DsSpace.xl,
+            DsSpace.xxxl,
+          ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1180),
+              child: side
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: main),
+                        const SizedBox(width: DsSpace.xl),
+                        SizedBox(
+                          width: 320,
+                          child: RpInfoSection(showDialog: _showDialog),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        main,
+                        const SizedBox(height: 28),
+                        RpInfoSection(showDialog: _showDialog),
+                      ],
+                    ),
+            ),
+          ),
+        );
+      },
     );
   }
 

@@ -191,8 +191,6 @@
   "stop": "Остановить",
   "continueAnyway": "Продолжить в любом случае",
   "noWifi": "Нет подключения к Wi‑Fi",
-  "vpnDetected": "Обнаружен VPN",
-  "vpnActive": "Мы обнаружили, что у вас активен VPN.\n\nПожалуйста, отключите VPN перед использованием MCCompanion, иначе LAN-трансляция может не дойти до вашей консоли.",
   "mobileActive": "Обнаружено: мобильные данные\n\nMCCompanion должен быть в той же сети, что и ваша консоль. Перед продолжением подключитесь к домашнему Wi‑Fi или точке доступа.",
   "couldNotOpenUrl": "Не удалось открыть URL",
   "@couldNotOpenUrl": {
@@ -1188,20 +1186,7 @@
   "verifyEmailSent": "Отправлено, проверьте почту.",
   "verifyEmailSending": "Отправка…",
   "verifyEmailSend": "Отправить ссылку",
-  "updateAvailableTitle": "Доступна версия {version}",
-  "@updateAvailableTitle": {
-    "placeholders": {
-      "version": {}
-    }
-  },
-  "updateAvailableBody": "У вас {current}. Эта сборка не обновляется сама.",
-  "@updateAvailableBody": {
-    "placeholders": {
-      "current": {}
-    }
-  },
   "updateAvailableAction": "Скачать",
-  "updateAvailableDismiss": "Не сейчас",
   "serverListSearchHint": "Поиск по названию или адресу",
   "serverListEditionAny": "Java и Bedrock",
   "serverListEditionJava": "Только Java",
@@ -1277,5 +1262,13 @@
   "friendInviteAccept": "Принять",
   "rpPackTooLarge": "Этот пакет слишком большой. Пакет ресурсов может весить не более 256 МБ (1 ГБ в распакованном виде).",
   "serverListSponsored": "Спонсоры",
-  "serverListTop": "Лучшие серверы"
+  "serverListTop": "Лучшие серверы",
+  "appVersion": "Версия {version}",
+  "updateOutdatedTitle": "Приложение устарело",
+  "updateOutdatedBody": "Доступна версия {version}. Обновите приложение, чтобы всё работало.",
+  "navGroupPlay": "Играть",
+  "navGroupDiscover": "Обзор",
+  "statusReady": "Готово",
+  "statusBroadcastingTo": "Трансляция {server}",
+  "customizeSubtitleDesktop": "Цвета и оформление"
 }

@@ -195,18 +195,24 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            DsSpace.xl,
-            DsSpace.xl,
-            DsSpace.xl,
-            DsSpace.md,
+        Container(
+          constraints: const BoxConstraints(minHeight: 64),
+          margin: const EdgeInsets.only(bottom: DsSpace.md),
+          padding: const EdgeInsets.symmetric(
+            horizontal: DsSpace.xl,
+            vertical: DsSpace.sm,
+          ),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: DsColor.line)),
           ),
           child: Row(
             children: [
               Expanded(
                 flex: 3,
-                child: Text(l.featureLabelPartners, style: DsType.title),
+                child: Text(
+                  l.featureLabelPartners,
+                  style: DsType.title.copyWith(fontSize: 18),
+                ),
               ),
               const SizedBox(width: DsSpace.md),
               Flexible(
@@ -425,16 +431,23 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
                   children: [
                     _icon(server, 26),
                     const SizedBox(width: DsSpace.md - 2),
-                    Flexible(
-                      flex: 3,
-                      child: Text(server.name, style: DsType.bodyStrong),
-                    ),
-                    const SizedBox(width: DsSpace.md),
-                    Flexible(
-                      flex: 2,
-                      child: Text(
-                        '${server.host}:${server.port}',
-                        style: DsType.caption,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            server.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: DsType.bodyStrong,
+                          ),
+                          Text(
+                            '${server.host}:${server.port}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: DsType.caption.copyWith(fontSize: 11.5),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -447,6 +460,8 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
                     message: server.version ?? '',
                     child: Text(
                       _shortVersion(server.version),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: DsType.caption,
                     ),
                   ),

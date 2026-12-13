@@ -194,14 +194,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get active => 'Actif';
 
   @override
-  String get vpnDetected => 'VPN détecté';
-
-  @override
   String get noWifi => 'Pas en Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      'Nous avons détecté que votre VPN est actif.\n\nVeuillez le désactiver avant d\'utiliser MCCompanion, sinon la diffusion LAN risque de ne pas atteindre votre console.';
 
   @override
   String get mobileActive =>
@@ -1759,20 +1752,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get verifyEmailSend => 'Envoyer le lien';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return 'La version $version est disponible';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return 'Vous utilisez $current. Cette version ne se met pas à jour toute seule.';
-  }
-
-  @override
   String get updateAvailableAction => 'Télécharger';
-
-  @override
-  String get updateAvailableDismiss => 'Plus tard';
 
   @override
   String get serverListSearchHint => 'Rechercher par nom ou adresse';
@@ -2010,4 +1990,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get serverListTop => 'Meilleurs serveurs';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => 'Votre application est obsolète';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return 'La version $version est disponible. Mettez à jour pour que tout fonctionne.';
+  }
+
+  @override
+  String get navGroupPlay => 'Jouer';
+
+  @override
+  String get navGroupDiscover => 'Découvrir';
+
+  @override
+  String get statusReady => 'Prêt';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return 'Diffusion de $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => 'Couleurs et apparence';
 }

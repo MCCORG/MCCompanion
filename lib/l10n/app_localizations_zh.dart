@@ -190,14 +190,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get active => '活动中';
 
   @override
-  String get vpnDetected => '检测到 VPN';
-
-  @override
   String get noWifi => '未连接到 Wi‑Fi';
-
-  @override
-  String get vpnActive =>
-      '我们检测到您的 VPN 已开启。\n\n请先关闭 VPN 再使用 MCCompanion，否则局域网广播可能无法到达您的主机。';
 
   @override
   String get mobileActive =>
@@ -1690,20 +1683,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get verifyEmailSend => '发送链接';
 
   @override
-  String updateAvailableTitle(Object version) {
-    return '版本 $version 已发布';
-  }
-
-  @override
-  String updateAvailableBody(Object current) {
-    return '你正在使用 $current，此版本不会自动更新。';
-  }
-
-  @override
   String get updateAvailableAction => '下载';
-
-  @override
-  String get updateAvailableDismiss => '以后再说';
 
   @override
   String get serverListSearchHint => '按名称或地址搜索';
@@ -1927,4 +1907,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get serverListTop => '热门服务器';
+
+  @override
+  String appVersion(String version) {
+    return '版本 $version';
+  }
+
+  @override
+  String get updateOutdatedTitle => '你的应用已过时';
+
+  @override
+  String updateOutdatedBody(String version) {
+    return '版本 $version 已发布。请更新以确保一切正常运行。';
+  }
+
+  @override
+  String get navGroupPlay => '游玩';
+
+  @override
+  String get navGroupDiscover => '发现';
+
+  @override
+  String get statusReady => '就绪';
+
+  @override
+  String statusBroadcastingTo(String server) {
+    return '正在广播 $server';
+  }
+
+  @override
+  String get customizeSubtitleDesktop => '颜色和外观';
 }
