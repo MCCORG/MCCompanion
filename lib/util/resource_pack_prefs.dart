@@ -79,6 +79,14 @@ class ResourcePackPrefs {
     } catch (_) {}
   }
 
+  /// Stores a pack the user just uploaded and turns it on. Uploading a pack
+  /// is an explicit request to use it, so it must not inherit a toggle that
+  /// was off (or locked) while no pack was configured.
+  static Future<void> saveUploadedPack({
+    required String url,
+    required String filename,
+  }) => save(url: url, enabled: true, filename: filename, isUpload: true);
+
   static Future<void> clear() async {
     try {
       final prefs = await SharedPreferences.getInstance();
