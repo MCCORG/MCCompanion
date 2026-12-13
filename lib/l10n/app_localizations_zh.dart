@@ -1937,4 +1937,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => '颜色和外观';
+
+  @override
+  String get trackerLast24h => '过去 24 小时';
+
+  @override
+  String get trackerLast30Days => '过去 30 天';
+
+  @override
+  String get trackerAverage30d => '30 天平均';
 }

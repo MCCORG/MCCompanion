@@ -1952,4 +1952,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'カラーと外観';
+
+  @override
+  String get trackerLast24h => '過去24時間';
+
+  @override
+  String get trackerLast30Days => '過去30日間';
+
+  @override
+  String get trackerAverage30d => '30日平均';
 }

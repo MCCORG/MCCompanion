@@ -1270,5 +1270,8 @@
   "navGroupDiscover": "Descubrir",
   "statusReady": "Listo",
   "statusBroadcastingTo": "Transmitiendo {server}",
-  "customizeSubtitleDesktop": "Colores y apariencia"
+  "customizeSubtitleDesktop": "Colores y apariencia",
+  "trackerLast24h": "Últimas 24 horas",
+  "trackerLast30Days": "Últimos 30 días",
+  "trackerAverage30d": "Prom. 30 d"
 }

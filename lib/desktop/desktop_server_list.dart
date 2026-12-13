@@ -469,7 +469,7 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
               SizedBox(
                 width: 84,
                 child: Text(
-                  server.avgPlayers.round().toString(),
+                  server.playersLabel,
                   textAlign: TextAlign.right,
                   style: DsType.mono.copyWith(color: DsColor.text),
                 ),
@@ -600,7 +600,7 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
             Expanded(
               child: _statTile(
                 l.serverStatPlayers,
-                server.avgPlayers.round().toString(),
+                server.playersLabel,
               ),
             ),
             const SizedBox(width: DsSpace.md),

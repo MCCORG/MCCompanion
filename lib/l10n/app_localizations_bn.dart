@@ -2016,4 +2016,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'রং ও চেহারা';
+
+  @override
+  String get trackerLast24h => 'গত ২৪ ঘণ্টা';
+
+  @override
+  String get trackerLast30Days => 'গত ৩০ দিন';
+
+  @override
+  String get trackerAverage30d => 'গড় ৩০ দিন';
 }

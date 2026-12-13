@@ -1270,5 +1270,8 @@
   "navGroupDiscover": "استكشاف",
   "statusReady": "جاهز",
   "statusBroadcastingTo": "جارٍ بث {server}",
-  "customizeSubtitleDesktop": "الألوان والمظهر"
+  "customizeSubtitleDesktop": "الألوان والمظهر",
+  "trackerLast24h": "آخر 24 ساعة",
+  "trackerLast30Days": "آخر 30 يومًا",
+  "trackerAverage30d": "متوسط 30 يومًا"
 }

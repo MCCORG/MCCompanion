@@ -31,6 +31,7 @@ class TrackerHistory {
   final double average;
   final int uptime;
   final List<int> dailyPeaks;
+  final List<int> recentPeaks;
 
   const TrackerHistory({
     required this.observedDays,
@@ -38,6 +39,7 @@ class TrackerHistory {
     required this.average,
     required this.uptime,
     required this.dailyPeaks,
+    this.recentPeaks = const [],
   });
 
   factory TrackerHistory.fromJson(Map<String, dynamic> json) => TrackerHistory(
@@ -47,6 +49,10 @@ class TrackerHistory {
     uptime: (json['uptime'] as num?)?.toInt() ?? 0,
     dailyPeaks: [
       for (final d in (json['daily'] as List<dynamic>? ?? const []))
+        ((d as Map<String, dynamic>)['peak'] as num?)?.toInt() ?? 0,
+    ],
+    recentPeaks: [
+      for (final d in (json['recent'] as List<dynamic>? ?? const []))
         ((d as Map<String, dynamic>)['peak'] as num?)?.toInt() ?? 0,
     ],
   );

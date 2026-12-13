@@ -1270,5 +1270,8 @@
   "navGroupDiscover": "Keşfet",
   "statusReady": "Hazır",
   "statusBroadcastingTo": "{server} yayınlanıyor",
-  "customizeSubtitleDesktop": "Renkler ve görünüm"
+  "customizeSubtitleDesktop": "Renkler ve görünüm",
+  "trackerLast24h": "Son 24 saat",
+  "trackerLast30Days": "Son 30 gün",
+  "trackerAverage30d": "Ort. 30 g"
 }

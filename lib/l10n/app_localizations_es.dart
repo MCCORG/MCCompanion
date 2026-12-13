@@ -2021,4 +2021,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'Colores y apariencia';
+
+  @override
+  String get trackerLast24h => 'Últimas 24 horas';
+
+  @override
+  String get trackerLast30Days => 'Últimos 30 días';
+
+  @override
+  String get trackerAverage30d => 'Prom. 30 d';
 }

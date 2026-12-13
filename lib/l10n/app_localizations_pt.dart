@@ -2015,4 +2015,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'Cores e aparência';
+
+  @override
+  String get trackerLast24h => 'Últimas 24 horas';
+
+  @override
+  String get trackerLast30Days => 'Últimos 30 dias';
+
+  @override
+  String get trackerAverage30d => 'Méd. 30 d';
 }

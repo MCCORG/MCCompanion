@@ -1973,5 +1973,8 @@
   "customizeSubtitleDesktop": "Colors and appearance",
   "@customizeSubtitleDesktop": {
     "description": "Subtitle of the customize page on desktop"
-  }
+  },
+  "trackerLast24h": "Last 24 hours",
+  "trackerLast30Days": "Last 30 days",
+  "trackerAverage30d": "Avg 30d"
 }

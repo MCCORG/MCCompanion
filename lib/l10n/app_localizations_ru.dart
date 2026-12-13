@@ -2012,4 +2012,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'Цвета и оформление';
+
+  @override
+  String get trackerLast24h => 'Последние 24 часа';
+
+  @override
+  String get trackerLast30Days => 'Последние 30 дней';
+
+  @override
+  String get trackerAverage30d => 'Сред. 30 дн.';
 }

@@ -1267,5 +1267,8 @@
   "navGroupDiscover": "Jelajahi",
   "statusReady": "Siap",
   "statusBroadcastingTo": "Menyiarkan {server}",
-  "customizeSubtitleDesktop": "Warna dan tampilan"
+  "customizeSubtitleDesktop": "Warna dan tampilan",
+  "trackerLast24h": "24 jam terakhir",
+  "trackerLast30Days": "30 hari terakhir",
+  "trackerAverage30d": "Rata² 30 hr"
 }

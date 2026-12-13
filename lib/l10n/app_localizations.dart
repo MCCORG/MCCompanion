@@ -3746,6 +3746,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Colors and appearance'**
   String get customizeSubtitleDesktop;
+
+  /// No description provided for @trackerLast24h.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 24 hours'**
+  String get trackerLast24h;
+
+  /// No description provided for @trackerLast30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get trackerLast30Days;
+
+  /// No description provided for @trackerAverage30d.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg 30d'**
+  String get trackerAverage30d;
 }
 
 class _AppLocalizationsDelegate

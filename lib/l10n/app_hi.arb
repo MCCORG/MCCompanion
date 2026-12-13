@@ -1270,5 +1270,8 @@
   "navGroupDiscover": "खोजें",
   "statusReady": "तैयार",
   "statusBroadcastingTo": "{server} प्रसारित हो रहा है",
-  "customizeSubtitleDesktop": "रंग और रूप"
+  "customizeSubtitleDesktop": "रंग और रूप",
+  "trackerLast24h": "पिछले 24 घंटे",
+  "trackerLast30Days": "पिछले 30 दिन",
+  "trackerAverage30d": "औसत 30 दिन"
 }

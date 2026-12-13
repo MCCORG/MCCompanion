@@ -1270,5 +1270,8 @@
   "navGroupDiscover": "Обзор",
   "statusReady": "Готово",
   "statusBroadcastingTo": "Трансляция {server}",
-  "customizeSubtitleDesktop": "Цвета и оформление"
+  "customizeSubtitleDesktop": "Цвета и оформление",
+  "trackerLast24h": "Последние 24 часа",
+  "trackerLast30Days": "Последние 30 дней",
+  "trackerAverage30d": "Сред. 30 дн."
 }

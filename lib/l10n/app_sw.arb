@@ -1267,5 +1267,8 @@
   "navGroupDiscover": "Gundua",
   "statusReady": "Tayari",
   "statusBroadcastingTo": "Inatangaza {server}",
-  "customizeSubtitleDesktop": "Rangi na mwonekano"
+  "customizeSubtitleDesktop": "Rangi na mwonekano",
+  "trackerLast24h": "Saa 24 zilizopita",
+  "trackerLast30Days": "Siku 30 zilizopita",
+  "trackerAverage30d": "Wastani siku 30"
 }

@@ -1270,5 +1270,8 @@
   "navGroupDiscover": "发现",
   "statusReady": "就绪",
   "statusBroadcastingTo": "正在广播 {server}",
-  "customizeSubtitleDesktop": "颜色和外观"
+  "customizeSubtitleDesktop": "颜色和外观",
+  "trackerLast24h": "过去 24 小时",
+  "trackerLast30Days": "过去 30 天",
+  "trackerAverage30d": "30 天平均"
 }
