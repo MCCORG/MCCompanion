@@ -39,7 +39,9 @@ class _TrackerHistoryChartState extends State<TrackerHistoryChart> {
       (widget.historyLoader ?? TrackerApiService.getHistory)(widget.serverId);
 
   void _retry() {
-    setState(() => _future = _loadHistory());
+    setState(() {
+      _future = _loadHistory();
+    });
   }
 
   @override

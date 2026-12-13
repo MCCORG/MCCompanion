@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:MCCompanion/l10n/app_localizations.dart';
 import 'package:MCCompanion/services/tracker_api_service.dart';
 import 'package:MCCompanion/widgets/tracker_history_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 TrackerHistory history({
@@ -23,10 +23,18 @@ Widget chart(
   String id = 'a',
   Locale locale = const Locale('en'),
 }) => MaterialApp(
-  locale: locale,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
-  home: Scaffold(body: TrackerHistoryChart(serverId: id, historyLoader: load)),
+  home: Builder(
+    builder: (context) => Localizations.override(
+      context: context,
+      locale: locale,
+      delegates: const [AppLocalizations.delegate],
+      child: Scaffold(
+        body: TrackerHistoryChart(serverId: id, historyLoader: load),
+      ),
+    ),
+  ),
 );
 
 void main() {
