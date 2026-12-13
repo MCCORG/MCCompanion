@@ -350,7 +350,9 @@ class _ServerDetailScreenState extends State<ServerDetailScreen> {
 
   Widget _statsCard(AppLocalizations l) {
     final items = <(String, String)>[
-      (_server.avgPlayers.round().toString(), l.serverStatPlayers),
+      (_server.playersLabel, l.serverStatPlayers),
+      if (_server.livePlayers != null)
+        (_server.avgPlayers.round().toString(), l.trackerAverage30d),
       ('${_server.peakPlayers}', l.serverStatPeak),
       ('${_server.uptime}%', l.serverStatUptime),
       if (_server.usefulVersion != null)

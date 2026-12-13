@@ -1270,5 +1270,8 @@
   "navGroupDiscover": "見つける",
   "statusReady": "準備完了",
   "statusBroadcastingTo": "{server} を配信中",
-  "customizeSubtitleDesktop": "カラーと外観"
+  "customizeSubtitleDesktop": "カラーと外観",
+  "trackerLast24h": "過去24時間",
+  "trackerLast30Days": "過去30日間",
+  "trackerAverage30d": "30日平均"
 }

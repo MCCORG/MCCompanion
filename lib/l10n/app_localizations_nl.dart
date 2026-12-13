@@ -2027,4 +2027,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'Kleuren en uiterlijk';
+
+  @override
+  String get trackerLast24h => 'Laatste 24 uur';
+
+  @override
+  String get trackerLast30Days => 'Laatste 30 dagen';
+
+  @override
+  String get trackerAverage30d => 'Gem. 30d';
 }

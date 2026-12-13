@@ -2016,4 +2016,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'Warna dan tampilan';
+
+  @override
+  String get trackerLast24h => '24 jam terakhir';
+
+  @override
+  String get trackerLast30Days => '30 hari terakhir';
+
+  @override
+  String get trackerAverage30d => 'Rata² 30 hr';
 }

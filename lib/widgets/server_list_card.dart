@@ -114,7 +114,7 @@ class ServerListCard extends StatelessWidget {
               ),
               _Stat(
                 icon: Icons.people_outline_rounded,
-                text: server.avgPlayers.round().toString(),
+                text: server.playersLabel,
                 style: faint,
               ),
               _Stat(

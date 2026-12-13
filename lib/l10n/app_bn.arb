@@ -1270,5 +1270,8 @@
   "navGroupDiscover": "আবিষ্কার",
   "statusReady": "প্রস্তুত",
   "statusBroadcastingTo": "{server} সম্প্রচার হচ্ছে",
-  "customizeSubtitleDesktop": "রং ও চেহারা"
+  "customizeSubtitleDesktop": "রং ও চেহারা",
+  "trackerLast24h": "গত ২৪ ঘণ্টা",
+  "trackerLast30Days": "গত ৩০ দিন",
+  "trackerAverage30d": "গড় ৩০ দিন"
 }

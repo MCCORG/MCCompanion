@@ -2008,4 +2008,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'Renkler ve görünüm';
+
+  @override
+  String get trackerLast24h => 'Son 24 saat';
+
+  @override
+  String get trackerLast30Days => 'Son 30 gün';
+
+  @override
+  String get trackerAverage30d => 'Ort. 30 g';
 }

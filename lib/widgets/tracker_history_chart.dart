@@ -4,17 +4,37 @@ import '../design/design.dart';
 import '../l10n/app_localizations.dart';
 import '../services/tracker_api_service.dart';
 
-class TrackerHistoryChart extends StatelessWidget {
+class TrackerHistoryChart extends StatefulWidget {
   final String serverId;
 
   const TrackerHistoryChart({super.key, required this.serverId});
 
   @override
+  State<TrackerHistoryChart> createState() => _TrackerHistoryChartState();
+}
+
+class _TrackerHistoryChartState extends State<TrackerHistoryChart> {
+  late Future<TrackerHistory?> _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = TrackerApiService.getHistory(widget.serverId);
+  }
+
+  @override
+  void didUpdateWidget(TrackerHistoryChart old) {
+    super.didUpdateWidget(old);
+    if (old.serverId != widget.serverId) {
+      _future = TrackerApiService.getHistory(widget.serverId);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     return FutureBuilder<TrackerHistory?>(
-      key: ValueKey(serverId),
-      future: TrackerApiService.getHistory(serverId),
+      future: _future,
       builder: (context, snapshot) {
         final history = snapshot.data;
         if (snapshot.connectionState != ConnectionState.done) {
@@ -29,20 +49,24 @@ class TrackerHistoryChart extends StatelessWidget {
             ),
           );
         }
-        if (history == null || history.dailyPeaks.length < 2) {
-          return const SizedBox.shrink();
-        }
+        if (history == null) return const SizedBox.shrink();
+        final useDaily = history.dailyPeaks.length >= 2;
+        final values = useDaily ? history.dailyPeaks : history.recentPeaks;
+        if (values.length < 2) return const SizedBox.shrink();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l.serverStatPlayers, style: DsType.caption),
+            Text(
+              useDaily ? l.trackerLast30Days : l.trackerLast24h,
+              style: DsType.caption,
+            ),
             const SizedBox(height: DsSpace.sm),
             SizedBox(
               height: 90,
               width: double.infinity,
               child: CustomPaint(
                 painter: _LinePainter(
-                  values: history.dailyPeaks,
+                  values: values,
                   line: DsColor.accent,
                   fill: DsColor.accent.withValues(alpha: 0.14),
                 ),
@@ -53,7 +77,7 @@ class TrackerHistoryChart extends StatelessWidget {
               children: [
                 _stat(l.serverStatPeak, '${history.peak}'),
                 _stat(l.serverStatUptime, '${history.uptime}%'),
-                _stat(l.serverStatPlayers, history.average.toStringAsFixed(1)),
+                _stat(l.trackerAverage30d, history.average.toStringAsFixed(1)),
               ],
             ),
           ],

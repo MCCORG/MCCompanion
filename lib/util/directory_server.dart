@@ -11,6 +11,7 @@ class DirectoryServer {
     required this.featured,
     this.featuredPlan,
     required this.avgPlayers,
+    this.livePlayers,
     required this.peakPlayers,
     required this.uptime,
     required this.votesMonth,
@@ -35,6 +36,9 @@ class DirectoryServer {
   final bool featured;
   final String? featuredPlan;
   final double avgPlayers;
+  final int? livePlayers;
+
+  String get playersLabel => (livePlayers ?? avgPlayers.round()).toString();
   final int peakPlayers;
   final int uptime;
   final int votesMonth;
@@ -82,6 +86,7 @@ class DirectoryServer {
       featured: json['featured'] as bool? ?? false,
       featuredPlan: json['featuredPlan'] as String?,
       avgPlayers: toDouble(json['avgPlayers']),
+      livePlayers: json['livePlayers'] is num ? (json['livePlayers'] as num).toInt() : null,
       peakPlayers: toInt(json['peakPlayers']),
       uptime: toInt(json['uptime']),
       votesMonth: toInt(json['votesMonth']),

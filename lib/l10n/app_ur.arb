@@ -1267,5 +1267,8 @@
   "navGroupDiscover": "دریافت کریں",
   "statusReady": "تیار",
   "statusBroadcastingTo": "{server} نشر ہو رہا ہے",
-  "customizeSubtitleDesktop": "رنگ اور ظاہری شکل"
+  "customizeSubtitleDesktop": "رنگ اور ظاہری شکل",
+  "trackerLast24h": "پچھلے 24 گھنٹے",
+  "trackerLast30Days": "پچھلے 30 دن",
+  "trackerAverage30d": "اوسط 30 دن"
 }

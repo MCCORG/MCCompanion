@@ -2001,4 +2001,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'الألوان والمظهر';
+
+  @override
+  String get trackerLast24h => 'آخر 24 ساعة';
+
+  @override
+  String get trackerLast30Days => 'آخر 30 يومًا';
+
+  @override
+  String get trackerAverage30d => 'متوسط 30 يومًا';
 }

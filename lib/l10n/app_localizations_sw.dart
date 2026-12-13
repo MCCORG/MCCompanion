@@ -2032,4 +2032,13 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get customizeSubtitleDesktop => 'Rangi na mwonekano';
+
+  @override
+  String get trackerLast24h => 'Saa 24 zilizopita';
+
+  @override
+  String get trackerLast30Days => 'Siku 30 zilizopita';
+
+  @override
+  String get trackerAverage30d => 'Wastani siku 30';
 }

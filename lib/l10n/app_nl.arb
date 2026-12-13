@@ -858,5 +858,8 @@
   "navGroupDiscover": "Ontdekken",
   "statusReady": "Klaar",
   "statusBroadcastingTo": "Bezig met {server}",
-  "customizeSubtitleDesktop": "Kleuren en uiterlijk"
+  "customizeSubtitleDesktop": "Kleuren en uiterlijk",
+  "trackerLast24h": "Laatste 24 uur",
+  "trackerLast30Days": "Laatste 30 dagen",
+  "trackerAverage30d": "Gem. 30d"
 }
