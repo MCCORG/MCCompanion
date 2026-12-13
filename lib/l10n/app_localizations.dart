@@ -3764,6 +3764,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Avg 30d'**
   String get trackerAverage30d;
+
+  /// Error shown when the server tracker history request fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load server history.'**
+  String get trackerHistoryLoadFailed;
+
+  /// Shown when there are fewer than two daily and recent history samples
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough history yet to draw a chart.'**
+  String get trackerHistoryNotEnoughData;
 }
 
 class _AppLocalizationsDelegate

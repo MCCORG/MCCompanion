@@ -2029,4 +2029,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'Moy. 30 j';
+
+  @override
+  String get trackerHistoryLoadFailed =>
+      'Impossible de charger l\'historique du serveur.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'Pas encore assez de données pour afficher un graphique.';
 }

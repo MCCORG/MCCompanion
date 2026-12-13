@@ -1961,4 +1961,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trackerAverage30d => '30日平均';
+
+  @override
+  String get trackerHistoryLoadFailed => 'サーバー履歴を読み込めませんでした。';
+
+  @override
+  String get trackerHistoryNotEnoughData => 'グラフを表示するには履歴がまだ足りません。';
 }

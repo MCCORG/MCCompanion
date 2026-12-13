@@ -1273,5 +1273,7 @@
   "customizeSubtitleDesktop": "Цвета и оформление",
   "trackerLast24h": "Последние 24 часа",
   "trackerLast30Days": "Последние 30 дней",
-  "trackerAverage30d": "Сред. 30 дн."
+  "trackerAverage30d": "Сред. 30 дн.",
+  "trackerHistoryLoadFailed": "Не удалось загрузить историю сервера.",
+  "trackerHistoryNotEnoughData": "Пока недостаточно данных для построения графика."
 }

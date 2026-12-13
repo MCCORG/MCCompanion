@@ -1273,5 +1273,7 @@
   "customizeSubtitleDesktop": "Cores e aparência",
   "trackerLast24h": "Últimas 24 horas",
   "trackerLast30Days": "Últimos 30 dias",
-  "trackerAverage30d": "Méd. 30 d"
+  "trackerAverage30d": "Méd. 30 d",
+  "trackerHistoryLoadFailed": "Não foi possível carregar o histórico do servidor.",
+  "trackerHistoryNotEnoughData": "Ainda não há histórico suficiente para criar um gráfico."
 }

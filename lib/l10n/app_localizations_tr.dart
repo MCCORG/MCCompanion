@@ -2017,4 +2017,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'Ort. 30 g';
+
+  @override
+  String get trackerHistoryLoadFailed => 'Sunucu geçmişi yüklenemedi.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'Grafik çizmek için henüz yeterli geçmiş yok.';
 }
