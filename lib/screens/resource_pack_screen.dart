@@ -600,6 +600,7 @@ class _ResourcePackScreenState extends State<ResourcePackScreen> {
       onDragDone: (detail) {
         setState(() => _isDragging = false);
         if (_uploading) return;
+        if (detail.files.isEmpty) return;
         final file = detail.files.firstWhere(
           (f) => f.name.endsWith('.zip') || f.name.endsWith('.mcpack'),
           orElse: () => detail.files.first,
