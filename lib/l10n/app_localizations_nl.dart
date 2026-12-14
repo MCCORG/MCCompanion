@@ -232,7 +232,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get howToXboxBody =>
-      'Hoe verbinden (Xbox / PlayStation / Nintendo Switch):\n1. Zorg dat het apparaat met MCCompanion en je console op hetzelfde lokale netwerk zitten.\n2. Vul in de app het adres en de poort van je Minecraft-server in en druk op \"Uitzending starten\".\n3. Open op de console Minecraft → Spelen → tabblad Vrienden (of LAN-werelden) en ververs de lijst.\n4. Kies de LAN-server \"MCCompanion\" om te joinen.\nOpmerkingen:\n- Dit werkt hetzelfde op Xbox, PlayStation en Nintendo Switch. Je hoeft geen DNS aan te passen.\n- Verschijnt de server niet, controleer dan of beide apparaten op hetzelfde netwerk zitten en de app nog uitzendt.\n- Sommige routers blokkeren LAN-detectie; probeer een ander netwerk of pas je routerinstellingen aan.';
+      'Hoe verbinden (Xbox / PlayStation / Nintendo Switch):\n1. Zorg dat het apparaat met MCCompanion en je console op hetzelfde lokale netwerk zitten.\n2. Vul in de app het adres en de poort van je Minecraft-server in en druk op \"Uitzending starten\".\n3. Open op de console Minecraft → Spelen → tabblad Werelden en ververs de lijst.\n4. Kies de LAN-server \"MCCompanion\" om te joinen.\nOpmerkingen:\n- Dit werkt hetzelfde op Xbox, PlayStation en Nintendo Switch. Je hoeft geen DNS aan te passen.\n- Verschijnt de server niet, controleer dan of beide apparaten op hetzelfde netwerk zitten en de app nog uitzendt.\n- Sommige routers blokkeren LAN-detectie; probeer een ander netwerk of pas je routerinstellingen aan.';
 
   @override
   String get howToFriendsTitle => 'Friend Bot-modus';
@@ -249,7 +249,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get helpMCCompanionBody =>
-      'Als de server niet verschijnt op je console, probeer dan deze stappen:\n\n✅ Basiscontroles:\n\n1. Zelfde wifi-netwerk – Je telefoon/tablet en console MOETEN op dezelfde wifi zitten\n2. Correct serveradres – Controleer het IP-adres en de poort (standaard: 19132)\n3. Broadcasting actief – Controleer of MCCompanion de status \"Broadcasting\" toont\n\n🔄 Snelle oplossingen:\n• Herstart de app: Stop het uitzenden, sluit MCCompanion volledig af, open het opnieuw en probeer het opnieuw\n• Herstart je console: Soms heeft de console een refresh nodig om LAN-games te detecteren\n• Controleer het tabblad Vrienden/LAN: De server verschijnt onder \"Vrienden\" of \"LAN-games\", NIET in de serverlijst\n• Wacht 10–15 seconden na het starten van het uitzenden\n• Schakel VPN’s uit: VPN’s kunnen lokale broadcasts blokkeren\n\n⚠️ Veelvoorkomende problemen:\n\"Geen route gevonden voor gebruiker\" → Zorg ervoor dat beide apparaten op dezelfde wifi zitten (vermijd gastnetwerken)\n\"Kan geen verbinding maken met de MCCompanion relay-server\" → Controleer je internet / relay-status\n\n📱 Nog steeds problemen? Schakel de debugmodus in MCCompanion in en bekijk de logs, of probeer een andere server.';
+      'Als de server niet verschijnt op je console, probeer dan deze stappen:\n\n✅ Basiscontroles:\n\n1. Zelfde wifi-netwerk – Je telefoon/tablet en console MOETEN op dezelfde wifi zitten\n2. Correct serveradres – Controleer het IP-adres en de poort (standaard: 19132)\n3. Broadcasting actief – Controleer of MCCompanion de status \"Broadcasting\" toont\n\n🔄 Snelle oplossingen:\n• Herstart de app: Stop het uitzenden, sluit MCCompanion volledig af, open het opnieuw en probeer het opnieuw\n• Herstart je console: Soms heeft de console een refresh nodig om LAN-games te detecteren\n• Controleer het tabblad Werelden: De server verschijnt als LAN-spel onder \"Werelden\", NIET in het tabblad Servers\n• Wacht 10–15 seconden na het starten van het uitzenden\n• Schakel VPN’s uit: VPN’s kunnen lokale broadcasts blokkeren\n\n⚠️ Veelvoorkomende problemen:\n\"Geen route gevonden voor gebruiker\" → Zorg ervoor dat beide apparaten op dezelfde wifi zitten (vermijd gastnetwerken)\n\"Kan geen verbinding maken met de MCCompanion relay-server\" → Controleer je internet / relay-status\n\n📱 Nog steeds problemen? Schakel de debugmodus in MCCompanion in en bekijk de logs, of probeer een andere server.';
 
   @override
   String get helpMultiplayerFailedTitle => 'Multiplayer verbinding mislukt';
@@ -1713,7 +1713,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get consoleLanHint =>
-      'Open Minecraft op je console en zoek onder Vrienden naar een LAN-spel.';
+      'Open Minecraft op je console en zoek onder Werelden naar een LAN-spel.';
 
   @override
   String get consoleConnecting => 'Je console verbinden…';
