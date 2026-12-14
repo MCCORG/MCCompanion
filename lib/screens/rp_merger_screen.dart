@@ -143,7 +143,10 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
         final list = (jsonDecode(rawSaved) as List).cast<Map<String, dynamic>>();
         final valid = <_SavedMerge>[];
         for (final m in list) {
-          final merge = _SavedMerge.fromJson(m);
+           final merge = _SavedMerge.fromJson({
+             ...m,
+             'sourceNames': List<String>.from(m['sourceNames'] as List),
+           });
           if (await File(merge.path).exists()) valid.add(merge);
         }
         if (mounted) {
