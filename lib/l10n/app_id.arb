@@ -1270,5 +1270,7 @@
   "customizeSubtitleDesktop": "Warna dan tampilan",
   "trackerLast24h": "24 jam terakhir",
   "trackerLast30Days": "30 hari terakhir",
-  "trackerAverage30d": "Rata² 30 hr"
+  "trackerAverage30d": "Rata² 30 hr",
+  "trackerHistoryLoadFailed": "Riwayat server tidak dapat dimuat.",
+  "trackerHistoryNotEnoughData": "Riwayat belum cukup untuk membuat grafik."
 }

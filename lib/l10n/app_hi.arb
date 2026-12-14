@@ -1273,5 +1273,7 @@
   "customizeSubtitleDesktop": "रंग और रूप",
   "trackerLast24h": "पिछले 24 घंटे",
   "trackerLast30Days": "पिछले 30 दिन",
-  "trackerAverage30d": "औसत 30 दिन"
+  "trackerAverage30d": "औसत 30 दिन",
+  "trackerHistoryLoadFailed": "सर्वर का इतिहास लोड नहीं हो सका।",
+  "trackerHistoryNotEnoughData": "चार्ट बनाने के लिए अभी पर्याप्त इतिहास नहीं है।"
 }

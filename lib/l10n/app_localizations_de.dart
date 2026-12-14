@@ -2032,4 +2032,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'Ø 30 T.';
+
+  @override
+  String get trackerHistoryLoadFailed =>
+      'Der Serververlauf konnte nicht geladen werden.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'Noch nicht genügend Verlaufsdaten für ein Diagramm.';
 }

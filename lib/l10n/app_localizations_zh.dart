@@ -1946,4 +1946,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get trackerAverage30d => '30 天平均';
+
+  @override
+  String get trackerHistoryLoadFailed => '无法加载服务器历史记录。';
+
+  @override
+  String get trackerHistoryNotEnoughData => '历史数据不足，暂时无法绘制图表。';
 }

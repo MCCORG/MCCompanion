@@ -2036,4 +2036,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'Gem. 30d';
+
+  @override
+  String get trackerHistoryLoadFailed =>
+      'De servergeschiedenis kon niet worden geladen.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'Nog niet genoeg geschiedenis voor een grafiek.';
 }

@@ -1273,5 +1273,7 @@
   "customizeSubtitleDesktop": "Renkler ve görünüm",
   "trackerLast24h": "Son 24 saat",
   "trackerLast30Days": "Son 30 gün",
-  "trackerAverage30d": "Ort. 30 g"
+  "trackerAverage30d": "Ort. 30 g",
+  "trackerHistoryLoadFailed": "Sunucu geçmişi yüklenemedi.",
+  "trackerHistoryNotEnoughData": "Grafik çizmek için henüz yeterli geçmiş yok."
 }

@@ -1273,5 +1273,7 @@
   "customizeSubtitleDesktop": "রং ও চেহারা",
   "trackerLast24h": "গত ২৪ ঘণ্টা",
   "trackerLast30Days": "গত ৩০ দিন",
-  "trackerAverage30d": "গড় ৩০ দিন"
+  "trackerAverage30d": "গড় ৩০ দিন",
+  "trackerHistoryLoadFailed": "সার্ভারের ইতিহাস লোড করা যায়নি।",
+  "trackerHistoryNotEnoughData": "চার্ট আঁকার জন্য এখনও যথেষ্ট ইতিহাস নেই।"
 }

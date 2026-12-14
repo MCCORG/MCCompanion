@@ -2013,4 +2013,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'Avg 30d';
+
+  @override
+  String get trackerHistoryLoadFailed => 'Could not load server history.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'Not enough history yet to draw a chart.';
 }

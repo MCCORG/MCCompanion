@@ -2041,4 +2041,11 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'Wastani siku 30';
+
+  @override
+  String get trackerHistoryLoadFailed => 'Haikuweza kupakia historia ya seva.';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'Bado hakuna historia ya kutosha kuchora chati.';
 }

@@ -2029,4 +2029,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get trackerAverage30d => 'اوسط 30 دن';
+
+  @override
+  String get trackerHistoryLoadFailed => 'سرور کی تاریخ لوڈ نہیں ہو سکی۔';
+
+  @override
+  String get trackerHistoryNotEnoughData =>
+      'چارٹ بنانے کے لیے ابھی کافی تاریخ موجود نہیں ہے۔';
 }

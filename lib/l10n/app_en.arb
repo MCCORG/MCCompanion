@@ -1976,5 +1976,13 @@
   },
   "trackerLast24h": "Last 24 hours",
   "trackerLast30Days": "Last 30 days",
-  "trackerAverage30d": "Avg 30d"
+  "trackerAverage30d": "Avg 30d",
+  "trackerHistoryLoadFailed": "Could not load server history.",
+  "@trackerHistoryLoadFailed": {
+    "description": "Error shown when the server tracker history request fails"
+  },
+  "trackerHistoryNotEnoughData": "Not enough history yet to draw a chart.",
+  "@trackerHistoryNotEnoughData": {
+    "description": "Shown when there are fewer than two daily and recent history samples"
+  }
 }

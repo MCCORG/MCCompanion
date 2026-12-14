@@ -1273,5 +1273,7 @@
   "customizeSubtitleDesktop": "الألوان والمظهر",
   "trackerLast24h": "آخر 24 ساعة",
   "trackerLast30Days": "آخر 30 يومًا",
-  "trackerAverage30d": "متوسط 30 يومًا"
+  "trackerAverage30d": "متوسط 30 يومًا",
+  "trackerHistoryLoadFailed": "تعذر تحميل سجل الخادم.",
+  "trackerHistoryNotEnoughData": "لا توجد بيانات سجل كافية بعد لرسم مخطط."
 }
