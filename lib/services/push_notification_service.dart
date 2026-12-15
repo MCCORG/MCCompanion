@@ -18,8 +18,14 @@ class PushNotificationService {
   static FirebaseMessaging get _fcm => FirebaseMessaging.instance;
   static Future<bool>? _pushSupportFuture;
 
-  static Future<bool> _supportsPushNotifications() =>
-      _pushSupportFuture ??= _detectPushSupport();
+   static Future<bool> _supportsPushNotifications() async {
+     final future = _pushSupportFuture ??= _detectPushSupport();
+     final supported = await future;
+     if (!supported && identical(_pushSupportFuture, future)) {
+       _pushSupportFuture = null;
+     }
+     return supported;
+   }
 
   static Future<bool> _detectPushSupport() async {
     if (Platform.isWindows || Platform.isLinux) return false;
