@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:io';
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -23,14 +25,33 @@ class ProfileNotLoggedInViewState extends State<ProfileNotLoggedInView> {
   final _passCtrl = TextEditingController();
   bool _loading = false;
   bool _googleLoading = false;
+  bool _googleServicesAvailable = !Platform.isAndroid;
   bool _appleLoading = false;
   String? _error;
   bool _isRegisterMode = false;
 
-  bool get _supportsGoogle =>
-      !(Platform.isWindows || Platform.isLinux) ||
-      AuthService.desktopGoogleAvailable;
+  bool get _supportsGoogle {
+    if (Platform.isAndroid) return _googleServicesAvailable;
+    return !(Platform.isWindows || Platform.isLinux) ||
+        AuthService.desktopGoogleAvailable;
+  }
   bool get _supportsApple => Platform.isIOS || Platform.isMacOS;
+
+  @override
+  void initState() {
+    super.initState();
+    if (Platform.isAndroid) unawaited(_checkGoogleServicesAvailability());
+  }
+
+  Future<void> _checkGoogleServicesAvailability() async {
+    try {
+      final available = await AuthService.areGooglePlayServicesAvailable();
+      if (mounted) setState(() => _googleServicesAvailable = available);
+    } catch (error) {
+      debugPrint('[Auth] could not check Google Play Services: $error');
+      if (mounted) setState(() => _googleServicesAvailable = true);
+    }
+  }
 
   @override
   void dispose() {
