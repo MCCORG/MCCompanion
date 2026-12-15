@@ -16,8 +16,21 @@ class PushNotificationService {
   PushNotificationService._();
 
   static FirebaseMessaging get _fcm => FirebaseMessaging.instance;
-  static bool get _supportsPushNotifications =>
-      !Platform.isWindows && !Platform.isLinux;
+  static Future<bool>? _pushSupportFuture;
+
+  static Future<bool> _supportsPushNotifications() =>
+      _pushSupportFuture ??= _detectPushSupport();
+
+  static Future<bool> _detectPushSupport() async {
+    if (Platform.isWindows || Platform.isLinux) return false;
+    if (!Platform.isAndroid) return true;
+    try {
+      return await AuthService.areGooglePlayServicesAvailable();
+    } catch (error) {
+      debugPrint('[FCM] Could not check Google Play Services: $error');
+      return false;
+    }
+  }
 
   static bool _initialized = false;
   static void Function(RemoteMessage message)? _onTap;
@@ -41,7 +54,6 @@ class PushNotificationService {
   static Future<void> init({
     void Function(RemoteMessage message)? onNotificationTap,
   }) async {
-    if (!_supportsPushNotifications) return;
     _onTap = onNotificationTap;
     final pending = _pendingTap;
     if (pending != null && onNotificationTap != null) {
@@ -50,6 +62,10 @@ class PushNotificationService {
     }
     if (_initialized) return;
     _initialized = true;
+    if (!await _supportsPushNotifications()) {
+      _initialized = false;
+      return;
+    }
 
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
@@ -174,7 +190,7 @@ class PushNotificationService {
   }
 
   static Future<void> onUserSigningOut() async {
-    if (!_supportsPushNotifications) return;
+    if (!await _supportsPushNotifications()) return;
     try {
       final fid = _fid;
       if (fid != null) await UserService.unregisterPushFid(fid);
@@ -246,7 +262,7 @@ class PushNotificationService {
   }
 
   static Future<void> onUserSignedIn() async {
-    if (!_supportsPushNotifications) return;
+    if (!await _supportsPushNotifications()) return;
     await _registerToken();
   }
 }
