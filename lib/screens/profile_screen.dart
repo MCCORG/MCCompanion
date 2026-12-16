@@ -26,12 +26,24 @@ class ProfileScreen extends StatefulWidget {
   final VoidCallback? onGoToConnector;
   final VoidCallback? onLoggedIn;
   final ValueChanged<String>? onOpenServer;
+  @visibleForTesting
+  final Stream<Object?>? authStream;
+  @visibleForTesting
+  final bool Function()? isSignedIn;
+  @visibleForTesting
+  final Future<SocialInit?> Function()? socialInitLoader;
+  @visibleForTesting
+  final VoidCallback? invalidateMe;
   const ProfileScreen({
     super.key,
     this.onGoToHome,
     this.onGoToConnector,
     this.onLoggedIn,
     this.onOpenServer,
+    this.authStream,
+    this.isSignedIn,
+    this.socialInitLoader,
+    this.invalidateMe,
   });
 
   @override
@@ -41,7 +53,7 @@ class ProfileScreen extends StatefulWidget {
 class ProfileScreenState extends State<ProfileScreen>
     with TickerProviderStateMixin {
   late TabController _tabs;
-  StreamSubscription<AuthUser?>? _authSubscription;
+  StreamSubscription<Object?>? _authSubscription;
   StreamSubscription<({String uid, bool online})>? _presenceSub;
   bool _checking = false;
   bool _recheck = false;
@@ -63,7 +75,9 @@ class ProfileScreenState extends State<ProfileScreen>
     super.initState();
     _tabs = TabController(length: _tabCount, vsync: this);
     _tabs.addListener(_onTabChanged);
-    _authSubscription = AuthService.userStream.listen((_) => _checkAuth());
+    _authSubscription = (widget.authStream ?? AuthService.userStream).listen(
+      (_) => _checkAuth(),
+    );
     _presenceSub = PresenceService.presenceStream.listen(_onPresence);
   }
 
@@ -107,8 +121,13 @@ class ProfileScreenState extends State<ProfileScreen>
   }
 
   void recheckAuth() {
-    UserService.invalidateMe();
+    (widget.invalidateMe ?? UserService.invalidateMe)();
     _checkAuth();
+  }
+
+  void _retryLoad() {
+    setState(() => _authState = _AuthState.loading);
+    recheckAuth();
   }
 
   bool get isNotRegistered => _authState == _AuthState.notRegistered;
@@ -129,8 +148,9 @@ class ProfileScreenState extends State<ProfileScreen>
   }
 
   Future<void> _runCheckAuth() async {
-    final user = AuthService.currentUser;
-    if (user == null) {
+    final signedIn =
+        widget.isSignedIn?.call() ?? (AuthService.currentUser != null);
+    if (!signedIn) {
       if (mounted) {
         _wasNotLoggedIn = true;
         setState(() => _authState = _AuthState.notLoggedIn);
@@ -138,10 +158,17 @@ class ProfileScreenState extends State<ProfileScreen>
       return;
     }
 
-    final init = await UserService.getSocialInit();
+    final init = await (widget.socialInitLoader ?? UserService.getSocialInit)();
     if (!mounted) return;
 
-    if (init == null || init.user == null) {
+    if (init == null) {
+      if (!_recheck) {
+        setState(() => _authState = _AuthState.loadError);
+      }
+      return;
+    }
+
+    if (init.user == null) {
       _wasNotLoggedIn = true;
       setState(() => _authState = _AuthState.notRegistered);
       return;
@@ -261,6 +288,10 @@ class ProfileScreenState extends State<ProfileScreen>
 
     if (_authState == _AuthState.notRegistered) {
       return ProfileNotRegisteredView(onRegister: _openRegister);
+    }
+
+    if (_authState == _AuthState.loadError) {
+      return ProfileLoadErrorView(onRetry: _retryLoad);
     }
 
     return Column(
@@ -583,4 +614,4 @@ class ProfileScreenState extends State<ProfileScreen>
   }
 }
 
-enum _AuthState { loading, notLoggedIn, notRegistered, loggedIn }
+enum _AuthState { loading, notLoggedIn, notRegistered, loadError, loggedIn }

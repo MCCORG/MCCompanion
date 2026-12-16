@@ -127,10 +127,17 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   int? _editingServerIndex;
 
   final GlobalKey<NavigatorState> _desktopNavKey = GlobalKey<NavigatorState>();
+  final ValueNotifier<bool> _nestedCanPop = ValueNotifier(false);
 
-  late final _DesktopNavGuard _desktopNavGuard = _DesktopNavGuard(
+  late final DesktopNavGuard _desktopNavGuard = DesktopNavGuard(
     () => _desktopNavKey.currentState,
+    onStackChanged: _onNestedNavStackChanged,
   );
+
+  void _onNestedNavStackChanged(bool canPop) {
+    if (!mounted) return;
+    _nestedCanPop.value = canPop;
+  }
 
   NavigatorState get _contentNavigator =>
       _desktopNavKey.currentState ?? Navigator.of(context);
@@ -714,6 +721,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   bool get _canPop => _pageIndex == _pageHome;
 
   void _handlePop() {
+    if (tryPopNestedNavigator(_desktopNavKey.currentState)) {
+      return;
+    }
     if (_pageIndex == _pageAddEditServer) {
       setState(() => _pageIndex = _pageManageServers);
     } else if (_pageIndex == _pagePlayerLookup) {
@@ -750,6 +760,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     _ipController.dispose();
     _portController.dispose();
     _pageIndexNotifier.dispose();
+    _nestedCanPop.dispose();
     navigationController.consoleOpen.dispose();
     super.dispose();
   }
@@ -1076,13 +1087,22 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     final svc = HomeCustomizationService.instance;
+    final isDesktop = _isDesktop;
 
-    return PopScope(
-      canPop: _canPop,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) _handlePop();
-      },
-      child: _isDesktop
+    return ValueListenableBuilder<bool>(
+      valueListenable: _nestedCanPop,
+      builder: (_, hasNestedRoute, child) => PopScope(
+        canPop: shouldAllowRootPop(
+          canPopPage: _canPop,
+          isDesktop: isDesktop,
+          hasNestedRoute: hasNestedRoute,
+        ),
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) _handlePop();
+        },
+        child: child!,
+      ),
+      child: isDesktop
           ? _buildDesktopShell(loc, svc)
           : _buildMobileShell(loc, svc),
     );
@@ -1331,19 +1351,64 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   }
 }
 
-class _DesktopNavGuard extends NavigatorObserver {
-  final NavigatorState? Function() navigatorOf;
+@visibleForTesting
+bool shouldAllowRootPop({
+  required bool canPopPage,
+  required bool isDesktop,
+  required bool hasNestedRoute,
+}) => canPopPage && !(isDesktop && hasNestedRoute);
 
-  _DesktopNavGuard(this.navigatorOf);
+@visibleForTesting
+bool tryPopNestedNavigator(NavigatorState? nestedNav) {
+  if (nestedNav != null && nestedNav.mounted && nestedNav.canPop()) {
+    unawaited(nestedNav.maybePop());
+    return true;
+  }
+  return false;
+}
+
+@visibleForTesting
+class DesktopNavGuard extends NavigatorObserver {
+  final NavigatorState? Function() navigatorOf;
+  final void Function(bool canPop)? onStackChanged;
+
+  DesktopNavGuard(this.navigatorOf, {this.onStackChanged});
+
+  void _notifyStackChanged() {
+    final callback = onStackChanged;
+    if (callback == null) return;
+    scheduleMicrotask(() {
+      final nav = navigatorOf();
+      final canPop = nav != null && nav.mounted && nav.canPop();
+      callback(canPop);
+    });
+  }
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    _notifyStackChanged();
+  }
 
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) {
-    if (previousRoute != null) return;
-    scheduleMicrotask(() {
-      final nav = navigatorOf();
-      if (nav != null && nav.mounted && !nav.canPop()) {
-        nav.pushNamed('/');
-      }
-    });
+    if (previousRoute == null) {
+      scheduleMicrotask(() {
+        final nav = navigatorOf();
+        if (nav != null && nav.mounted && !nav.canPop()) {
+          nav.pushNamed('/');
+        }
+      });
+    }
+    _notifyStackChanged();
+  }
+
+  @override
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    _notifyStackChanged();
+  }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    _notifyStackChanged();
   }
 }
