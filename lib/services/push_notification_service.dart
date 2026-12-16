@@ -39,6 +39,7 @@ class PushNotificationService {
   }
 
   static bool _initialized = false;
+  static Future<bool>? _initializationFuture;
   static void Function(RemoteMessage message)? _onTap;
   static RemoteMessage? _pendingTap;
   static void Function(RemoteMessage message)? onForegroundMessage;
@@ -66,12 +67,18 @@ class PushNotificationService {
       _pendingTap = null;
       onNotificationTap(pending);
     }
-    if (_initialized) return;
-    _initialized = true;
-    if (!await _supportsPushNotifications()) {
-      _initialized = false;
-      return;
-    }
+    await _ensureInitialized();
+  }
+
+  static Future<bool> _ensureInitialized() {
+    if (_initialized) return Future.value(true);
+    return _initializationFuture ??= _initialize().whenComplete(() {
+      _initializationFuture = null;
+    });
+  }
+
+  static Future<bool> _initialize() async {
+    if (!await _supportsPushNotifications()) return false;
 
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
@@ -164,6 +171,8 @@ class PushNotificationService {
         _handleLocalTap(launch!.notificationResponse?.payload);
       }
     }
+    _initialized = true;
+    return true;
   }
 
   static void detachTapHandler(void Function(RemoteMessage message) handler) {
@@ -268,7 +277,7 @@ class PushNotificationService {
   }
 
   static Future<void> onUserSignedIn() async {
-    if (!await _supportsPushNotifications()) return;
+    if (!await _ensureInitialized()) return;
     await _registerToken();
   }
 }
