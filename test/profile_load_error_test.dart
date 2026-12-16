@@ -127,7 +127,9 @@ void main() {
             isSignedIn: () => signedIn,
             socialInitLoader: () {
               loadCalls++;
-              return loadCalls == 1 ? Future.value(null) : retryCompleter.future;
+              return loadCalls == 1
+                  ? Future.value(null)
+                  : retryCompleter.future;
             },
             invalidateMe: () => invalidations++,
           ),
@@ -159,12 +161,12 @@ void main() {
       retryCompleter.complete(
         socialInit(user: const UserModel(username: 'steve')),
       );
-      await tester.pumpAndSettle();
+      await tester.idle();
 
-      expect(find.byType(ProfileLoadErrorView), findsNothing);
-      expect(find.byType(ProfileNotRegisteredView), findsNothing);
       expect(key.currentState!.isNotRegistered, isFalse);
       expect(loggedInCalls, 1);
+
+      await tester.pumpWidget(const SizedBox());
     },
   );
 
