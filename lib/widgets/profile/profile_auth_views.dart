@@ -49,7 +49,7 @@ class ProfileNotLoggedInViewState extends State<ProfileNotLoggedInView> {
       if (mounted) setState(() => _googleServicesAvailable = available);
     } catch (error) {
       debugPrint('[Auth] could not check Google Play Services: $error');
-      if (mounted) setState(() => _googleServicesAvailable = true);
+      if (mounted) setState(() => _googleServicesAvailable = false);
     }
   }
 

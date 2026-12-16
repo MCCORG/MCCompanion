@@ -14,10 +14,14 @@ class MainActivity : FlutterActivity() {
             "net.netherdev.netherLink/google_play_services",
         ).setMethodCallHandler { call, result ->
             if (call.method == "isAvailable") {
-                result.success(
-                    GoogleApiAvailability.getInstance()
-                        .isGooglePlayServicesAvailable(this) == ConnectionResult.SUCCESS,
-                )
+                try {
+                    val status =
+                        GoogleApiAvailability.getInstance()
+                            .isGooglePlayServicesAvailable(this)
+                    result.success(status == ConnectionResult.SUCCESS)
+                } catch (_: Throwable) {
+                    result.success(false)
+                }
             } else {
                 result.notImplemented()
             }

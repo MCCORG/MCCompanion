@@ -269,6 +269,9 @@ class AuthService {
   }
 
   static Future<void> signInWithGoogle() async {
+    if (Platform.isAndroid && !await areGooglePlayServicesAvailable()) {
+      throw Exception('google-signin-unavailable');
+    }
     if (_usesDesktopAuth) return _desktopGoogleSignIn();
     await _ensureGoogleSignIn();
     final GoogleSignInAccount googleUser;
