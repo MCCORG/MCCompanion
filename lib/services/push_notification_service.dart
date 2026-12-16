@@ -7,6 +7,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'auth_service.dart';
+import 'distribution_service.dart';
 import 'user_service.dart';
 
 @pragma('vm:entry-point')
@@ -17,7 +18,9 @@ class PushNotificationService {
 
   static FirebaseMessaging get _fcm => FirebaseMessaging.instance;
   static bool get _supportsPushNotifications =>
-      !Platform.isWindows && !Platform.isLinux;
+      !Platform.isWindows &&
+      !Platform.isLinux &&
+      (!Platform.isAndroid || DistributionService.hasGooglePlayServices);
 
   static bool _initialized = false;
   static void Function(RemoteMessage message)? _onTap;

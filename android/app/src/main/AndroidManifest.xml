@@ -52,6 +52,7 @@
     </application>
     
     <queries>
+        <package android:name="com.huawei.appmarket"/>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
@@ -59,6 +60,14 @@
         <intent>
             <action android:name="android.intent.action.GET_CONTENT"/>
             <data android:mimeType="*/*"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="appmarket"/>
         </intent>
     </queries>
 </manifest>

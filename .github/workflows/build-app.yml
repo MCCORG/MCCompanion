@@ -153,6 +153,24 @@ jobs:
           fi
           echo "Signing key matches."
 
+      - name: Build Huawei AppGallery APK
+        run: |
+          if [ "${{ inputs.signed }}" = "true" ]; then
+            flutter build apk --release \
+              --dart-define=STORE=huawei \
+              --dart-define=DISTRIBUTION=store \
+              --build-name=${{ inputs.build-name }} \
+              --build-number=${{ inputs.build-number }}
+            mv build/app/outputs/flutter-apk/app-release.apk MCCompanion-huawei.apk
+          else
+            flutter build apk --debug \
+              --dart-define=STORE=huawei \
+              --dart-define=DISTRIBUTION=store \
+              --build-name=${{ inputs.build-name }} \
+              --build-number=${{ inputs.build-number }}
+            mv build/app/outputs/flutter-apk/app-debug.apk MCCompanion-huawei.apk
+          fi
+
       - name: Build Play Store bundle
         if: ${{ inputs.build-aab }}
         run: |
@@ -161,16 +179,37 @@ jobs:
             --build-number=${{ inputs.build-number }}
           mv build/app/outputs/bundle/release/app-release.aab MCCompanion-android.aab
 
+      - name: Build Huawei AppGallery bundle
+        if: ${{ inputs.build-aab }}
+        run: |
+          flutter build appbundle --release \
+            --dart-define=STORE=huawei \
+            --dart-define=DISTRIBUTION=store \
+            --build-name=${{ inputs.build-name }} \
+            --build-number=${{ inputs.build-number }}
+          mv build/app/outputs/bundle/release/app-release.aab MCCompanion-huawei.aab
+
       - uses: actions/upload-artifact@v6
         with:
           name: android-apk
           path: MCCompanion-android.apk
 
       - uses: actions/upload-artifact@v6
+        with:
+          name: android-huawei-apk
+          path: MCCompanion-huawei.apk
+
+      - uses: actions/upload-artifact@v6
         if: ${{ inputs.build-aab }}
         with:
           name: android-aab
           path: MCCompanion-android.aab
+
+      - uses: actions/upload-artifact@v6
+        if: ${{ inputs.build-aab }}
+        with:
+          name: android-huawei-aab
+          path: MCCompanion-huawei.aab
 
   windows:
     name: Windows

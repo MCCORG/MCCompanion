@@ -10,12 +10,17 @@ import 'package:http/http.dart' as http;
 import '../constants/app_constants.dart';
 import '../models/subscription_model.dart';
 import 'auth_service.dart';
+import 'distribution_service.dart';
 
 class SubscriptionService extends ChangeNotifier {
   static final SubscriptionService instance = SubscriptionService._();
   SubscriptionService._();
-  static bool get _supportsSubscriptions =>
-      Platform.isAndroid || Platform.isIOS || Platform.isMacOS;
+  static bool get supportsSubscriptions =>
+      Platform.isIOS ||
+      Platform.isMacOS ||
+      (Platform.isAndroid &&
+          DistributionService.hasGooglePlayServices &&
+          !DistributionService.isAppGallery);
 
   static const String _base = AppConstants.apiBase;
   static const Duration _timeout = Duration(seconds: 10);
@@ -38,7 +43,7 @@ class SubscriptionService extends ChangeNotifier {
   bool get isPro => _status.active;
 
   Future<void> init(String firebaseUid) async {
-    if (!_supportsSubscriptions) {
+    if (!supportsSubscriptions) {
       _initialized = true;
       _status = SubscriptionStatus.free;
       return;
@@ -170,7 +175,7 @@ class SubscriptionService extends ChangeNotifier {
   }
 
   Future<List<Package>> getPackages() async {
-    if (!_supportsSubscriptions) return [];
+    if (!supportsSubscriptions) return [];
     try {
       final offerings = await Purchases.getOfferings();
       return offerings.current?.availablePackages ?? [];
@@ -181,7 +186,7 @@ class SubscriptionService extends ChangeNotifier {
   }
 
   Future<({bool success, String? error})> purchase(Package package) async {
-    if (!_supportsSubscriptions) {
+    if (!supportsSubscriptions) {
       return (success: false, error: 'unsupported-platform');
     }
     if (!await _identityReady()) {
@@ -207,7 +212,7 @@ class SubscriptionService extends ChangeNotifier {
   }
 
   Future<({bool success, String? error})> restorePurchases() async {
-    if (!_supportsSubscriptions) {
+    if (!supportsSubscriptions) {
       return (success: false, error: 'unsupported-platform');
     }
     if (!await _identityReady()) {
@@ -229,7 +234,7 @@ class SubscriptionService extends ChangeNotifier {
     _loading = false;
     _initialized = false;
     notifyListeners();
-    if (_supportsSubscriptions) {
+    if (supportsSubscriptions) {
       unawaited(_syncPurchasesIdentity());
     }
   }

@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'distribution_service.dart';
 
 /// Tracks positive usage events and requests an in-app review at the right
 /// moment: after enough successful connections, and not more than once per
@@ -18,6 +19,11 @@ class ReviewService {
   Future<void> onSuccessfulConnection() async {
     // Desktop platforms don't support in-app review
     if (!Platform.isIOS && !Platform.isAndroid) return;
+    if (Platform.isAndroid &&
+        (!DistributionService.hasGooglePlayServices ||
+            DistributionService.isAppGallery)) {
+      return;
+    }
 
     final prefs = await SharedPreferences.getInstance();
 
@@ -32,16 +38,18 @@ class ReviewService {
 
     if (count < _threshold) return;
 
-    final inAppReview = InAppReview.instance;
-    if (!await inAppReview.isAvailable()) return;
+    try {
+      final inAppReview = InAppReview.instance;
+      if (!await inAppReview.isAvailable()) return;
 
-    await inAppReview.requestReview();
+      await inAppReview.requestReview();
 
-    // Reset the counter so the next prompt needs another full cycle.
-    await prefs.setInt(
-      _keyLastRequested,
-      DateTime.now().millisecondsSinceEpoch,
-    );
-    await prefs.setInt(_keyConnections, 0);
+      // Reset the counter so the next prompt needs another full cycle.
+      await prefs.setInt(
+        _keyLastRequested,
+        DateTime.now().millisecondsSinceEpoch,
+      );
+      await prefs.setInt(_keyConnections, 0);
+    } catch (_) {}
   }
 }
