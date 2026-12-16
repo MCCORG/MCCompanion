@@ -92,6 +92,7 @@ there is no automatic Flathub submission or dependency updater.
 | store | how |
 | --- | --- |
 | Google Play | upload `MCCompanion-android.aab` |
+| Huawei AppGallery | upload `MCCompanion-huawei.aab` |
 | Microsoft Store | upload `MCCompanion.msix` |
 | Snap Store | automatic, see below |
 | Flathub | submit the generated source archive's contents |

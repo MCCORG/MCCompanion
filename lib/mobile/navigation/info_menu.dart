@@ -21,7 +21,26 @@ class InfoSheetContent extends StatelessWidget {
   }
 
   Future<void> _requestReview() async {
-    await InAppReview.instance.openStoreListing(appStoreId: '6747323142');
+    try {
+      if (DistributionService.isAppGallery) {
+        final marketUri = Uri.parse(
+          'appmarket://details?id=${DistributionService.packageName}',
+        );
+        if (await launchUrl(marketUri, mode: LaunchMode.externalApplication)) {
+          return;
+        }
+        final appId = DistributionService.appGalleryAppId;
+        if (appId.isNotEmpty) {
+          final normalizedId = appId.startsWith('C') ? appId : 'C$appId';
+          await launchUrl(
+            Uri.parse('https://appgallery.huawei.com/app/$normalizedId'),
+            mode: LaunchMode.externalApplication,
+          );
+        }
+        return;
+      }
+      await InAppReview.instance.openStoreListing(appStoreId: '6747323142');
+    } catch (_) {}
   }
 
   @override

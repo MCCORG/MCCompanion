@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../design/design.dart';
 import '../../services/auth_service.dart';
+import '../../services/distribution_service.dart';
 import '../../widgets/components/app_toast.dart';
 import '../../theme/app_tokens.dart';
 
@@ -27,9 +28,11 @@ class ProfileNotLoggedInViewState extends State<ProfileNotLoggedInView> {
   String? _error;
   bool _isRegisterMode = false;
 
-  bool get _supportsGoogle =>
-      !(Platform.isWindows || Platform.isLinux) ||
-      AuthService.desktopGoogleAvailable;
+  bool get _supportsGoogle {
+    if (Platform.isAndroid) return DistributionService.hasGooglePlayServices;
+    return !(Platform.isWindows || Platform.isLinux) ||
+        AuthService.desktopGoogleAvailable;
+  }
   bool get _supportsApple => Platform.isIOS || Platform.isMacOS;
 
   @override

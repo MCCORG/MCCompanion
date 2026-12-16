@@ -143,6 +143,7 @@ jobs:
             Warning: Google/Apple authentication won't work with dev builds.
           files: |
             artifacts/MCCompanion-android.apk
+            artifacts/MCCompanion-huawei.apk
             artifacts/MCCompanion-windows.zip
             artifacts/MCCompanion-windows-setup.exe
             artifacts/MCCompanion-macos.dmg
@@ -179,6 +180,8 @@ jobs:
           files: |
             artifacts/MCCompanion-android.apk
             artifacts/MCCompanion-android.aab
+            artifacts/MCCompanion-huawei.apk
+            artifacts/MCCompanion-huawei.aab
             artifacts/MCCompanion-windows.zip
             artifacts/MCCompanion-windows-setup.exe
             artifacts/MCCompanion-macos.dmg

@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import '../models/tracked_server_model.dart';
 import '../services/auth_service.dart';
 import '../services/server_tracker_service.dart';
+import '../services/subscription_service.dart';
 import '../services/tracker_api_service.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
@@ -33,7 +34,7 @@ class ServerTrackerScreen extends StatefulWidget {
 }
 
 class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
-  bool get _supportsInAppUpgrade => !Platform.isWindows && !Platform.isLinux;
+  bool get _supportsInAppUpgrade => SubscriptionService.supportsSubscriptions;
   StreamSubscription<List<TrackedServer>>? _sub;
   StreamSubscription<TrackerSlots?>? _slotsSub;
   StreamSubscription? _authSub;
@@ -194,12 +195,14 @@ class _ServerTrackerScreenState extends State<ServerTrackerScreen> {
 
   void _openPaywall() {
     if (!_supportsInAppUpgrade) {
-      AppToast.show(
-        context,
-        message: AppLocalizations.of(context)!.upgradeWindowsHint,
-        icon: Icons.open_in_new_rounded,
-        color: AppTheme.accent,
-      );
+      if (Platform.isWindows) {
+        AppToast.show(
+          context,
+          message: AppLocalizations.of(context)!.upgradeWindowsHint,
+          icon: Icons.open_in_new_rounded,
+          color: AppTheme.accent,
+        );
+      }
       return;
     }
     Future<void> onSuccess() async {
@@ -649,7 +652,9 @@ class _AddServerSheetState extends State<_AddServerSheet> {
       setState(() {
         _saving = false;
         _error = result.error == 'no_slots'
-            ? AppLocalizations.of(context)!.slotUsedUpgrade
+            ? (SubscriptionService.supportsSubscriptions
+                  ? AppLocalizations.of(context)!.slotUsedUpgrade
+                  : AppLocalizations.of(context)!.trackerLimitReached)
             : AppLocalizations.of(context)!.addServerFailed;
       });
     }
