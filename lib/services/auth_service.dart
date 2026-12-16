@@ -8,7 +8,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart' show PlatformException;
+import 'package:flutter/services.dart' show MethodChannel, PlatformException;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../constants/app_constants.dart';
@@ -51,6 +51,9 @@ class AuthUser {
 
 class AuthService {
   static const _desktopApiKey = 'AIzaSyDagxbLCjjUSnEG-KpiPyrXVKSb9i6cxXQ';
+  static const _googleServicesChannel = MethodChannel(
+    'net.netherdev.netherLink/google_play_services',
+  );
 
   static final FirebaseAuth _auth = FirebaseAuth.instance;
   static Future<void>? _googleInit;
@@ -266,6 +269,9 @@ class AuthService {
   }
 
   static Future<void> signInWithGoogle() async {
+    if (Platform.isAndroid && !await areGooglePlayServicesAvailable()) {
+      throw Exception('google-signin-unavailable');
+    }
     if (_usesDesktopAuth) return _desktopGoogleSignIn();
     await _ensureGoogleSignIn();
     final GoogleSignInAccount googleUser;
@@ -280,6 +286,17 @@ class AuthService {
     await _auth.signInWithCredential(
       GoogleAuthProvider.credential(idToken: idToken),
     );
+  }
+
+  static Future<bool> areGooglePlayServicesAvailable() async {
+    if (!Platform.isAndroid) return true;
+    final available = await _googleServicesChannel.invokeMethod<bool>(
+      'isAvailable',
+    );
+    if (available == null) {
+      throw StateError('Google Play Services availability was not returned');
+    }
+    return available;
   }
 
   static String _randomVerifier() {

@@ -16,10 +16,30 @@ class PushNotificationService {
   PushNotificationService._();
 
   static FirebaseMessaging get _fcm => FirebaseMessaging.instance;
-  static bool get _supportsPushNotifications =>
-      !Platform.isWindows && !Platform.isLinux;
+  static Future<bool>? _pushSupportFuture;
+
+  static Future<bool> _supportsPushNotifications() async {
+    final future = _pushSupportFuture ??= _detectPushSupport();
+    final supported = await future;
+    if (!supported && identical(_pushSupportFuture, future)) {
+      _pushSupportFuture = null;
+    }
+    return supported;
+  }
+
+  static Future<bool> _detectPushSupport() async {
+    if (Platform.isWindows || Platform.isLinux) return false;
+    if (!Platform.isAndroid) return true;
+    try {
+      return await AuthService.areGooglePlayServicesAvailable();
+    } catch (error) {
+      debugPrint('[FCM] Could not check Google Play Services: $error');
+      return false;
+    }
+  }
 
   static bool _initialized = false;
+  static Future<bool>? _initializationFuture;
   static void Function(RemoteMessage message)? _onTap;
   static RemoteMessage? _pendingTap;
   static void Function(RemoteMessage message)? onForegroundMessage;
@@ -41,106 +61,131 @@ class PushNotificationService {
   static Future<void> init({
     void Function(RemoteMessage message)? onNotificationTap,
   }) async {
-    if (!_supportsPushNotifications) return;
     _onTap = onNotificationTap;
     final pending = _pendingTap;
     if (pending != null && onNotificationTap != null) {
       _pendingTap = null;
       onNotificationTap(pending);
     }
-    if (_initialized) return;
-    _initialized = true;
-
-    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-
     try {
-      final settings = await _fcm.requestPermission(
-        alert: true,
-        badge: true,
-        sound: true,
-      );
-      debugPrint('[FCM] Permission status: ${settings.authorizationStatus}');
-    } catch (e) {
-      debugPrint('[FCM] requestPermission error: $e');
+      await _ensureInitialized();
+    } catch (error) {
+      debugPrint('[FCM] Push initialization failed: $error');
+      await _cancelSubscriptions();
+      _initialized = false;
     }
+  }
 
-    if (Platform.isIOS) {
-      await _fcm.setForegroundNotificationPresentationOptions(
-        alert: true,
-        badge: true,
-        sound: true,
-      );
-    }
+  static Future<bool> _ensureInitialized() {
+    if (_initialized) return Future.value(true);
+    return _initializationFuture ??= _initialize().whenComplete(() {
+      _initializationFuture = null;
+    });
+  }
 
-    if (Platform.isAndroid) {
-      await _localNotifications.initialize(
-        settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@drawable/ic_notification'),
-        ),
-        onDidReceiveNotificationResponse: (details) {
-          _handleLocalTap(details.payload);
-        },
-      );
+  static Future<bool> _initialize() async {
+    try {
+      if (!await _supportsPushNotifications()) return false;
 
-      await _localNotifications
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.createNotificationChannel(_androidChannel);
+      FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-      _foregroundSub = FirebaseMessaging.onMessage.listen((message) {
-        final notification = message.notification;
-        final android = message.notification?.android;
-        if (notification != null && android != null) {
-          _localNotifications.show(
-            id:
-                (message.messageId ?? notification.hashCode.toString())
-                    .hashCode &
-                0x7fffffff,
-            title: notification.title,
-            body: notification.body,
-            notificationDetails: NotificationDetails(
-              android: AndroidNotificationDetails(
-                _androidChannel.id,
-                _androidChannel.name,
-                channelDescription: _androidChannel.description,
-                importance: Importance.high,
-                priority: Priority.high,
-                icon: '@drawable/ic_notification',
+      try {
+        final settings = await _fcm.requestPermission(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+        debugPrint('[FCM] Permission status: ${settings.authorizationStatus}');
+      } catch (e) {
+        debugPrint('[FCM] requestPermission error: $e');
+      }
+
+      if (Platform.isIOS) {
+        await _fcm.setForegroundNotificationPresentationOptions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+      }
+
+      if (Platform.isAndroid) {
+        await _localNotifications.initialize(
+          settings: const InitializationSettings(
+            android: AndroidInitializationSettings('@drawable/ic_notification'),
+          ),
+          onDidReceiveNotificationResponse: (details) {
+            _handleLocalTap(details.payload);
+          },
+        );
+
+        await _localNotifications
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >()
+            ?.createNotificationChannel(_androidChannel);
+
+        _foregroundSub = FirebaseMessaging.onMessage.listen((message) {
+          final notification = message.notification;
+          final android = message.notification?.android;
+          if (notification != null && android != null) {
+            _localNotifications.show(
+              id:
+                  (message.messageId ?? notification.hashCode.toString())
+                      .hashCode &
+                  0x7fffffff,
+              title: notification.title,
+              body: notification.body,
+              notificationDetails: NotificationDetails(
+                android: AndroidNotificationDetails(
+                  _androidChannel.id,
+                  _androidChannel.name,
+                  channelDescription: _androidChannel.description,
+                  importance: Importance.high,
+                  priority: Priority.high,
+                  icon: '@drawable/ic_notification',
+                ),
               ),
-            ),
-            payload: message.data['url'] ?? jsonEncode(message.data),
-          );
-        }
+              payload: message.data['url'] ?? jsonEncode(message.data),
+            );
+          }
+        });
+      }
+
+      _foregroundHookSub = FirebaseMessaging.onMessage.listen((message) {
+        onForegroundMessage?.call(message);
       });
-    }
 
-    _foregroundHookSub = FirebaseMessaging.onMessage.listen((message) {
-      onForegroundMessage?.call(message);
-    });
+      _registeredSub = _fcm.onRegistered.listen((fid) {
+        final previous = _fid;
+        _fid = fid;
+        if (previous != null && previous != fid) {
+          unawaited(UserService.unregisterPushFid(previous));
+        }
+        unawaited(_sendFid(fid));
+      });
 
-    _registeredSub = _fcm.onRegistered.listen((fid) {
-      final previous = _fid;
-      _fid = fid;
-      if (previous != null && previous != fid) {
-        unawaited(UserService.unregisterPushFid(previous));
+      _messageOpenedSub = FirebaseMessaging.onMessageOpenedApp.listen(
+        _deliverTap,
+      );
+
+      final initial = await _fcm.getInitialMessage();
+      if (initial != null) _deliverTap(initial);
+
+      if (Platform.isAndroid) {
+        final launch = await _localNotifications
+            .getNotificationAppLaunchDetails();
+        if (launch?.didNotificationLaunchApp ?? false) {
+          _handleLocalTap(launch!.notificationResponse?.payload);
+        }
       }
-      unawaited(_sendFid(fid));
-    });
 
-    _messageOpenedSub = FirebaseMessaging.onMessageOpenedApp.listen(
-      _deliverTap,
-    );
-
-    final initial = await _fcm.getInitialMessage();
-    if (initial != null) _deliverTap(initial);
-
-    if (Platform.isAndroid) {
-      final launch = await _localNotifications
-          .getNotificationAppLaunchDetails();
-      if (launch?.didNotificationLaunchApp ?? false) {
-        _handleLocalTap(launch!.notificationResponse?.payload);
-      }
+      _initialized = true;
+      return true;
+    } catch (error) {
+      debugPrint('[FCM] Push initialization failed: $error');
+      await _cancelSubscriptions();
+      _initialized = false;
+      return false;
     }
   }
 
@@ -174,7 +219,7 @@ class PushNotificationService {
   }
 
   static Future<void> onUserSigningOut() async {
-    if (!_supportsPushNotifications) return;
+    if (!await _supportsPushNotifications()) return;
     try {
       final fid = _fid;
       if (fid != null) await UserService.unregisterPushFid(fid);
@@ -194,6 +239,12 @@ class PushNotificationService {
   }
 
   static Future<void> dispose() async {
+    await _cancelSubscriptions();
+    _initialized = false;
+    _pushSupportFuture = null;
+  }
+
+  static Future<void> _cancelSubscriptions() async {
     await _registeredSub?.cancel();
     await _messageOpenedSub?.cancel();
     await _foregroundSub?.cancel();
@@ -202,7 +253,6 @@ class PushNotificationService {
     _registeredSub = null;
     _messageOpenedSub = null;
     _foregroundSub = null;
-    _initialized = false;
   }
 
   static Future<void> _registerToken() async {
@@ -246,7 +296,11 @@ class PushNotificationService {
   }
 
   static Future<void> onUserSignedIn() async {
-    if (!_supportsPushNotifications) return;
-    await _registerToken();
+    try {
+      if (!await _ensureInitialized()) return;
+      await _registerToken();
+    } catch (error) {
+      debugPrint('[FCM] Push setup failed after sign-in: $error');
+    }
   }
 }
