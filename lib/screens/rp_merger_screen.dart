@@ -136,21 +136,28 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
   }
 
   Future<void> _restoreState() async {
-    final prefs = await SharedPreferences.getInstance();
-    final rawSaved = prefs.getString(_kSavedKey);
-    if (rawSaved != null) {
-      final list = (jsonDecode(rawSaved) as List).cast<Map<String, dynamic>>();
-      final valid = <_SavedMerge>[];
-      for (final m in list) {
-        final merge = _SavedMerge.fromJson(m);
-        if (await File(merge.path).exists()) valid.add(merge);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final rawSaved = prefs.getString(_kSavedKey);
+      if (rawSaved != null) {
+        final list = (jsonDecode(rawSaved) as List).cast<Map<String, dynamic>>();
+        final valid = <_SavedMerge>[];
+        for (final m in list) {
+           final merge = _SavedMerge.fromJson({
+             ...m,
+             'sourceNames': List<String>.from(m['sourceNames'] as List),
+           });
+          if (await File(merge.path).exists()) valid.add(merge);
+        }
+        if (mounted) {
+          setState(() {
+            _saved.clear();
+            _saved.addAll(valid);
+          });
+        }
       }
-      if (mounted) {
-        setState(() {
-          _saved.clear();
-          _saved.addAll(valid);
-        });
-      }
+    } catch (_) {
+      // Ignore malformed or stale saved merge data.
     }
   }
 
