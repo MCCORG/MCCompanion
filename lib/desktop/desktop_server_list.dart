@@ -598,10 +598,7 @@ class _DesktopServerListScreenState extends State<DesktopServerListScreen> {
         Row(
           children: [
             Expanded(
-              child: _statTile(
-                l.serverStatPlayers,
-                server.playersLabel,
-              ),
+              child: _statTile(l.serverStatPlayers, server.playersLabel),
             ),
             const SizedBox(width: DsSpace.md),
             Expanded(
@@ -772,7 +769,9 @@ class _VoteDialog extends StatefulWidget {
 }
 
 class _VoteDialogState extends State<_VoteDialog> {
-  static final _valid = RegExp(r'^[A-Za-z0-9_]{3,16}$');
+  static final _valid = RegExp(
+    r'^(?=.{3,16}$)[A-Za-z0-9_]+(?: [A-Za-z0-9_]+)*$',
+  );
   final _controller = TextEditingController();
 
   @override

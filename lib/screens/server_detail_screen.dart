@@ -461,7 +461,9 @@ class _VoteSheet extends StatefulWidget {
 
 class _VoteSheetState extends State<_VoteSheet> {
   final _controller = TextEditingController();
-  static final _valid = RegExp(r'^[A-Za-z0-9_]{3,16}$');
+  static final _valid = RegExp(
+    r'^(?=.{3,16}$)[A-Za-z0-9_]+(?: [A-Za-z0-9_]+)*$',
+  );
 
   @override
   void dispose() {
