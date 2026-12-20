@@ -509,3 +509,55 @@ class ProfileNotRegisteredView extends StatelessWidget {
     );
   }
 }
+
+class ProfileLoadErrorView extends StatelessWidget {
+  final VoidCallback onRetry;
+  const ProfileLoadErrorView({super.key, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: AppTheme.error.withValues(alpha: 0.12),
+                borderRadius: AppRadius.large,
+                border: Border.all(
+                  color: AppTheme.error.withValues(alpha: 0.30),
+                ),
+              ),
+              child: const Icon(
+                Icons.wifi_off_rounded,
+                color: AppTheme.error,
+                size: 28,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              l.noConnectionError,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppTheme.textSecondary,
+                fontSize: 14,
+                height: 1.5,
+              ),
+            ),
+            const SizedBox(height: 24),
+            DsButton(
+              label: l.tryAgain,
+              icon: Icons.refresh_rounded,
+              onPressed: onRetry,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
