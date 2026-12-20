@@ -81,7 +81,7 @@ class _SavedMerge {
     path: m['path'],
     filename: m['filename'] as String? ?? 'merged_rp.zip',
     size: m['size'] as int?,
-    sourceNames: (m['sourceNames'] as List).cast<String>(),
+    sourceNames: List<String>.from(m['sourceNames'] as List),
     createdAt: DateTime.parse(m['createdAt']),
   );
 }
@@ -136,29 +136,29 @@ class _RpMergerWidgetState extends State<RpMergerWidget> {
   }
 
   Future<void> _restoreState() async {
+    final prefs = await SharedPreferences.getInstance();
+    final rawSaved = prefs.getString(_kSavedKey);
+    if (rawSaved == null) return;
+
+    final valid = <_SavedMerge>[];
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final rawSaved = prefs.getString(_kSavedKey);
-      if (rawSaved != null) {
-        final list = (jsonDecode(rawSaved) as List).cast<Map<String, dynamic>>();
-        final valid = <_SavedMerge>[];
-        for (final m in list) {
-           final merge = _SavedMerge.fromJson({
-             ...m,
-             'sourceNames': List<String>.from(m['sourceNames'] as List),
-           });
+      for (final entry in jsonDecode(rawSaved) as List) {
+        try {
+          final merge = _SavedMerge.fromJson(entry as Map<String, dynamic>);
           if (await File(merge.path).exists()) valid.add(merge);
-        }
-        if (mounted) {
-          setState(() {
-            _saved.clear();
-            _saved.addAll(valid);
-          });
+        } catch (_) {
+          continue;
         }
       }
     } catch (_) {
-      // Ignore malformed or stale saved merge data.
+      return;
     }
+
+    if (!mounted) return;
+    setState(() {
+      _saved.clear();
+      _saved.addAll(valid);
+    });
   }
 
   Future<void> _saveSavedState() async {
