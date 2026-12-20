@@ -30,7 +30,7 @@ class ProfileNotLoggedInViewState extends State<ProfileNotLoggedInView> {
   bool get _supportsGoogle =>
       !(Platform.isWindows || Platform.isLinux) ||
       AuthService.desktopGoogleAvailable;
-  bool get _supportsApple => Platform.isIOS || Platform.isMacOS;
+  bool get _supportsApple => Platform.isIOS;
 
   @override
   void dispose() {

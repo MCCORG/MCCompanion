@@ -138,8 +138,11 @@ and the error it gives is `MAC verification failed (wrong password?)` even when
 the password is right.
 
 **macOS refuses to launch an app that claims restricted entitlements without a
-provisioning profile.** `Sign in with Apple` and `keychain-access-groups` are
-both restricted. The only message you get is "the application cannot be opened".
+provisioning profile.** `keychain-access-groups` is restricted and the profile
+grants it. `Sign in with Apple` is restricted too, but Apple does not offer it
+for Developer ID apps, so no profile can grant it. Keep it out of
+`Release.entitlements`; the Apple button is iOS only. The only message you get
+is "the application cannot be opened".
 Xcode embeds the profile when building by hand, which is why manual dmgs always
 worked; CI does it from `MACOS_PROVISIONING_PROFILE`.
 
