@@ -2036,4 +2036,9 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'چارٹ بنانے کے لیے ابھی کافی تاریخ موجود نہیں ہے۔';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return '$days دن سے آف لائن۔ شاید یہ سرور بند ہو چکا ہے۔';
+  }
 }

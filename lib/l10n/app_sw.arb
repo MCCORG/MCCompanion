@@ -1272,5 +1272,6 @@
   "trackerLast30Days": "Siku 30 zilizopita",
   "trackerAverage30d": "Wastani siku 30",
   "trackerHistoryLoadFailed": "Haikuweza kupakia historia ya seva.",
-  "trackerHistoryNotEnoughData": "Bado hakuna historia ya kutosha kuchora chati."
+  "trackerHistoryNotEnoughData": "Bado hakuna historia ya kutosha kuchora chati.",
+  "trackedOfflineFor": "Nje ya mtandao kwa siku {days}. Huenda seva hii imefungwa."
 }

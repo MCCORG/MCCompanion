@@ -2017,4 +2017,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'لا توجد بيانات سجل كافية بعد لرسم مخطط.';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return 'غير متصل منذ $days يومًا. ربما أُغلق هذا الخادم.';
+  }
 }

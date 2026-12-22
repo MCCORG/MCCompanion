@@ -1275,5 +1275,6 @@
   "trackerLast30Days": "Son 30 gün",
   "trackerAverage30d": "Ort. 30 g",
   "trackerHistoryLoadFailed": "Sunucu geçmişi yüklenemedi.",
-  "trackerHistoryNotEnoughData": "Grafik çizmek için henüz yeterli geçmiş yok."
+  "trackerHistoryNotEnoughData": "Grafik çizmek için henüz yeterli geçmiş yok.",
+  "trackedOfflineFor": "{days} gündür çevrimdışı. Bu sunucu kapanmış olabilir."
 }

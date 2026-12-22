@@ -1275,5 +1275,6 @@
   "trackerLast30Days": "Últimos 30 días",
   "trackerAverage30d": "Prom. 30 d",
   "trackerHistoryLoadFailed": "No se pudo cargar el historial del servidor.",
-  "trackerHistoryNotEnoughData": "Aún no hay suficiente historial para dibujar un gráfico."
+  "trackerHistoryNotEnoughData": "Aún no hay suficiente historial para dibujar un gráfico.",
+  "trackedOfflineFor": "Sin conexión desde hace {days} días. Puede que este servidor haya cerrado."
 }

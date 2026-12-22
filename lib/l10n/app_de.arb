@@ -1275,5 +1275,6 @@
   "trackerLast30Days": "Letzte 30 Tage",
   "trackerAverage30d": "Ø 30 T.",
   "trackerHistoryLoadFailed": "Der Serververlauf konnte nicht geladen werden.",
-  "trackerHistoryNotEnoughData": "Noch nicht genügend Verlaufsdaten für ein Diagramm."
+  "trackerHistoryNotEnoughData": "Noch nicht genügend Verlaufsdaten für ein Diagramm.",
+  "trackedOfflineFor": "Seit {days} Tagen offline. Dieser Server wurde vielleicht eingestellt."
 }

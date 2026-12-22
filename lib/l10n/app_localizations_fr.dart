@@ -2037,4 +2037,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'Pas encore assez de données pour afficher un graphique.';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return 'Hors ligne depuis $days jours. Ce serveur a peut-être fermé.';
+  }
 }

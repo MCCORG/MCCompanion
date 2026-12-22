@@ -1275,5 +1275,6 @@
   "trackerLast30Days": "Последние 30 дней",
   "trackerAverage30d": "Сред. 30 дн.",
   "trackerHistoryLoadFailed": "Не удалось загрузить историю сервера.",
-  "trackerHistoryNotEnoughData": "Пока недостаточно данных для построения графика."
+  "trackerHistoryNotEnoughData": "Пока недостаточно данных для построения графика.",
+  "trackedOfflineFor": "Не в сети уже {days} дн. Возможно, этот сервер закрыт."
 }

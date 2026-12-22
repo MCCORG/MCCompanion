@@ -1275,5 +1275,6 @@
   "trackerLast30Days": "গত ৩০ দিন",
   "trackerAverage30d": "গড় ৩০ দিন",
   "trackerHistoryLoadFailed": "সার্ভারের ইতিহাস লোড করা যায়নি।",
-  "trackerHistoryNotEnoughData": "চার্ট আঁকার জন্য এখনও যথেষ্ট ইতিহাস নেই।"
+  "trackerHistoryNotEnoughData": "চার্ট আঁকার জন্য এখনও যথেষ্ট ইতিহাস নেই।",
+  "trackedOfflineFor": "{days} দিন ধরে অফলাইন। এই সার্ভারটি হয়তো বন্ধ হয়ে গেছে।"
 }

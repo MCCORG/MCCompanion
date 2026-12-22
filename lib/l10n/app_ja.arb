@@ -1275,5 +1275,6 @@
   "trackerLast30Days": "過去30日間",
   "trackerAverage30d": "30日平均",
   "trackerHistoryLoadFailed": "サーバー履歴を読み込めませんでした。",
-  "trackerHistoryNotEnoughData": "グラフを表示するには履歴がまだ足りません。"
+  "trackerHistoryNotEnoughData": "グラフを表示するには履歴がまだ足りません。",
+  "trackedOfflineFor": "{days}日間オフラインです。このサーバーは閉鎖された可能性があります。"
 }

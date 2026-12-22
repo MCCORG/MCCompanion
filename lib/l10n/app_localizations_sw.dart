@@ -2048,4 +2048,9 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'Bado hakuna historia ya kutosha kuchora chati.';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return 'Nje ya mtandao kwa siku $days. Huenda seva hii imefungwa.';
+  }
 }

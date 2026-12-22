@@ -2024,4 +2024,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'Grafik çizmek için henüz yeterli geçmiş yok.';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return '$days gündür çevrimdışı. Bu sunucu kapanmış olabilir.';
+  }
 }

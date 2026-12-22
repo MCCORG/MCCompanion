@@ -1984,5 +1984,14 @@
   "trackerHistoryNotEnoughData": "Not enough history yet to draw a chart.",
   "@trackerHistoryNotEnoughData": {
     "description": "Shown when there are fewer than two daily and recent history samples"
+  },
+  "trackedOfflineFor": "Offline for {days} days. This server may have shut down.",
+  "@trackedOfflineFor": {
+    "description": "Shown on a followed server that has not answered for a long time",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

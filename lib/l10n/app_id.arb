@@ -1272,5 +1272,6 @@
   "trackerLast30Days": "30 hari terakhir",
   "trackerAverage30d": "Rata² 30 hr",
   "trackerHistoryLoadFailed": "Riwayat server tidak dapat dimuat.",
-  "trackerHistoryNotEnoughData": "Riwayat belum cukup untuk membuat grafik."
+  "trackerHistoryNotEnoughData": "Riwayat belum cukup untuk membuat grafik.",
+  "trackedOfflineFor": "Offline selama {days} hari. Server ini mungkin sudah tutup."
 }

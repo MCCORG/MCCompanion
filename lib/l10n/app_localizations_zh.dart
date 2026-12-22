@@ -1952,4 +1952,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get trackerHistoryNotEnoughData => '历史数据不足，暂时无法绘制图表。';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return '已离线 $days 天。此服务器可能已关闭。';
+  }
 }

@@ -1272,5 +1272,6 @@
   "trackerLast30Days": "پچھلے 30 دن",
   "trackerAverage30d": "اوسط 30 دن",
   "trackerHistoryLoadFailed": "سرور کی تاریخ لوڈ نہیں ہو سکی۔",
-  "trackerHistoryNotEnoughData": "چارٹ بنانے کے لیے ابھی کافی تاریخ موجود نہیں ہے۔"
+  "trackerHistoryNotEnoughData": "چارٹ بنانے کے لیے ابھی کافی تاریخ موجود نہیں ہے۔",
+  "trackedOfflineFor": "{days} دن سے آف لائن۔ شاید یہ سرور بند ہو چکا ہے۔"
 }

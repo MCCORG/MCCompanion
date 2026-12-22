@@ -1275,5 +1275,6 @@
   "trackerLast30Days": "पिछले 30 दिन",
   "trackerAverage30d": "औसत 30 दिन",
   "trackerHistoryLoadFailed": "सर्वर का इतिहास लोड नहीं हो सका।",
-  "trackerHistoryNotEnoughData": "चार्ट बनाने के लिए अभी पर्याप्त इतिहास नहीं है।"
+  "trackerHistoryNotEnoughData": "चार्ट बनाने के लिए अभी पर्याप्त इतिहास नहीं है।",
+  "trackedOfflineFor": "{days} दिनों से ऑफ़लाइन। यह सर्वर शायद बंद हो गया है।"
 }

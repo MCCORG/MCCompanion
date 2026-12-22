@@ -8,6 +8,7 @@ class TrackedServer {
   final String lastStatus;
   final bool notificationsEnabled;
   final DateTime? lastCheckedAt;
+  final DateTime? offlineSince;
   final DateTime createdAt;
 
   final int? players;
@@ -25,6 +26,7 @@ class TrackedServer {
     required this.lastStatus,
     this.notificationsEnabled = true,
     this.lastCheckedAt,
+    this.offlineSince,
     required this.createdAt,
     this.players,
     this.maxPlayers,
@@ -45,12 +47,19 @@ class TrackedServer {
       lastCheckedAt: json['last_checked_at'] != null
           ? DateTime.parse(json['last_checked_at'] as String)
           : null,
+      offlineSince: DateTime.tryParse(json['offline_since'] as String? ?? ''),
       createdAt: DateTime.parse(json['created_at'] as String),
       players: json['players'] as int?,
       maxPlayers: json['max_players'] as int?,
       version: json['version'] as String?,
       gameMode: json['game_mode'] as String?,
     );
+  }
+
+  int get offlineDays {
+    final since = offlineSince;
+    if (since == null || lastStatus != 'offline') return 0;
+    return DateTime.now().difference(since).inDays;
   }
 
   TrackedServer copyWith({
@@ -76,6 +85,7 @@ class TrackedServer {
       lastStatus: lastStatus ?? this.lastStatus,
       notificationsEnabled: notificationsEnabled ?? this.notificationsEnabled,
       lastCheckedAt: lastCheckedAt ?? this.lastCheckedAt,
+      offlineSince: (lastStatus ?? this.lastStatus) == 'online' ? null : offlineSince,
       createdAt: createdAt,
       players: players ?? this.players,
       maxPlayers: maxPlayers ?? this.maxPlayers,

@@ -2020,4 +2020,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'Not enough history yet to draw a chart.';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return 'Offline for $days days. This server may have shut down.';
+  }
 }
