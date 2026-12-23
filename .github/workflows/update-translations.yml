@@ -28,10 +28,12 @@ jobs:
       - name: Pull the newest translations
         id: pull
         run: |
+          OLD="$(git -C translations rev-parse HEAD)"
           git submodule update --remote translations
-          if git diff --quiet -- translations; then
+          if git -C translations diff --quiet "$OLD" HEAD -- app; then
+            git submodule update translations
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Translations are up to date."
+            echo "Nothing changed in app/."
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "sha=$(git -C translations rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
