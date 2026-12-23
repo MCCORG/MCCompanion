@@ -157,6 +157,8 @@ class _TrackedServerCardState extends State<TrackedServerCard> {
           onPressed: _toggleNotifications,
         );
 
+  static const _goneAfterDays = 30;
+
   Widget _buildRow(AppLocalizations l, TrackedServer s, String meta) {
     final color = _statusColor;
     final isJava = s.platform == 'java';
@@ -219,6 +221,13 @@ class _TrackedServerCardState extends State<TrackedServerCard> {
                       overflow: TextOverflow.ellipsis,
                       style: DsType.caption,
                     ),
+                    if (s.offlineDays >= _goneAfterDays)
+                      Text(
+                        l.trackedOfflineFor(s.offlineDays),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: DsType.caption.copyWith(color: AppTheme.error),
+                      ),
                   ],
                 ),
               ),
@@ -358,6 +367,27 @@ class _TrackedServerCardState extends State<TrackedServerCard> {
                 DsBadge(label: _statusLabel(context), color: color, dot: true),
               ],
             ),
+            if (s.offlineDays >= _goneAfterDays) ...[
+              const SizedBox(height: DsSpace.md),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l.trackedOfflineFor(s.offlineDays),
+                      style: DsType.caption.copyWith(color: AppTheme.error),
+                    ),
+                  ),
+                  const SizedBox(width: DsSpace.sm),
+                  DsButton(
+                    label: l.delete,
+                    icon: Icons.delete_outline_rounded,
+                    tone: DsButtonTone.danger,
+                    size: DsButtonSize.small,
+                    onPressed: widget.onDelete,
+                  ),
+                ],
+              ),
+            ],
             const SizedBox(height: DsSpace.md),
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,

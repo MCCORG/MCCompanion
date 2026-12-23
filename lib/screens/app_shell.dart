@@ -466,6 +466,9 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       case 'comment_received':
       case 'admin_report':
         _goToProfileTab(_profileNotificationsTab);
+      case 'server_owner_offline'
+          when '${message.data['slug'] ?? ''}'.isNotEmpty:
+        _openServerPage('${message.data['slug']}');
       case 'server_online':
       case 'server_offline':
         _goTo(_pageServerTracker);
