@@ -2032,4 +2032,9 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'চার্ট আঁকার জন্য এখনও যথেষ্ট ইতিহাস নেই।';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return '$days দিন ধরে অফলাইন। এই সার্ভারটি হয়তো বন্ধ হয়ে গেছে।';
+  }
 }

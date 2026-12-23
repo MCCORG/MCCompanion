@@ -42,6 +42,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          submodules: true
 
       - uses: actions/setup-java@v5
         with:
@@ -177,6 +179,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          submodules: true
 
       - name: Ensure unzip is available
         shell: bash
@@ -262,6 +266,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          submodules: true
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -417,6 +423,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          submodules: true
 
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
@@ -445,6 +453,12 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Check translations
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n
+          test "$(tr -d "[:space:]" < untranslated.json)" = "{}"
 
       - name: Build Linux
         run: |

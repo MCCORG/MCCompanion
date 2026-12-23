@@ -2044,4 +2044,9 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'Nog niet genoeg geschiedenis voor een grafiek.';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return 'Al $days dagen offline. Deze server is misschien gestopt.';
+  }
 }

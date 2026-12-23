@@ -2032,4 +2032,9 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'Riwayat belum cukup untuk membuat grafik.';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return 'Offline selama $days hari. Server ini mungkin sudah tutup.';
+  }
 }

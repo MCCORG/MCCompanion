@@ -1967,4 +1967,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get trackerHistoryNotEnoughData => 'グラフを表示するには履歴がまだ足りません。';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return '$days日間オフラインです。このサーバーは閉鎖された可能性があります。';
+  }
 }

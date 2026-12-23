@@ -1,0 +1,64 @@
+name: Update translations
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-translations
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: '3.50.2'
+
+jobs:
+  update:
+    name: Update translations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: true
+
+      - name: Pull the newest translations
+        id: pull
+        run: |
+          git submodule update --remote translations
+          if git diff --quiet -- translations; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Translations are up to date."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git -C translations rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        if: steps.pull.outputs.changed == 'true'
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+
+      - name: Generate and check
+        if: steps.pull.outputs.changed == 'true'
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          test "$(tr -d "[:space:]" < untranslated.json)" = "{}"
+          flutter analyze --no-fatal-infos lib/l10n
+
+      - uses: peter-evans/create-pull-request@v7
+        if: steps.pull.outputs.changed == 'true'
+        with:
+          branch: update-translations
+          delete-branch: true
+          add-paths: |
+            translations
+            lib/l10n
+          commit-message: Update translations to ${{ steps.pull.outputs.sha }}
+          title: Update translations to ${{ steps.pull.outputs.sha }}
+          body: New text from MCCORG/translations, regenerated with flutter gen-l10n. Every language has every key.

@@ -3776,6 +3776,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not enough history yet to draw a chart.'**
   String get trackerHistoryNotEnoughData;
+
+  /// Shown on a followed server that has not answered for a long time
+  ///
+  /// In en, this message translates to:
+  /// **'Offline for {days} days. This server may have shut down.'**
+  String trackedOfflineFor(int days);
 }
 
 class _AppLocalizationsDelegate

@@ -2029,4 +2029,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'Пока недостаточно данных для построения графика.';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return 'Не в сети уже $days дн. Возможно, этот сервер закрыт.';
+  }
 }

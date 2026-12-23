@@ -34,6 +34,7 @@ jobs:
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          submodules: true
 
       - uses: o-murphy/flutpak/.github/actions/setup-flutpak@07bccee1899042b55d85bebf3752178660e17e72
 

@@ -2040,4 +2040,9 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get trackerHistoryNotEnoughData =>
       'चार्ट बनाने के लिए अभी पर्याप्त इतिहास नहीं है।';
+
+  @override
+  String trackedOfflineFor(int days) {
+    return '$days दिनों से ऑफ़लाइन। यह सर्वर शायद बंद हो गया है।';
+  }
 }
