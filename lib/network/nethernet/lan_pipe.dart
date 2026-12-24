@@ -258,8 +258,7 @@ class LanPipe {
   static bool _isUnicast(InternetAddress address) {
     if (address.type != InternetAddressType.IPv4) return false;
     final o = address.rawAddress;
-    if (o[0] == 0 || o[0] == 127 || o[0] >= 224) return false;
-    return o[3] != 0 && o[3] != 255;
+    return o[0] != 0 && o[0] != 127 && o[0] < 224;
   }
 
   static bool _sameBytes(Uint8List a, Uint8List b) {
