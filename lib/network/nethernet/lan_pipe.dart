@@ -153,6 +153,7 @@ class LanPipe {
   void _onStreamEnd(Completer<bool> ready) {
     if (!ready.isCompleted) ready.complete(false);
     _tunnelId = null;
+    _advertisement = null;
     _streamSubscription = null;
     if (_stopped) return;
     logger.info('LAN pipe to the relay ended, reconnecting');
@@ -238,11 +239,12 @@ class LanPipe {
     if (_stopped || advertisement == null) return;
     unawaited(_broadcast(advertisement));
     for (final console in _consoles.values) {
-      _send(advertisement, console, lanPort);
+      _send(advertisement, console, lanPort, quiet: true);
     }
   }
 
   void _rememberConsole(InternetAddress address, Uint8List raw) {
+    if (!_isUnicast(address)) return;
     final advertisement = _advertisement;
     if (advertisement != null && _sameBytes(raw, advertisement)) return;
     final key = address.address;
@@ -251,6 +253,13 @@ class LanPipe {
     while (_consoles.length > _maxConsoles) {
       _consoles.remove(_consoles.keys.first);
     }
+  }
+
+  static bool _isUnicast(InternetAddress address) {
+    if (address.type != InternetAddressType.IPv4) return false;
+    final o = address.rawAddress;
+    if (o[0] == 0 || o[0] == 127 || o[0] >= 224) return false;
+    return o[3] != 0 && o[3] != 255;
   }
 
   static bool _sameBytes(Uint8List a, Uint8List b) {
@@ -389,12 +398,18 @@ class LanPipe {
     } catch (_) {}
   }
 
-  bool _send(Uint8List datagram, InternetAddress address, int port) {
+  bool _send(
+    Uint8List datagram,
+    InternetAddress address,
+    int port, {
+    bool quiet = false,
+  }) {
     final socket = _socket;
     if (socket == null) return false;
     try {
       return socket.send(datagram, address, port) > 0;
     } catch (e) {
+      if (quiet) return false;
       if (_isLocalNetworkBlocked(e)) {
         _reportBlocked(e);
       } else {
