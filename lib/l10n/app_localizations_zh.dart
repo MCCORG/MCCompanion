@@ -1513,6 +1513,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportReplyingAs => '你正以 MCCompanion Support 身份回复';
 
   @override
+  String get localServerAddress => '这是本地地址。MCCompanion 只能将你连接到可从互联网访问的服务器。';
+
+  @override
   String get relayBlocked =>
       '你的 IP 或账号已被 MCCompanion 封禁。如果你认为这是误判，来我们的 Discord 找我们。';
 

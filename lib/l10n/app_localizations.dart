@@ -2949,6 +2949,12 @@ abstract class AppLocalizations {
   /// **'Replying as MCCompanion Support'**
   String get supportReplyingAs;
 
+  /// No description provided for @localServerAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a local address. MCCompanion can only connect you to servers that are reachable from the internet.'**
+  String get localServerAddress;
+
   /// No description provided for @relayBlocked.
   ///
   /// In en, this message translates to:

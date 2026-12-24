@@ -1577,6 +1577,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supportReplyingAs => 'Tu réponds en tant que MCCompanion Support';
 
   @override
+  String get localServerAddress =>
+      'C\'est une adresse locale. MCCompanion ne peut te connecter qu\'à des serveurs accessibles depuis Internet.';
+
+  @override
   String get relayBlocked =>
       'Ton IP ou ton compte est bloqué par MCCompanion. Si c\'est une erreur, rejoins notre Discord.';
 

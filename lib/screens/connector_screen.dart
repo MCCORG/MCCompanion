@@ -7,6 +7,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../l10n/app_localizations.dart';
 import '../network/broadcast_manager.dart';
+import '../util/local_address.dart';
 import '../util/logger.dart';
 import '../util/user_servers.dart';
 import '../util/connector_prefs.dart';
@@ -212,6 +213,15 @@ class HomeScreenState extends State<HomeScreen> {
         loc.invalidPort,
         AppTheme.error,
         icon: Icons.error_outline_rounded,
+      );
+      return;
+    }
+
+    if (isLocalServerAddress(remoteHost)) {
+      _snack(
+        loc.localServerAddress,
+        AppTheme.warning,
+        icon: Icons.wifi_off_rounded,
       );
       return;
     }

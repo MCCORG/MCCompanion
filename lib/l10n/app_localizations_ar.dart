@@ -1569,6 +1569,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get supportReplyingAs => 'أنت ترد باسم MCCompanion Support';
 
   @override
+  String get localServerAddress =>
+      'هذا عنوان محلي. يمكن لـ MCCompanion توصيلك فقط بالخوادم التي يمكن الوصول إليها عبر الإنترنت.';
+
+  @override
   String get relayBlocked =>
       'تم حظر عنوان IP أو حسابك من MCCompanion. إذا كنت تظن أن هذا خطأ، انضم إلى Discord الخاص بنا.';
 

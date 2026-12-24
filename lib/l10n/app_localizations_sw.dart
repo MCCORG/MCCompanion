@@ -1592,6 +1592,10 @@ class AppLocalizationsSw extends AppLocalizations {
   String get supportReplyingAs => 'Unajibu kama MCCompanion Support';
 
   @override
+  String get localServerAddress =>
+      'Hii ni anwani ya ndani. MCCompanion inaweza kukuunganisha tu na seva zinazofikiwa kupitia intaneti.';
+
+  @override
   String get relayBlocked =>
       'IP au akaunti yako imezuiwa na MCCompanion. Kama unadhani ni kosa, jiunge na Discord yetu.';
 
