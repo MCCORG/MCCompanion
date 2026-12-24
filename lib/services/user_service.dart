@@ -222,11 +222,12 @@ class UserService {
         _ => 'image/jpeg',
       };
 
+      final bytes = await file.readAsBytes();
       final presignRes = await http
           .post(
             Uri.parse('$_base/api/users/me/avatar/presign'),
             headers: await ApiClientBase.headers(),
-            body: jsonEncode({'mime': mime}),
+            body: jsonEncode({'mime': mime, 'size': bytes.length}),
           )
           .timeout(_timeout);
       if (presignRes.statusCode != 200) {
@@ -237,7 +238,6 @@ class UserService {
       final uploadUrl = presignBody['uploadUrl'] as String;
       final r2Key = presignBody['r2Key'] as String;
 
-      final bytes = await file.readAsBytes();
       final putRes = await http
           .put(
             Uri.parse(uploadUrl),
