@@ -323,6 +323,8 @@ class HomeScreenState extends State<HomeScreen> {
       onTimeout: () => ServerStatus.offline,
     );
     final name = status.name;
+    final relay = RelayService.active;
+    final alternate = relay.alternate;
 
     final result = await _netherNet.start(
       serverName: name == null
@@ -330,7 +332,11 @@ class HomeScreenState extends State<HomeScreen> {
           : (name.length > 40 ? name.substring(0, 40) : name),
       remoteHost: host,
       remotePort: port,
-      relayHost: RelayService.active.ip,
+      relayHost: relay.ip,
+      fallbackRelayHost: alternate?.ip,
+      onFallbackUsed: () {
+        if (alternate != null) RelayService.setRelay(alternate);
+      },
       playerCount: status.players ?? 0,
       maxPlayerCount: status.maxPlayers ?? 20,
       resourcePackUrl: resourcePackUrl,
