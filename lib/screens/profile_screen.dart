@@ -57,6 +57,7 @@ class ProfileScreenState extends State<ProfileScreen>
   StreamSubscription<({String uid, bool online})>? _presenceSub;
   bool _checking = false;
   bool _recheck = false;
+  SocialInitFailure _loadFailure = SocialInitFailure.offline;
 
   _AuthState _authState = _AuthState.loading;
   bool _wasNotLoggedIn = false;
@@ -163,7 +164,10 @@ class ProfileScreenState extends State<ProfileScreen>
 
     if (init == null) {
       if (!_recheck) {
-        setState(() => _authState = _AuthState.loadError);
+        setState(() {
+          _loadFailure = UserService.socialFailure ?? SocialInitFailure.offline;
+          _authState = _AuthState.loadError;
+        });
       }
       return;
     }
@@ -291,7 +295,7 @@ class ProfileScreenState extends State<ProfileScreen>
     }
 
     if (_authState == _AuthState.loadError) {
-      return ProfileLoadErrorView(onRetry: _retryLoad);
+      return ProfileLoadErrorView(onRetry: _retryLoad, failure: _loadFailure);
     }
 
     return Column(

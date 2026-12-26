@@ -1,4 +1,5 @@
 import 'social_badge.dart';
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -16,6 +17,10 @@ typedef SocialInit = ({
   int unreadMessageCount,
   int unreadNotifCount,
 });
+
+/// Why the profile could not be loaded, so the app does not blame the
+/// connection for an answer the server did give.
+enum SocialInitFailure { offline, blocked, server }
 
 class UserService {
   static const String _base = AppConstants.apiBase;
@@ -483,6 +488,44 @@ class UserService {
   static DateTime? _cachedSocialAt;
   static Future<SocialInit?>? _socialInFlight;
 
+  static SocialInitFailure? _socialFailure;
+
+  /// Set when the last [getSocialInit] returned null because of an error.
+  static SocialInitFailure? get socialFailure => _socialFailure;
+
+  static const SocialInit _notRegistered = (
+    user: null,
+    friends: [],
+    friendRequests: [],
+    unreadMessageCount: 0,
+    unreadNotifCount: 0,
+  );
+
+  /// Reads an answer other than 200. An account without a profile is not a
+  /// failure: it has to reach the registration screen.
+  @visibleForTesting
+  static ({SocialInit? init, SocialInitFailure? failure}) readSocialInitError(
+    int statusCode,
+    String body,
+  ) {
+    if (statusCode == 403) {
+      Object? error;
+      try {
+        final json = jsonDecode(body);
+        if (json is Map) error = json['error'];
+      } on FormatException {
+        // Not from our API, so it says nothing about a ban.
+      }
+      if (error == 'not_registered') {
+        return (init: _notRegistered, failure: null);
+      }
+      if (error == 'forbidden') {
+        return (init: null, failure: SocialInitFailure.blocked);
+      }
+    }
+    return (init: null, failure: SocialInitFailure.server);
+  }
+
   static const _socialCacheTtl = Duration(seconds: 30);
 
   static Future<SocialInit?> getSocialInit({bool forceRefresh = false}) {
@@ -514,6 +557,7 @@ class UserService {
 
   static Future<SocialInit?> _fetchSocialInit() async {
     final epoch = _epoch;
+    _socialFailure = null;
     try {
       final res = await http
           .get(
@@ -545,8 +589,22 @@ class UserService {
         SocialBadge.pendingRequests.value = result.friendRequests.length;
         return result;
       }
+      if (res.statusCode != 200) {
+        debugPrint('[UserService.getSocialInit] status ${res.statusCode}');
+        final answer = readSocialInitError(res.statusCode, res.body);
+        if (epoch == _epoch) _socialFailure = answer.failure;
+        return answer.init;
+      }
     } catch (e) {
       debugPrint('[UserService.getSocialInit] $e');
+      if (epoch == _epoch) {
+        _socialFailure =
+            e is TimeoutException ||
+                e is IOException ||
+                e is http.ClientException
+            ? SocialInitFailure.offline
+            : SocialInitFailure.server;
+      }
     }
     return null;
   }

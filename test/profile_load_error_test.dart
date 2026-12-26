@@ -50,6 +50,42 @@ void main() {
     expect(retries, 1);
   });
 
+  testWidgets('ProfileLoadErrorView only blames the connection when offline', (
+    tester,
+  ) async {
+    for (final (failure, text) in [
+      (SocialInitFailure.blocked, 'Your IP or account is blocked'),
+      (SocialInitFailure.server, 'Something went wrong'),
+    ]) {
+      await tester.pumpWidget(
+        wrap(ProfileLoadErrorView(onRetry: () {}, failure: failure)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining(text), findsOneWidget);
+      expect(find.textContaining('No connection'), findsNothing);
+    }
+  });
+
+  test('a 403 for a missing profile is not a failure', () {
+    final answer = UserService.readSocialInitError(
+      403,
+      '{"error":"not_registered"}',
+    );
+    expect(answer.failure, isNull);
+    expect(answer.init, isNotNull);
+    expect(answer.init!.user, isNull);
+  });
+
+  test('a banned address and other errors are told apart', () {
+    SocialInitFailure? failure(int status, String body) =>
+        UserService.readSocialInitError(status, body).failure;
+
+    expect(failure(403, '{"error":"forbidden"}'), SocialInitFailure.blocked);
+    expect(failure(403, '<html></html>'), SocialInitFailure.server);
+    expect(failure(429, '{"error":"rate_limited"}'), SocialInitFailure.server);
+    expect(failure(502, ''), SocialInitFailure.server);
+  });
+
   testWidgets(
     'init == null shows ProfileLoadErrorView and keeps isNotRegistered false',
     (tester) async {

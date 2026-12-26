@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../design/design.dart';
 import '../../services/auth_service.dart';
+import '../../services/user_service.dart';
 import '../../widgets/components/app_toast.dart';
 import '../../theme/app_tokens.dart';
 
@@ -512,7 +513,12 @@ class ProfileNotRegisteredView extends StatelessWidget {
 
 class ProfileLoadErrorView extends StatelessWidget {
   final VoidCallback onRetry;
-  const ProfileLoadErrorView({super.key, required this.onRetry});
+  final SocialInitFailure failure;
+  const ProfileLoadErrorView({
+    super.key,
+    required this.onRetry,
+    this.failure = SocialInitFailure.offline,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -533,15 +539,23 @@ class ProfileLoadErrorView extends StatelessWidget {
                   color: AppTheme.error.withValues(alpha: 0.30),
                 ),
               ),
-              child: const Icon(
-                Icons.wifi_off_rounded,
+              child: Icon(
+                switch (failure) {
+                  SocialInitFailure.offline => Icons.wifi_off_rounded,
+                  SocialInitFailure.blocked => Icons.block_rounded,
+                  SocialInitFailure.server => Icons.error_outline_rounded,
+                },
                 color: AppTheme.error,
                 size: 28,
               ),
             ),
             const SizedBox(height: 20),
             Text(
-              l.noConnectionError,
+              switch (failure) {
+                SocialInitFailure.offline => l.noConnectionError,
+                SocialInitFailure.blocked => l.relayBlocked,
+                SocialInitFailure.server => l.somethingWentWrong,
+              },
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppTheme.textSecondary,
