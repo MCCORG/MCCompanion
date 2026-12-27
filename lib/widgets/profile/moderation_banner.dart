@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:intl/intl.dart';
+
 import '../../models/moderation_status.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_tokens.dart';
@@ -12,11 +12,10 @@ class ModerationBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = status;
-    if (s == null || !s.isActive) return const SizedBox.shrink();
+    if (s == null) return const SizedBox.shrink();
 
-    final tone = s.isBan ? AppTheme.error : AppTheme.warning;
+    final tone = AppTheme.warning;
     final body = s.message ?? s.reason;
-    final until = s.until;
 
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -29,11 +28,7 @@ class ModerationBanner extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            s.isBan ? Icons.gavel_rounded : Icons.timer_off_rounded,
-            color: tone,
-            size: 20,
-          ),
+          Icon(Icons.comments_disabled_rounded, color: tone, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -49,13 +44,6 @@ class ModerationBanner extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                if (until != null) ...[
-                  const SizedBox(height: 6),
-                  Text(
-                    DateFormat.yMMMd().add_Hm().format(until.toLocal()),
-                    style: TextStyle(color: AppTheme.textMuted, fontSize: 12),
-                  ),
-                ],
               ],
             ),
           ),

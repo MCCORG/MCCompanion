@@ -70,7 +70,7 @@ class _ServerCommentsState extends State<ServerComments> {
       }
       _error = switch (error) {
         'email_not_verified' => l.commentsVerifyEmail,
-        'chat_restricted' || 'account_banned' => l.commentsRestricted,
+        'chat_restricted' => l.commentsRestricted,
         _ => l.commentsFailed,
       };
     });

@@ -35,8 +35,7 @@ class UserService {
   static bool get isAdmin => _isAdmin;
 
   static ModerationStatus? _moderation;
-  static ModerationStatus? get moderation =>
-      _moderation?.isActive == true ? _moderation : null;
+  static ModerationStatus? get moderation => _moderation;
 
   static UserModel? _cachedMe;
 
