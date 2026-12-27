@@ -521,6 +521,18 @@ class UserService {
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
+      if (res.statusCode == 403 && epoch == _epoch) {
+        final body = jsonDecode(res.body);
+        if (body is Map && body['error'] == 'not_registered') {
+          return (
+            user: null,
+            friends: <FriendModel>[],
+            friendRequests: <FriendRequest>[],
+            unreadMessageCount: 0,
+            unreadNotifCount: 0,
+          );
+        }
+      }
       if (res.statusCode == 200 && epoch == _epoch) {
         final body = jsonDecode(res.body) as Map<String, dynamic>;
         _isAdmin = body['isAdmin'] as bool? ?? false;
