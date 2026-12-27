@@ -68,6 +68,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
       () async {
         final result = await UserService.checkUsername(username);
         if (!mounted || seq != _checkSeq || result.available == null) return;
+        final replacement = result.suggestion;
+        if (immediate && result.available == false && replacement != null) {
+          _usernameCtrl.text = replacement;
+          setState(() {
+            _checkedName = replacement;
+            _available = true;
+            _unavailableReason = null;
+          });
+          return;
+        }
         setState(() {
           _checkedName = username;
           _available = result.available;

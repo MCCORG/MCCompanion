@@ -175,9 +175,8 @@ class UserService {
     }
   }
 
-  static Future<({bool? available, String? reason})> checkUsername(
-    String username,
-  ) async {
+  static Future<({bool? available, String? reason, String? suggestion})>
+  checkUsername(String username) async {
     try {
       final res = await http
           .get(
@@ -186,15 +185,18 @@ class UserService {
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
-      if (res.statusCode != 200) return (available: null, reason: null);
+      if (res.statusCode != 200) {
+        return (available: null, reason: null, suggestion: null);
+      }
       final body = jsonDecode(res.body) as Map<String, dynamic>;
       return (
         available: body['available'] as bool?,
         reason: body['reason'] as String?,
+        suggestion: body['suggestion'] as String?,
       );
     } catch (e) {
       debugPrint('[UserService.checkUsername] $e');
-      return (available: null, reason: null);
+      return (available: null, reason: null, suggestion: null);
     }
   }
 
