@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../theme/app_theme.dart';
 import '../services/report_service.dart';
 import '../l10n/app_localizations.dart';
 import 'components/app_toast.dart';
 import '../theme/app_tokens.dart';
 
-Future<void> showReportUserSheet(BuildContext context, String username) {
+Future<void> showReportUserSheet(
+  BuildContext context,
+  String username, {
+  int? commentId,
+}) {
   final l = AppLocalizations.of(context)!;
   final infoCtrl = TextEditingController();
   String? selectedReason;
@@ -105,6 +110,7 @@ Future<void> showReportUserSheet(BuildContext context, String username) {
                             reportedUsername: username,
                             reason: selectedReason!,
                             additionalInfo: infoCtrl.text.trim(),
+                            commentId: commentId,
                           );
                           if (!messenger.mounted) return;
                           AppToast.show(
