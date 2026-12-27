@@ -1785,7 +1785,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get serverListEditionBedrock => 'Nur Bedrock';
 
   @override
-  String get serverListSortVotes => 'Meiste Stimmen';
+  String get serverListSortVotes => 'Empfohlen';
 
   @override
   String get serverListSortPlayers => 'Meiste Spieler';

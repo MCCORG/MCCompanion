@@ -1775,7 +1775,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get serverListEditionBedrock => 'Yalnızca Bedrock';
 
   @override
-  String get serverListSortVotes => 'En çok oy';
+  String get serverListSortVotes => 'Önerilen';
 
   @override
   String get serverListSortPlayers => 'En çok oyuncu';

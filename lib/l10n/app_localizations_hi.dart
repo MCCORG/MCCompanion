@@ -1790,7 +1790,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get serverListEditionBedrock => 'केवल Bedrock';
 
   @override
-  String get serverListSortVotes => 'सबसे ज़्यादा वोट';
+  String get serverListSortVotes => 'अनुशंसित';
 
   @override
   String get serverListSortPlayers => 'सबसे ज़्यादा खिलाड़ी';

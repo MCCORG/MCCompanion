@@ -1782,7 +1782,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get serverListEditionBedrock => 'Bedrock uniquement';
 
   @override
-  String get serverListSortVotes => 'Plus de votes';
+  String get serverListSortVotes => 'Recommandés';
 
   @override
   String get serverListSortPlayers => 'Plus de joueurs';

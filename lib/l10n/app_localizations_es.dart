@@ -1786,7 +1786,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get serverListEditionBedrock => 'Solo Bedrock';
 
   @override
-  String get serverListSortVotes => 'Más votos';
+  String get serverListSortVotes => 'Recomendados';
 
   @override
   String get serverListSortPlayers => 'Más jugadores';

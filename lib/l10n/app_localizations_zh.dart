@@ -1710,7 +1710,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverListEditionBedrock => '仅 Bedrock';
 
   @override
-  String get serverListSortVotes => '投票最多';
+  String get serverListSortVotes => '推荐';
 
   @override
   String get serverListSortPlayers => '玩家最多';

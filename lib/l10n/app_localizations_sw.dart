@@ -1797,7 +1797,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get serverListEditionBedrock => 'Bedrock pekee';
 
   @override
-  String get serverListSortVotes => 'Kura nyingi zaidi';
+  String get serverListSortVotes => 'Zinazopendekezwa';
 
   @override
   String get serverListSortPlayers => 'Wachezaji wengi zaidi';

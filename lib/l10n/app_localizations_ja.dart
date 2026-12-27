@@ -1725,7 +1725,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get serverListEditionBedrock => 'Bedrockのみ';
 
   @override
-  String get serverListSortVotes => '投票数順';
+  String get serverListSortVotes => 'おすすめ';
 
   @override
   String get serverListSortPlayers => 'プレイヤー数順';

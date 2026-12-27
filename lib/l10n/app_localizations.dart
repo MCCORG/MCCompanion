@@ -3318,7 +3318,7 @@ abstract class AppLocalizations {
   /// No description provided for @serverListSortVotes.
   ///
   /// In en, this message translates to:
-  /// **'Most votes'**
+  /// **'Recommended'**
   String get serverListSortVotes;
 
   /// No description provided for @serverListSortPlayers.

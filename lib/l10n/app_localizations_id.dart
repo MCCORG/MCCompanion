@@ -1784,7 +1784,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get serverListEditionBedrock => 'Hanya Bedrock';
 
   @override
-  String get serverListSortVotes => 'Vote terbanyak';
+  String get serverListSortVotes => 'Direkomendasikan';
 
   @override
   String get serverListSortPlayers => 'Pemain terbanyak';
