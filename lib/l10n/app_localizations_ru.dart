@@ -767,6 +767,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get usernameTaken => 'Это имя пользователя уже занято';
 
   @override
+  String get usernameAvailable => 'Это имя пользователя свободно';
+
+  @override
+  String get usernameReserved =>
+      'Это имя пользователя зарезервировано. Выберите другое.';
+
+  @override
+  String get termsRequired =>
+      'Сначала отметьте флажок, чтобы принять условия и политику конфиденциальности.';
+
+  @override
   String get noConnectionError =>
       'Нет соединения. Проверьте интернет и попробуйте снова.';
 

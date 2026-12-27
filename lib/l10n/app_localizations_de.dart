@@ -771,6 +771,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get usernameTaken => 'Dieser Benutzername ist bereits vergeben';
 
   @override
+  String get usernameAvailable => 'Dieser Benutzername ist verfügbar';
+
+  @override
+  String get usernameReserved =>
+      'Dieser Benutzername ist reserviert. Wähle einen anderen.';
+
+  @override
+  String get termsRequired =>
+      'Setze zuerst das Häkchen, um die Nutzungsbedingungen und die Datenschutzerklärung zu akzeptieren.';
+
+  @override
   String get noConnectionError =>
       'Keine Verbindung. Überprüfe dein Internet und versuche es erneut.';
 

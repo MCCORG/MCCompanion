@@ -771,6 +771,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get usernameTaken => 'Este nome de usuário já está em uso';
 
   @override
+  String get usernameAvailable => 'Este nome de usuário está disponível';
+
+  @override
+  String get usernameReserved =>
+      'Este nome de usuário está reservado. Escolha outro.';
+
+  @override
+  String get termsRequired =>
+      'Marque a caixa para aceitar primeiro os termos e a política de privacidade.';
+
+  @override
   String get noConnectionError =>
       'Sem conexão. Verifique sua internet e tente novamente.';
 

@@ -767,6 +767,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get usernameTaken => 'اسم المستخدم هذا مأخوذ بالفعل';
 
   @override
+  String get usernameAvailable => 'اسم المستخدم هذا متاح';
+
+  @override
+  String get usernameReserved => 'اسم المستخدم هذا محجوز. اختر اسمًا آخر.';
+
+  @override
+  String get termsRequired => 'حدد المربع لقبول الشروط وسياسة الخصوصية أولاً.';
+
+  @override
   String get noConnectionError =>
       'لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.';
 

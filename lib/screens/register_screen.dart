@@ -4,9 +4,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/services.dart';
+
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
+import '../services/auth_service.dart';
 import '../services/user_service.dart';
 import '../services/push_notification_service.dart';
 
@@ -24,9 +26,72 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _loading = false;
   bool _acceptedTerms = false;
   String? _error;
+  Timer? _checkTimer;
+  int _checkSeq = 0;
+  String? _checkedName;
+  bool? _available;
+  String? _unavailableReason;
+
+  @override
+  void initState() {
+    super.initState();
+    final user = AuthService.currentUser;
+    final suggestion = UserService.suggestUsername(
+      displayName: user?.displayName,
+      email: user?.email,
+    );
+    if (suggestion.isNotEmpty) {
+      _usernameCtrl.text = suggestion;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _scheduleCheck(suggestion, immediate: true);
+      });
+    }
+    final name = user?.displayName?.trim();
+    if (name != null && name.isNotEmpty && name.length <= 32) {
+      _displayNameCtrl.text = name;
+    }
+  }
+
+  void _scheduleCheck(String value, {bool immediate = false}) {
+    _checkTimer?.cancel();
+    final username = value.trim();
+    _checkSeq++;
+    setState(() {
+      _checkedName = null;
+      _available = null;
+      _unavailableReason = null;
+    });
+    if (!RegExp(r'^[a-z0-9_]{3,20}$').hasMatch(username)) return;
+    final seq = _checkSeq;
+    _checkTimer = Timer(
+      immediate ? Duration.zero : const Duration(milliseconds: 450),
+      () async {
+        final result = await UserService.checkUsername(username);
+        if (!mounted || seq != _checkSeq || result.available == null) return;
+        setState(() {
+          _checkedName = username;
+          _available = result.available;
+          _unavailableReason = result.reason;
+        });
+      },
+    );
+  }
+
+  String? _usernameStatus(AppLocalizations l) {
+    if (_checkedName != _usernameCtrl.text.trim() || _available == null) {
+      return null;
+    }
+    if (_available!) return l.usernameAvailable;
+    return switch (_unavailableReason) {
+      'reserved' => l.usernameReserved,
+      'format' => l.usernameFormatError,
+      _ => l.usernameTaken,
+    };
+  }
 
   @override
   void dispose() {
+    _checkTimer?.cancel();
     _usernameCtrl.dispose();
     _displayNameCtrl.dispose();
     super.dispose();
@@ -48,6 +113,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
     if (!RegExp(r'^[a-z0-9_]{3,20}$').hasMatch(username)) {
       setState(() => _error = l.usernameFormatError);
+      return;
+    }
+    if (!_acceptedTerms) {
+      setState(() => _error = l.termsRequired);
       return;
     }
 
@@ -77,6 +146,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       final l = AppLocalizations.of(context)!;
       _error = switch (result.error) {
         'username_taken' => l.usernameTaken,
+        'username_reserved' => l.usernameReserved,
+        'terms_not_accepted' => l.termsRequired,
         'network_error' => l.noConnectionError,
         _ => result.message ?? l.somethingWentWrong,
       };
@@ -150,23 +221,39 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ],
                     style: TextStyle(color: AppTheme.textPrimary),
                     decoration: InputDecoration(
-                      hintText: AppLocalizations.of(
-                        context,
-                      )!.usernameExampleHint,
+                      hintText: AppLocalizations.of(context)!
+                          .usernameExampleHint,
                       prefixIcon: Icon(
                         Icons.alternate_email_rounded,
                         size: 18,
                         color: AppTheme.textMuted,
                       ),
                     ),
-                    onChanged: (_) {
+                    onChanged: (value) {
                       if (_error != null) setState(() => _error = null);
+                      _scheduleCheck(value);
                     },
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    AppLocalizations.of(context)!.usernameFormatHint,
-                    style: TextStyle(color: AppTheme.textMuted, fontSize: 11),
+                  Builder(
+                    builder: (context) {
+                      final l = AppLocalizations.of(context)!;
+                      final status = _usernameStatus(l);
+                      return Text(
+                        status ?? l.usernameFormatHint,
+                        style: TextStyle(
+                          color: status == null
+                              ? AppTheme.textMuted
+                              : (_available == true
+                                    ? AppTheme.success
+                                    : AppTheme.error),
+                          fontSize: 11,
+                          fontWeight: status == null
+                              ? FontWeight.normal
+                              : FontWeight.w600,
+                        ),
+                      );
+                    },
                   ),
                   const SizedBox(height: 20),
                   _label(AppLocalizations.of(context)!.displayNameOptional),
@@ -176,9 +263,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     textInputAction: TextInputAction.done,
                     style: TextStyle(color: AppTheme.textPrimary),
                     decoration: InputDecoration(
-                      hintText: AppLocalizations.of(
-                        context,
-                      )!.displayNameExampleHint,
+                      hintText: AppLocalizations.of(context)!
+                          .displayNameExampleHint,
                       prefixIcon: Icon(
                         Icons.badge_rounded,
                         size: 18,
@@ -228,8 +314,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     children: [
                       Checkbox(
                         value: _acceptedTerms,
-                        onChanged: (v) =>
-                            setState(() => _acceptedTerms = v ?? false),
+                        onChanged: (v) => setState(() {
+                          _acceptedTerms = v ?? false;
+                          if (_acceptedTerms &&
+                              _error ==
+                                  AppLocalizations.of(context)!.termsRequired) {
+                            _error = null;
+                          }
+                        }),
                         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       Expanded(
@@ -246,7 +338,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     size: DsButtonSize.large,
                     expand: true,
                     busy: _loading,
-                    onPressed: _acceptedTerms ? _register : null,
+                    onPressed: _register,
                   ),
                   const SizedBox(height: 40),
                 ],

@@ -762,6 +762,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get usernameTaken => 'Bu kullanıcı adı zaten kullanımda';
 
   @override
+  String get usernameAvailable => 'Bu kullanıcı adı kullanılabilir';
+
+  @override
+  String get usernameReserved =>
+      'Bu kullanıcı adı ayrılmış. Başka bir tane seç.';
+
+  @override
+  String get termsRequired =>
+      'Önce kutuyu işaretleyerek şartları ve gizlilik politikasını kabul et.';
+
+  @override
   String get noConnectionError =>
       'Bağlantı yok. İnternet bağlantını kontrol et ve tekrar dene.';
 

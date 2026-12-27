@@ -769,6 +769,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String get usernameTaken => 'এই ব্যবহারকারীর নামটি ইতিমধ্যে নেওয়া হয়েছে';
 
   @override
+  String get usernameAvailable => 'এই ব্যবহারকারীর নামটি পাওয়া যাচ্ছে';
+
+  @override
+  String get usernameReserved =>
+      'এই ব্যবহারকারীর নামটি সংরক্ষিত। অন্য একটি বেছে নিন।';
+
+  @override
+  String get termsRequired =>
+      'প্রথমে শর্তাবলী ও গোপনীয়তা নীতি মেনে নিতে বাক্সে টিক দিন।';
+
+  @override
   String get noConnectionError =>
       'কোনো সংযোগ নেই। আপনার ইন্টারনেট পরীক্ষা করুন এবং আবার চেষ্টা করুন।';
 

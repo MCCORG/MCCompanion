@@ -777,6 +777,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get usernameTaken => 'Deze gebruikersnaam is al bezet';
 
   @override
+  String get usernameAvailable => 'Deze gebruikersnaam is beschikbaar';
+
+  @override
+  String get usernameReserved =>
+      'Deze gebruikersnaam is gereserveerd. Kies een andere.';
+
+  @override
+  String get termsRequired =>
+      'Vink eerst het vakje aan om de voorwaarden en het privacybeleid te accepteren.';
+
+  @override
   String get noConnectionError =>
       'Geen verbinding. Controleer je internet en probeer opnieuw.';
 

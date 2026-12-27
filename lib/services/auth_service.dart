@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../constants/app_constants.dart';
 import 'user_service.dart';
 
@@ -31,6 +32,8 @@ class AuthUser {
   });
 
   bool get emailVerified => _sdkUser?.emailVerified ?? _restEmailVerified;
+
+  String? get displayName => _sdkUser?.displayName;
 
   Future<void> reload() async {
     if (_sdkUser != null) {
@@ -58,8 +61,7 @@ class AuthService {
   static Future<void> _ensureGoogleSignIn() => _googleInit ??= GoogleSignIn
       .instance
       .initialize(
-        serverClientId:
-            '670852401318-1g70oikt58ouipfc09re6ik60odu5vhs.apps.googleusercontent.com',
+        serverClientId: '670852401318-1g70oikt58ouipfc09re6ik60odu5vhs.apps.googleusercontent.com',
       )
       .catchError((Object e) {
         _googleInit = null;
@@ -180,8 +182,7 @@ class AuthService {
 
   static const _desktopGoogleClientId = String.fromEnvironment(
     'GOOGLE_DESKTOP_CLIENT_ID',
-    defaultValue:
-        '670852401318-8hcni7869tgj4fhl2oolbqnrqqhc6qop.apps.googleusercontent.com',
+    defaultValue: '670852401318-8hcni7869tgj4fhl2oolbqnrqqhc6qop.apps.googleusercontent.com',
   );
   static const _desktopCallbackPort = 8123;
 

@@ -745,6 +745,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get usernameTaken => '该用户名已被使用';
 
   @override
+  String get usernameAvailable => '此用户名可用';
+
+  @override
+  String get usernameReserved => '此用户名已被保留，请选择其他用户名。';
+
+  @override
+  String get termsRequired => '请先勾选方框，接受服务条款和隐私政策。';
+
+  @override
   String get noConnectionError => '无连接。请检查您的网络并重试。';
 
   @override

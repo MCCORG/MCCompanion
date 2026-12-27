@@ -774,6 +774,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get usernameTaken => 'یہ صارف نام پہلے سے لیا گیا ہے';
 
   @override
+  String get usernameAvailable => 'یہ صارف نام دستیاب ہے';
+
+  @override
+  String get usernameReserved => 'یہ صارف نام محفوظ ہے۔ کوئی دوسرا منتخب کریں۔';
+
+  @override
+  String get termsRequired =>
+      'پہلے شرائط اور رازداری کی پالیسی قبول کرنے کے لیے خانے پر نشان لگائیں۔';
+
+  @override
   String get noConnectionError =>
       'کوئی کنکشن نہیں۔ اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔';
 

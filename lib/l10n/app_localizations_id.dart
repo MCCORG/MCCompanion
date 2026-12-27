@@ -770,6 +770,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get usernameTaken => 'Nama pengguna ini sudah digunakan';
 
   @override
+  String get usernameAvailable => 'Nama pengguna ini tersedia';
+
+  @override
+  String get usernameReserved =>
+      'Nama pengguna ini dicadangkan. Pilih yang lain.';
+
+  @override
+  String get termsRequired =>
+      'Centang kotak untuk menyetujui ketentuan dan kebijakan privasi terlebih dahulu.';
+
+  @override
   String get noConnectionError =>
       'Tidak ada koneksi. Periksa internet Anda dan coba lagi.';
 

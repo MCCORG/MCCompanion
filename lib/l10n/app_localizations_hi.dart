@@ -772,6 +772,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get usernameTaken => 'यह उपयोगकर्ता नाम पहले से लिया गया है';
 
   @override
+  String get usernameAvailable => 'यह उपयोगकर्ता नाम उपलब्ध है';
+
+  @override
+  String get usernameReserved =>
+      'यह उपयोगकर्ता नाम आरक्षित है। कोई दूसरा चुनें।';
+
+  @override
+  String get termsRequired =>
+      'पहले शर्तें और गोपनीयता नीति स्वीकार करने के लिए बॉक्स पर टिक करें।';
+
+  @override
   String get noConnectionError =>
       'कोई कनेक्शन नहीं। अपना इंटरनेट जांचें और पुनः प्रयास करें।';
 

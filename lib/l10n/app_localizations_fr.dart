@@ -770,6 +770,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get usernameTaken => 'Ce nom d\'utilisateur est déjà pris';
 
   @override
+  String get usernameAvailable => 'Ce nom d\'utilisateur est disponible';
+
+  @override
+  String get usernameReserved =>
+      'Ce nom d\'utilisateur est réservé. Choisis-en un autre.';
+
+  @override
+  String get termsRequired =>
+      'Coche d\'abord la case pour accepter les conditions et la politique de confidentialité.';
+
+  @override
   String get noConnectionError =>
       'Pas de connexion. Vérifiez votre internet et réessayez.';
 

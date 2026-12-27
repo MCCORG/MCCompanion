@@ -775,6 +775,17 @@ class AppLocalizationsSw extends AppLocalizations {
   String get usernameTaken => 'Jina hili la mtumiaji tayari limechukuliwa';
 
   @override
+  String get usernameAvailable => 'Jina hili la mtumiaji linapatikana';
+
+  @override
+  String get usernameReserved =>
+      'Jina hili la mtumiaji limehifadhiwa. Chagua jingine.';
+
+  @override
+  String get termsRequired =>
+      'Weka alama kwenye kisanduku ili ukubali masharti na sera ya faragha kwanza.';
+
+  @override
   String get noConnectionError =>
       'Hakuna muunganiko. Angalia mtandao wako na ujaribu tena.';
 
