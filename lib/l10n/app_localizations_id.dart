@@ -1595,11 +1595,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get relayBlocked =>
-      'IP atau akunmu diblokir oleh MCCompanion. Kalau menurutmu ini keliru, gabung ke Discord kami.';
+      'MCCompanion tidak dapat menghubungkanmu ke server ini. Periksa alamat dan port, lalu coba lagi.';
 
   @override
   String relayBlockedWithReason(String reason) {
-    return 'IP atau akunmu diblokir oleh MCCompanion.\nAlasan: $reason\nKalau menurutmu ini keliru, gabung ke Discord kami.';
+    return 'MCCompanion tidak dapat menghubungkanmu ke server ini.\n$reason';
   }
 
   @override

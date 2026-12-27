@@ -1603,11 +1603,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get relayBlocked =>
-      'Je IP of account is geblokkeerd door MCCompanion. Denk je dat dit een vergissing is, kom dan naar onze Discord.';
+      'MCCompanion kan je niet met deze server verbinden. Controleer het adres en de poort, en probeer het opnieuw.';
 
   @override
   String relayBlockedWithReason(String reason) {
-    return 'Je IP of account is geblokkeerd door MCCompanion.\nReden: $reason\nDenk je dat dit een vergissing is, kom dan naar onze Discord.';
+    return 'MCCompanion kan je niet met deze server verbinden.\n$reason';
   }
 
   @override

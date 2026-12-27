@@ -2976,13 +2976,13 @@ abstract class AppLocalizations {
   /// No description provided for @relayBlocked.
   ///
   /// In en, this message translates to:
-  /// **'Your IP or account is blocked by MCCompanion. If you think this is a mistake, join our Discord.'**
+  /// **'MCCompanion can\'t connect you to this server. Check the address and port, and try again.'**
   String get relayBlocked;
 
   /// No description provided for @relayBlockedWithReason.
   ///
   /// In en, this message translates to:
-  /// **'Your IP or account is blocked by MCCompanion.\nReason: {reason}\nIf you think this is a mistake, join our Discord.'**
+  /// **'MCCompanion can\'t connect you to this server.\n{reason}'**
   String relayBlockedWithReason(String reason);
 
   /// No description provided for @relayConfigFailed.

@@ -1608,11 +1608,11 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get relayBlocked =>
-      'IP au akaunti yako imezuiwa na MCCompanion. Kama unadhani ni kosa, jiunge na Discord yetu.';
+      'MCCompanion haiwezi kukuunganisha na seva hii. Kagua anwani na port, kisha ujaribu tena.';
 
   @override
   String relayBlockedWithReason(String reason) {
-    return 'IP au akaunti yako imezuiwa na MCCompanion.\nSababu: $reason\nKama unadhani ni kosa, jiunge na Discord yetu.';
+    return 'MCCompanion haiwezi kukuunganisha na seva hii.\n$reason';
   }
 
   @override

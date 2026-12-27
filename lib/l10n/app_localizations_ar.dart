@@ -1583,11 +1583,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get relayBlocked =>
-      'تم حظر عنوان IP أو حسابك من MCCompanion. إذا كنت تظن أن هذا خطأ، انضم إلى Discord الخاص بنا.';
+      'لا يستطيع MCCompanion توصيلك بهذا الخادم. تحقق من العنوان والمنفذ ثم حاول مرة أخرى.';
 
   @override
   String relayBlockedWithReason(String reason) {
-    return 'تم حظر عنوان IP أو حسابك من MCCompanion.\nالسبب: $reason\nإذا كنت تظن أن هذا خطأ، انضم إلى Discord الخاص بنا.';
+    return 'لا يستطيع MCCompanion توصيلك بهذا الخادم.\n$reason';
   }
 
   @override

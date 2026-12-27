@@ -1525,12 +1525,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get localServerAddress => '这是本地地址。MCCompanion 只能将你连接到可从互联网访问的服务器。';
 
   @override
-  String get relayBlocked =>
-      '你的 IP 或账号已被 MCCompanion 封禁。如果你认为这是误判，来我们的 Discord 找我们。';
+  String get relayBlocked => 'MCCompanion 无法将你连接到此服务器。请检查地址和端口，然后重试。';
 
   @override
   String relayBlockedWithReason(String reason) {
-    return '你的 IP 或账号已被 MCCompanion 封禁。\n原因：$reason\n如果你认为这是误判，来我们的 Discord 找我们。';
+    return 'MCCompanion 无法将你连接到此服务器。\n$reason';
   }
 
   @override

@@ -1597,11 +1597,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get relayBlocked =>
-      'Tu IP o tu cuenta está bloqueada por MCCompanion. Si crees que es un error, únete a nuestro Discord.';
+      'MCCompanion no puede conectarte a este servidor. Revisa la dirección y el puerto, y vuelve a intentarlo.';
 
   @override
   String relayBlockedWithReason(String reason) {
-    return 'Tu IP o tu cuenta está bloqueada por MCCompanion.\nMotivo: $reason\nSi crees que es un error, únete a nuestro Discord.';
+    return 'MCCompanion no puede conectarte a este servidor.\n$reason';
   }
 
   @override
