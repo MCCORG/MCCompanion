@@ -1,8 +1,11 @@
 import 'social_badge.dart';
+
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+
 import 'api_client_base.dart';
 import 'feedback_service.dart';
 import '../constants/app_constants.dart';
@@ -32,8 +35,7 @@ class UserService {
   static bool get isAdmin => _isAdmin;
 
   static ModerationStatus? _moderation;
-  static ModerationStatus? get moderation =>
-      _moderation?.isActive == true ? _moderation : null;
+  static ModerationStatus? get moderation => _moderation;
 
   static UserModel? _cachedMe;
 
@@ -152,7 +154,7 @@ class UserService {
           )
           .timeout(_timeout);
       final body = jsonDecode(res.body) as Map<String, dynamic>;
-      if (res.statusCode == 201) {
+      if (res.statusCode == 201 || res.statusCode == 200) {
         invalidateMe();
         return (
           user: UserModel.fromJson(body['user'] as Map<String, dynamic>),
@@ -170,6 +172,43 @@ class UserService {
       debugPrint('[UserService.register] $e');
       return (user: null, error: 'network_error', message: null);
     }
+  }
+
+  static Future<({bool? available, String? reason, String? suggestion})>
+  checkUsername(String username) async {
+    try {
+      final res = await http
+          .get(
+            Uri.parse('$_base/api/users/username-check')
+                .replace(queryParameters: {'username': username}),
+            headers: await ApiClientBase.headers(),
+          )
+          .timeout(_timeout);
+      if (res.statusCode != 200) {
+        return (available: null, reason: null, suggestion: null);
+      }
+      final body = jsonDecode(res.body) as Map<String, dynamic>;
+      return (
+        available: body['available'] as bool?,
+        reason: body['reason'] as String?,
+        suggestion: body['suggestion'] as String?,
+      );
+    } catch (e) {
+      debugPrint('[UserService.checkUsername] $e');
+      return (available: null, reason: null, suggestion: null);
+    }
+  }
+
+  static String suggestUsername({String? displayName, String? email}) {
+    String clean(String? raw) => (raw ?? '')
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9_]+'), '_')
+        .replaceAll(RegExp(r'_+'), '_')
+        .replaceAll(RegExp(r'^_|_$'), '');
+    var base = clean(displayName);
+    if (base.length < 3) base = clean(email?.split('@').first);
+    if (base.length < 3) return '';
+    return base.length > 20 ? base.substring(0, 20) : base;
   }
 
   static Future<UserModel?> updateMe({
@@ -521,6 +560,18 @@ class UserService {
             headers: await ApiClientBase.headers(),
           )
           .timeout(_timeout);
+      if (res.statusCode == 403 && epoch == _epoch) {
+        final body = jsonDecode(res.body);
+        if (body is Map && body['error'] == 'not_registered') {
+          return (
+            user: null,
+            friends: <FriendModel>[],
+            friendRequests: <FriendRequest>[],
+            unreadMessageCount: 0,
+            unreadNotifCount: 0,
+          );
+        }
+      }
       if (res.statusCode == 200 && epoch == _epoch) {
         final body = jsonDecode(res.body) as Map<String, dynamic>;
         _isAdmin = body['isAdmin'] as bool? ?? false;
@@ -773,9 +824,8 @@ class UserService {
 
   static Future<List<UserModel>> searchUsers(String query) async {
     try {
-      final uri = Uri.parse(
-        '$_base/api/users/search',
-      ).replace(queryParameters: {'q': query});
+      final uri = Uri.parse('$_base/api/users/search')
+          .replace(queryParameters: {'q': query});
       final res = await http
           .get(uri, headers: await ApiClientBase.headers())
           .timeout(_timeout);

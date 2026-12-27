@@ -767,6 +767,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get usernameTaken => 'Это имя пользователя уже занято';
 
   @override
+  String get usernameAvailable => 'Это имя пользователя свободно';
+
+  @override
+  String get usernameReserved =>
+      'Это имя пользователя зарезервировано. Выберите другое.';
+
+  @override
+  String get termsRequired =>
+      'Сначала отметьте флажок, чтобы принять условия и политику конфиденциальности.';
+
+  @override
   String get noConnectionError =>
       'Нет соединения. Проверьте интернет и попробуйте снова.';
 
@@ -1574,6 +1585,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supportReplyingAs => 'Вы отвечаете как MCCompanion Support';
 
   @override
+  String get localServerAddress =>
+      'Это локальный адрес. MCCompanion может подключать только к серверам, доступным из интернета.';
+
+  @override
   String get relayBlocked =>
       'Ваш IP или аккаунт заблокирован MCCompanion. Если это ошибка, загляните в наш Discord.';
 
@@ -1763,7 +1778,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get serverListEditionBedrock => 'Только Bedrock';
 
   @override
-  String get serverListSortVotes => 'Больше всего голосов';
+  String get serverListSortVotes => 'Рекомендуемые';
 
   @override
   String get serverListSortPlayers => 'Больше всего игроков';

@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import 'api_client_base.dart';
 import '../constants/app_constants.dart';
 
@@ -11,6 +13,7 @@ class ReportService {
     required String reportedUsername,
     required String reason,
     String? additionalInfo,
+    int? commentId,
   }) async {
     try {
       final res = await http
@@ -22,6 +25,7 @@ class ReportService {
               'reason': reason,
               if (additionalInfo?.isNotEmpty == true)
                 'additionalInfo': additionalInfo,
+              'commentId': ?commentId,
             }),
           )
           .timeout(_timeout);

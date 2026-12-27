@@ -70,7 +70,7 @@ class _ServerCommentsState extends State<ServerComments> {
       }
       _error = switch (error) {
         'email_not_verified' => l.commentsVerifyEmail,
-        'chat_restricted' || 'account_banned' => l.commentsRestricted,
+        'chat_restricted' => l.commentsRestricted,
         _ => l.commentsFailed,
       };
     });
@@ -128,8 +128,11 @@ class _ServerCommentsState extends State<ServerComments> {
                     comment: _comments[i],
                     own: me != null && _comments[i].uid == me,
                     onDelete: () => _delete(_comments[i]),
-                    onReport: () =>
-                        showReportUserSheet(context, _comments[i].username),
+                    onReport: () => showReportUserSheet(
+                      context,
+                      _comments[i].username,
+                      commentId: _comments[i].id,
+                    ),
                   ),
                 ],
               ],

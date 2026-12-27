@@ -775,6 +775,17 @@ class AppLocalizationsSw extends AppLocalizations {
   String get usernameTaken => 'Jina hili la mtumiaji tayari limechukuliwa';
 
   @override
+  String get usernameAvailable => 'Jina hili la mtumiaji linapatikana';
+
+  @override
+  String get usernameReserved =>
+      'Jina hili la mtumiaji limehifadhiwa. Chagua jingine.';
+
+  @override
+  String get termsRequired =>
+      'Weka alama kwenye kisanduku ili ukubali masharti na sera ya faragha kwanza.';
+
+  @override
   String get noConnectionError =>
       'Hakuna muunganiko. Angalia mtandao wako na ujaribu tena.';
 
@@ -1592,6 +1603,10 @@ class AppLocalizationsSw extends AppLocalizations {
   String get supportReplyingAs => 'Unajibu kama MCCompanion Support';
 
   @override
+  String get localServerAddress =>
+      'Hii ni anwani ya ndani. MCCompanion inaweza kukuunganisha tu na seva zinazofikiwa kupitia intaneti.';
+
+  @override
   String get relayBlocked =>
       'IP au akaunti yako imezuiwa na MCCompanion. Kama unadhani ni kosa, jiunge na Discord yetu.';
 
@@ -1782,7 +1797,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get serverListEditionBedrock => 'Bedrock pekee';
 
   @override
-  String get serverListSortVotes => 'Kura nyingi zaidi';
+  String get serverListSortVotes => 'Zinazopendekezwa';
 
   @override
   String get serverListSortPlayers => 'Wachezaji wengi zaidi';

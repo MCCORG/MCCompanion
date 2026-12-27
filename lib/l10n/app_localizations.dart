@@ -1515,6 +1515,24 @@ abstract class AppLocalizations {
   /// **'This username is already taken'**
   String get usernameTaken;
 
+  /// No description provided for @usernameAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is available'**
+  String get usernameAvailable;
+
+  /// No description provided for @usernameReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'This username is reserved. Choose another one.'**
+  String get usernameReserved;
+
+  /// No description provided for @termsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box to accept the terms and the privacy policy first.'**
+  String get termsRequired;
+
   /// noConnectionError
   ///
   /// In en, this message translates to:
@@ -2949,6 +2967,12 @@ abstract class AppLocalizations {
   /// **'Replying as MCCompanion Support'**
   String get supportReplyingAs;
 
+  /// No description provided for @localServerAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a local address. MCCompanion can only connect you to servers that are reachable from the internet.'**
+  String get localServerAddress;
+
   /// No description provided for @relayBlocked.
   ///
   /// In en, this message translates to:
@@ -3294,7 +3318,7 @@ abstract class AppLocalizations {
   /// No description provided for @serverListSortVotes.
   ///
   /// In en, this message translates to:
-  /// **'Most votes'**
+  /// **'Recommended'**
   String get serverListSortVotes;
 
   /// No description provided for @serverListSortPlayers.

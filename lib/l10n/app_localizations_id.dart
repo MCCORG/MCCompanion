@@ -770,6 +770,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get usernameTaken => 'Nama pengguna ini sudah digunakan';
 
   @override
+  String get usernameAvailable => 'Nama pengguna ini tersedia';
+
+  @override
+  String get usernameReserved =>
+      'Nama pengguna ini dicadangkan. Pilih yang lain.';
+
+  @override
+  String get termsRequired =>
+      'Centang kotak untuk menyetujui ketentuan dan kebijakan privasi terlebih dahulu.';
+
+  @override
   String get noConnectionError =>
       'Tidak ada koneksi. Periksa internet Anda dan coba lagi.';
 
@@ -1579,6 +1590,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get supportReplyingAs => 'Kamu membalas sebagai MCCompanion Support';
 
   @override
+  String get localServerAddress =>
+      'Ini adalah alamat lokal. MCCompanion hanya bisa menghubungkanmu ke server yang dapat dijangkau dari internet.';
+
+  @override
   String get relayBlocked =>
       'IP atau akunmu diblokir oleh MCCompanion. Kalau menurutmu ini keliru, gabung ke Discord kami.';
 
@@ -1769,7 +1784,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get serverListEditionBedrock => 'Hanya Bedrock';
 
   @override
-  String get serverListSortVotes => 'Vote terbanyak';
+  String get serverListSortVotes => 'Direkomendasikan';
 
   @override
   String get serverListSortPlayers => 'Pemain terbanyak';

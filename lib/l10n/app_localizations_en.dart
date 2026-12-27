@@ -766,6 +766,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get usernameTaken => 'This username is already taken';
 
   @override
+  String get usernameAvailable => 'This username is available';
+
+  @override
+  String get usernameReserved =>
+      'This username is reserved. Choose another one.';
+
+  @override
+  String get termsRequired =>
+      'Tick the box to accept the terms and the privacy policy first.';
+
+  @override
   String get noConnectionError =>
       'No connection. Check your internet and try again.';
 
@@ -1568,6 +1579,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportReplyingAs => 'Replying as MCCompanion Support';
 
   @override
+  String get localServerAddress =>
+      'This is a local address. MCCompanion can only connect you to servers that are reachable from the internet.';
+
+  @override
   String get relayBlocked =>
       'Your IP or account is blocked by MCCompanion. If you think this is a mistake, join our Discord.';
 
@@ -1758,7 +1773,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverListEditionBedrock => 'Bedrock only';
 
   @override
-  String get serverListSortVotes => 'Most votes';
+  String get serverListSortVotes => 'Recommended';
 
   @override
   String get serverListSortPlayers => 'Most players';

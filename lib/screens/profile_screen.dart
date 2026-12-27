@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+
 import '../l10n/app_localizations.dart';
 import '../theme/app_theme.dart';
 import '../design/design.dart';
@@ -60,6 +62,8 @@ class ProfileScreenState extends State<ProfileScreen>
 
   _AuthState _authState = _AuthState.loading;
   bool _wasNotLoggedIn = false;
+  bool _signedInHere = false;
+  bool _registerOpen = false;
   UserModel? _me;
   List<FriendModel> _friends = [];
   List<FriendRequest> _requests = [];
@@ -153,6 +157,7 @@ class ProfileScreenState extends State<ProfileScreen>
     if (!signedIn) {
       if (mounted) {
         _wasNotLoggedIn = true;
+        _signedInHere = true;
         setState(() => _authState = _AuthState.notLoggedIn);
       }
       return;
@@ -171,8 +176,15 @@ class ProfileScreenState extends State<ProfileScreen>
     if (init.user == null) {
       _wasNotLoggedIn = true;
       setState(() => _authState = _AuthState.notRegistered);
+      if (_signedInHere) {
+        _signedInHere = false;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && isNotRegistered) _openRegister();
+        });
+      }
       return;
     }
+    _signedInHere = false;
 
     final justLoggedIn = _wasNotLoggedIn;
     _wasNotLoggedIn = false;
@@ -257,16 +269,20 @@ class ProfileScreenState extends State<ProfileScreen>
   }
 
   void _openRegister() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => RegisterScreen(
-          onRegistered: () {
-            Navigator.of(context).pop();
-            _checkAuth();
-          },
-        ),
-      ),
-    );
+    if (_registerOpen) return;
+    _registerOpen = true;
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute(
+            builder: (_) => RegisterScreen(
+              onRegistered: () {
+                Navigator.of(context).pop();
+                _checkAuth();
+              },
+            ),
+          ),
+        )
+        .whenComplete(() => _registerOpen = false);
   }
 
   @override
@@ -496,9 +512,8 @@ class ProfileScreenState extends State<ProfileScreen>
     if (ok) {
       AppToast.show(
         context,
-        message: AppLocalizations.of(
-          context,
-        )!.friendRequestAccepted(req.requesterUsername),
+        message: AppLocalizations.of(context)!
+            .friendRequestAccepted(req.requesterUsername),
         icon: Icons.check_circle_rounded,
         color: AppTheme.success,
       );
@@ -512,9 +527,8 @@ class ProfileScreenState extends State<ProfileScreen>
     if (ok) {
       AppToast.show(
         context,
-        message: AppLocalizations.of(
-          context,
-        )!.requestDeclined(req.requesterUsername),
+        message: AppLocalizations.of(context)!
+            .requestDeclined(req.requesterUsername),
         icon: Icons.close_rounded,
         color: AppTheme.textMuted,
       );

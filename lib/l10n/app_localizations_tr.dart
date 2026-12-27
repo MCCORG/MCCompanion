@@ -762,6 +762,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get usernameTaken => 'Bu kullanıcı adı zaten kullanımda';
 
   @override
+  String get usernameAvailable => 'Bu kullanıcı adı kullanılabilir';
+
+  @override
+  String get usernameReserved =>
+      'Bu kullanıcı adı ayrılmış. Başka bir tane seç.';
+
+  @override
+  String get termsRequired =>
+      'Önce kutuyu işaretleyerek şartları ve gizlilik politikasını kabul et.';
+
+  @override
   String get noConnectionError =>
       'Bağlantı yok. İnternet bağlantını kontrol et ve tekrar dene.';
 
@@ -1569,6 +1580,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get supportReplyingAs => 'MCCompanion Support olarak yanıtlıyorsun';
 
   @override
+  String get localServerAddress =>
+      'Bu yerel bir adres. MCCompanion seni yalnızca internetten erişilebilen sunuculara bağlayabilir.';
+
+  @override
   String get relayBlocked =>
       'IP adresin veya hesabın MCCompanion tarafından engellendi. Bunun bir hata olduğunu düşünüyorsan Discord\'umuza katıl.';
 
@@ -1760,7 +1775,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get serverListEditionBedrock => 'Yalnızca Bedrock';
 
   @override
-  String get serverListSortVotes => 'En çok oy';
+  String get serverListSortVotes => 'Önerilen';
 
   @override
   String get serverListSortPlayers => 'En çok oyuncu';

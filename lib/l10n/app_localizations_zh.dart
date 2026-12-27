@@ -745,6 +745,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get usernameTaken => '该用户名已被使用';
 
   @override
+  String get usernameAvailable => '此用户名可用';
+
+  @override
+  String get usernameReserved => '此用户名已被保留，请选择其他用户名。';
+
+  @override
+  String get termsRequired => '请先勾选方框，接受服务条款和隐私政策。';
+
+  @override
   String get noConnectionError => '无连接。请检查您的网络并重试。';
 
   @override
@@ -1513,6 +1522,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get supportReplyingAs => '你正以 MCCompanion Support 身份回复';
 
   @override
+  String get localServerAddress => '这是本地地址。MCCompanion 只能将你连接到可从互联网访问的服务器。';
+
+  @override
   String get relayBlocked =>
       '你的 IP 或账号已被 MCCompanion 封禁。如果你认为这是误判，来我们的 Discord 找我们。';
 
@@ -1698,7 +1710,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverListEditionBedrock => '仅 Bedrock';
 
   @override
-  String get serverListSortVotes => '投票最多';
+  String get serverListSortVotes => '推荐';
 
   @override
   String get serverListSortPlayers => '玩家最多';
