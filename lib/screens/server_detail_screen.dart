@@ -12,6 +12,7 @@ import '../util/safe_url.dart';
 import '../widgets/components/app_toast.dart';
 import '../layout/bar_inset.dart';
 import '../widgets/server_comments.dart';
+import '../widgets/server_banner.dart';
 
 class ServerDetailScreen extends StatefulWidget {
   const ServerDetailScreen({
@@ -226,18 +227,10 @@ class _ServerDetailScreenState extends State<ServerDetailScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (hasBanner)
-          ClipRRect(
-            borderRadius: DsRadius.cardR,
-            child: AspectRatio(
-              aspectRatio: 468 / 60,
-              child: Image.network(
-                server.bannerUrl!,
-                cacheWidth: 1200,
-                fit: BoxFit.cover,
-                filterQuality: FilterQuality.none,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
-            ),
+          ServerBanner(
+            url: server.bannerUrl!,
+            radius: DsRadius.cardR,
+            cacheWidth: 1200,
           ),
         SizedBox(height: hasBanner ? DsSpace.lg : 0),
         Row(
@@ -492,9 +485,8 @@ class _VoteSheetState extends State<_VoteSheet> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              AppLocalizations.of(
-                context,
-              )!.serverVoteSheetTitle(widget.server.name),
+              AppLocalizations.of(context)!
+                  .serverVoteSheetTitle(widget.server.name),
               style: TextStyle(
                 color: AppTheme.textPrimary,
                 fontSize: 16,

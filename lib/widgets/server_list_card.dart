@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../design/design.dart';
 import '../l10n/app_localizations.dart';
 import '../util/directory_server.dart';
+import 'server_banner.dart';
 
 class ServerListCard extends StatelessWidget {
   const ServerListCard({
@@ -158,18 +159,11 @@ class _Banner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(DsRadius.control - 4),
-      child: AspectRatio(
-        aspectRatio: 468 / 60,
-        child: Image.network(
-          url,
-          cacheWidth: 1000,
-          fit: BoxFit.cover,
-          filterQuality: FilterQuality.none,
-          errorBuilder: (_, _, _) => ColoredBox(color: DsColor.inset),
-        ),
-      ),
+    return ServerBanner(
+      url: url,
+      radius: BorderRadius.circular(DsRadius.control - 4),
+      cacheWidth: 1000,
+      placeholder: DsColor.inset,
     );
   }
 }
