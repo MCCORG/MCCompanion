@@ -22,6 +22,8 @@ class LanPipe {
   static const int _maxFrame = 64 * 1024;
   static const Duration _reconnectDelay = Duration(seconds: 2);
   static const Duration _openTimeout = Duration(seconds: 8);
+  static const Duration _beaconInterval = Duration(seconds: 1);
+  static const int _maxConsoles = 16;
 
   final Logger logger;
   final String relayHost;
@@ -53,6 +55,9 @@ class LanPipe {
   bool _blockedReported = false;
   final LinkedHashMap<String, Uint8List> _cache = LinkedHashMap();
   final BytesBuilder _buffer = BytesBuilder(copy: false);
+  Uint8List? _advertisement;
+  Timer? _beacon;
+  final LinkedHashMap<String, InternetAddress> _consoles = LinkedHashMap();
 
   bool get running => _socket != null;
 
@@ -148,6 +153,7 @@ class LanPipe {
   void _onStreamEnd(Completer<bool> ready) {
     if (!ready.isCompleted) ready.complete(false);
     _tunnelId = null;
+    _advertisement = null;
     _streamSubscription = null;
     if (_stopped) return;
     logger.info('LAN pipe to the relay ended, reconnecting');
@@ -214,14 +220,53 @@ class LanPipe {
       case _frameReady:
         _tunnelId = utf8.decode(payload);
         _cache.clear();
+        _advertisement = null;
         if (!ready.isCompleted) ready.complete(true);
       case _frameBroadcast:
-        unawaited(_broadcast(Uint8List.fromList(payload)));
+        final advertisement = Uint8List.fromList(payload);
+        _advertisement = advertisement;
+        unawaited(_broadcast(advertisement));
+        _beacon ??= Timer.periodic(_beaconInterval, (_) => _beat());
       case _frameSend:
         _onSend(payload);
       case _framePhase:
         if (payload.isNotEmpty) onPhase?.call(payload[0]);
     }
+  }
+
+  void _beat() {
+    final advertisement = _advertisement;
+    if (_stopped || advertisement == null) return;
+    unawaited(_broadcast(advertisement));
+    for (final console in _consoles.values) {
+      _send(advertisement, console, lanPort, quiet: true);
+    }
+  }
+
+  void _rememberConsole(InternetAddress address, Uint8List raw) {
+    if (!_isUnicast(address)) return;
+    final advertisement = _advertisement;
+    if (advertisement != null && _sameBytes(raw, advertisement)) return;
+    final key = address.address;
+    _consoles.remove(key);
+    _consoles[key] = address;
+    while (_consoles.length > _maxConsoles) {
+      _consoles.remove(_consoles.keys.first);
+    }
+  }
+
+  static bool _isUnicast(InternetAddress address) {
+    if (address.type != InternetAddressType.IPv4) return false;
+    final o = address.rawAddress;
+    return o[0] != 0 && o[0] != 127 && o[0] < 224;
+  }
+
+  static bool _sameBytes(Uint8List a, Uint8List b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
   }
 
   void _onSend(Uint8List payload) {
@@ -302,6 +347,7 @@ class LanPipe {
     final datagram = _socket?.receive();
     if (datagram == null) return;
     final raw = Uint8List.fromList(datagram.data);
+    _rememberConsole(datagram.address, raw);
 
     final cached = _cache[base64.encode(raw)];
     if (cached != null) {
@@ -351,12 +397,18 @@ class LanPipe {
     } catch (_) {}
   }
 
-  bool _send(Uint8List datagram, InternetAddress address, int port) {
+  bool _send(
+    Uint8List datagram,
+    InternetAddress address,
+    int port, {
+    bool quiet = false,
+  }) {
     final socket = _socket;
     if (socket == null) return false;
     try {
       return socket.send(datagram, address, port) > 0;
     } catch (e) {
+      if (quiet) return false;
       if (_isLocalNetworkBlocked(e)) {
         _reportBlocked(e);
       } else {
@@ -459,6 +511,10 @@ class LanPipe {
 
   Future<void> stop() async {
     _stopped = true;
+    _beacon?.cancel();
+    _beacon = null;
+    _advertisement = null;
+    _consoles.clear();
     await _streamSubscription?.cancel();
     _streamSubscription = null;
     _tunnelId = null;

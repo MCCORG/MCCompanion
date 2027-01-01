@@ -39,6 +39,8 @@ class NetherNetMode {
     required int remotePort,
     required String relayHost,
     int relayPort = 8787,
+    String? fallbackRelayHost,
+    void Function()? onFallbackUsed,
     int playerCount = 0,
     int maxPlayerCount = 20,
     String? resourcePackUrl,
@@ -47,27 +49,39 @@ class NetherNetMode {
     clientSeen.value = false;
     phase.value = NetherNetPhase.waiting;
 
-    final pipe = LanPipe(
-      logger: logger,
-      relayHost: relayHost,
-      relayPort: relayPort,
-    );
-    pipe.onLocalNetworkBlocked = () => onLocalNetworkBlocked?.call();
-    pipe.onPhase = _onPhase;
-    pipe.onClosed = () {
-      _pipe = null;
-      phase.value = NetherNetPhase.failed;
-      _log('Relay closed this session');
-    };
+    Future<(LanPipe, LanPipeStart)> open(String host) async {
+      final pipe = LanPipe(
+        logger: logger,
+        relayHost: host,
+        relayPort: relayPort,
+      );
+      pipe.onLocalNetworkBlocked = () => onLocalNetworkBlocked?.call();
+      pipe.onPhase = _onPhase;
+      pipe.onClosed = () {
+        _pipe = null;
+        phase.value = NetherNetPhase.failed;
+        _log('Relay closed this session');
+      };
+      final outcome = await pipe.start(
+        host: remoteHost,
+        port: remotePort,
+        serverName: serverName,
+        players: playerCount,
+        maxPlayers: maxPlayerCount,
+        resourcePackUrl: resourcePackUrl,
+      );
+      return (pipe, outcome);
+    }
 
-    final outcome = await pipe.start(
-      host: remoteHost,
-      port: remotePort,
-      serverName: serverName,
-      players: playerCount,
-      maxPlayers: maxPlayerCount,
-      resourcePackUrl: resourcePackUrl,
-    );
+    var (pipe, outcome) = await open(relayHost);
+    final unavailable =
+        outcome == LanPipeStart.relayUnreachable ||
+        outcome == LanPipeStart.unsupported;
+    if (unavailable && fallbackRelayHost != null) {
+      _log('Relay could not be reached, trying the other one');
+      (pipe, outcome) = await open(fallbackRelayHost);
+      if (outcome == LanPipeStart.started) onFallbackUsed?.call();
+    }
 
     switch (outcome) {
       case LanPipeStart.started:
