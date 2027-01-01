@@ -50,6 +50,7 @@ class PushNotificationService {
     }
     if (_initialized) return;
     _initialized = true;
+    _listenForRegistration();
 
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
@@ -117,15 +118,6 @@ class PushNotificationService {
 
     _foregroundHookSub = FirebaseMessaging.onMessage.listen((message) {
       onForegroundMessage?.call(message);
-    });
-
-    _registeredSub = _fcm.onRegistered.listen((fid) {
-      final previous = _fid;
-      _fid = fid;
-      if (previous != null && previous != fid) {
-        unawaited(UserService.unregisterPushFid(previous));
-      }
-      unawaited(_sendFid(fid));
     });
 
     _messageOpenedSub = FirebaseMessaging.onMessageOpenedApp.listen(
@@ -205,7 +197,19 @@ class PushNotificationService {
     _initialized = false;
   }
 
+  static void _listenForRegistration() {
+    _registeredSub ??= _fcm.onRegistered.listen((fid) {
+      final previous = _fid;
+      _fid = fid;
+      if (previous != null && previous != fid) {
+        unawaited(UserService.unregisterPushFid(previous));
+      }
+      unawaited(_sendFid(fid));
+    });
+  }
+
   static Future<void> _registerToken() async {
+    _listenForRegistration();
     try {
       if (Platform.isIOS) {
         String? apns;
