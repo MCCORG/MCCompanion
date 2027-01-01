@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../services/distribution_service.dart';
@@ -10,8 +12,25 @@ import '../../theme/app_tokens.dart';
 class InfoSheetContent extends StatelessWidget {
   final VoidCallback onClose;
   final VoidCallback? onFeedback;
+  @visibleForTesting
+  final Future<void> Function()? openStoreListing;
 
-  const InfoSheetContent({super.key, required this.onClose, this.onFeedback});
+  const InfoSheetContent({
+    super.key,
+    required this.onClose,
+    this.onFeedback,
+    this.openStoreListing,
+  });
+
+  static const _appStoreId = '6747323142';
+  static const _microsoftStoreId = '9NSFPT6D8PTR';
+
+  static bool get _supportsStoreReview =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.macOS ||
+          defaultTargetPlatform == TargetPlatform.windows);
 
   Future<void> _open(String url) async {
     final uri = Uri.parse(url);
@@ -21,12 +40,26 @@ class InfoSheetContent extends StatelessWidget {
   }
 
   Future<void> _requestReview() async {
-    await InAppReview.instance.openStoreListing(appStoreId: '6747323142');
+    if (!_supportsStoreReview) return;
+    try {
+      final openStoreListing = this.openStoreListing;
+      if (openStoreListing != null) {
+        await openStoreListing();
+      } else {
+        await InAppReview.instance.openStoreListing(
+          appStoreId: _appStoreId,
+          microsoftStoreId: _microsoftStoreId,
+        );
+      }
+    } catch (e) {
+      debugPrint('[InfoSheetContent] openStoreListing failed: $e');
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final showRateTile = _supportsStoreReview;
 
     return AppSheet(
       onClose: onClose,
@@ -75,20 +108,22 @@ class InfoSheetContent extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _sectionLabel('Support'),
-                  const SizedBox(height: 8),
-                  _rateTile(),
-                  if (onFeedback != null) ...[
+                  if (showRateTile || onFeedback != null) ...[
+                    _sectionLabel('Support'),
                     const SizedBox(height: 8),
-                    _legalTile(
-                      icon: Icons.bug_report_outlined,
-                      color: const Color(0xFFF87171),
-                      title: l.feedbackTileTitle,
-                      subtitle: l.feedbackTileSubtitle,
-                      onTap: onFeedback!,
-                    ),
+                    if (showRateTile) _rateTile(),
+                    if (showRateTile && onFeedback != null)
+                      const SizedBox(height: 8),
+                    if (onFeedback != null)
+                      _legalTile(
+                        icon: Icons.bug_report_outlined,
+                        color: const Color(0xFFF87171),
+                        title: l.feedbackTileTitle,
+                        subtitle: l.feedbackTileSubtitle,
+                        onTap: onFeedback!,
+                      ),
+                    const SizedBox(height: 22),
                   ],
-                  const SizedBox(height: 22),
 
                   _sectionLabel(l.legalSection),
                   const SizedBox(height: 8),
